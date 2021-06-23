@@ -40,6 +40,7 @@ public class PlayerStatus : MonoBehaviour
 
     public float Defense;
     public float BlockDefense;
+    public bool BlockDefenseHere;
     // Start is called before the first frame update
     void Start()
     {
@@ -103,13 +104,14 @@ public class PlayerStatus : MonoBehaviour
         Attacked_mode = true;
         if (HP > 0)
         {
-            if (!player_controller_script.BlockMode)
+            if (!BlockDefenseHere)
             {
                 HP -= (down - Defense);
             }
             else
             {
-                HP -= (down - BlockDefense);
+                HP -= 0;
+                BlockDefenseHere = false;
             }
             sliderHP.value = HP / 100.0f;
             if(HP <= 0)

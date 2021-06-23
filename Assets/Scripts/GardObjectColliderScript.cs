@@ -8,12 +8,14 @@ public class GardObjectColliderScript : MonoBehaviour
     PlayerStatus player_status;
     GameObject Parent;
     public bool GardCollider;
+    BossControllerOfBossGet boss_get;
     // Start is called before the first frame update
     void Start()
     {
         player_controller_script = GameObject.FindWithTag("Player").GetComponent<PlayerControllerScript>();
         player_status = GameObject.FindWithTag("Player").GetComponent<PlayerStatus>();
         Parent = this.transform.parent.gameObject;
+        boss_get = GameObject.FindWithTag("BossController").GetComponent<BossControllerOfBossGet>();
     }
 
     // Update is called once per frame
@@ -27,12 +29,13 @@ public class GardObjectColliderScript : MonoBehaviour
         {
             player_status.GardAttacked(collision.gameObject.transform.localScale.x);
             GardCollider = true;
+            player_status.BlockDefenseHere = true;
         }
 
-        if(collision.gameObject.tag == "AttackColliderObject")
+        if (collision.gameObject.tag == "AttackColliderObject")
         {
-           this.transform.parent.gameObject.gameObject.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
-
+            boss_get.BossGet.gameObject.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
+            player_status.BlockDefenseHere = true;
             GardCollider = true;
 
         }
@@ -73,15 +76,16 @@ public class GardObjectColliderScript : MonoBehaviour
 
         if (collision.gameObject.tag == "AttackColliderObject")
         {
-            this.transform.parent.gameObject.gameObject.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
+            boss_get.BossGet.gameObject.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
             GardCollider = true;
+            player_status.BlockDefenseHere = true;
 
         }
         if (collision.gameObject.tag == "Bullet")
         {
             player_status.GardAttacked(collision.gameObject.transform.localScale.x);
             GardCollider = true;
-
+            player_status.BlockDefenseHere = true;
         }
     }
 
