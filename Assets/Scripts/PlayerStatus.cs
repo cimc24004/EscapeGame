@@ -111,7 +111,9 @@ public class PlayerStatus : MonoBehaviour
             else
             {
                 HP -= 0;
+                GardAttacked(this.transform.localScale.x);
                 BlockDefenseHere = false;
+                return;
             }
             sliderHP.value = HP / 100.0f;
             if(HP <= 0)

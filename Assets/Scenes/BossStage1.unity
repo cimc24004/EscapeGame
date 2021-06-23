@@ -669,6 +669,7 @@ GameObject:
   - component: {fileID: 408636666}
   - component: {fileID: 408636667}
   - component: {fileID: 408636668}
+  - component: {fileID: 408636669}
   m_Layer: 0
   m_Name: BossController
   m_TagString: BossController
@@ -729,6 +730,19 @@ MonoBehaviour:
   MainBGM: {fileID: 1278080464}
   audio_init: {fileID: 8300000, guid: 98737820ea738784e8ce71c6ff59bf96, type: 3}
   audio_twice: {fileID: 8300000, guid: d27953dbadb6c4b4e97465f7f9b7ad5f, type: 3}
+--- !u!114 &408636669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408636665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 962d6a2b1cc5f744297bffe0516e98fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  BossGet: {fileID: 828086742}
 --- !u!1 &600415965
 GameObject:
   m_ObjectHideFlags: 0

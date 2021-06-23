@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GardObjectColliderScript : MonoBehaviour
 {
@@ -15,13 +16,21 @@ public class GardObjectColliderScript : MonoBehaviour
         player_controller_script = GameObject.FindWithTag("Player").GetComponent<PlayerControllerScript>();
         player_status = GameObject.FindWithTag("Player").GetComponent<PlayerStatus>();
         Parent = this.transform.parent.gameObject;
-        boss_get = GameObject.FindWithTag("BossController").GetComponent<BossControllerOfBossGet>();
+        SceneManager.sceneLoaded += SceneLoaded;
+        this.gameObject.SetActive(false);
     }
 
     // Update is called once per frame
     void Update()
     {
         
+    }
+
+    void SceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (GameObject.FindWithTag("BossController") != null)
+        {
+        }
     }
     private void OnCollisionStay2D(Collision2D collision)
     {
@@ -76,6 +85,7 @@ public class GardObjectColliderScript : MonoBehaviour
 
         if (collision.gameObject.tag == "AttackColliderObject")
         {
+            boss_get = GameObject.FindWithTag("BossController").GetComponent<BossControllerOfBossGet>();
             boss_get.BossGet.gameObject.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
             GardCollider = true;
             player_status.BlockDefenseHere = true;
