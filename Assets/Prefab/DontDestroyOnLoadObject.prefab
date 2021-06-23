@@ -362,11 +362,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-<<<<<<< HEAD
-  orthographic size: 3.92
-=======
   orthographic size: 4.81
->>>>>>> edit
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -982,11 +978,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-<<<<<<< HEAD
   m_AnchoredPosition: {x: -179.4179, y: 118}
-=======
   m_AnchoredPosition: {x: -227.5, y: 124}
->>>>>>> edit
   m_SizeDelta: {x: 228.7375, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2484369162622551179
@@ -2221,11 +2214,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-<<<<<<< HEAD
-  m_AnchoredPosition: {x: -183.0304, y: 155.59627}
-=======
   m_AnchoredPosition: {x: -227.6125, y: 161.59625}
->>>>>>> edit
   m_SizeDelta: {x: 160.9732, y: 27.3761}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5295926817702324242
