@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GardObjectColliderScript : MonoBehaviour
 {
@@ -8,12 +9,15 @@ public class GardObjectColliderScript : MonoBehaviour
     PlayerStatus player_status;
     GameObject Parent;
     public bool GardCollider;
+    BossControllerOfBossGet boss_get;
     // Start is called before the first frame update
     void Start()
     {
         player_controller_script = GameObject.FindWithTag("Player").GetComponent<PlayerControllerScript>();
         player_status = GameObject.FindWithTag("Player").GetComponent<PlayerStatus>();
         Parent = this.transform.parent.gameObject;
+        SceneManager.sceneLoaded += SceneLoaded;
+        this.gameObject.SetActive(false);
     }
 
     // Update is called once per frame
@@ -21,18 +25,26 @@ public class GardObjectColliderScript : MonoBehaviour
     {
         
     }
+
+    void SceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (GameObject.FindWithTag("BossController") != null)
+        {
+        }
+    }
     private void OnCollisionStay2D(Collision2D collision)
     {
         if (collision.gameObject.tag == "Enemy")
         {
             player_status.GardAttacked(collision.gameObject.transform.localScale.x);
             GardCollider = true;
+            player_status.BlockDefenseHere = true;
         }
 
-        if(collision.gameObject.tag == "AttackColliderObject")
+        if (collision.gameObject.tag == "AttackColliderObject")
         {
-           this.transform.parent.gameObject.gameObject.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
-
+            boss_get.BossGet.gameObject.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
+            player_status.BlockDefenseHere = true;
             GardCollider = true;
 
         }
@@ -73,15 +85,17 @@ public class GardObjectColliderScript : MonoBehaviour
 
         if (collision.gameObject.tag == "AttackColliderObject")
         {
-            this.transform.parent.gameObject.gameObject.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
+            boss_get = GameObject.FindWithTag("BossController").GetComponent<BossControllerOfBossGet>();
+            boss_get.BossGet.gameObject.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
             GardCollider = true;
+            player_status.BlockDefenseHere = true;
 
         }
         if (collision.gameObject.tag == "Bullet")
         {
             player_status.GardAttacked(collision.gameObject.transform.localScale.x);
             GardCollider = true;
-
+            player_status.BlockDefenseHere = true;
         }
     }
 

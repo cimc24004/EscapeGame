@@ -254,6 +254,7 @@ MonoBehaviour:
   InitAttack: 0
   Defense: 1
   BlockDefense: 5
+  BlockDefenseHere: 0
 --- !u!1 &2134561565054039818
 GameObject:
   m_ObjectHideFlags: 0
@@ -328,7 +329,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2134561566371449030}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+<<<<<<< HEAD
   m_LocalPosition: {x: -6.13, y: 0, z: 0}
+=======
+  m_LocalPosition: {x: -7.3, y: -1.15, z: 0}
+>>>>>>> edit
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 2134561565054039819}
@@ -361,7 +366,11 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
+<<<<<<< HEAD
   orthographic size: 3.92
+=======
+  orthographic size: 4.81
+>>>>>>> edit
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -968,7 +977,7 @@ RectTransform:
   m_GameObject: {fileID: 2484369162622551182}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.2534, y: 1.2534, z: 1.2534}
+  m_LocalScale: {x: 1.0554827, y: 1.0654212, z: 1.0654212}
   m_Children:
   - {fileID: 2484369162928465727}
   - {fileID: 2484369162290052941}
@@ -977,7 +986,11 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
+<<<<<<< HEAD
   m_AnchoredPosition: {x: -179.4179, y: 118}
+=======
+  m_AnchoredPosition: {x: -227.5, y: 124}
+>>>>>>> edit
   m_SizeDelta: {x: 228.7375, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2484369162622551179
@@ -1742,7 +1755,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2922925645513789010
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1775,7 +1788,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.313262, y: 0.76189375}
+  m_Offset: {x: 0.41969395, y: 0.76189375}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -1786,7 +1799,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1.6130943, y: 1.0499}
+  m_Size: {x: 0.14718246, y: 1.0499}
   m_EdgeRadius: 0
 --- !u!114 &1337427519814564136
 MonoBehaviour:
@@ -2203,7 +2216,7 @@ RectTransform:
   m_GameObject: {fileID: 5295926817702324244}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.7363539, y: 1.7363539, z: 1.7363539}
+  m_LocalScale: {x: 1.4759442, y: 1.4759442, z: 1.4759442}
   m_Children:
   - {fileID: 2484369163459034427}
   - {fileID: 2484369163796677240}
@@ -2212,7 +2225,11 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
+<<<<<<< HEAD
   m_AnchoredPosition: {x: -183.0304, y: 155.59627}
+=======
+  m_AnchoredPosition: {x: -227.6125, y: 161.59625}
+>>>>>>> edit
   m_SizeDelta: {x: 160.9732, y: 27.3761}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5295926817702324242
