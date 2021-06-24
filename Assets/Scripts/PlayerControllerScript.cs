@@ -67,6 +67,13 @@ public class PlayerControllerScript : MonoBehaviour
     public float time = 0;
     public float time_2 = 0;
 
+    //Smartphone
+
+    public bool TouchAttack;
+    public bool TouchEscape;
+    public bool TouchGard;
+    public bool TouchAwakeing;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -112,7 +119,6 @@ public class PlayerControllerScript : MonoBehaviour
         }
         if (player_move_script.RollMode)
         {
-            ResetAttacks();
             return;
         }
         if (Dead)
@@ -125,11 +131,12 @@ public class PlayerControllerScript : MonoBehaviour
         {
             return;
         }
-        if (Input.GetKey(AttackKey) && Input.GetKey(GardKey))
+        if (TouchAttack && TouchGard)
         {
+            TouchReset();
             return;
         }
-        if (Input.GetKeyDown(SpecialAttackKey) && !player_status.SpecialAttackMode && player_status.SpecialAttackPermit)
+        if (TouchAwakeing && !player_status.SpecialAttackMode && player_status.SpecialAttackPermit)
         {
             //äoê¡ÉÇÅ[Éh
             this.gameObject.GetComponent<SpriteRenderer>().material.SetColor("_Color", SpecialAttackMyColor);
@@ -137,40 +144,51 @@ public class PlayerControllerScript : MonoBehaviour
             game_controller_script.SliderSpecialAttackObject.GetComponent<FillColorChange>().ColorChangeReset();
             player_status.SpecialAttackMode = true;
             player_status.SpecialAttackPermit = false;
+            TouchReset();
         }
-        if (Input.GetKeyDown(AttackKey) && Attack1 == false && Attack2 == false && Attack3 == false && AttackEnd == true && !BlockMode)
+        if (TouchAttack && Attack1 == false && Attack2 == false && Attack3 == false && AttackEnd == true && !BlockMode)
         {
             //anim.SetBool("Attack1", true);
             anim.SetTrigger("Attack1");
+            TouchReset();
         }
-        else if (Input.GetKeyDown(AttackKey) && Attack2 == false && Attack1 == true && Attack3 == false && AttackEnd == true && !BlockMode)
+        else if (TouchAttack && Attack2 == false && Attack1 == true && Attack3 == false && AttackEnd == true && !BlockMode)
         {
             //anim.SetBool("Attack2", true);
             anim.SetTrigger("Attack2");
-
+            TouchReset();
 
         }
-        else if (Input.GetKeyDown(AttackKey) && Attack3 == false && Attack1 == true && Attack2 == true && AttackEnd == true && !BlockMode)
+        else if (TouchAttack && Attack3 == false && Attack1 == true && Attack2 == true && AttackEnd == true && !BlockMode)
         {
             //anim.SetBool("Attack3", true);
             anim.SetTrigger("Attack3");
+            TouchReset();
         }
-        else if (Input.GetKey(GardKey) && BlockPermit)
+        else if (TouchGard && BlockPermit)
         {
             BlockMode = true;
             ResetAttacks();
             anim.SetTrigger("Block");
             anim.SetBool("IdleBlock", true);
             GardObject_toggle.isOn = true;
+            //TouchReset();
         }
-        if (Input.GetKeyUp(GardKey))
+        if (!TouchGard)
         {
-            BlockMode = false;
+            /*BlockMode = false;
             GardObject_toggle.isOn = false;
-            anim.SetBool("IdleBlock", false);
+            anim.SetBool("IdleBlock", false);*/
         }
 
         //anim.*("Block", BlockMode);
+    }
+
+    public void BlockReset()
+    {
+        BlockMode = false;
+        GardObject_toggle.isOn = false;
+        anim.SetBool("IdleBlock", false);
     }
     public void ResetAttacks()
     {
@@ -181,6 +199,13 @@ public class PlayerControllerScript : MonoBehaviour
         Attack1_collider_toggle.isOn = false;
         Attack2_collider_toggle.isOn = false;
         Attack3_collider_toggle.isOn = false;
+    }
+    public void TouchReset()
+    {
+        TouchAttack = false;
+        TouchEscape = false;
+        TouchGard = false;
+        TouchAwakeing = false;
     }
     public void AttacksPlayStart()
     {
