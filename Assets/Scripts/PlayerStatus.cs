@@ -76,7 +76,7 @@ public class PlayerStatus : MonoBehaviour
             return;
         }
             audio_play_script = GardSoundObject.GetComponent<AudioPlayScript>();
-            if (player_controller_script.BlockMode)
+            if (BlockDefenseHere)
             {
                 rigid.AddForce(new Vector2(Vector * 1200, 100));
                 audio_play_script.AudioPlay(0.5f);
@@ -111,7 +111,7 @@ public class PlayerStatus : MonoBehaviour
             else
             {
                 HP -= 0;
-                GardAttacked(this.transform.localScale.x);
+                GardAttacked(this.transform.localScale.x * -1);
                 BlockDefenseHere = false;
                 return;
             }
