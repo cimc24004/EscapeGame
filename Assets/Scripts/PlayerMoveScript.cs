@@ -113,20 +113,20 @@ public class PlayerMoveScript : MonoBehaviour
         {
             Ypower = -1;
         }
-        if (x >= 1f && ground_check_script.Ground && !player_status.SpecialAttackMode)
+        if (x >= 0.5f && ground_check_script.Ground && !player_status.SpecialAttackMode)
         {
             SpeedUpMode = true;
             speed = speedRunUp;
-        }else if(x >= 1f && ground_check_script.Ground && player_status.SpecialAttackMode)
+        }else if(x >= 0.5f && ground_check_script.Ground && player_status.SpecialAttackMode)
         {
             SpeedUpMode = true;
             speed = speedRunUp_SpecialMode;
         }
-        if (x > 0 && x < 1f && !player_status.SpecialAttackMode)
+        if (x > 0 && x < 0.5f && !player_status.SpecialAttackMode)
         {
             SpeedUpMode = false;
             speed = speedInit;
-        }else if(x > 0 && x < 1f && player_status.SpecialAttackMode)
+        }else if(x > 0 && x < 0.5f && player_status.SpecialAttackMode)
         {
             SpeedUpMode = false;
             speed = speedSpecialInit;
