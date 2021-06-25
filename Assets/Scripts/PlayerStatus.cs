@@ -111,6 +111,7 @@ public class PlayerStatus : MonoBehaviour
             else
             {
                 HP -= 0;
+                Debug.Log("aaaaaaaaaaaaaaa");
                 GardAttacked(this.transform.localScale.x * -1);
                 BlockDefenseHere = false;
                 return;

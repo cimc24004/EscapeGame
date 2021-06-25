@@ -39,6 +39,7 @@ public class GardObjectColliderScript : MonoBehaviour
             player_status.GardAttacked(collision.gameObject.transform.localScale.x);
             GardCollider = true;
             player_status.BlockDefenseHere = true;
+
         }
 
         if (collision.gameObject.tag == "AttackColliderObject")
@@ -81,6 +82,7 @@ public class GardObjectColliderScript : MonoBehaviour
         {
             player_status.GardAttacked(collision.gameObject.transform.localScale.x);
             GardCollider = true;
+            player_status.BlockDefenseHere = true;
         }
 
         if (collision.gameObject.tag == "AttackColliderObject")
