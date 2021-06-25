@@ -26,23 +26,35 @@ public class ActionButtonScript : MonoBehaviour
 
     public void AttackEvent()
     {
-        player_controller.TouchAttack = true;
+        if (!player_move.RollMode && !player_controller.BlockMode && player_controller.AttackEnd)
+        {
+            player_controller.TouchAttack = true;
+        }
     }
 
     public void EscapeEvent()
     {
-        player_controller.TouchEscape = true;
+        if (!player_move.RollMode && !player_controller.BlockMode)
+        {
+            player_controller.TouchEscape = true;
+        }
     }
 
     public void GardEvent()
     {
-        player_controller.TouchGard = true;
+        if (!player_move.RollMode && !player_controller.BlockMode)
+        {
+            player_controller.TouchGard = true;
+        }
     }
 
     public void GardEventUp()
     {
-        player_controller.BlockReset();
-        player_controller.TouchGard = false;
+        if (!player_move.RollMode)
+        {
+            player_controller.BlockReset();
+            player_controller.TouchGard = false;
+        }
     }
 
     public void AwakingEvent()
