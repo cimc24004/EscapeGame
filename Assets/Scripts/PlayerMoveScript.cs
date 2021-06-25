@@ -56,7 +56,8 @@ public class PlayerMoveScript : MonoBehaviour
     {
         x = joystick.Horizontal;
         y = joystick.Vertical;
-        if(x > 0)
+        float Absolute_value_x = Mathf.Abs(x);
+        if (x > 0)
         {
             VectorX = 1;
         }
@@ -113,20 +114,20 @@ public class PlayerMoveScript : MonoBehaviour
         {
             Ypower = -1;
         }
-        if (x >= 0.5f && ground_check_script.Ground && !player_status.SpecialAttackMode)
+        if (Absolute_value_x >= 0.5f && ground_check_script.Ground && !player_status.SpecialAttackMode)
         {
             SpeedUpMode = true;
             speed = speedRunUp;
-        }else if(x >= 0.5f && ground_check_script.Ground && player_status.SpecialAttackMode)
+        }else if(Absolute_value_x >= 0.5f && ground_check_script.Ground && player_status.SpecialAttackMode)
         {
             SpeedUpMode = true;
             speed = speedRunUp_SpecialMode;
         }
-        if (x > 0 && x < 0.5f && !player_status.SpecialAttackMode)
+        if (Absolute_value_x > 0 && Absolute_value_x < 0.5f && !player_status.SpecialAttackMode)
         {
             SpeedUpMode = false;
             speed = speedInit;
-        }else if(x > 0 && x < 0.5f && player_status.SpecialAttackMode)
+        }else if(Absolute_value_x > 0 && Absolute_value_x < 0.5f && player_status.SpecialAttackMode)
         {
             SpeedUpMode = false;
             speed = speedSpecialInit;
