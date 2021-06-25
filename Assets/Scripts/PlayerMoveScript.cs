@@ -100,7 +100,7 @@ public class PlayerMoveScript : MonoBehaviour
             TouchEscapeMode = true;
         }
 
-        if (y > 0.5f && JumpNow == false && ground_check_script.Ground && !player_controller_script.BlockMode)
+        if (y > 0.3f && JumpNow == false && ground_check_script.Ground && !player_controller_script.BlockMode)
         {
             //ƒWƒƒƒ“ƒv
             rigid.AddForce(Vector2.up * JumpFlap);
@@ -114,20 +114,20 @@ public class PlayerMoveScript : MonoBehaviour
         {
             Ypower = -1;
         }
-        if (Absolute_value_x >= 0.1f && ground_check_script.Ground && !player_status.SpecialAttackMode)
+        if (Absolute_value_x >= 0.01f && ground_check_script.Ground && !player_status.SpecialAttackMode)
         {
             SpeedUpMode = true;
             speed = speedRunUp;
-        }else if(Absolute_value_x >= 0.1f && ground_check_script.Ground && player_status.SpecialAttackMode)
+        }else if(Absolute_value_x >= 0.01f && ground_check_script.Ground && player_status.SpecialAttackMode)
         {
             SpeedUpMode = true;
             speed = speedRunUp_SpecialMode;
         }
-        if (Absolute_value_x > 0 && Absolute_value_x < 0.1f && !player_status.SpecialAttackMode)
+        if (Absolute_value_x > 0 && Absolute_value_x < 0.01f && !player_status.SpecialAttackMode)
         {
             SpeedUpMode = false;
             speed = speedInit;
-        }else if(Absolute_value_x > 0 && Absolute_value_x < 0.1f && player_status.SpecialAttackMode)
+        }else if(Absolute_value_x > 0 && Absolute_value_x < 0.01f && player_status.SpecialAttackMode)
         {
             SpeedUpMode = false;
             speed = speedSpecialInit;
@@ -149,7 +149,7 @@ public class PlayerMoveScript : MonoBehaviour
         {
             this.transform.localScale = new Vector2(VectorX, this.transform.localScale.y);
             anim.SetInteger("AnimState", 1);
-            Xpower = x * speed;
+            Xpower = VectorX * speed;
             //lastX = x;
 
             //background_camera_move_script.BackGroundCameraMovement(x, y, speed - 0.5f);
@@ -189,7 +189,7 @@ public class PlayerMoveScript : MonoBehaviour
 
     private IEnumerator TouchEscapeModeFalse()
     {
-        yield return new WaitForSeconds(0.2f);
+        yield return new WaitForSeconds(0.05f);
         TouchEscapeMode = false;
     }
 }
