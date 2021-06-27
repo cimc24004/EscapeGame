@@ -51,6 +51,8 @@ public class GunBossControllerScript : MonoBehaviour
         gun_boss_move = this.gameObject.GetComponent<GunBossMoveScript>();
         gun_boss_status = GetComponent<GunBossStatusScript>();
         gun_hold_audio = GunHoldSound.GetComponent<AudioSource>();
+        StrikeToggle.gameObject.SetActive(false);
+        KickToggle.gameObject.SetActive(false);
     }
 
     // Update is called once per frame

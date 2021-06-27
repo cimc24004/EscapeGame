@@ -61,7 +61,7 @@ public class PlayerMoveScript : MonoBehaviour
         anim.SetBool("Grounded", ground_check_script.Ground);
         if (player_controller_script.BlockMode)
         {
-            rigid.AddForce(Vector2.down * JumpFlap);
+            rigid.AddForce(Vector2.down * (JumpFlap / 1.5f));
         }
         if(x != 0 && y <= -1 && !RollMode)
         {
@@ -70,19 +70,20 @@ public class PlayerMoveScript : MonoBehaviour
             {
                 if (SpeedUpMode)
                 {
-                    rigid.AddForce(Vector2.right * RollUpSpeed * x);
+                    rigid.velocity = new Vector2(RollUpSpeed * x * Time.deltaTime, rigid.velocity.y);
                 }
                 else if(!SpeedUpMode)
                 {
-                    rigid.AddForce(Vector2.right * RollSpeed * x);
+                    rigid.velocity = new Vector2(RollSpeed * x * Time.deltaTime, rigid.velocity.y);
                 }
+                RollMode = true;
                 anim.SetBool("Roll", true);
                 RollEvent();
-                RollMode = true;
             }
         }
         if (RollMode)
         {
+
             return;
         }
         if (Input.GetButtonDown("Jump") && ground_check_script.Ground && !player_controller_script.BlockMode)
@@ -158,6 +159,11 @@ public class PlayerMoveScript : MonoBehaviour
         }
 
     }
+    IEnumerator DiscibeChangeWaiting()
+    {
+        yield return new WaitForSeconds(0.5f);
+        rigid.collisionDetectionMode = CollisionDetectionMode2D.Discrete;
+    }
     public void RollEvent()
     {
         //box_collider2d.isTrigger = true;
@@ -167,6 +173,7 @@ public class PlayerMoveScript : MonoBehaviour
     {
         //box_collider2d.isTrigger = false;
         RollMode = false;
+        //StartCoroutine();
         this.gameObject.layer = LayerMask.NameToLayer("Player");
     }
 }
