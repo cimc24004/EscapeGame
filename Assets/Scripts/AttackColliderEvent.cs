@@ -49,14 +49,9 @@ public class AttackColliderEvent : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-
         if (collision.CompareTag("Enemy"))
         {
-            //敵がダメージを受けたとき。
-            enemy_status  = collision.gameObject.GetComponent<EnemyStatus>();
-            boss_status_player_similar = collision.gameObject.GetComponent<BossStatusSimilarPlayer>();
-            gun_boss_status = collision.gameObject.GetComponent<GunBossStatusScript>();
-
+            enemy_status = collision.gameObject.GetComponent<EnemyStatus>();
             if (enemy_status != null)
             {
                 PlayerControllerScript.AttackColliderMode = true;
@@ -69,6 +64,14 @@ public class AttackColliderEvent : MonoBehaviour
                 }
                 enemy_status.Attacked(player_status.Attack);
             }
+        }
+        if (collision.CompareTag("Boss"))
+        {
+            //敵がダメージを受けたとき。
+            boss_status_player_similar = collision.gameObject.GetComponent<BossStatusSimilarPlayer>();
+            gun_boss_status = collision.gameObject.GetComponent<GunBossStatusScript>();
+
+
             if(gun_boss_status != null)
             {
                 //BOSSGUNのスクリプト実行

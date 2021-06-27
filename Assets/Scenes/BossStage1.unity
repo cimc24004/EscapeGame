@@ -712,7 +712,7 @@ MonoBehaviour:
   ColorChangeTime: 1
   BackGroundChangeColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4280624625
   BackGroundImages: {fileID: 254074456}
   Permit: 0
 --- !u!114 &408636668

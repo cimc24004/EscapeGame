@@ -15,6 +15,7 @@ TagManager:
   - DontDestroyOnLoad
   - Bullet
   - MainBGM
+  - Boss
   layers:
   - Default
   - TransparentFX
@@ -29,7 +30,7 @@ TagManager:
   - Roll
   - Floor
   - Bullet
-  - 
+  - Boss
   - 
   - 
   - 

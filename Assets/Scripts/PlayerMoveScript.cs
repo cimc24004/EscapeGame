@@ -77,7 +77,7 @@ public class PlayerMoveScript : MonoBehaviour
         anim.SetBool("Grounded", ground_check_script.Ground);
         if (player_controller_script.BlockMode)
         {
-            rigid.AddForce(Vector2.down * JumpFlap);
+            rigid.AddForce(Vector2.down * (JumpFlap / 1.5f));
         }
         if(player_controller_script.TouchEscape && !RollMode && !TouchEscapeMode)
         {
@@ -86,21 +86,42 @@ public class PlayerMoveScript : MonoBehaviour
             {
                 if (SpeedUpMode)
                 {
+<<<<<<< HEAD
                     rigid.AddForce(Vector2.right * RollUpSpeed * this.transform.localScale.x);
                 }
                 else if(!SpeedUpMode)
                 {
                     rigid.AddForce(Vector2.right * RollSpeed * this.transform.localScale.x);
+=======
+                    rigid.velocity = new Vector2(RollUpSpeed * x * Time.deltaTime, rigid.velocity.y);
                 }
+                else if(!SpeedUpMode)
+                {
+                    rigid.velocity = new Vector2(RollSpeed * x * Time.deltaTime, rigid.velocity.y);
+>>>>>>> edit
+                }
+                RollMode = true;
                 anim.SetBool("Roll", true);
                 RollEvent();
+<<<<<<< HEAD
                 player_controller_script.TouchReset();
                 RollMode = true;
+=======
+>>>>>>> edit
             }
             TouchEscapeMode = true;
         }
+<<<<<<< HEAD
 
         if (y > 0.3f && JumpNow == false && ground_check_script.Ground && !player_controller_script.BlockMode)
+=======
+        if (RollMode)
+        {
+
+            return;
+        }
+        if (Input.GetButtonDown("Jump") && ground_check_script.Ground && !player_controller_script.BlockMode)
+>>>>>>> edit
         {
             //ƒWƒƒƒ“ƒv
             rigid.AddForce(Vector2.up * JumpFlap);
@@ -174,6 +195,11 @@ public class PlayerMoveScript : MonoBehaviour
         }
 
     }
+    IEnumerator DiscibeChangeWaiting()
+    {
+        yield return new WaitForSeconds(0.5f);
+        rigid.collisionDetectionMode = CollisionDetectionMode2D.Discrete;
+    }
     public void RollEvent()
     {
         //box_collider2d.isTrigger = true;
@@ -183,7 +209,11 @@ public class PlayerMoveScript : MonoBehaviour
     {
         //box_collider2d.isTrigger = false;
         RollMode = false;
+<<<<<<< HEAD
         StartCoroutine(TouchEscapeModeFalse());
+=======
+        //StartCoroutine();
+>>>>>>> edit
         this.gameObject.layer = LayerMask.NameToLayer("Player");
     }
 

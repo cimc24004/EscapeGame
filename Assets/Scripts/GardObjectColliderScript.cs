@@ -39,8 +39,14 @@ public class GardObjectColliderScript : MonoBehaviour
             player_status.GardAttacked(collision.gameObject.transform.localScale.x);
             GardCollider = true;
             player_status.BlockDefenseHere = true;
-        }
 
+        }
+        if (collision.gameObject.tag == "Boss")
+        {
+            player_status.GardAttacked(collision.gameObject.transform.localScale.x);
+            GardCollider = true;
+            player_status.BlockDefenseHere = true;
+        }
         if (collision.gameObject.tag == "AttackColliderObject")
         {
             boss_get.BossGet.gameObject.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
@@ -67,10 +73,13 @@ public class GardObjectColliderScript : MonoBehaviour
             GardCollider = false;
 
         }
+        if (collision.gameObject.tag == "Boss")
+        {
+            GardCollider = false;
+        }
         if (collision.gameObject.tag == "Bullet")
         {
             GardCollider = false;
-
         }
     }
 
@@ -79,10 +88,19 @@ public class GardObjectColliderScript : MonoBehaviour
 
         if (collision.gameObject.tag == "Enemy")
         {
+
             player_status.GardAttacked(collision.gameObject.transform.localScale.x);
             GardCollider = true;
+            player_status.BlockDefenseHere = true;
         }
+        if(collision.gameObject.tag == "Boss")
+        {
+            boss_get = GameObject.FindWithTag("BossController").GetComponent<BossControllerOfBossGet>();
+            player_status.GardAttacked(collision.gameObject.transform.localScale.x);
+            GardCollider = true;
+            player_status.BlockDefenseHere = true;
 
+        }
         if (collision.gameObject.tag == "AttackColliderObject")
         {
             boss_get = GameObject.FindWithTag("BossController").GetComponent<BossControllerOfBossGet>();
@@ -93,10 +111,9 @@ public class GardObjectColliderScript : MonoBehaviour
         }
         if (collision.gameObject.tag == "Bullet")
         {
-            player_status.GardAttacked(collision.gameObject.transform.localScale.x);
             GardCollider = true;
-            player_status.BlockDefenseHere = true;
         }
+
     }
 
     private void OnTriggerExit2D(Collider2D collision)
@@ -105,7 +122,10 @@ public class GardObjectColliderScript : MonoBehaviour
         {
             GardCollider = false;
         }
-
+        if(collision.gameObject.tag == "Boss")
+        {
+            GardCollider = false;
+        }
         if (collision.gameObject.tag == "AttackColliderObject")
         {
             GardCollider = false;
@@ -114,7 +134,6 @@ public class GardObjectColliderScript : MonoBehaviour
         if (collision.gameObject.tag == "Bullet")
         {
             GardCollider = false;
-
         }
     }
 }
