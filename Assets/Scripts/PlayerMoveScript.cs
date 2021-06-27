@@ -84,44 +84,24 @@ public class PlayerMoveScript : MonoBehaviour
             //ロール回避する。
             if (!player_controller_script.BlockMode)
             {
+                rigid.velocity = new Vector2(6f * this.transform.localScale.x, rigid.velocity.y);
                 if (SpeedUpMode)
                 {
-<<<<<<< HEAD
-                    rigid.AddForce(Vector2.right * RollUpSpeed * this.transform.localScale.x);
                 }
                 else if(!SpeedUpMode)
                 {
-                    rigid.AddForce(Vector2.right * RollSpeed * this.transform.localScale.x);
-=======
-                    rigid.velocity = new Vector2(RollUpSpeed * x * Time.deltaTime, rigid.velocity.y);
+                   // rigid.velocity = new Vector2(RollSpeed * this.transform.localScale.x * Time.deltaTime, rigid.velocity.y);
                 }
-                else if(!SpeedUpMode)
-                {
-                    rigid.velocity = new Vector2(RollSpeed * x * Time.deltaTime, rigid.velocity.y);
->>>>>>> edit
-                }
-                RollMode = true;
+
                 anim.SetBool("Roll", true);
                 RollEvent();
-<<<<<<< HEAD
                 player_controller_script.TouchReset();
                 RollMode = true;
-=======
->>>>>>> edit
             }
             TouchEscapeMode = true;
         }
-<<<<<<< HEAD
 
         if (y > 0.3f && JumpNow == false && ground_check_script.Ground && !player_controller_script.BlockMode)
-=======
-        if (RollMode)
-        {
-
-            return;
-        }
-        if (Input.GetButtonDown("Jump") && ground_check_script.Ground && !player_controller_script.BlockMode)
->>>>>>> edit
         {
             //ジャンプ
             rigid.AddForce(Vector2.up * JumpFlap);
@@ -209,11 +189,8 @@ public class PlayerMoveScript : MonoBehaviour
     {
         //box_collider2d.isTrigger = false;
         RollMode = false;
-<<<<<<< HEAD
-        StartCoroutine(TouchEscapeModeFalse());
-=======
-        //StartCoroutine();
->>>>>>> edit
+        //StartCoroutine(TouchEscapeModeFalse());
+        TouchEscapeMode = false;
         this.gameObject.layer = LayerMask.NameToLayer("Player");
     }
 
