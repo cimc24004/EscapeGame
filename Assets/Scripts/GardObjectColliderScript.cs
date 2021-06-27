@@ -89,7 +89,7 @@ public class GardObjectColliderScript : MonoBehaviour
         if (collision.gameObject.tag == "Enemy")
         {
 
-            player_status.GardAttacked(collision.gameObject.transform.localScale.x);
+            player_status.GardAttacked(player_status.transform.localScale.x);
             GardCollider = true;
             player_status.BlockDefenseHere = true;
         }
@@ -103,10 +103,27 @@ public class GardObjectColliderScript : MonoBehaviour
         }
         if (collision.gameObject.tag == "AttackColliderObject")
         {
-            boss_get = GameObject.FindWithTag("BossController").GetComponent<BossControllerOfBossGet>();
-            boss_get.BossGet.gameObject.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
-            GardCollider = true;
-            player_status.BlockDefenseHere = true;
+            if(collision.gameObject.transform.parent.parent != null)
+            {
+                Debug.Log(collision.gameObject.transform.parent.parent.gameObject.tag);
+                if(collision.gameObject.transform.parent.parent.gameObject.tag == "Boss")
+                {
+
+                    player_status.BlockDefenseHere = true;
+                    player_status.GardAttacked(player_status.transform.localScale.x * -1);
+                    GardCollider = true;
+                }
+                if (collision.gameObject.transform.parent.parent.gameObject.tag == "Player")
+                {
+                    /*if (EnemyBossSimilarPlayerControllerScript.SpecialAttackMode)
+                    {
+                        Instantiate(ExplosionObject, collision.gameObject.transform.position, Quaternion.identity);
+                    }*/
+                    boss_get = GameObject.FindWithTag("BossController").GetComponent<BossControllerOfBossGet>();
+                    boss_get.BossGet.gameObject.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
+                    GardCollider = true;
+                }
+            }
 
         }
         if (collision.gameObject.tag == "Bullet")

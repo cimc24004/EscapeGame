@@ -31,14 +31,29 @@ public class GunBossAttackCollider : MonoBehaviour
     {
         if(collision.gameObject.tag == "Player")
         {
-            if(kick_or_strike == KickOrStrike.Kick)
+            if (kick_or_strike == KickOrStrike.Kick)
             {
-                player_status.Attacked(gun_boss_status.Attack_kick, new Vector2(10, 0));
-            }else if(kick_or_strike == KickOrStrike.Strike)
-            {
-                player_status.Attacked(gun_boss_status.Attack_strike, new Vector2(3, 0));
-            }
+                if (gun_boss_status.SpecialAttackMode)
+                {
+                    //Instantiate(ExplosionObject, collision.gameObject.transform.position, Quaternion.identity);
+                }
+                if (!player_status.BlockDefenseHere)
+                {
+                    player_status.Attacked(gun_boss_status.Attack_kick, new Vector2(10, 0));
 
+                }
+                player_status.BlockDefenseHere = false;
+
+            }
+            else if (kick_or_strike == KickOrStrike.Strike)
+            {
+                if (!player_status.BlockDefenseHere)
+                {
+                    player_status.Attacked(gun_boss_status.Attack_strike, new Vector2(3, 0));
+                }
+                player_status.BlockDefenseHere = false;
+            }
         }
+        //gun_boss_status.AttackColliderMode = true;
     }
 }

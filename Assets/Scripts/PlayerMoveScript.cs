@@ -37,6 +37,8 @@ public class PlayerMoveScript : MonoBehaviour
     bool once = false;
 
     bool SpeedUpMode = false;
+
+    Vector2 SaveColliderInit;
     // Start is called before the first frame update
     void Start()
     {
@@ -49,6 +51,7 @@ public class PlayerMoveScript : MonoBehaviour
         player_controller_script = this.gameObject.GetComponent<PlayerControllerScript>();
         player_status = this.gameObject.GetComponent<PlayerStatus>();
         box_collider2d = this.gameObject.GetComponent<BoxCollider2D>();
+        SaveColliderInit = this.gameObject.GetComponent<BoxCollider2D>().size;
     }
     private void Update()
     {
@@ -70,13 +73,16 @@ public class PlayerMoveScript : MonoBehaviour
             {
                 if (SpeedUpMode)
                 {
-                    rigid.velocity = new Vector2(RollUpSpeed * x * Time.deltaTime, rigid.velocity.y);
+                    rigid.velocity = new Vector2(RollUpSpeed * x * 0.03f, rigid.velocity.y);
                 }
                 else if(!SpeedUpMode)
                 {
-                    rigid.velocity = new Vector2(RollSpeed * x * Time.deltaTime, rigid.velocity.y);
+                    rigid.velocity = new Vector2(RollSpeed * x * 0.03f, rigid.velocity.y);
                 }
                 RollMode = true;
+                Destroy(this.gameObject.GetComponent<BoxCollider2D>());
+                BoxCollider2D colider = this.gameObject.AddComponent<BoxCollider2D>();
+                colider.size = SaveColliderInit;
                 anim.SetBool("Roll", true);
                 RollEvent();
             }

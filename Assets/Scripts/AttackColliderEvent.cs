@@ -39,6 +39,7 @@ public class AttackColliderEvent : MonoBehaviour
         {
             EnemyBossSimilarPlayerControllerScript = EnemyBossSimilarPlayerControllerScript.enemy_boss_controller;
             boss_status_player_similar = EnemyBossSimilarPlayerControllerScript.enemy_boss_controller.gameObject.GetComponent<BossStatusSimilarPlayer>();
+            gun_boss_status = GunBossStatusScript.gun_boss_status;
         }
     }
 
@@ -97,16 +98,26 @@ public class AttackColliderEvent : MonoBehaviour
             }
 
         }
-        if(collision.CompareTag("Player") && EnemyBossSimilarPlayerControllerScript != null)
+        if (collision.CompareTag("Player"))
         {
-            // SimilarBossPlayerÇÃçUåÇ
-            EnemyBossSimilarPlayerControllerScript.AttackColliderMode = true;
-            PlayerStatus player_status = collision.gameObject.GetComponent<PlayerStatus>();
-            if (EnemyBossSimilarPlayerControllerScript.SpecialAttackMode)
+            if(EnemyBossSimilarPlayerControllerScript != null)
             {
-                Instantiate(ExplosionObject, collision.gameObject.transform.position, Quaternion.identity);
+                // SimilarBossPlayerÇÃçUåÇ
+                EnemyBossSimilarPlayerControllerScript.AttackColliderMode = true;
+                PlayerStatus player_status = collision.gameObject.GetComponent<PlayerStatus>();
+                if (EnemyBossSimilarPlayerControllerScript.SpecialAttackMode)
+                {
+                    Instantiate(ExplosionObject, collision.gameObject.transform.position, Quaternion.identity);
+                }
+                Debug.Log("AttackedÇ≥ÇÍÇΩÇµÇ≈Ç‡BlockDefenseHereÇÕÅ[ÇOÅ|Å[Å[Å[Å[" + player_status.BlockDefenseHere);
+                if (!player_status.BlockDefenseHere)
+                {
+                    player_status.Attacked(EnemyBossSimilarPlayerControllerScript.gameObject.GetComponent<BossStatusSimilarPlayer>().Attack, boss_status_player_similar.KnockPower);
+                }
+                player_status.BlockDefenseHere = false;
             }
-            player_status.Attacked(EnemyBossSimilarPlayerControllerScript.gameObject.GetComponent<BossStatusSimilarPlayer>().Attack, boss_status_player_similar.KnockPower);
+
+
         }
 
     }

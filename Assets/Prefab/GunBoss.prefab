@@ -493,6 +493,7 @@ MonoBehaviour:
   DefenseBlock: 0
   Attack_fire: 10
   Attack_kick: 5
+  Attack: 0
   Attack_strike: 5
   SpecialAttackMode: 0
   attack_status: 0
@@ -758,9 +759,9 @@ GameObject:
   - component: {fileID: 5003370522541497503}
   - component: {fileID: 3805095051727991585}
   - component: {fileID: 6448207579388527701}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: StrikeAttack
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1023,9 +1024,9 @@ GameObject:
   - component: {fileID: 1901767478064152007}
   - component: {fileID: 933565038466352519}
   - component: {fileID: 8530591837722947827}
-  m_Layer: 3
+  m_Layer: 13
   m_Name: KickAttack
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
