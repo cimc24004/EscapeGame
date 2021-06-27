@@ -84,7 +84,7 @@ public class PlayerMoveScript : MonoBehaviour
             //ƒ[ƒ‹‰ñ”ğ‚·‚éB
             if (!player_controller_script.BlockMode)
             {
-                rigid.velocity = new Vector2(6f * this.transform.localScale.x, rigid.velocity.y);
+                rigid.velocity = new Vector2(10f * this.transform.localScale.x, rigid.velocity.y);
                 if (SpeedUpMode)
                 {
                 }
