@@ -39,6 +39,8 @@ public class PlayerMoveScript : MonoBehaviour
     bool SpeedUpMode = false;
 
     Vector2 SaveColliderInit;
+
+    public KeyCode JumpKey;
     // Start is called before the first frame update
     void Start()
     {
@@ -92,7 +94,7 @@ public class PlayerMoveScript : MonoBehaviour
 
             return;
         }
-        if (Input.GetButtonDown("Jump") && ground_check_script.Ground && !player_controller_script.BlockMode)
+        if (Input.GetKey(JumpKey) && ground_check_script.Ground && !player_controller_script.BlockMode && !JumpNow)
         {
             rigid.AddForce(Vector2.up * JumpFlap);
             JumpNow = true;
