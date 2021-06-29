@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 7327917184109371099}
   - component: {fileID: 3109223708713779486}
   - component: {fileID: 3047452481914883965}
+  - component: {fileID: 4945344779198176902}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -143,6 +144,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c25ccb86c10204245a941a589feaa0dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  x: 0
+  y: 0
   speed: 2
   speedInit: 0
   speedSpecialInit: 0
@@ -256,6 +259,18 @@ MonoBehaviour:
   Defense: 1
   BlockDefense: 5
   BlockDefenseHere: 0
+--- !u!114 &4945344779198176902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1715037472301808408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22bd6594af24fa1469f5cc800382835b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2134561565054039818
 GameObject:
   m_ObjectHideFlags: 0

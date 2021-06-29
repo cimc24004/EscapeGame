@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class PlayerMoveScript : MonoBehaviour
 {
-    float x = 0;
-    float y = 0;
+    public float x = 0;
+    public float y = 0;
     float lastX = 0;
     float Xpower;
     float Ypower;
@@ -41,6 +41,8 @@ public class PlayerMoveScript : MonoBehaviour
     Vector2 SaveColliderInit;
 
     public KeyCode JumpKey;
+
+    VectorFloatScript vector_float;
     // Start is called before the first frame update
     void Start()
     {
@@ -59,11 +61,14 @@ public class PlayerMoveScript : MonoBehaviour
     {
         x = Input.GetAxisRaw("Horizontal");
         y = Input.GetAxisRaw("Vertical");
+
         if (player_controller_script.Dead || !player_controller_script.PermitAll)
         {
             return;
         }
+
         anim.SetBool("Grounded", ground_check_script.Ground);
+
         if (player_controller_script.BlockMode)
         {
             rigid.AddForce(Vector2.down * (JumpFlap / 1.5f));
@@ -126,6 +131,8 @@ public class PlayerMoveScript : MonoBehaviour
             speed = speedSpecialInit;
         }
         anim.SetFloat("AirSpeedY", Ypower);
+
+
     }
 
 
@@ -137,21 +144,19 @@ public class PlayerMoveScript : MonoBehaviour
             return;
         }
 
-
-        if (x != 0)
+        if(x != 0)
         {
-            this.transform.localScale = new Vector2(lastX, this.transform.localScale.y);
+            this.transform.localScale = new Vector2(x, this.transform.localScale.y);
             anim.SetInteger("AnimState", 1);
             Xpower = x * speed;
             lastX = x;
-
-            //background_camera_move_script.BackGroundCameraMovement(x, y, speed - 0.5f);
         }
         else
         {
             anim.SetInteger("AnimState", 0);
             Xpower = 0;
         }
+
 
         if (player_controller_script.BlockMode)
         {
