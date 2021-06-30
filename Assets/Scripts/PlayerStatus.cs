@@ -41,6 +41,7 @@ public class PlayerStatus : MonoBehaviour
     public float Defense;
     public float BlockDefense;
     public bool BlockDefenseHere;
+    public float DeadTransformPositionY;
     // Start is called before the first frame update
     void Start()
     {
@@ -64,6 +65,13 @@ public class PlayerStatus : MonoBehaviour
     void Update()
     {
         float timeNow = Time.deltaTime;
+        if(HP > 0)
+        {
+            if(this.transform.position.y < DeadTransformPositionY)
+            {
+                Attacked(2f, new Vector2(0,0));
+            }
+        }
         if (player_controller_script.Dead || player_move_script.RollMode)
         {
             return;

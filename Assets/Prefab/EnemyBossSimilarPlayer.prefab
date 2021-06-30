@@ -207,6 +207,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Ground: 0
+  MoveFloorMode: 0
+  DefaultParentGame: {fileID: 0}
 --- !u!1 &2812863728033416325
 GameObject:
   m_ObjectHideFlags: 0
@@ -916,7 +918,7 @@ GameObject:
   - component: {fileID: 6278884113648560888}
   m_Layer: 0
   m_Name: Attack3ColliderObject
-  m_TagString: Boss
+  m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1068,7 +1070,7 @@ GameObject:
   - component: {fileID: 5866124916506533898}
   m_Layer: 0
   m_Name: Attack2ColliderObject
-  m_TagString: Boss
+  m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1253,7 +1255,7 @@ GameObject:
   - component: {fileID: 2512654329267551808}
   m_Layer: 0
   m_Name: Attack1ColliderObject
-  m_TagString: Boss
+  m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

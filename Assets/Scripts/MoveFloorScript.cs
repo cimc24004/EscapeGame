@@ -41,7 +41,7 @@ public class MoveFloorScript : MonoBehaviour
     private void OnCollisionStay2D(Collision2D collision)
     {
         Debug.Log(collision.gameObject.tag);
-        if (collision.gameObject.CompareTag("Player"))
+        if (collision.gameObject.CompareTag("GroundCheck"))
         {
             Debug.Log("Ground Touch!");
             Target = collision.gameObject.transform.gameObject; //DontDestroyOnLoad‚ðŽæ“¾‚·‚é‚½‚ß
@@ -55,7 +55,7 @@ public class MoveFloorScript : MonoBehaviour
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Player"))
+        if (collision.gameObject.CompareTag("GroundCheck"))
         {
             Debug.Log("Ground Touch!");
 
@@ -63,7 +63,7 @@ public class MoveFloorScript : MonoBehaviour
     }
     private void OnCollisionExit2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Player")){
+        if (collision.gameObject.CompareTag("GroundCheck")){
             Target = collision.gameObject.transform.gameObject;
             //Target.transform.SetParent(null);
             Target.transform.SetParent(GameObject.FindWithTag("DontDestroyOnLoad").transform);
