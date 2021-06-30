@@ -2198,7 +2198,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Ground: 0
   MoveFloorMode: 0
-  DefaultParentGame: {fileID: 0}
+  parent_null_or: 1
+  DefaultParentGame: {fileID: 2134561565054039818}
 --- !u!1 &5295926817702324244
 GameObject:
   m_ObjectHideFlags: 0
