@@ -4,14 +4,19 @@ using UnityEngine;
 
 public class GroundCheckScript : MonoBehaviour
 {
+    public enum ParentNullOrParentExits
+    {
+        ParentNull,
+        ParentExits
+    }
     public bool Ground = false;
     public bool MoveFloorMode = false;
     GameObject MoveFloor;
+    public ParentNullOrParentExits parent_null_or;
     public GameObject DefaultParentGame;
     // Start is called before the first frame update
     void Start()
     {
-        DefaultParentGame = transform.parent.parent.gameObject;
     }
 
     // Update is called once per frame
@@ -22,8 +27,14 @@ public class GroundCheckScript : MonoBehaviour
             this.transform.parent.SetParent(MoveFloor.transform);
         }else if (!MoveFloorMode)
         {
-            Debug.Log("MoveFloorMode: False");
-          this.transform.parent.SetParent(DefaultParentGame.transform);
+          if(DefaultParentGame != null && parent_null_or == ParentNullOrParentExits.ParentExits)
+          {
+                this.transform.parent.SetParent(DefaultParentGame.transform);
+          }
+          else if(parent_null_or == ParentNullOrParentExits.ParentNull)
+          {
+                this.transform.parent.SetParent(null);
+            }
         }
     }
 

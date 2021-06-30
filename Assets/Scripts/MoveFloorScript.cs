@@ -24,7 +24,7 @@ public class MoveFloorScript : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
 
         if (this.transform.position.x >= MaxPosition.x)
