@@ -16,6 +16,7 @@ public class GunBossStatusScript : MonoBehaviour
     GunBossControllerScript enemy_boss_controller;
     PlayerStatus player_status;
     BossControllerOfGunMan gun_man_boss_controller;
+    public static GunBossStatusScript gun_boss_status;
 
     AudioPlayScript audio_play_script;
     public GameObject GardSoundObject;
@@ -32,6 +33,7 @@ public class GunBossStatusScript : MonoBehaviour
 
     public float Attack_fire;
     public float Attack_kick;
+    public float Attack;
     public float Attack_strike;
     private bool once = false;
 
@@ -56,7 +58,10 @@ public class GunBossStatusScript : MonoBehaviour
         PlayerControllerScript = GameObject.FindWithTag("Player").GetComponent<PlayerControllerScript>();
         gun_man_boss_controller = GameObject.FindWithTag("BossController").GetComponent<BossControllerOfGunMan>();
     }
- 
+    private void Awake()
+    {
+        gun_boss_status = this;
+    }
 
     // Update is called once per frame
     void Update()

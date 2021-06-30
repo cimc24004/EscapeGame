@@ -81,6 +81,7 @@ public class PlayerStatus : MonoBehaviour
                 rigid.AddForce(new Vector2(Vector * 1200, 100));
                 audio_play_script.AudioPlay(0.5f);
                 Debug.Log("ガード攻撃受けた！？");
+                //BlockDefenseHere = false;
                 //攻撃受けてるとき、ガードしていたら
             }
     }
@@ -113,8 +114,9 @@ public class PlayerStatus : MonoBehaviour
             {
                 HP -= 0;
                 Debug.Log("AttackedとGardが重なってるときのAttacked");
+                //GardAttacked(this.transform.localScale.x * -1);
                 //GardAttacked(this.transform.localScale.x);
-                BlockDefenseHere = false;
+                //BlockDefenseHere = false;
                 return;
             }
             sliderHP.value = HP / 100.0f;

@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class PlayerMoveScript : MonoBehaviour
 {
-    float x = 0;
-    float y = 0;
+    public float x = 0;
+    public float y = 0;
     float lastX = 0;
     public float VectorX = 0;
     float Xpower;
@@ -39,6 +39,10 @@ public class PlayerMoveScript : MonoBehaviour
 
     bool SpeedUpMode = false;
     bool TouchEscapeMode = false;
+
+    Vector2 SaveColliderInit;
+
+    public KeyCode JumpKey;
     // Start is called before the first frame update
     void Start()
     {
@@ -51,6 +55,7 @@ public class PlayerMoveScript : MonoBehaviour
         player_controller_script = this.gameObject.GetComponent<PlayerControllerScript>();
         player_status = this.gameObject.GetComponent<PlayerStatus>();
         box_collider2d = this.gameObject.GetComponent<BoxCollider2D>();
+        SaveColliderInit = this.gameObject.GetComponent<BoxCollider2D>().size;
     }
     private void Update()
     {
@@ -74,7 +79,9 @@ public class PlayerMoveScript : MonoBehaviour
         {
             return;
         }
+
         anim.SetBool("Grounded", ground_check_script.Ground);
+
         if (player_controller_script.BlockMode)
         {
             rigid.AddForce(Vector2.down * (JumpFlap / 1.5f));
@@ -85,14 +92,9 @@ public class PlayerMoveScript : MonoBehaviour
             if (!player_controller_script.BlockMode)
             {
                 rigid.velocity = new Vector2(10f * this.transform.localScale.x, rigid.velocity.y);
-                if (SpeedUpMode)
-                {
-                }
-                else if(!SpeedUpMode)
-                {
-                   // rigid.velocity = new Vector2(RollSpeed * this.transform.localScale.x * Time.deltaTime, rigid.velocity.y);
-                }
-
+                Destroy(this.gameObject.GetComponent<BoxCollider2D>());
+                BoxCollider2D colider = this.gameObject.AddComponent<BoxCollider2D>();
+                colider.size = SaveColliderInit;
                 anim.SetBool("Roll", true);
                 RollEvent();
                 player_controller_script.TouchReset();
@@ -134,6 +136,8 @@ public class PlayerMoveScript : MonoBehaviour
             speed = speedSpecialInit;
         }
         anim.SetFloat("AirSpeedY", Ypower);
+
+
     }
 
 
@@ -145,21 +149,18 @@ public class PlayerMoveScript : MonoBehaviour
             return;
         }
 
-
-        if (x != 0)
+        if(x != 0)
         {
             this.transform.localScale = new Vector2(VectorX, this.transform.localScale.y);
             anim.SetInteger("AnimState", 1);
             Xpower = VectorX * speed;
-            //lastX = x;
-
-            //background_camera_move_script.BackGroundCameraMovement(x, y, speed - 0.5f);
         }
         else
         {
             anim.SetInteger("AnimState", 0);
             Xpower = 0;
         }
+
 
         if (player_controller_script.BlockMode)
         {

@@ -79,6 +79,7 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
         Player = GameObject.FindWithTag("Player");
         player_controller = Player.GetComponent<PlayerControllerScript>();
         similar_boss_move_script = GetComponent<EnemyBossSimilarPlayerMoveScript>();
+        GardObject.SetActive(false);
     }
 
     private void Awake()
