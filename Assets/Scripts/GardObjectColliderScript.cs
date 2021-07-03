@@ -43,7 +43,7 @@ public class GardObjectColliderScript : MonoBehaviour
         }
         if (collision.gameObject.tag == "Boss")
         {
-            player_status.GardAttacked(collision.gameObject.transform.localScale.x);
+            player_status.GardAttacked(player_status.gameObject.transform.localScale.x * -1);
             GardCollider = true;
             player_status.BlockDefenseHere = true;
         }
@@ -92,7 +92,7 @@ public class GardObjectColliderScript : MonoBehaviour
         if(collision.gameObject.tag == "Boss")
         {
             boss_get = GameObject.FindWithTag("BossController").GetComponent<BossControllerOfBossGet>();
-            player_status.GardAttacked(collision.gameObject.transform.localScale.x);
+            player_status.GardAttacked(player_status.gameObject.transform.localScale.x * -1);
             GardCollider = true;
             player_status.BlockDefenseHere = true;
 
