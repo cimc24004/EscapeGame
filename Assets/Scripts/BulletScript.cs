@@ -44,19 +44,20 @@ public class BulletScript : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        player_status = GameObject.FindWithTag("Player").gameObject.GetComponent<PlayerStatus>();
         //Debug.Log(collision.gameObject);
         if (collision.gameObject.tag == "GardObject")
         {
-            Debug.Log("Bullet was broken by GardObject!");
-            player_status.BlockDefenseHere = true;
-            player_status.GardAttacked(x);
-            Destroy(this.gameObject);
+
         }
         if (collision.gameObject.tag == "Player")
         {
             //player_status.BlockDefenseHere = false;
-
-            player_status.Attacked(gun_boss_status.Attack_fire, Vector2.zero);
+            if (player_status.BlockDefenseHere == false)
+            {
+                player_status.Attacked(gun_boss_status.Attack_fire, Vector2.zero);
+            }
+            player_status.BlockDefenseHere = false;
             Destroy(this.gameObject);
         }
 
