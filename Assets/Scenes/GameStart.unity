@@ -337,7 +337,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   scene_move_mode: 3
   MoveKey: 0
-  SceneName: Game1
+  SceneName: Stage1
   SceneMoveToPosition: {x: 0, y: 0}
   PlayerPrefab: {fileID: 0}
   GameOverMode: 0
