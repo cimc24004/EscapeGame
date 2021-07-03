@@ -17,6 +17,7 @@ TagManager:
   - MainBGM
   - Boss
   - MoveFloor
+  - FloatFloor
   layers:
   - Default
   - TransparentFX
@@ -33,7 +34,7 @@ TagManager:
   - Bullet
   - Boss
   - LeftAndRight
-  - 
+  - Foot
   - 
   - 
   - 

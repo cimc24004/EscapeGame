@@ -149,17 +149,21 @@ public class AttackColliderEvent : MonoBehaviour
 
         if (mine_status == MineStatus.Enemy)
         {
-            if (EnemyObject != null)
-            {
-                enemy_status = EnemyObject.GetComponent<EnemyStatus>();
 
-                //Enemy‚ÌUŒ‚
-                PlayerStatus player_status = collision.gameObject.GetComponent<PlayerStatus>();
-                if (!player_status.BlockDefenseHere)
+            if (EnemyObject != null && Attackto_or == AttackToOr.Player)
+            {
+                if (collision.gameObject.CompareTag("Player"))
                 {
-                    player_status.Attacked(enemy_status.gameObject.GetComponent<EnemyStatus>().Attack, Vector2.zero);
+                    enemy_status = EnemyObject.GetComponent<EnemyStatus>();
+
+                    //Enemy‚ÌUŒ‚
+                    PlayerStatus player_status = collision.gameObject.GetComponent<PlayerStatus>();
+                    if (!player_status.BlockDefenseHere)
+                    {
+                        player_status.Attacked(enemy_status.gameObject.GetComponent<EnemyStatus>().Attack, Vector2.zero);
+                    }
+                    player_status.BlockDefenseHere = false;
                 }
-                player_status.BlockDefenseHere = false;
             }
         }
 

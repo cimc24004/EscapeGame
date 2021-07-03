@@ -89,7 +89,7 @@ public class GardObjectColliderScript : MonoBehaviour
         if (collision.gameObject.tag == "Enemy")
         {
 
-            player_status.GardAttacked(player_status.transform.localScale.x);
+            player_status.GardAttacked(collision.gameObject.transform.localScale.x);
             GardCollider = true;
             player_status.BlockDefenseHere = true;
         }

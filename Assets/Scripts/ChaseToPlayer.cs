@@ -25,6 +25,7 @@ public class ChaseToPlayer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        GroundMode = this.gameObject.transform.Find("GroundCheck").gameObject.GetComponent<GroundCheckScript>().Ground;
         if (!WalkMode)
         {
             StartCoroutine(WalkModeTrue());
@@ -59,19 +60,4 @@ public class ChaseToPlayer : MonoBehaviour
         WalkMode = true;
     }
 
-    private void OnCollisionStay2D(Collision2D collision)
-    {
-        if(collision.gameObject.tag == "Ground")
-        {
-            GroundMode = true;
-        }
-    }
-
-    private void OnCollisionExit2D(Collision2D collision)
-    {
-        if(collision.gameObject.tag == "Ground")
-        {
-            GroundMode = false;
-        }
-    }
 }

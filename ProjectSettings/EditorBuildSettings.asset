@@ -15,11 +15,11 @@ EditorBuildSettings:
     path: Assets/Scenes/BossStage1.unity
     guid: fbbf2f7221249c84090eeee367aaa3f0
   - enabled: 1
-    path: Assets/Scenes/BossStage2.unity
-    guid: f0462e45ee88be144acd1745713d023a
-  - enabled: 1
     path: Assets/Scenes/GameClear.unity
     guid: 84c112cd7cb52864bb6f07a7ef787cc3
+  - enabled: 1
+    path: Assets/Scenes/BossStage2.unity
+    guid: f0462e45ee88be144acd1745713d023a
   - enabled: 1
     path: Assets/Scenes/GameOver.unity
     guid: 49f75678f7e4e4d42b85704fdf504528

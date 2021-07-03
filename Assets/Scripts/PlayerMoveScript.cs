@@ -38,7 +38,8 @@ public class PlayerMoveScript : MonoBehaviour
 
     bool SpeedUpMode = false;
 
-    Vector2 SaveColliderInit;
+    Vector2 SaveColliderInitSize;
+    Vector2 SaveColliderInitOffset;
 
     public KeyCode JumpKey;
 
@@ -55,7 +56,8 @@ public class PlayerMoveScript : MonoBehaviour
         player_controller_script = this.gameObject.GetComponent<PlayerControllerScript>();
         player_status = this.gameObject.GetComponent<PlayerStatus>();
         box_collider2d = this.gameObject.GetComponent<BoxCollider2D>();
-        SaveColliderInit = this.gameObject.GetComponent<BoxCollider2D>().size;
+        SaveColliderInitSize = this.gameObject.GetComponent<BoxCollider2D>().size;
+        SaveColliderInitOffset = this.gameObject.GetComponent<BoxCollider2D>().offset;
     }
     private void Update()
     {
@@ -89,7 +91,8 @@ public class PlayerMoveScript : MonoBehaviour
                 RollMode = true;
                 Destroy(this.gameObject.GetComponent<BoxCollider2D>());
                 BoxCollider2D colider = this.gameObject.AddComponent<BoxCollider2D>();
-                colider.size = SaveColliderInit;
+                colider.size = SaveColliderInitSize;
+                colider.offset = SaveColliderInitOffset;
                 anim.SetBool("Roll", true);
                 RollEvent();
             }
@@ -99,11 +102,15 @@ public class PlayerMoveScript : MonoBehaviour
 
             return;
         }
-        if (Input.GetKey(JumpKey) && ground_check_script.Ground && !player_controller_script.BlockMode && !JumpNow)
+        if (Input.GetKey(JumpKey) && 
+        ground_check_script.Ground && !player_controller_script.BlockMode &&
+        !JumpNow)
         {
-            rigid.AddForce(Vector2.up * JumpFlap);
-            JumpNow = true;
-            Ypower = 1;
+                //Jump
+                rigid.AddForce(Vector2.up * JumpFlap);
+                JumpNow = true;
+                Ypower = 1;
+
         }
         if (JumpNow && !ground_check_script.Ground) {
             JumpNow = false;
@@ -172,6 +179,7 @@ public class PlayerMoveScript : MonoBehaviour
         }
 
     }
+
     IEnumerator DiscibeChangeWaiting()
     {
         yield return new WaitForSeconds(0.5f);
