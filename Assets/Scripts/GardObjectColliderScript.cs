@@ -54,11 +54,7 @@ public class GardObjectColliderScript : MonoBehaviour
             GardCollider = true;
 
         }
-        if (collision.gameObject.tag == "Bullet")
-        {
-            GardCollider = true;
 
-        }
     }
 
     private void OnCollisionExit2D(Collision2D collision)
@@ -126,13 +122,21 @@ public class GardObjectColliderScript : MonoBehaviour
             }
 
         }
-        if (collision.gameObject.tag == "Bullet")
-        {
-            GardCollider = true;
-        }
+
 
     }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.tag == "Bullet")
+        {
+            Debug.Log("BulletÇ…ÇªÇ‹Ç†Ç¡ÇƒÇÈÅBÉKÅ[ÉhÇ™");
+            player_status.BlockDefenseHere = true;
+            player_status.GardAttacked(collision.gameObject.GetComponent<BulletScript>().x);
+            Destroy(collision.gameObject);
+            GardCollider = true;
 
+        }
+    }
     private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.gameObject.tag == "Enemy")

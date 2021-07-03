@@ -48,9 +48,7 @@ public class BulletScript : MonoBehaviour
         //Debug.Log(collision.gameObject);
         if (collision.gameObject.tag == "GardObject")
         {
-            player_status.BlockDefenseHere = true;
-            player_status.GardAttacked(x);
-            Destroy(gameObject);
+
         }
         if (collision.gameObject.tag == "Player")
         {
