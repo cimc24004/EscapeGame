@@ -167,6 +167,7 @@ public class PlayerControllerScript : MonoBehaviour
         {
             BlockMode = false;
             GardObject_toggle.isOn = false;
+            player_status.BlockDefenseHere = false;
             anim.SetBool("IdleBlock", false);
         }
 
