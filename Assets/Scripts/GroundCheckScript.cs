@@ -10,7 +10,9 @@ public class GroundCheckScript : MonoBehaviour
         ParentExits
     }
     public bool Ground = false;
+    public bool usually_ground = false;
     public bool MoveFloorMode = false;
+    public bool FloatFloorMode = false;
     GameObject MoveFloor;
     public ParentNullOrParentExits parent_null_or;
     public GameObject DefaultParentGame;
@@ -22,6 +24,7 @@ public class GroundCheckScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+
         if (MoveFloorMode)
         {
             this.transform.parent.SetParent(MoveFloor.transform);
@@ -37,18 +40,24 @@ public class GroundCheckScript : MonoBehaviour
             }
         }
     }
-
     private void OnCollisionStay2D(Collision2D collision)
     {
 
-        if(collision.gameObject.tag == "Ground") {
-            Ground = true;
-        }
-        if(collision.gameObject.tag == "MoveFloor")
+            if (collision.gameObject.tag == "Ground")
+            {
+                Ground = true;
+                usually_ground = true;
+            }
+            if (collision.gameObject.tag == "MoveFloor")
+            {
+                MoveFloor = collision.gameObject;
+                Ground = true;
+                MoveFloorMode = true;
+            }
+        if(collision.gameObject.tag == "FloatFloor")
         {
-            MoveFloor = collision.gameObject;
             Ground = true;
-            MoveFloorMode = true;
+            FloatFloorMode = true;
         }
     }
 
@@ -57,11 +66,17 @@ public class GroundCheckScript : MonoBehaviour
         if(collision.gameObject.tag == "Ground")
         {
             Ground = false;
+            usually_ground = false;
         }
         if (collision.gameObject.tag == "MoveFloor")
         {
             Ground = false;
             MoveFloorMode = false;
+        }
+        if (collision.gameObject.tag == "FloatFloor")
+        {
+            Ground = false;
+            FloatFloorMode = false;
         }
     }
 }

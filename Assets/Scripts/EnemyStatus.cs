@@ -14,7 +14,6 @@ public class EnemyStatus : MonoBehaviour
     PlayerControllerScript PlayerControllerScript;
     PlayerStatus player_status;
 
-    public bool isGardCollision = false;
     // Start is called before the first frame update
     void Start()
     {
@@ -31,10 +30,6 @@ public class EnemyStatus : MonoBehaviour
         if (HP <= 0)
         {
             Invoke("AttackEvent", 0.2f);
-        }
-        if (isGardCollision)
-        {
-            isGardCollision = false;
         }
         anim.SetBool("Damage", Damage);
     }
@@ -60,11 +55,5 @@ public class EnemyStatus : MonoBehaviour
         Damage = false;
     }
 
-    private void OnCollisionStay2D(Collision2D collision)
-    {
-        if (collision.gameObject.tag == "Player")
-        {
-            player_status.Attacked(Attack, Vector2.zero);
-        }
-    }
+
 }

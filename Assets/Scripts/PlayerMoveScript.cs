@@ -40,7 +40,8 @@ public class PlayerMoveScript : MonoBehaviour
     bool SpeedUpMode = false;
     bool TouchEscapeMode = false;
 
-    Vector2 SaveColliderInit;
+    Vector2 SaveColliderInitSize;
+    Vector2 SaveColliderInitOffset;
 
     public KeyCode JumpKey;
     // Start is called before the first frame update
@@ -55,7 +56,8 @@ public class PlayerMoveScript : MonoBehaviour
         player_controller_script = this.gameObject.GetComponent<PlayerControllerScript>();
         player_status = this.gameObject.GetComponent<PlayerStatus>();
         box_collider2d = this.gameObject.GetComponent<BoxCollider2D>();
-        SaveColliderInit = this.gameObject.GetComponent<BoxCollider2D>().size;
+        SaveColliderInitSize = this.gameObject.GetComponent<BoxCollider2D>().size;
+        SaveColliderInitOffset = this.gameObject.GetComponent<BoxCollider2D>().offset;
     }
     private void Update()
     {
@@ -94,7 +96,8 @@ public class PlayerMoveScript : MonoBehaviour
                 rigid.velocity = new Vector2(10f * this.transform.localScale.x, rigid.velocity.y);
                 Destroy(this.gameObject.GetComponent<BoxCollider2D>());
                 BoxCollider2D colider = this.gameObject.AddComponent<BoxCollider2D>();
-                colider.size = SaveColliderInit;
+                colider.size = SaveColliderInitSize;
+                colider.offset = SaveColliderInitOffset;
                 anim.SetBool("Roll", true);
                 RollEvent();
                 player_controller_script.TouchReset();
@@ -109,6 +112,7 @@ public class PlayerMoveScript : MonoBehaviour
             rigid.AddForce(Vector2.up * JumpFlap);
             JumpNow = true;
             Ypower = 1;
+
         }
         if (JumpNow && !ground_check_script.Ground) {
             JumpNow = false;
@@ -176,6 +180,7 @@ public class PlayerMoveScript : MonoBehaviour
         }
 
     }
+
     IEnumerator DiscibeChangeWaiting()
     {
         yield return new WaitForSeconds(0.5f);
