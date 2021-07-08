@@ -40,6 +40,44 @@ public class GroundCheckScript : MonoBehaviour
             }
         }
     }
+
+    private void OnTriggerStay2D(Collider2D collision)
+    {
+        if (collision.gameObject.tag == "Ground")
+        {
+            Ground = true;
+            usually_ground = true;
+        }
+        if (collision.gameObject.tag == "MoveFloor")
+        {
+            MoveFloor = collision.gameObject;
+            Ground = true;
+            MoveFloorMode = true;
+        }
+        if (collision.gameObject.tag == "FloatFloor")
+        {
+            Ground = true;
+            FloatFloorMode = true;
+        }
+    }
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.gameObject.tag == "Ground")
+        {
+            Ground = false;
+            usually_ground = false;
+        }
+        if (collision.gameObject.tag == "MoveFloor")
+        {
+            Ground = false;
+            MoveFloorMode = false;
+        }
+        if (collision.gameObject.tag == "FloatFloor")
+        {
+            Ground = false;
+            FloatFloorMode = false;
+        }
+    }
     private void OnCollisionStay2D(Collision2D collision)
     {
 
