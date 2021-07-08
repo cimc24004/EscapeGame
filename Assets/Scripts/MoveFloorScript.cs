@@ -19,7 +19,7 @@ public class MoveFloorScript : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        rigid = GetComponent<Rigidbody2D>();
+        //rigid = GetComponent<Rigidbody2D>();
         vector_float = GetComponent<VectorFloatScript>();
     }
 
@@ -36,7 +36,7 @@ public class MoveFloorScript : MonoBehaviour
             x = 1;
         }
 
-        transform.Translate(new Vector2(x * MoveSpeed * 0.02f, rigid.velocity.y));
+        transform.Translate(new Vector2(x * MoveSpeed * 0.02f,0));
     }
     private void OnCollisionStay2D(Collision2D collision)
     {
@@ -57,7 +57,6 @@ public class MoveFloorScript : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("GroundCheck"))
         {
-            Debug.Log("Ground Touch!");
 
         }
     }
