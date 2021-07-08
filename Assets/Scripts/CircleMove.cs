@@ -1,0 +1,23 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class CircleMove : MonoBehaviour
+{
+    public float speed;
+    public float radius;
+    public Vector3 defPosition;
+    float y;
+    float x;
+    private void Start()
+    {
+        defPosition = this.transform.position;
+    }
+
+    private void Update()
+    {
+        x = radius * Mathf.Sin(Time.time * speed);
+        y = radius * Mathf.Cos(Time.time * speed);
+        transform.position = new Vector3(x + defPosition.x, defPosition.y + y, defPosition.z);
+    }
+}
