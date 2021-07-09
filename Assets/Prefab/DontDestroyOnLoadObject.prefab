@@ -409,6 +409,7 @@ MonoBehaviour:
   BlockDefense: 5
   BlockDefenseHere: 0
   DeadTransformPositionY: -50
+  Bullet: 0
 --- !u!114 &4945344779198176902
 MonoBehaviour:
   m_ObjectHideFlags: 0

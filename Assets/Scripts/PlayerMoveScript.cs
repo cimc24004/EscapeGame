@@ -34,6 +34,7 @@ public class PlayerMoveScript : MonoBehaviour
     PlayerStatus player_status;
     BoxCollider2D box_collider2d;
     public VariableJoystick joystick;
+    public GameObject FloatFloor;
 
     bool once = false;
 
@@ -90,7 +91,7 @@ public class PlayerMoveScript : MonoBehaviour
         }
         if(player_controller_script.TouchEscape && !RollMode && !TouchEscapeMode)
         {
-            //ƒ[ƒ‹‰ñ”ð‚·‚éB
+            //ï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½B
             if (!player_controller_script.BlockMode)
             {
                 rigid.velocity = new Vector2(10f * this.transform.localScale.x, rigid.velocity.y);
@@ -108,7 +109,7 @@ public class PlayerMoveScript : MonoBehaviour
 
         if (y > 0.3f && JumpNow == false && ground_check_script.Ground && !player_controller_script.BlockMode)
         {
-            //ƒWƒƒƒ“ƒv
+            //ï¿½Wï¿½ï¿½ï¿½ï¿½ï¿½v
             rigid.AddForce(Vector2.up * JumpFlap);
             JumpNow = true;
             Ypower = 1;
