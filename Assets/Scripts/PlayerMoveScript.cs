@@ -32,7 +32,7 @@ public class PlayerMoveScript : MonoBehaviour
     PlayerControllerScript player_controller_script;
     PlayerStatus player_status;
     BoxCollider2D box_collider2d;
-
+    public GameObject FloatFloor;
 
     bool once = false;
 
@@ -42,6 +42,7 @@ public class PlayerMoveScript : MonoBehaviour
     Vector2 SaveColliderInitOffset;
 
     public KeyCode JumpKey;
+    public KeyCode DownKey;
 
     VectorFloatScript vector_float;
     // Start is called before the first frame update
@@ -101,6 +102,18 @@ public class PlayerMoveScript : MonoBehaviour
         {
 
             return;
+        }
+        if (ground_check_script.PermitDownFromFloor)
+        {
+            if (Input.GetKeyDown(DownKey))
+            {
+                //FloatFloor.GetComponent<PlatformEffector2D>().enabled = false;
+                //FloatFloor.GetComponent<PlatformEffector2D>().surfaceArc = 0;
+                //FloatFloor.GetComponent<BoxCollider2D>().isTrigger = ;
+                //ground_check_script.KeyDownFloor = true;
+                rigid.AddForce(Vector2.down * JumpFlap);
+            }
+            ground_check_script.KeyDownFloor = false;
         }
         if (Input.GetKey(JumpKey) && 
         ground_check_script.Ground && !player_controller_script.BlockMode &&
