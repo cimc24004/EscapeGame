@@ -69,7 +69,6 @@ GameObject:
   - component: {fileID: 9002157506243353402}
   - component: {fileID: 3871323649481535788}
   - component: {fileID: 217748870229929617}
-  - component: {fileID: 8635346754756218723}
   - component: {fileID: 7644315275348297304}
   - component: {fileID: 1221088329839331137}
   m_Layer: 0
@@ -190,7 +189,7 @@ PlatformEffector2D:
   m_UseSideFriction: 0
   m_UseSideBounce: 0
   m_SideArc: 0
---- !u!114 &8635346754756218723
+--- !u!114 &7644315275348297304
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -199,11 +198,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 9002157506243353405}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef612c464c31197468fda425ccc4c6a5, type: 3}
+  m_Script: {fileID: 11500000, guid: 1edd9b031662d6245a9d72518b17a56f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &7644315275348297304
-MonoBehaviour:
+  Range: {x: 0, y: 0}
+  MoveSpeed: 10
+--- !u!50 &6268165854240396477
+Rigidbody2D:
+  serializedVersion: 4
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}

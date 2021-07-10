@@ -14,7 +14,6 @@ public class MoveFloorScript : MonoBehaviour
     Vector2 DefaultPosition;
     public float MoveSpeed;
     bool once = false;
-
     VectorFloatScript vector_float;
     // Start is called before the first frame update
     void Start()
@@ -23,13 +22,15 @@ public class MoveFloorScript : MonoBehaviour
         vector_float = GetComponent<VectorFloatScript>();
         DefaultPosition = this.transform.position;
         RangeMove = new Vector2(Range.x + DefaultPosition.x, Range.y + DefaultPosition.y);
-
     }
 
     // Update is called once per frame
-    void FixedUpdate()
+    void Update()
     {
         if(Range.x != 0)
+        Debug.Log("RangeMove" + RangeMove);
+        Debug.Log("DefaultPosition" + DefaultPosition);
+        if (Range.x != 0)
         {
             if (DefaultPosition.x >= this.transform.position.x)
             {
@@ -55,6 +56,6 @@ public class MoveFloorScript : MonoBehaviour
 
         transform.Translate(new Vector2(x * MoveSpeed * 0.02f,y * MoveSpeed * 0.02f));
     }
- 
+
 
 }
