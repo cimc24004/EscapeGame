@@ -25,7 +25,7 @@ public class MoveFloorScript : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         Debug.Log("RangeMove" + RangeMove);
         Debug.Log("DefaultPosition" + DefaultPosition);
