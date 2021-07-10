@@ -69,6 +69,8 @@ GameObject:
   - component: {fileID: 9108606726497898205}
   - component: {fileID: 9108606726497898200}
   - component: {fileID: 7387442146634255784}
+  - component: {fileID: 7116963036042316385}
+  - component: {fileID: 4321334244244787543}
   m_Layer: 0
   m_Name: MoveFloor
   m_TagString: Untagged
@@ -189,3 +191,29 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &7116963036042316385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9108606726497898204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1edd9b031662d6245a9d72518b17a56f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Range: {x: 0, y: 0}
+  MoveSpeed: 10
+--- !u!114 &4321334244244787543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9108606726497898204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b79f9a59e33286746bf7852973de1fb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
