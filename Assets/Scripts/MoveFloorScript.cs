@@ -6,38 +6,54 @@ public class MoveFloorScript : MonoBehaviour
 {
 
     GameObject Target;
-    public Vector2 MaxPosition;
-    public Vector2 MinPosition;
+    public Vector2 Range;
+    Vector2 RangeMove;
     Rigidbody2D rigid;
     float x;
+    float y;
+    Vector2 DefaultPosition;
     public float MoveSpeed;
-    Vector3 DefaultLocalScale;
     bool once = false;
-    Vector3 defaultScale;
-    Vector3 lossScale;
-    Vector3 localScale;
+
     VectorFloatScript vector_float;
     // Start is called before the first frame update
     void Start()
     {
         //rigid = GetComponent<Rigidbody2D>();
         vector_float = GetComponent<VectorFloatScript>();
+        DefaultPosition = this.transform.position;
+        RangeMove = new Vector2(Range.x + DefaultPosition.x, Range.y + DefaultPosition.y);
+
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
-
-        if (this.transform.position.x >= MaxPosition.x)
+        if(Range.x != 0)
         {
-            x = -1;
-        }
-        else if (this.transform.position.x <= MinPosition.x)
-        {
-            x = 1;
+            if (DefaultPosition.x >= this.transform.position.x)
+            {
+                x = 1;
+            }
+            else if (RangeMove.x <= this.transform.position.x)
+            {
+                x = -1;
+            }
         }
 
-        transform.Translate(new Vector2(x * MoveSpeed * 0.02f,0));
+        if (Range.y != 0)
+        {
+            if (DefaultPosition.y >= this.transform.position.y)
+            {
+                y = 1;
+            }
+            else if (RangeMove.y <= this.transform.position.y)
+            {
+                y = -1;
+            }
+        }
+
+        transform.Translate(new Vector2(x * MoveSpeed * 0.02f,y * MoveSpeed * 0.02f));
     }
  
 

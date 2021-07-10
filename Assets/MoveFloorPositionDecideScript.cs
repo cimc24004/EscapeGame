@@ -31,16 +31,23 @@ public class MoveFloorPositionDecideScript : MonoBehaviour
     void Start()
     {
         move_floor_script = this.gameObject.GetComponent<MoveFloorScript>();
+
     }
 
     [System.Obsolete]
     private void Awake()
     {
     }
+    void OnGUI()
+    {
 
+    }
     // Update is called once per frame
     void Update()
     {
+
+
+
         if (Move)
         {
 

@@ -71,6 +71,7 @@ GameObject:
   - component: {fileID: 217748870229929617}
   - component: {fileID: 8635346754756218723}
   - component: {fileID: 7644315275348297304}
+  - component: {fileID: 1221088329839331137}
   m_Layer: 0
   m_Name: MoveFloorPor
   m_TagString: Untagged
@@ -215,4 +216,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MaxPosition: {x: 0, y: 0}
   MinPosition: {x: 0, y: 0}
-  MoveSpeed: 0
+  x: 0
+  y: 0
+  MoveSpeed: 3
+--- !u!114 &1221088329839331137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9002157506243353405}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95e3d6b8277807342a6ed8df3d37b39b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  myPosition: {x: 0, y: 0, z: 0}
+  Move: 0
+  motion: 0

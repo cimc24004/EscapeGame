@@ -18,6 +18,7 @@ public class CircleMove : MonoBehaviour
     {
         x = radius * Mathf.Sin(Time.time * speed);
         y = radius * Mathf.Cos(Time.time * speed);
-        transform.position = new Vector3(x + defPosition.x, defPosition.y + y, defPosition.z);
+        //transform.position = new Vector3(x + defPosition.x, defPosition.y + y, defPosition.z);
+        transform.Translate(x * 0.03f, y * 0.03f, defPosition.z);
     }
 }
