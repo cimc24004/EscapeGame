@@ -72,7 +72,7 @@ GameObject:
   - component: {fileID: 8635346754756218723}
   m_Layer: 0
   m_Name: FloatFloor
-  m_TagString: Untagged
+  m_TagString: FloatFloor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -200,3 +200,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef612c464c31197468fda425ccc4c6a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  PlayerDown: 0

@@ -13,9 +13,12 @@ public class GroundCheckScript : MonoBehaviour
     public bool usually_ground = false;
     public bool MoveFloorMode = false;
     public bool FloatFloorMode = false;
+    public bool PermitDownFromFloor;
     GameObject MoveFloor;
     public ParentNullOrParentExits parent_null_or;
     public GameObject DefaultParentGame;
+    public bool KeyDownFloor;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -37,8 +40,9 @@ public class GroundCheckScript : MonoBehaviour
           else if(parent_null_or == ParentNullOrParentExits.ParentNull)
           {
                 this.transform.parent.SetParent(null);
-            }
+          }
         }
+
     }
 
     private void OnTriggerStay2D(Collider2D collision)
@@ -53,11 +57,6 @@ public class GroundCheckScript : MonoBehaviour
             MoveFloor = collision.gameObject;
             Ground = true;
             MoveFloorMode = true;
-        }
-        if (collision.gameObject.tag == "FloatFloor")
-        {
-            Ground = true;
-            FloatFloorMode = true;
         }
     }
     private void OnTriggerExit2D(Collider2D collision)
@@ -75,12 +74,16 @@ public class GroundCheckScript : MonoBehaviour
         if (collision.gameObject.tag == "FloatFloor")
         {
             Ground = false;
-            FloatFloorMode = false;
+            if (collision.gameObject.GetComponent<FloatFloorScript>().PlayerDown)
+            {
+                PermitDownFromFloor = false;
+            }
+
         }
     }
     private void OnCollisionStay2D(Collision2D collision)
     {
-
+        Debug.Log("CollisionStay!!!!!--->>>>> " + collision.gameObject.name);
             if (collision.gameObject.tag == "Ground")
             {
                 Ground = true;
@@ -95,12 +98,18 @@ public class GroundCheckScript : MonoBehaviour
         if(collision.gameObject.tag == "FloatFloor")
         {
             Ground = true;
-            FloatFloorMode = true;
+            if (collision.gameObject.GetComponent<FloatFloorScript>().PlayerDown)
+            {
+                PermitDownFromFloor = true;
+                this.gameObject.transform.parent.GetComponent<PlayerMoveScript>().FloatFloor = collision.gameObject;
+            }
+
         }
     }
 
     private void OnCollisionExit2D(Collision2D collision)
     {
+        Debug.Log("EDITOBject---->>>>" + collision.gameObject);
         if(collision.gameObject.tag == "Ground")
         {
             Ground = false;
@@ -114,7 +123,13 @@ public class GroundCheckScript : MonoBehaviour
         if (collision.gameObject.tag == "FloatFloor")
         {
             Ground = false;
-            FloatFloorMode = false;
+            if (collision.gameObject.GetComponent<FloatFloorScript>().PlayerDown)
+            {
+                PermitDownFromFloor = false;
+                collision.gameObject.GetComponent<PlatformEffector2D>().enabled = true;
+                this.gameObject.transform.parent.GetComponent<BoxCollider2D>().isTrigger = false;
+            }
+
         }
     }
 }

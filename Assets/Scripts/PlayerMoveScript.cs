@@ -7,6 +7,7 @@ public class PlayerMoveScript : MonoBehaviour
     public float x = 0;
     public float y = 0;
     float lastX = 0;
+    public float VectorX = 0;
     float Xpower;
     float Ypower;
     public float speed;
@@ -32,18 +33,18 @@ public class PlayerMoveScript : MonoBehaviour
     PlayerControllerScript player_controller_script;
     PlayerStatus player_status;
     BoxCollider2D box_collider2d;
-
+    public VariableJoystick joystick;
+    public GameObject FloatFloor;
 
     bool once = false;
 
     bool SpeedUpMode = false;
+    bool TouchEscapeMode = false;
 
     Vector2 SaveColliderInitSize;
     Vector2 SaveColliderInitOffset;
 
     public KeyCode JumpKey;
-
-    VectorFloatScript vector_float;
     // Start is called before the first frame update
     void Start()
     {
@@ -61,10 +62,23 @@ public class PlayerMoveScript : MonoBehaviour
     }
     private void Update()
     {
-        x = Input.GetAxisRaw("Horizontal");
-        y = Input.GetAxisRaw("Vertical");
+        x = joystick.Horizontal;
+        y = joystick.Vertical;
+        float Absolute_value_x = Mathf.Abs(x);
+        if (x > 0)
+        {
+            VectorX = 1;
+        }
+        else if(x < 0)
+        {
+            VectorX = -1;
+        }
 
-        if (player_controller_script.Dead || !player_controller_script.PermitAll)
+        if (player_controller_script.Dead || !player_controller_script.PermitAll || TouchEscapeMode)
+        {
+            return;
+        }
+        if (RollMode)
         {
             return;
         }
@@ -75,41 +89,30 @@ public class PlayerMoveScript : MonoBehaviour
         {
             rigid.AddForce(Vector2.down * (JumpFlap / 1.5f));
         }
-        if(x != 0 && y <= -1 && !RollMode)
+        if(player_controller_script.TouchEscape && !RollMode && !TouchEscapeMode)
         {
-            //ƒ[ƒ‹‰ñ”ð‚·‚éB
+            //ï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½B
             if (!player_controller_script.BlockMode)
             {
-                if (SpeedUpMode)
-                {
-                    rigid.velocity = new Vector2(RollUpSpeed * x * 0.03f, rigid.velocity.y);
-                }
-                else if(!SpeedUpMode)
-                {
-                    rigid.velocity = new Vector2(RollSpeed * x * 0.03f, rigid.velocity.y);
-                }
-                RollMode = true;
+                rigid.velocity = new Vector2(10f * this.transform.localScale.x, rigid.velocity.y);
                 Destroy(this.gameObject.GetComponent<BoxCollider2D>());
                 BoxCollider2D colider = this.gameObject.AddComponent<BoxCollider2D>();
                 colider.size = SaveColliderInitSize;
                 colider.offset = SaveColliderInitOffset;
                 anim.SetBool("Roll", true);
                 RollEvent();
+                player_controller_script.TouchReset();
+                RollMode = true;
             }
+            TouchEscapeMode = true;
         }
-        if (RollMode)
-        {
 
-            return;
-        }
-        if (Input.GetKey(JumpKey) && 
-        ground_check_script.Ground && !player_controller_script.BlockMode &&
-        !JumpNow)
+        if (y > 0.3f && JumpNow == false && ground_check_script.Ground && !player_controller_script.BlockMode)
         {
-                //Jump
-                rigid.AddForce(Vector2.up * JumpFlap);
-                JumpNow = true;
-                Ypower = 1;
+            //ï¿½Wï¿½ï¿½ï¿½ï¿½ï¿½v
+            rigid.AddForce(Vector2.up * JumpFlap);
+            JumpNow = true;
+            Ypower = 1;
 
         }
         if (JumpNow && !ground_check_script.Ground) {
@@ -119,20 +122,20 @@ public class PlayerMoveScript : MonoBehaviour
         {
             Ypower = -1;
         }
-        if (Input.GetKey("left shift") && ground_check_script.Ground && !player_status.SpecialAttackMode)
+        if (Absolute_value_x >= 0.01f && ground_check_script.Ground && !player_status.SpecialAttackMode)
         {
             SpeedUpMode = true;
             speed = speedRunUp;
-        }else if(Input.GetKey("left shift") && ground_check_script.Ground && player_status.SpecialAttackMode)
+        }else if(Absolute_value_x >= 0.01f && ground_check_script.Ground && player_status.SpecialAttackMode)
         {
             SpeedUpMode = true;
             speed = speedRunUp_SpecialMode;
         }
-        if (Input.GetKeyUp("left shift") && !player_status.SpecialAttackMode)
+        if (Absolute_value_x > 0 && Absolute_value_x < 0.01f && !player_status.SpecialAttackMode)
         {
             SpeedUpMode = false;
             speed = speedInit;
-        }else if(Input.GetKeyUp("left shift") && player_status.SpecialAttackMode)
+        }else if(Absolute_value_x > 0 && Absolute_value_x < 0.01f && player_status.SpecialAttackMode)
         {
             SpeedUpMode = false;
             speed = speedSpecialInit;
@@ -153,10 +156,9 @@ public class PlayerMoveScript : MonoBehaviour
 
         if(x != 0)
         {
-            this.transform.localScale = new Vector2(x, this.transform.localScale.y);
+            this.transform.localScale = new Vector2(VectorX, this.transform.localScale.y);
             anim.SetInteger("AnimState", 1);
-            Xpower = x * speed;
-            lastX = x;
+            Xpower = VectorX * speed;
         }
         else
         {
@@ -194,7 +196,14 @@ public class PlayerMoveScript : MonoBehaviour
     {
         //box_collider2d.isTrigger = false;
         RollMode = false;
-        //StartCoroutine();
+        //StartCoroutine(TouchEscapeModeFalse());
+        TouchEscapeMode = false;
         this.gameObject.layer = LayerMask.NameToLayer("Player");
+    }
+
+    private IEnumerator TouchEscapeModeFalse()
+    {
+        yield return new WaitForSeconds(0.05f);
+        TouchEscapeMode = false;
     }
 }
