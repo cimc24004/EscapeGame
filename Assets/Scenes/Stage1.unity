@@ -625,24 +625,28 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: de8d1d336423db8459e593262c5a6d7e, type: 3}
---- !u!1001 &1982033829
+--- !u!1001 &1879379187
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 217748870229929617, guid: 1ad5af01228ec7245a56dbef143fb7da, type: 3}
+      propertyPath: m_SurfaceArc
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 9002157506243353403, guid: 1ad5af01228ec7245a56dbef143fb7da, type: 3}
       propertyPath: m_RootOrder
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9002157506243353403, guid: 1ad5af01228ec7245a56dbef143fb7da, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8.670972
+      value: -8.384415
       objectReference: {fileID: 0}
     - target: {fileID: 9002157506243353403, guid: 1ad5af01228ec7245a56dbef143fb7da, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.920752
+      value: -3.465789
       objectReference: {fileID: 0}
     - target: {fileID: 9002157506243353403, guid: 1ad5af01228ec7245a56dbef143fb7da, type: 3}
       propertyPath: m_LocalPosition.z
