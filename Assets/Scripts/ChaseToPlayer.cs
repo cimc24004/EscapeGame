@@ -17,6 +17,8 @@ public class ChaseToPlayer : MonoBehaviour
 
     GameObject GroundCheck;
     GroundCheckScript ground_check_script;
+
+    EnemyAnimationChange enemy_animation_change;
     // Start is called before the first frame update
     void Start()
     {
@@ -29,6 +31,7 @@ public class ChaseToPlayer : MonoBehaviour
             Debug.LogError("GroundCheckÇ™å©Ç¬Ç©ÇËÇ‹ÇπÇÒÇ≈ÇµÇΩÅB" + this.gameObject.name);
         }
         ground_check_script = GroundCheck.GetComponent<GroundCheckScript>();
+        enemy_animation_change = this.gameObject.GetComponent<EnemyAnimationChange>();
     }
 
     // Update is called once per frame
@@ -45,6 +48,7 @@ public class ChaseToPlayer : MonoBehaviour
             Debug.Log(Player.transform.position.y - this.transform.position.y + this.name);
             if (Mathf.Abs(Player.transform.position.y - this.transform.position.y) >= 0.1 && Mathf.Abs(Player.transform.position.y - this.transform.position.y) <= 2)
             {
+                Debug.Log("ìÆÇØÇÈÇÕÇ∏âF");
                 if (Player.transform.position.x - this.transform.position.x < 0)
                 {
                     this.transform.localScale = new Vector3(1, this.transform.localScale.y, 1);
@@ -74,8 +78,10 @@ public class ChaseToPlayer : MonoBehaviour
         if (WalkMode && GroundMode && PermitAnimationMove)
         {
             rigid.velocity = Forwards;
-
-            anim.SetBool("Walk", WalkMode);
+            if(enemy_animation_change == null)
+            {
+                anim.SetBool("Walk", WalkMode);
+            }
         }
     }
     private IEnumerator WalkModeTrue()
