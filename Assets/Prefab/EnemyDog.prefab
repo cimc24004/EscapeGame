@@ -121,12 +121,12 @@ GameObject:
   m_Component:
   - component: {fileID: 4467731644589653525}
   - component: {fileID: 4467731644589653524}
-  - component: {fileID: 4467731644589653527}
   - component: {fileID: 4467731644589653526}
   - component: {fileID: 4467731644589653528}
   - component: {fileID: 4467731644589653531}
   - component: {fileID: 4467731644589653530}
   - component: {fileID: 7193423520800936064}
+  - component: {fileID: 5838835067627484916}
   m_Layer: 3
   m_Name: EnemyDog
   m_TagString: Enemy
@@ -146,6 +146,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 6077015922802980705}
+  - {fileID: 1131535106035031045}
+  - {fileID: 1310128334274938863}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -200,32 +202,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!61 &4467731644589653527
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4467731644589653533}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: -0.065063596, y: -0.007123947}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.72, y: 0.48}
-    newSize: {x: 20.390001, y: 28.938824}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.6561773, y: 0.53810024}
-  m_EdgeRadius: 0
 --- !u!114 &4467731644589653526
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242,7 +218,6 @@ MonoBehaviour:
   HP: 100
   Attack: 1
   HPSlider: {fileID: 2067927356218547229}
-  isGardCollision: 0
 --- !u!50 &4467731644589653528
 Rigidbody2D:
   serializedVersion: 4
@@ -375,6 +350,7 @@ MonoBehaviour:
   speed: 5
   WalkMode: 1
   GroundMode: 0
+  PermitAnimationMove: 1
 --- !u!95 &7193423520800936064
 Animator:
   serializedVersion: 3
@@ -394,6 +370,38 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
+--- !u!68 &5838835067627484916
+EdgeCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4467731644589653533}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_EdgeRadius: 0
+  m_Points:
+  - {x: 0.18108928, y: -0.077105284}
+  - {x: 0.35279083, y: -0.062447786}
+  - {x: 0.16486168, y: -0.2417432}
+  - {x: 0.13124895, y: -0.23734915}
+  - {x: -0.3132522, y: -0.23861551}
+  - {x: -0.27473736, y: -0.06399524}
+  - {x: -0.37230825, y: 0.07812977}
+  - {x: -0.3128972, y: 0.23346567}
+  - {x: -0.23309755, y: 0.26179743}
+  - {x: -0.0116381645, y: 0.14292967}
+  - {x: 0.35970497, y: -0.06334877}
+  - {x: 0.36, y: 0}
+  m_AdjacentStartPoint: {x: 0, y: 0}
+  m_AdjacentEndPoint: {x: 0, y: 0}
+  m_UseAdjacentStartPoint: 0
+  m_UseAdjacentEndPoint: 0
 --- !u!1 &5076435017153930661
 GameObject:
   m_ObjectHideFlags: 0
@@ -469,6 +477,158 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &5644139266032277010
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1310128334274938863}
+  - component: {fileID: 4039058073843862654}
+  - component: {fileID: 8105789762213491592}
+  m_Layer: 8
+  m_Name: GroundCheck
+  m_TagString: GroundCheck
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1310128334274938863
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5644139266032277010}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.089000225, y: -0.335, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 4467731644589653525}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &4039058073843862654
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5644139266032277010}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -0.07129142, y: 0.056307763}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.85741717, y: 0.016978681}
+  m_EdgeRadius: 0
+--- !u!114 &8105789762213491592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5644139266032277010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 348434f05704ecf48aa392499e509891, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Ground: 0
+  usually_ground: 0
+  MoveFloorMode: 0
+  FloatFloorMode: 0
+  parent_null_or: 0
+  DefaultParentGame: {fileID: 0}
+--- !u!1 &6320769806831712907
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1131535106035031045}
+  - component: {fileID: 631142904572099516}
+  - component: {fileID: 3672005139027710374}
+  m_Layer: 0
+  m_Name: AttackCollider
+  m_TagString: Enemy
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1131535106035031045
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6320769806831712907}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.018, y: 0.02, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 4467731644589653525}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &631142904572099516
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6320769806831712907}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61bdd154cdd00694e9d543606067f801, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Attackto_or: 1
+  mine_status: 1
+  ColliderOffSet: {x: 0, y: 0}
+  ColliderSize: {x: 0, y: 0}
+  ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
+  EnemyObject: {fileID: 4467731644589653533}
+--- !u!61 &3672005139027710374
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6320769806831712907}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -0.3698423, y: -0.046338856}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.18352842, y: 0.4487511}
+  m_EdgeRadius: 0
 --- !u!1 &7444750761960436187
 GameObject:
   m_ObjectHideFlags: 0

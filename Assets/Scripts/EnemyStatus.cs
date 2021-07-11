@@ -32,6 +32,10 @@ public class EnemyStatus : MonoBehaviour
             Invoke("AttackEvent", 0.2f);
         }
         anim.SetBool("Damage", Damage);
+        if(this.transform.position.y <= -30)
+        {
+            HP--;
+        }
     }
 
 
