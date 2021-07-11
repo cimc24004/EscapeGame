@@ -48,6 +48,7 @@ public class ChaseToPlayer : MonoBehaviour
             Debug.Log(Player.transform.position.y - this.transform.position.y + this.name);
             if (Mathf.Abs(Player.transform.position.y - this.transform.position.y) >= 0.1 && Mathf.Abs(Player.transform.position.y - this.transform.position.y) <= 2)
             {
+                Debug.Log("“®‚¯‚é‚Í‚¸‰F");
                 if (Player.transform.position.x - this.transform.position.x < 0)
                 {
                     this.transform.localScale = new Vector3(1, this.transform.localScale.y, 1);
@@ -74,11 +75,13 @@ public class ChaseToPlayer : MonoBehaviour
         {
             PermitAnimationMove = false;
         }
-        if (WalkMode && GroundMode && PermitAnimationMove && enemy_animation_change == null)
+        if (WalkMode && GroundMode && PermitAnimationMove)
         {
             rigid.velocity = Forwards;
-
-            anim.SetBool("Walk", WalkMode);
+            if(enemy_animation_change == null)
+            {
+                anim.SetBool("Walk", WalkMode);
+            }
         }
     }
     private IEnumerator WalkModeTrue()
