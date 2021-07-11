@@ -88,7 +88,7 @@ Transform:
   m_GameObject: {fileID: 9002157506243353405}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -11.376478, y: -1.3529292, z: 0}
-  m_LocalScale: {x: 1, y: 0.2055625, z: 1}
+  m_LocalScale: {x: 1, y: 0.3, z: 1}
   m_Children:
   - {fileID: 3866083769065957960}
   m_Father: {fileID: 0}

@@ -289,7 +289,7 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: -0.018511772, y: -0.122392416}
@@ -319,7 +319,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Damage: 0
   HP: 100
-  Attack: 2
+  Attack: 0.5
   HPSlider: {fileID: 2067927356218547229}
 --- !u!95 &4467731644589653529
 Animator:
@@ -472,6 +472,7 @@ MonoBehaviour:
   speed: 2
   WalkMode: 1
   GroundMode: 0
+  PermitAnimationMove: 1
 --- !u!1 &5076435017153930661
 GameObject:
   m_ObjectHideFlags: 0

@@ -160,7 +160,7 @@ public class AttackColliderEvent : MonoBehaviour
                     PlayerStatus player_status = collision.gameObject.GetComponent<PlayerStatus>();
                     if (!player_status.BlockDefenseHere)
                     {
-                        player_status.Attacked(enemy_status.gameObject.GetComponent<EnemyStatus>().Attack, Vector2.zero);
+                        player_status.Attacked(enemy_status.Attack, Vector2.zero);
                     }
                     player_status.BlockDefenseHere = false;
                 }
@@ -182,5 +182,11 @@ public class AttackColliderEvent : MonoBehaviour
             boxCollider.offset = ColliderOffSet;
             boxCollider.isTrigger = true;
         }
+    }
+
+   IEnumerator AttackedTime(float time, EnemyStatus enemy_status, PlayerStatus player_status)
+    {
+        yield return new WaitForSeconds(time);
+        player_status.Attacked(enemy_status.Attack, new Vector2(0, 0));
     }
 }

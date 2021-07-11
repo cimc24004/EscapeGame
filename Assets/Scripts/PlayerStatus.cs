@@ -16,6 +16,8 @@ public class PlayerStatus : MonoBehaviour
     public float SpecialAttackIncreaseTimeForIncreaseGeji;
     public float SpecialAttackDecreaseTime;
     public float SpecialAttackDecreaseTimeForDecreaseGeji;
+    public float SpecialAttackRange;
+
 
     public Vector2 KnockPower;
     Animator anim;
@@ -43,6 +45,7 @@ public class PlayerStatus : MonoBehaviour
     public bool BlockDefenseHere;
     public float DeadTransformPositionY;
     public bool Bullet;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -60,13 +63,17 @@ public class PlayerStatus : MonoBehaviour
         player_move_script = this.gameObject.GetComponent<PlayerMoveScript>();
         sliderHP = SliderHPObject.GetComponent<Slider>();
         sliderSpecialAttack = SliderSpecialAttackObject.GetComponent<Slider>();
+
+        SpecialAttackRange = 100;
     }
 
     // Update is called once per frame
     void Update()
     {
         float timeNow = Time.deltaTime;
-        if(HP > 0)
+        sliderHP.value = HP / 100.0f;
+        sliderSpecialAttack.value = SpecialAttackRange / 100.0f;
+        if (HP > 0)
         {
             if(this.transform.position.y < DeadTransformPositionY)
             {
@@ -89,7 +96,6 @@ public class PlayerStatus : MonoBehaviour
             {
                 rigid.AddForce(new Vector2(Vector * 1200, 100));
                 audio_play_script.AudioPlay(0.5f);
-                Debug.Log("ガード攻撃受けた！？");
                 //BlockDefenseHere = false;
                 //攻撃受けてるとき、ガードしていたら
             }
@@ -116,19 +122,16 @@ public class PlayerStatus : MonoBehaviour
         {
             if (!BlockDefenseHere)
             {
-                Debug.Log("You are attacked by Enemy!!!!");
-                HP -= (down - Defense);
+                HP -= (down);
             }
             else
             {
                 HP -= 0;
-                Debug.Log("AttackedとGardが重なってるときのAttacked");
                 //GardAttacked(this.transform.localScale.x * -1);
                 //GardAttacked(this.transform.localScale.x);
                 //BlockDefenseHere = false;
                 return;
             }
-            sliderHP.value = HP / 100.0f;
             if(HP <= 0)
             {
                 //死んだら？
@@ -179,10 +182,11 @@ public class PlayerStatus : MonoBehaviour
 
     public void SliderAttackSpecialSet(float value)
     {
-        sliderSpecialAttack.value += value;
-        if(sliderSpecialAttack.value == 1)
+        Debug.Log("増えてるはず宇う" + SpecialAttackRange);
+        SpecialAttackRange += value * 100;
+        if(SpecialAttackRange >= 100)
         {
-
+            SpecialAttackRange = 100;
             player_controller_script.time = 0;
             SpecialAttackPermit = true;
         }
@@ -190,13 +194,13 @@ public class PlayerStatus : MonoBehaviour
 
     public void SliderAttackDownSpecialSet(float value)
     {
-        sliderSpecialAttack.value -= value;
-        if (sliderSpecialAttack.value == 0)
+        SpecialAttackRange -= value * 100;
+        if (SpecialAttackRange <= 0)
         {
             //スペシャル攻撃モードがオフになったら
             SpecialStatusReset();
             player_controller_script.time_2 = 0;
-
+            SpecialAttackRange = 0;
             SpecialAttackMode = false;
         }
     }
@@ -222,6 +226,8 @@ public class PlayerStatus : MonoBehaviour
         yield return new WaitForSeconds(Time);
         SceneManager.LoadScene("GameOver");
     }
+
+
 
     public void DamageEvent()
     {
