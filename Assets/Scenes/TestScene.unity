@@ -262,7 +262,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6199356083600254613, guid: e9a368420cf3e0048b3855866e41ec13, type: 3}
       propertyPath: m_RootOrder
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6199356083600254613, guid: e9a368420cf3e0048b3855866e41ec13, type: 3}
       propertyPath: m_LocalScale.x

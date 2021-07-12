@@ -38,17 +38,21 @@ public class SceneManagerScript : MonoBehaviour
     void SceneBefore(Scene scene)
     {
         SceneBeforeHistroyName = scene.name;
-        if(Player.transform.parent.gameObject == DontDestroyOnLoad)
+        if(Player != null && DontDestroyOnLoad != null)
         {
-
-        }
-        else
-        {
-            if(Player.transform.parent.tag == "MoveFloor")
+            if (Player.transform.parent.gameObject == DontDestroyOnLoad)
             {
-                GroundCheckScript ground_check_script = Player.transform.Find("GroundCheck").GetComponent<GroundCheckScript>();
-                ground_check_script.PermitParentMode = false;
+
+            }
+            else
+            {
+                if (Player.transform.parent.tag == "MoveFloor")
+                {
+                    GroundCheckScript ground_check_script = Player.transform.Find("GroundCheck").GetComponent<GroundCheckScript>();
+                    ground_check_script.PermitParentMode = false;
+                }
             }
         }
+
     }
 }
