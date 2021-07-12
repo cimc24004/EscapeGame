@@ -6,6 +6,8 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
 {
     EnemyAnimationChange enemy_animation_change;
     public float OnColliderRange;
+    public float OnMoveRange;
+    public float LessStop;
     GameObject Target;
     // Start is called before the first frame update
     void Start()
@@ -21,9 +23,13 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
         {
             enemy_animation_change.anim_status = EnemyAnimationChange.AnimationStatus.Attack;
         }
-        else
+        else if(Vector2.Distance(Target.transform.position, this.transform.position) <= OnMoveRange)
         {
             enemy_animation_change.anim_status = EnemyAnimationChange.AnimationStatus.Walk;
+        }
+        else if(Vector2.Distance(Target.transform.position, this.transform.position) >= LessStop)
+        {
+            enemy_animation_change.anim_status = EnemyAnimationChange.AnimationStatus.Stop;
         }
     }
 }

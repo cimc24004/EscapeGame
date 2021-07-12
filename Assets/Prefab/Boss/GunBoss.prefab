@@ -328,7 +328,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: -5020789215304445507, guid: b4d15b34096a5ba4c8dff9ea21c747a2, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -721,6 +721,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Ground: 0
+  usually_ground: 0
+  MoveFloorMode: 0
+  FloatFloorMode: 0
+  parent_null_or: 0
+  DefaultParentGame: {fileID: 0}
 --- !u!61 &507731052403612046
 BoxCollider2D:
   m_ObjectHideFlags: 0

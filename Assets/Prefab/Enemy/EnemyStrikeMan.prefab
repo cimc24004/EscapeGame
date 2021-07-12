@@ -226,6 +226,7 @@ MonoBehaviour:
   MoveFloorMode: 0
   FloatFloorMode: 0
   parent_null_or: 0
+  PermitParentMode: 1
   DefaultParentGame: {fileID: 0}
 --- !u!1 &1977106155883572206
 GameObject:
@@ -717,6 +718,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   OnColliderRange: 1
+  OnMoveRange: 3.5
+  LessStop: 3.6
 --- !u!1 &6887930089623926727
 GameObject:
   m_ObjectHideFlags: 0

@@ -7,6 +7,9 @@ public class SceneManagerScript : MonoBehaviour
     public new List<string> SceneHistroyName;
     public string SceneBeforeHistroyName;
     public string SceneNowName;
+    MoveFloorScript move_floor;
+    GameObject Player;
+    GameObject DontDestroyOnLoad;
     // Start is called before the first frame update
     void Start()
     {
@@ -14,6 +17,8 @@ public class SceneManagerScript : MonoBehaviour
         SceneManager.sceneUnloaded += SceneBefore;
         SceneHistroyName.Add(SceneManager.GetActiveScene().name);
         SceneNowName = SceneManager.GetActiveScene().name;
+        Player = GameObject.FindWithTag("Player");
+        DontDestroyOnLoad = GameObject.FindWithTag("DontDestroyOnLoad");
 
     }
 
@@ -27,10 +32,23 @@ public class SceneManagerScript : MonoBehaviour
     {
         SceneHistroyName.Add(scene.name);
         SceneNowName = scene.name;
+
     }
 
     void SceneBefore(Scene scene)
     {
         SceneBeforeHistroyName = scene.name;
+        if(Player.transform.parent.gameObject == DontDestroyOnLoad)
+        {
+
+        }
+        else
+        {
+            if(Player.transform.parent.tag == "MoveFloor")
+            {
+                GroundCheckScript ground_check_script = Player.transform.Find("GroundCheck").GetComponent<GroundCheckScript>();
+                ground_check_script.PermitParentMode = false;
+            }
+        }
     }
 }

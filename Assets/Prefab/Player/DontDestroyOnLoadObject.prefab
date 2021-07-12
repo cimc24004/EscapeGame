@@ -252,6 +252,7 @@ MonoBehaviour:
   SpecialAttackIncreaseTimeForIncreaseGeji: 0.03
   SpecialAttackDecreaseTime: 0.03
   SpecialAttackDecreaseTimeForDecreaseGeji: 0.04
+  SpecialAttackRange: 0
   KnockPower: {x: 0, y: 0}
   animation_mode: 0
   Attacked_mode: 0
@@ -262,6 +263,7 @@ MonoBehaviour:
   BlockDefense: 5
   BlockDefenseHere: 0
   DeadTransformPositionY: -50
+  Bullet: 0
 --- !u!114 &4945344779198176902
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2201,8 +2203,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Ground: 0
+  usually_ground: 0
   MoveFloorMode: 0
+  FloatFloorMode: 0
   parent_null_or: 1
+  PermitParentMode: 1
   DefaultParentGame: {fileID: 2134561565054039818}
 --- !u!1 &4209061848031440379
 GameObject:
