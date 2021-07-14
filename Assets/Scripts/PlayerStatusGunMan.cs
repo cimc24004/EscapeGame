@@ -1,0 +1,202 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+public class PlayerStatusGunMan : MonoBehaviour
+{
+    public GameObject SliderHPObject;
+    public GameObject SliderSpecialAttackObject;
+    Slider sliderHP;
+    Slider sliderSpecialAttack;
+    public float HP;
+    public float Attack;
+    public float AttackUp;
+    public float SpecialAttackIncreaseTime;
+    public float SpecialAttackIncreaseTimeForIncreaseGeji;
+    public float SpecialAttackDecreaseTime;
+    public float SpecialAttackDecreaseTimeForDecreaseGeji;
+    public float SpecialAttackRange;
+
+
+    public Vector2 KnockPower;
+    Animator anim;
+    Rigidbody2D rigid;
+    bool once = true;
+    public bool animation_mode = false;
+    public bool Attacked_mode;
+    PlayerGunManControllerScript player_controller_script;
+    GameControllerScript game_controller_script;
+    PlayerGunManMoveScript player_move_script;
+    GameObject AttackedSoundObject;
+    GameObject DeadSoundObject;
+    GameObject GameController;
+    AudioPlayScript audio_play_script;
+    public bool SpecialAttackMode = false;
+    public bool SpecialAttackPermit = true;
+
+    public float InitAttack;
+    private Vector2 KnockPower_hi = Vector2.zero;
+
+    public float DeadTransformPositionY;
+    public bool Bullet;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        rigid = GetComponent<Rigidbody2D>();
+        anim = GetComponent<Animator>();
+        player_controller_script = GetComponent<PlayerGunManControllerScript>();
+        GameController = GameObject.FindWithTag("GameController");
+        game_controller_script = GameController.GetComponent<GameControllerScript>();
+        SliderHPObject = game_controller_script.SliderHPObject;
+        SliderSpecialAttackObject = game_controller_script.SliderSpecialAttackObject;
+        AttackedSoundObject = game_controller_script.AttackedSoundObject;
+        DeadSoundObject = game_controller_script.DeadSoundObject;
+        InitAttack = Attack;
+        player_move_script = this.gameObject.GetComponent<PlayerGunManMoveScript>();
+        sliderHP = SliderHPObject.GetComponent<Slider>();
+        sliderSpecialAttack = SliderSpecialAttackObject.GetComponent<Slider>();
+
+        SpecialAttackRange = 100;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        float timeNow = Time.deltaTime;
+        sliderHP.value = HP / 100.0f;
+        sliderSpecialAttack.value = SpecialAttackRange / 100.0f;
+        if (HP > 0)
+        {
+            if (this.transform.position.y < DeadTransformPositionY)
+            {
+                Attacked(2f, new Vector2(0, 0));
+            }
+        }
+        if (player_controller_script.Dead || player_move_script.RollMode)
+        {
+            return;
+        }
+    }
+
+
+    public void HPSet(float HP)
+    {
+        if (HP > 0)
+        {
+            this.HP = HP;
+            sliderHP.value = this.HP / 100.0f;
+        }
+    }
+    public void Attacked(float down, Vector2 KnockPower)
+    {
+
+        if (player_controller_script.Dead || player_move_script.RollMode)
+        {
+            return;
+        }
+        Attacked_mode = true;
+        if (HP > 0)
+        {
+              HP -= (down);
+            if (HP <= 0)
+            {
+                //死んだら？
+                if (once)
+                {
+                    audio_play_script = DeadSoundObject.GetComponent<AudioPlayScript>();
+                    //死んだときのイベントを書く
+                    player_controller_script.Dead = true;
+                    anim.SetTrigger("Death");
+                    rigid.bodyType = RigidbodyType2D.Static;
+                    audio_play_script.AudioPlay(0f);
+                    player_controller_script.ResetAttacks();
+                    StartCoroutine(SceneMoveTimeWait(1.5f));
+                    once = false;
+                }
+            }
+            if (!animation_mode)
+            {
+                audio_play_script = AttackedSoundObject.GetComponent<AudioPlayScript>();
+                player_controller_script.ResetAttacks();
+                animation_mode = true;
+                anim.SetTrigger("Hurt");
+                StartCoroutine(AnimationTimeChange());
+                DamageEvent();
+                rigid.AddForce(new Vector2(-1 * this.transform.localScale.x * KnockPower.x, KnockPower.y));
+            }
+        }
+        else
+        {
+            //死んだら
+            if (once)
+            {
+                audio_play_script = DeadSoundObject.GetComponent<AudioPlayScript>();
+                //死んだときのイベントを書く
+                player_controller_script.Dead = true;
+                anim.SetTrigger("Death");
+                rigid.bodyType = RigidbodyType2D.Static;
+                audio_play_script.AudioPlay(0f);
+                player_controller_script.ResetAttacks();
+                StartCoroutine(SceneMoveTimeWait(1.5f));
+                once = false;
+            }
+        }
+
+    }
+
+    public void SliderAttackSpecialSet(float value)
+    {
+        SpecialAttackRange += value * 100;
+        if (SpecialAttackRange >= 100)
+        {
+            SpecialAttackRange = 100;
+            player_controller_script.time = 0;
+            SpecialAttackPermit = true;
+        }
+    }
+
+    public void SliderAttackDownSpecialSet(float value)
+    {
+        SpecialAttackRange -= value * 100;
+        if (SpecialAttackRange <= 0)
+        {
+            //スペシャル攻撃モードがオフになったら
+            SpecialStatusReset();
+            player_controller_script.time_2 = 0;
+            SpecialAttackRange = 0;
+            SpecialAttackMode = false;
+        }
+    }
+    public void SpecialStatusReset()
+    {
+        Attack = InitAttack;
+        player_move_script.speed = player_move_script.speedInit;
+        this.gameObject.GetComponent<SpriteRenderer>().material.SetColor("_Color", player_controller_script.Myinitcolor);
+    }
+    public void AnimationModeChange()
+    {
+        //animation_mode = false;
+    }
+
+    public IEnumerator AnimationTimeChange()
+    {
+        yield return new WaitForSeconds(0.5f);
+        animation_mode = false;
+    }
+
+    IEnumerator SceneMoveTimeWait(float Time)
+    {
+        yield return new WaitForSeconds(Time);
+        SceneManager.LoadScene("GameOver");
+    }
+
+    public void DamageEvent()
+    {
+        if (!player_controller_script.Attack1 && player_controller_script.AttackEnd)
+        {
+            player_controller_script.ResetAttacks();
+        }
+    }
+}

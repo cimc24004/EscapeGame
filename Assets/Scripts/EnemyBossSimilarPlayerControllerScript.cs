@@ -60,7 +60,9 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
     public bool BlockGo = false;
 
     GameObject Player;
-    PlayerControllerScript player_controller;
+    PlayerSwordManControllerScript player_controller;
+    PlayerGunManControllerScript player_gun_man_controller;
+
     EnemyBossSimilarPlayerMoveScript similar_boss_move_script;
     // Start is called before the first frame update
     void Start()
@@ -77,7 +79,8 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
         Attack3_collider_toggle.isOn = false;
 
         Player = GameObject.FindWithTag("Player");
-        player_controller = Player.GetComponent<PlayerControllerScript>();
+        player_controller = Player.GetComponent<PlayerSwordManControllerScript>();
+        player_gun_man_controller = Player.GetComponent<PlayerGunManControllerScript>();
         similar_boss_move_script = GetComponent<EnemyBossSimilarPlayerMoveScript>();
         GardObject.SetActive(false);
     }
@@ -111,16 +114,30 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
         if (Vector2.Distance(this.transform.position, Player.transform.position) < 2)
         {
             //ƒvƒŒƒCƒ„[‚Æ‹ß‚¢ó‘Ô
-
-            if (!player_controller.AttackEnd)
+            if(player_controller != null)
             {
-                //‹ß‚¢‚µA‚à‚µŒü‚±‚¤‚ªUŒ‚‚µ‚Ä‚«‚Ä‚¢‚½‚çƒK[ƒh‚·‚é(Random‚É)
-                int r = Random.Range(1, 5);
-                if(r == 1)
+                if (!player_controller.AttackEnd)
                 {
-                    BlockGo = true;
+                    //‹ß‚¢‚µA‚à‚µŒü‚±‚¤‚ªUŒ‚‚µ‚Ä‚«‚Ä‚¢‚½‚çƒK[ƒh‚·‚é(Random‚É)
+                    int r = Random.Range(1, 5);
+                    if (r == 1)
+                    {
+                        BlockGo = true;
+                    }
+                }
+            }else if(player_gun_man_controller != null)
+            {
+                if (!player_gun_man_controller.AttackEnd)
+                {
+                    //‹ß‚¢‚µA‚à‚µŒü‚±‚¤‚ªUŒ‚‚µ‚Ä‚«‚Ä‚¢‚½‚çƒK[ƒh‚·‚é(Random‚É)
+                    int r = Random.Range(1, 5);
+                    if (r == 1)
+                    {
+                        BlockGo = true;
+                    }
                 }
             }
+
             similar_boss_move_script.MoveMode = false;
             AttackGoMode = true;
         }

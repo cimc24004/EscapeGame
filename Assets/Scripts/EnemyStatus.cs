@@ -11,7 +11,7 @@ public class EnemyStatus : MonoBehaviour
     public float Attack;
 
     public Slider HPSlider;
-    PlayerControllerScript PlayerControllerScript;
+    PlayerSwordManControllerScript PlayerControllerScript;
     PlayerStatus player_status;
     EnemyAnimationChange enemy_animation_change;
     // Start is called before the first frame update
@@ -19,7 +19,7 @@ public class EnemyStatus : MonoBehaviour
     {
         anim = GetComponent<Animator>();
         rigid = GetComponent<Rigidbody2D>();
-        PlayerControllerScript = GameObject.FindWithTag("Player").GetComponent<PlayerControllerScript>();
+        PlayerControllerScript = GameObject.FindWithTag("Player").GetComponent<PlayerSwordManControllerScript>();
         player_status = GameObject.FindWithTag("Player").GetComponent<PlayerStatus>();
         enemy_animation_change = this.gameObject.GetComponent<EnemyAnimationChange>();
         this.gameObject.transform.GetChild(0).gameObject.GetComponent<Canvas>().worldCamera = Camera.main;

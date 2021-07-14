@@ -12,7 +12,8 @@ public class BossControllerScript : MonoBehaviour
 
     public GameObject BackGroundCamera;
     EnemyBossSimilarPlayerControllerScript enemy_boss_similar_player_controller;
-    PlayerControllerScript playerController;
+    PlayerSwordManControllerScript playerController;
+    PlayerGunManControllerScript player_gun_man_controller;
     ChaseToBossEventCamera chase_to_event_boss_camera;
     MainBGMScript main_bgm_script;
     public float TimeEventCamera;
@@ -30,16 +31,36 @@ public class BossControllerScript : MonoBehaviour
 
     public bool Permit = true;
 
+    GameObject GameController;
+    GameObject Player;
+
+    GameControllerScript game_controller_script;
+
     // Start is called before the first frame update
     void Start()
     {
         enemy_boss_similar_player_controller = EnemyBossSimilarPlayerControllerScript.enemy_boss_controller;
         chase_to_event_boss_camera = EventCamera.GetComponent<ChaseToBossEventCamera>();
-
-        playerController = GameObject.FindWithTag("Player").GetComponent<PlayerControllerScript>();
+        GameController = GameObject.FindWithTag("GameController");
+        game_controller_script = GameController.GetComponent<GameControllerScript>();
+        Player = GameObject.FindWithTag("Player");
+        if(game_controller_script.player_now_skin == GameControllerScript.PlayerNowSkin.SwordMan)
+        {
+            playerController = Player.GetComponent<PlayerSwordManControllerScript>();
+        }
+        else if(game_controller_script.player_now_skin == GameControllerScript.PlayerNowSkin.GunMan)
+        {
+            player_gun_man_controller = Player.GetComponent<PlayerGunManControllerScript>();
+        }
         main_bgm_script = GetComponent<MainBGMScript>();
         main_bgm_script.AudioChangeAndPlay(AudioMode.Init);
-        playerController.PermitAll = true;
+        if(playerController != null)
+        {
+            playerController.PermitAll = true;
+        }else if(player_gun_man_controller != null)
+        {
+            player_gun_man_controller.PermitAll = true;
+        }
         enemy_boss_similar_player_controller.PermitAll = false;
         MainCamera = GameObject.FindWithTag("MainCamera");
         Permit = false;
@@ -69,7 +90,15 @@ public class BossControllerScript : MonoBehaviour
         if(time > TimeEventCamera)
         {
             enemy_boss_similar_player_controller.PermitAll = true;
-            playerController.PermitAll = true;
+
+            if(playerController != null)
+            {
+                playerController.PermitAll = true;
+            }
+            else if(player_gun_man_controller != null)
+            {
+                player_gun_man_controller.PermitAll = true;
+            }
             if (!once_2)
             {
                 main_bgm_script.AudioChangeAndPlay(AudioMode.BossMode);
@@ -83,7 +112,13 @@ public class BossControllerScript : MonoBehaviour
         {
             MainCamera.SetActive(false);
             EventCamera.SetActive(true);
-            playerController.PermitAll = false;
+            if(playerController != null)
+            {
+                playerController.PermitAll = false;
+            }else if(player_gun_man_controller != null)
+            {
+                player_gun_man_controller.PermitAll = false;
+            }
             EventCamera.GetComponent<Camera>().backgroundColor = BackGroundChangeColor32;
             EventCamera.transform.position = Vector3.Lerp(EventCamera.transform.position, new Vector3(Boss.transform.position.x, Boss.transform.position.y + 1, EventCamera.transform.position.z), 0.01f);
         }

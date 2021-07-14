@@ -25,7 +25,7 @@ public class PlayerStatus : MonoBehaviour
     bool once = true;
     public bool animation_mode = false;
     public bool Attacked_mode;
-    PlayerControllerScript player_controller_script;
+    PlayerSwordManControllerScript player_controller_script;
     GameControllerScript game_controller_script;
     PlayerMoveScript player_move_script;
     GameObject GardSoundObject;
@@ -51,7 +51,7 @@ public class PlayerStatus : MonoBehaviour
     {
         rigid = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
-        player_controller_script = GetComponent<PlayerControllerScript>();
+        player_controller_script = GetComponent<PlayerSwordManControllerScript>();
         GameController = GameObject.FindWithTag("GameController");
         game_controller_script = GameController.GetComponent<GameControllerScript>();
         SliderHPObject = game_controller_script.SliderHPObject;

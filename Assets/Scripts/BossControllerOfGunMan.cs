@@ -9,7 +9,9 @@ public class BossControllerOfGunMan : MonoBehaviour
     public float GunHoldStartTime;
     GunBossMoveScript gun_boss_move;
     GunBossControllerScript gun_boss_controller;
-    PlayerControllerScript player_controller;
+    PlayerSwordManControllerScript player_controller;
+    PlayerGunManControllerScript player_gun_man_controller;
+
     GameObject MainCamera;
     public GameObject EventCamera;
     float time;
@@ -26,11 +28,19 @@ public class BossControllerOfGunMan : MonoBehaviour
     {
         Boss = GetComponent<BossControllerOfBossGet>().BossGet;
         gun_boss_controller = Boss.GetComponent<GunBossControllerScript>();
-        player_controller = GameObject.FindWithTag("Player").GetComponent<PlayerControllerScript>();
+        player_controller = GameObject.FindWithTag("Player").GetComponent<PlayerSwordManControllerScript>();
+        player_gun_man_controller = GameObject.FindWithTag("Player").GetComponent<PlayerGunManControllerScript>();
         gun_boss_move = Boss.GetComponent<GunBossMoveScript>();
         gun_boss_controller.PermitAll = true;
         gun_boss_move.MoveMode = false;
-        player_controller.PermitAll = false;
+        if(player_controller != null)
+        {
+            player_controller.PermitAll = false;
+        }else if(player_gun_man_controller != null)
+        {
+            player_gun_man_controller.PermitAll = false;
+        }
+
         MainCamera = GameObject.FindWithTag("MainCamera");
         Camera = MainCamera.GetComponent<Camera>();
         Camera.depth = -1;
@@ -50,7 +60,13 @@ public class BossControllerOfGunMan : MonoBehaviour
             gun_boss_controller.GunHold = false;
             gun_boss_controller.GunAttackPermit = true;
             gun_boss_controller.PermitAll = true;
-            player_controller.PermitAll = true;
+            if(player_controller != null)
+            {
+                player_controller.PermitAll = true;
+            }else if(player_gun_man_controller != null)
+            {
+                player_gun_man_controller.PermitAll = true;
+            }
             once = true;
         }
         else if(time < ChaseToBossTime)
