@@ -12,15 +12,26 @@ public class EnemyStatus : MonoBehaviour
 
     public Slider HPSlider;
     PlayerSwordManControllerScript PlayerControllerScript;
+    PlayerGunManControllerScript PlayerGunManControllerScript;
+
     PlayerStatus player_status;
+    PlayerStatusGunMan player_status_gun_man;
+
     EnemyAnimationChange enemy_animation_change;
+
+    GameObject Player;
     // Start is called before the first frame update
     void Start()
     {
+        Player = GameObject.FindWithTag("Player");
         anim = GetComponent<Animator>();
         rigid = GetComponent<Rigidbody2D>();
-        PlayerControllerScript = GameObject.FindWithTag("Player").GetComponent<PlayerSwordManControllerScript>();
-        player_status = GameObject.FindWithTag("Player").GetComponent<PlayerStatus>();
+        
+        PlayerControllerScript = Player.GetComponent<PlayerSwordManControllerScript>();
+        PlayerGunManControllerScript = Player.GetComponent<PlayerGunManControllerScript>();
+        player_status = Player.GetComponent<PlayerStatus>();
+        player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
+
         enemy_animation_change = this.gameObject.GetComponent<EnemyAnimationChange>();
         this.gameObject.transform.GetChild(0).gameObject.GetComponent<Canvas>().worldCamera = Camera.main;
     }
@@ -49,7 +60,13 @@ public class EnemyStatus : MonoBehaviour
         StartCoroutine(DamageFalse());
         HP -= Attacked;
         HPSlider.value = HP / 100.0f;
-        rigid.AddForce(new Vector2(PlayerControllerScript.gameObject.transform.localScale.x * player_status.KnockPower.x, player_status.KnockPower.y));
+        if(PlayerControllerScript != null)
+        {
+            rigid.AddForce(new Vector2(PlayerControllerScript.gameObject.transform.localScale.x * player_status.KnockPower.x, player_status.KnockPower.y));
+        }else if(PlayerGunManControllerScript != null)
+        {
+            rigid.AddForce(new Vector2(PlayerGunManControllerScript.gameObject.transform.localScale.x * player_status_gun_man.KnockPower.x, player_status_gun_man.KnockPower.y));
+        }
     }
 
     void AttackEvent()
