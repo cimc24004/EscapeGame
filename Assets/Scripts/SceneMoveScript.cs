@@ -68,9 +68,12 @@ public class SceneMoveScript : MonoBehaviour
             Instantiate(PlayerPrefab);
         }
         GameObject Player = GameObject.FindWithTag("Player");
-        GameObject GroundCheck = Player.transform.Find("GroundCheck").gameObject;
-        GroundCheckScript ground_check_script = GroundCheck.GetComponent<GroundCheckScript>();
-        ground_check_script.PermitParentMode = false;
+        if(Player != null)
+        {
+            GameObject GroundCheck = Player.transform.Find("GroundCheck").gameObject;
+            GroundCheckScript ground_check_script = GroundCheck.GetComponent<GroundCheckScript>();
+            ground_check_script.PermitParentMode = false;
+        }
         SceneManager.LoadScene(SceneName);
     }
 
