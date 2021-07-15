@@ -128,7 +128,7 @@ public class PlayerGunManControllerScript : MonoBehaviour
         }
         if (TouchChangeWeapon && !player_move_script.RollMode)
         {
-            Debug.Log("TouchChangeWeapon");
+            
             if (player_weapon_mode == PlayerWeaponMode.None)
             {
                 player_weapon_mode = PlayerWeaponMode.GunHold;

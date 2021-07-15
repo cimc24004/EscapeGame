@@ -11,6 +11,8 @@ public class ActionButtonScript : MonoBehaviour
     PlayerMoveScript player_move;
     PlayerGunManMoveScript player_gun_man_move;
 
+    public bool WeaponChange;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -42,18 +44,40 @@ public class ActionButtonScript : MonoBehaviour
             {
                 player_gun_man_controller.TouchAttack = true;
             }
+            ImageChange Image_change = this.transform.GetChild(0).gameObject.GetComponent<ImageChange>();
+            if (Image_change.MyNumber == 0)
+            {
+                Image_change.ImageChangeGo(1);
+                WeaponChange = false;
+            }
+            else if (Image_change.MyNumber == 1)
+            {
+                Image_change.ImageChangeGo(0);
+                WeaponChange = true;
+            }
         }
+
 
     }
 
     public void WeaponChangeEvent()
     {
-        Debug.Log("HelloWrold WeaponChangeEvent ButtonCLick");
         if(player_gun_man_controller != null)
         {
             if (!player_gun_man_move.RollMode && player_gun_man_controller.AttackEnd)
             {
                 player_gun_man_controller.TouchChangeWeapon = true;
+            }
+            ImageChange Image_change = this.transform.GetChild(0).gameObject.GetComponent<ImageChange>();
+            if(Image_change.MyNumber == 0)
+            {
+                Image_change.ImageChangeGo(1);
+                WeaponChange = false;
+            }
+            else if(Image_change.MyNumber == 1)
+            {
+                Image_change.ImageChangeGo(0);
+                WeaponChange = true;
             }
         }
     }
