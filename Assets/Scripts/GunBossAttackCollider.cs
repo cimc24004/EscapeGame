@@ -5,9 +5,12 @@ using UnityEngine.UI;
 public class GunBossAttackCollider : MonoBehaviour
 {
     PlayerStatus player_status;
+    PlayerStatusGunMan player_status_gun_man;
     public GameObject GunBoss;
     GunBossStatusScript gun_boss_status;
     BossControllerOfBossGet boss_get_script;
+
+    GameObject Player;
     public enum KickOrStrike
     {
         Strike,
@@ -17,7 +20,9 @@ public class GunBossAttackCollider : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        player_status = GameObject.FindWithTag("Player").GetComponent<PlayerStatus>();
+        Player = GameObject.FindWithTag("Player");
+        player_status = Player.GetComponent<PlayerStatus>();
+        player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
         gun_boss_status = GunBoss.GetComponent<GunBossStatusScript>();
         this.gameObject.SetActive(false);
     }
@@ -37,21 +42,33 @@ public class GunBossAttackCollider : MonoBehaviour
                 {
                     //Instantiate(ExplosionObject, collision.gameObject.transform.position, Quaternion.identity);
                 }
-                if (!player_status.BlockDefenseHere)
+                if(player_status != null)
                 {
-                    player_status.Attacked(gun_boss_status.Attack_kick, new Vector2(10, 0));
+                    if (!player_status.BlockDefenseHere)
+                    {
+                        player_status.Attacked(gun_boss_status.Attack_kick, new Vector2(10, 0));
 
+                    }
+                    player_status.BlockDefenseHere = false;
+                }else if(player_status_gun_man != null)
+                {
+                    player_status_gun_man.Attacked(gun_boss_status.Attack_kick, new Vector2(10, 0));
                 }
-                player_status.BlockDefenseHere = false;
-
             }
             else if (kick_or_strike == KickOrStrike.Strike)
             {
-                if (!player_status.BlockDefenseHere)
+                if(player_status != null)
                 {
-                    player_status.Attacked(gun_boss_status.Attack_strike, new Vector2(3, 0));
+                    if (!player_status.BlockDefenseHere)
+                    {
+                        player_status.Attacked(gun_boss_status.Attack_strike, new Vector2(3, 0));
+                    }
+                    player_status.BlockDefenseHere = false;
+                }else if(player_status_gun_man != null)
+                {
+                    player_status_gun_man.Attacked(gun_boss_status.Attack_strike, new Vector2(3, 0));
                 }
-                player_status.BlockDefenseHere = false;
+
             }
         }
         //gun_boss_status.AttackColliderMode = true;

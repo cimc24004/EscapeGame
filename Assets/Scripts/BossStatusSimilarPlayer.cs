@@ -11,10 +11,12 @@ public class BossStatusSimilarPlayer : MonoBehaviour
     public float HP;
 
     public Slider HPSlider;
-    PlayerControllerScript PlayerControllerScript;
+    PlayerSwordManControllerScript PlayerSwordManControllerScript;
+    PlayerGunManControllerScript PlayerGunManControllerScript;
     EnemyBossSimilarPlayerMoveScript enemy_boss_move;
     EnemyBossSimilarPlayerControllerScript enemy_boss_controller;
     PlayerStatus player_status;
+    PlayerStatusGunMan player_status_gun_man;
     AudioPlayScript audio_play_script;
     public GameObject GardSoundObject;
 
@@ -31,15 +33,32 @@ public class BossStatusSimilarPlayer : MonoBehaviour
     public float Attack;
     private bool once = false;
 
+    GameObject GameController;
+
+    GameObject Player;
+
+    GameControllerScript game_controller_script;
+
     // Start is called before the first frame update
     private void Start()
     {
         anim = GetComponent<Animator>();
         rigid = GetComponent<Rigidbody2D>();
-        PlayerControllerScript = GameObject.FindWithTag("Player").GetComponent<PlayerControllerScript>();
+        Player = GameObject.FindWithTag("Player");
+        PlayerSwordManControllerScript = Player.GetComponent<PlayerSwordManControllerScript>();
+        PlayerGunManControllerScript = Player.GetComponent<PlayerGunManControllerScript>();
         enemy_boss_move = this.gameObject.GetComponent<EnemyBossSimilarPlayerMoveScript>();
         enemy_boss_controller = this.gameObject.GetComponent<EnemyBossSimilarPlayerControllerScript>();
-        player_status = PlayerControllerScript.GetComponent<PlayerStatus>();
+        GameController = GameObject.FindWithTag("GameController");
+        game_controller_script = GameController.GetComponent<GameControllerScript>();
+
+        if(game_controller_script.player_now_skin == GameControllerScript.PlayerNowSkin.GunMan)
+        {
+            player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
+        }else if(game_controller_script.player_now_skin == GameControllerScript.PlayerNowSkin.SwordMan)
+        {
+            player_status = Player.GetComponent<PlayerStatus>();
+        }
     }
 
     private void Update()
@@ -96,8 +115,13 @@ public class BossStatusSimilarPlayer : MonoBehaviour
             HP -= (Attacked - Defense);
         }
         HPSlider.value = HP / 100.0f;
-
-        rigid.AddForce(new Vector2(PlayerControllerScript.gameObject.transform.localScale.x * player_status.KnockPower.x, player_status.KnockPower.y));
+        if(PlayerSwordManControllerScript != null)
+        {
+            rigid.AddForce(new Vector2(PlayerSwordManControllerScript.gameObject.transform.localScale.x * player_status.KnockPower.x, player_status.KnockPower.y));
+        }else if(PlayerGunManControllerScript != null)
+        {
+            rigid.AddForce(new Vector2(PlayerGunManControllerScript.gameObject.transform.localScale.x * player_status_gun_man.KnockPower.x, player_status_gun_man.KnockPower.y));
+        }
     }
     void Dead()
     {

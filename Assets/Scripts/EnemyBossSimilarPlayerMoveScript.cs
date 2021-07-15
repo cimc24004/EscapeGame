@@ -7,6 +7,7 @@ public class EnemyBossSimilarPlayerMoveScript : MonoBehaviour
     public static EnemyBossSimilarPlayerMoveScript enemy_boss_similar_player;
     EnemyBossSimilarPlayerControllerScript enemy_boss_controller;
     PlayerMoveScript player_move;
+    PlayerGunManMoveScript gun_man_player_move;
     Rigidbody2D rigid;
     Animator anim;
     GroundCheckScript GroundCheckScript;
@@ -64,6 +65,7 @@ public class EnemyBossSimilarPlayerMoveScript : MonoBehaviour
         enemy_boss_controller = this.gameObject.GetComponent<EnemyBossSimilarPlayerControllerScript>();
         InitSpeed = speed;
         player_move = Player.GetComponent<PlayerMoveScript>();
+        gun_man_player_move = Player.GetComponent<PlayerGunManMoveScript>();
    }
 
     // Update is called once per frame
@@ -137,10 +139,21 @@ public class EnemyBossSimilarPlayerMoveScript : MonoBehaviour
 
         if (JumpMode && GroundCheckScript.Ground && !enemy_boss_controller.BlockMode)
         {
-            if (player_move.JumpNow)
+            if(player_move != null)
             {
-                JumpGet = true;
+                if (player_move.JumpNow)
+                {
+                    JumpGet = true;
+                }
             }
+            else if(gun_man_player_move != null)
+            {
+                if (gun_man_player_move.JumpNow)
+                {
+                    JumpGet = true;
+                }
+            }
+
 
         }
         if (!GroundCheckScript.Ground)

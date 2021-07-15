@@ -12,12 +12,12 @@ public class ChaseCameraToPlayer : MonoBehaviour
 
     private bool once = false;
 
-    PlayerControllerScript player_controller_script;
+    PlayerSwordManControllerScript player_controller_script;
     // Start is called before the first frame update
     void Start()
     {
         Player = GameObject.FindWithTag("Player");
-        player_controller_script = Player.GetComponent<PlayerControllerScript>();
+        player_controller_script = Player.GetComponent<PlayerSwordManControllerScript>();
     }
 
     // Update is called once per frame

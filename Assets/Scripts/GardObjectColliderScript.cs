@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class GardObjectColliderScript : MonoBehaviour
 {
-    PlayerControllerScript player_controller_script;
+    PlayerSwordManControllerScript player_controller_script;
     PlayerStatus player_status;
     GameObject Parent;
     public bool GardCollider;
@@ -13,7 +13,7 @@ public class GardObjectColliderScript : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        player_controller_script = GameObject.FindWithTag("Player").GetComponent<PlayerControllerScript>();
+        player_controller_script = GameObject.FindWithTag("Player").GetComponent<PlayerSwordManControllerScript>();
         player_status = GameObject.FindWithTag("Player").GetComponent<PlayerStatus>();
         Parent = this.transform.parent.gameObject;
         SceneManager.sceneLoaded += SceneLoaded;
@@ -36,23 +36,30 @@ public class GardObjectColliderScript : MonoBehaviour
     {
         if (collision.gameObject.tag == "Enemy")
         {
-            player_status.GardAttacked(collision.gameObject.transform.localScale.x);
-            GardCollider = true;
-            player_status.BlockDefenseHere = true;
-
+            if (player_status != null)
+            {
+                player_status.GardAttacked(collision.gameObject.transform.localScale.x);
+                GardCollider = true;
+                player_status.BlockDefenseHere = true;
+            }
         }
         if (collision.gameObject.tag == "Boss")
         {
-            player_status.GardAttacked(player_status.gameObject.transform.localScale.x * -1);
-            GardCollider = true;
-            player_status.BlockDefenseHere = true;
+            if (player_status != null)
+            {
+                player_status.GardAttacked(player_status.gameObject.transform.localScale.x * -1);
+                GardCollider = true;
+                player_status.BlockDefenseHere = true;
+            }
         }
         if (collision.gameObject.tag == "AttackColliderObject")
         {
-            boss_get.BossGet.gameObject.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
-            player_status.BlockDefenseHere = true;
-            GardCollider = true;
-
+            if (player_status != null)
+            {
+                boss_get.BossGet.gameObject.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
+                player_status.BlockDefenseHere = true;
+                GardCollider = true;
+            }
         }
 
     }
@@ -84,30 +91,37 @@ public class GardObjectColliderScript : MonoBehaviour
 
         if (collision.gameObject.tag == "Enemy")
         {
-
-            player_status.GardAttacked(collision.gameObject.transform.localScale.x);
-            GardCollider = true;
-            player_status.BlockDefenseHere = true;
+            if (player_status != null)
+            {
+                player_status.GardAttacked(collision.gameObject.transform.localScale.x);
+                GardCollider = true;
+                player_status.BlockDefenseHere = true;
+            }
         }
         if(collision.gameObject.tag == "Boss")
         {
             boss_get = GameObject.FindWithTag("BossController").GetComponent<BossControllerOfBossGet>();
-            player_status.GardAttacked(player_status.gameObject.transform.localScale.x * -1);
-            GardCollider = true;
-            player_status.BlockDefenseHere = true;
-
+            if (player_status != null)
+            {
+                player_status.GardAttacked(player_status.gameObject.transform.localScale.x * -1);
+                GardCollider = true;
+                player_status.BlockDefenseHere = true;
+            }
         }
         if (collision.gameObject.tag == "AttackColliderObject")
         {
             if(collision.gameObject.transform.parent.parent != null)
             {
-                Debug.Log(collision.gameObject.transform.parent.parent.gameObject.tag);
                 if(collision.gameObject.transform.parent.parent.gameObject.tag == "Boss")
                 {
+                    if (player_status != null)
+                    {
+                        player_status.BlockDefenseHere = true;
+                        player_status.GardAttacked(player_status.transform.localScale.x * -1);
+                        GardCollider = true;
+                    }
 
-                    player_status.BlockDefenseHere = true;
-                    player_status.GardAttacked(player_status.transform.localScale.x * -1);
-                    GardCollider = true;
+
                 }
                 if (collision.gameObject.transform.parent.parent.gameObject.tag == "Player")
                 {
@@ -129,11 +143,15 @@ public class GardObjectColliderScript : MonoBehaviour
     {
         if (collision.gameObject.tag == "Bullet")
         {
-            Debug.Log("BulletÇ…ÇªÇ‹Ç†Ç¡ÇƒÇÈÅBÉKÅ[ÉhÇ™");
-            player_status.BlockDefenseHere = true;
-            player_status.GardAttacked(collision.gameObject.GetComponent<BulletScript>().x);
-            Destroy(collision.gameObject);
-            GardCollider = true;
+            if(player_status != null)
+            {
+                player_status.BlockDefenseHere = true;
+                player_status.GardAttacked(collision.gameObject.GetComponent<BulletScript>().x);
+                Destroy(collision.gameObject);
+                GardCollider = true;
+            }
+
+
 
         }
     }

@@ -30,7 +30,7 @@ public class PlayerMoveScript : MonoBehaviour
     Animator anim;
     GameControllerScript game_controller_script;
     BackgroundCameraMovement background_camera_move_script;
-    PlayerControllerScript player_controller_script;
+    PlayerSwordManControllerScript player_controller_script;
     PlayerStatus player_status;
     BoxCollider2D box_collider2d;
     public VariableJoystick joystick;
@@ -44,7 +44,6 @@ public class PlayerMoveScript : MonoBehaviour
     Vector2 SaveColliderInitSize;
     Vector2 SaveColliderInitOffset;
 
-    public KeyCode JumpKey;
     // Start is called before the first frame update
     void Start()
     {
@@ -54,7 +53,7 @@ public class PlayerMoveScript : MonoBehaviour
         game_controller_script = GameObject.FindWithTag("GameController").GetComponent<GameControllerScript>();
         background_camera_move_script = game_controller_script.BackGroundCamera.GetComponent<BackgroundCameraMovement>();
         speedInit = speed;
-        player_controller_script = this.gameObject.GetComponent<PlayerControllerScript>();
+        player_controller_script = this.gameObject.GetComponent<PlayerSwordManControllerScript>();
         player_status = this.gameObject.GetComponent<PlayerStatus>();
         box_collider2d = this.gameObject.GetComponent<BoxCollider2D>();
         SaveColliderInitSize = this.gameObject.GetComponent<BoxCollider2D>().size;
@@ -96,10 +95,12 @@ public class PlayerMoveScript : MonoBehaviour
             {
                 rigid.velocity = new Vector2(10f * this.transform.localScale.x, rigid.velocity.y);
                 Destroy(this.gameObject.GetComponent<BoxCollider2D>());
-                BoxCollider2D colider = this.gameObject.AddComponent<BoxCollider2D>();
+                /*BoxCollider2D colider = this.gameObject.AddComponent<BoxCollider2D>();
                 colider.size = SaveColliderInitSize;
                 colider.offset = SaveColliderInitOffset;
+                */
                 anim.SetBool("Roll", true);
+                
                 RollEvent();
                 player_controller_script.TouchReset();
                 RollMode = true;

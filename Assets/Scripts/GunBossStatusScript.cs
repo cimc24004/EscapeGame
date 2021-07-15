@@ -10,8 +10,12 @@ public class GunBossStatusScript : MonoBehaviour
     Rigidbody2D rigid;
     public float HP;
 
+    GameObject Player;
+
     public Slider HPSlider;
-    PlayerControllerScript PlayerControllerScript;
+    PlayerSwordManControllerScript PlayerControllerScript;
+    PlayerGunManControllerScript player_gun_man_controller;
+
     GunBossMoveScript enemy_boss_move;
     GunBossControllerScript enemy_boss_controller;
     PlayerStatus player_status;
@@ -55,7 +59,9 @@ public class GunBossStatusScript : MonoBehaviour
         rigid = GetComponent<Rigidbody2D>();
         enemy_boss_move = this.gameObject.GetComponent<GunBossMoveScript>();
         enemy_boss_controller = this.gameObject.GetComponent<GunBossControllerScript>();
-        PlayerControllerScript = GameObject.FindWithTag("Player").GetComponent<PlayerControllerScript>();
+        Player = GameObject.FindWithTag("Player");
+        PlayerControllerScript = Player.GetComponent<PlayerSwordManControllerScript>();
+        player_gun_man_controller = Player.GetComponent<PlayerGunManControllerScript>();
         gun_man_boss_controller = GameObject.FindWithTag("BossController").GetComponent<BossControllerOfGunMan>();
     }
     private void Awake()
@@ -147,15 +153,31 @@ public class GunBossStatusScript : MonoBehaviour
             return;
         }
         int i = Random.Range(1, 6);
-        if(i == 1)
+        if(PlayerControllerScript != null)
         {
+            if (i == 1)
+            {
 
-            enemy_boss_move.RollGoMode = true;
-            PlayerControllerScript.AttackColliderMode = false;
-            return;
+                enemy_boss_move.RollGoMode = true;
+                PlayerControllerScript.AttackColliderMode = false;
+                return;
+            }
+            PlayerControllerScript.AttackColliderMode = true;
+            HP -= Attacked - Defense;
+            HPSlider.value = HP / 100.0f;
+        }else if(player_gun_man_controller != null)
+        {
+            if (i == 1)
+            {
+
+                enemy_boss_move.RollGoMode = true;
+                player_gun_man_controller.AttackColliderMode = false;
+                return;
+            }
+            player_gun_man_controller.AttackColliderMode = true;
+            HP -= Attacked - Defense;
+            HPSlider.value = HP / 100.0f;
         }
-        PlayerControllerScript.AttackColliderMode = true;
-        HP -= Attacked - Defense;
-        HPSlider.value = HP / 100.0f;
+
     }
 }
