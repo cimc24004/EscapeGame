@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2134561565054039819}
   - component: {fileID: 2134561565054039816}
+  - component: {fileID: 5719678380886696707}
   m_Layer: 0
   m_Name: DontDestroyOnLoadObject
   m_TagString: DontDestroyOnLoad
@@ -45,6 +46,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2b82a0c1d3847de4a8fa511ffaff44d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &5719678380886696707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2134561565054039818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c835e99e69f1e6b4cb29b61ae4bb8b5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &2134561566371449030
@@ -202,6 +215,7 @@ MonoBehaviour:
   DeadSoundObject: {fileID: 2484369163703319866}
   SliderHPObject: {fileID: 5295926817702324244}
   SliderSpecialAttackObject: {fileID: 2484369162622551182}
+  player_now_skin: 0
 --- !u!114 &8571025990655060081
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1703,6 +1717,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4238342048920001766, guid: 7abe0f9625b5c354a80ebdb8ac061d05, type: 3}
+      propertyPath: DefaultParentGame
+      value: 
+      objectReference: {fileID: 2134561565054039818}
     - target: {fileID: 6792175198665520830, guid: 7abe0f9625b5c354a80ebdb8ac061d05, type: 3}
       propertyPath: SliderHPObject
       value: 

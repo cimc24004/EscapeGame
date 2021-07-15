@@ -45,10 +45,8 @@ public class ChaseToPlayer : MonoBehaviour
         if(Vector2.Distance(Player.transform.position, this.transform.position) <= 5 && Vector2.Distance(Player.transform.position, this.transform.position) >= 1)
         {
             PermitAnimationMove = true;
-            Debug.Log(Player.transform.position.y - this.transform.position.y + this.name);
             if (Mathf.Abs(Player.transform.position.y - this.transform.position.y) >= 0.1 && Mathf.Abs(Player.transform.position.y - this.transform.position.y) <= 2)
             {
-                Debug.Log("“®‚¯‚é‚Í‚¸‰F");
                 if (Player.transform.position.x - this.transform.position.x < 0)
                 {
                     this.transform.localScale = new Vector3(1, this.transform.localScale.y, 1);

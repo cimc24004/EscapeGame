@@ -1,9 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GroundCheckScript : MonoBehaviour
 {
+    GameObject Player;
+    GameObject GroundCheck;
     public enum ParentNullOrParentExits
     {
         ParentNull,
@@ -17,9 +20,12 @@ public class GroundCheckScript : MonoBehaviour
     public ParentNullOrParentExits parent_null_or;
     public bool PermitParentMode = true;
     public GameObject DefaultParentGame;
+
+    public bool MoveFloorParentDestroy;
     // Start is called before the first frame update
     void Start()
     {
+        //SceneManager.activeSceneChanged += ActiveSceneChanged;
     }
 
     // Update is called once per frame
@@ -29,6 +35,7 @@ public class GroundCheckScript : MonoBehaviour
         {
             MoveFloorMode = false;
         }
+
         if (MoveFloorMode)
         {
             this.transform.parent.SetParent(MoveFloor.transform);
@@ -45,6 +52,21 @@ public class GroundCheckScript : MonoBehaviour
         }
     }
 
+
+    /*void ActiveSceneChanged(Scene thisScene, Scene nextScene)
+    {
+
+        Debug.Log("Loaded!!!!!!!!!!!!!");
+        if (DefaultParentGame != null && parent_null_or == ParentNullOrParentExits.ParentExits)
+        {
+            this.transform.parent.SetParent(DefaultParentGame.transform);
+        }
+        else if (parent_null_or == ParentNullOrParentExits.ParentNull)
+        {
+            this.transform.parent.SetParent(null);
+        }
+
+    }*/
     private void OnTriggerStay2D(Collider2D collision)
     {
         if (collision.gameObject.tag == "Ground")

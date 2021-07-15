@@ -182,7 +182,6 @@ public class PlayerStatus : MonoBehaviour
 
     public void SliderAttackSpecialSet(float value)
     {
-        Debug.Log("‘‚¦‚Ä‚é‚Í‚¸‰F‚¤" + SpecialAttackRange);
         SpecialAttackRange += value * 100;
         if(SpecialAttackRange >= 100)
         {
