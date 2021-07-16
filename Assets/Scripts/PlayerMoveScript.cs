@@ -94,7 +94,7 @@ public class PlayerMoveScript : MonoBehaviour
             if (!player_controller_script.BlockMode)
             {
                 rigid.velocity = new Vector2(10f * this.transform.localScale.x, rigid.velocity.y);
-                Destroy(this.gameObject.GetComponent<BoxCollider2D>());
+                //Destroy(this.gameObject.GetComponent<BoxCollider2D>());
                 /*BoxCollider2D colider = this.gameObject.AddComponent<BoxCollider2D>();
                 colider.size = SaveColliderInitSize;
                 colider.offset = SaveColliderInitOffset;
