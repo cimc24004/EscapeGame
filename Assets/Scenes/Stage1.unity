@@ -251,6 +251,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2134561566371448890, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -10.449999
+      objectReference: {fileID: 0}
+    - target: {fileID: 2134561566371448890, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.2799997
+      objectReference: {fileID: 0}
     - target: {fileID: 2134561566371449028, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
       propertyPath: ChaseMode
       value: 1
