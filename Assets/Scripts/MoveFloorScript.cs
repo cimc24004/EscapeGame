@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
 public class MoveFloorScript : MonoBehaviour
 {
 
@@ -9,12 +8,14 @@ public class MoveFloorScript : MonoBehaviour
     public Vector2 Range;
     Vector2 RangeMove;
     Rigidbody2D rigid;
-    float x;
-    float y;
+    public float x;
+    public float y;
     Vector2 DefaultPosition;
     public float MoveSpeed;
     bool once = false;
     VectorFloatScript vector_float;
+
+    MoveFloorTest move_floor_test;
     // Start is called before the first frame update
     void Start()
     {
@@ -22,10 +23,17 @@ public class MoveFloorScript : MonoBehaviour
         vector_float = GetComponent<VectorFloatScript>();
         DefaultPosition = this.transform.position;
         RangeMove = new Vector2(Range.x + DefaultPosition.x, Range.y + DefaultPosition.y);
+        move_floor_test = this.gameObject.GetComponent<MoveFloorTest>();
     }
 
     // Update is called once per frame
     void FixedUpdate()
+    {
+
+       MoveGo();
+    }
+
+    public void MoveGo()
     {
         if (Range.x != 0)
         {
@@ -53,5 +61,8 @@ public class MoveFloorScript : MonoBehaviour
         transform.Translate(new Vector2(x * MoveSpeed * 0.01f, y * MoveSpeed * 0.01f));
     }
 
-
+    public void DefaultPositionSet()
+    {
+        transform.position = DefaultPosition;
+    }
 }
