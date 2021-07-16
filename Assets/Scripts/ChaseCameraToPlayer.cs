@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+[ExecuteInEditMode]
 public class ChaseCameraToPlayer : MonoBehaviour
 {
     public float smoothing;
@@ -25,7 +25,7 @@ public class ChaseCameraToPlayer : MonoBehaviour
     {
         if (ChaseMode)
         {
-            Vector3 TargetTransform = new Vector3(Player.transform.position.x, Player.transform.position.y + 3.3f, transform.position.z);
+            Vector3 TargetTransform = new Vector3(Player.transform.position.x, Player.transform.position.y + 1.3f, transform.position.z);
             this.gameObject.transform.position = Vector3.Lerp(transform.position, TargetTransform, smoothing);
         }
 

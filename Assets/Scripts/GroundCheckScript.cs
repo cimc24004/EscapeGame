@@ -72,6 +72,7 @@ public class GroundCheckScript : MonoBehaviour
     }*/
     private void OnTriggerStay2D(Collider2D collision)
     {
+        Debug.Log("Hello");
         if (collision.gameObject.tag == "Ground")
         {
             Ground = true;
@@ -95,6 +96,7 @@ public class GroundCheckScript : MonoBehaviour
         {
             Ground = false;
             MoveFloorMode = false;
+            Debug.Log("MoveFloor--------EXIT!");
         }
         if (collision.gameObject.tag == "FloatFloor")
         {
@@ -108,18 +110,6 @@ public class GroundCheckScript : MonoBehaviour
     }
     private void OnCollisionStay2D(Collision2D collision)
     {
-            if (collision.gameObject.tag == "Ground")
-            {
-                Ground = true;
-                usually_ground = true;
-            }
-            if (collision.gameObject.tag == "MoveFloor")
-            {
-                MoveFloor = collision.gameObject;
-                Ground = true;
-                MoveFloorMode = true;
-            }
-
         if (collision.gameObject.tag == "Ground")
         {
             Ground = true;
