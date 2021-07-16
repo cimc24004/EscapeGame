@@ -129,7 +129,7 @@ public class EnemyBossSimilarPlayerMoveScript : MonoBehaviour
             TimeGet += Time.deltaTime;
             if (TimeGet > PermitJumpTime)
             {
-                rigid.AddForce(Vector2.up * JumpFlap * Time.deltaTime);
+                rigid.AddForce(Vector2.up * JumpFlap);
                 Ypower = 1;
                 TimeGet = 0;
                 JumpGet = false;
