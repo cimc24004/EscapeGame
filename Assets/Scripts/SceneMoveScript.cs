@@ -25,7 +25,8 @@ public class SceneMoveScript : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        if(SceneManager.GetActiveScene().name == "GameOver")
+        SceneManager.sceneLoaded += SceneLoaded;
+        if (SceneManager.GetActiveScene().name == "GameOver")
         {
             Destroy(GameObject.FindWithTag("DontDestroyOnLoad"));
             GameOverMode = true;
@@ -86,6 +87,7 @@ public class SceneMoveScript : MonoBehaviour
     {
      if(collision.gameObject.tag == "Player" && scene_move_mode == SceneMoveMode.Collision || scene_move_mode == SceneMoveMode.CollisionAndKey)
         {
+
             if(scene_move_mode == SceneMoveMode.CollisionAndKey)
             {
                 collision_mode = true;
@@ -96,5 +98,15 @@ public class SceneMoveScript : MonoBehaviour
 
             }
         }   
+    }
+
+    void SceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        GameObject Player = GameObject.FindWithTag("Player");
+        if(Player != null)
+        {
+            GameObject GroundCheck = Player.transform.Find("GroundCheck").gameObject;
+            GroundCheck.GetComponent<GroundCheckScript>().PermitParentMode = true;
+        }
     }
 }
