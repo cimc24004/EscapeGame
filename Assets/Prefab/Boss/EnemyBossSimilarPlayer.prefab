@@ -207,9 +207,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Ground: 0
+  usually_ground: 0
   MoveFloorMode: 0
+  FloatFloorMode: 0
   parent_null_or: 0
+  PermitParentMode: 1
   DefaultParentGame: {fileID: 2812863728033416325}
+  MoveFloorParentDestroy: 0
 --- !u!1 &2812863728033416325
 GameObject:
   m_ObjectHideFlags: 0
@@ -396,8 +400,8 @@ MonoBehaviour:
   RollSpeedUpMode: 0
   PermitJumpTime: 2
   RunX: 0
-  RollUpSpeed: 15000
-  RollSpeed: 14000
+  RollUpSpeed: 400
+  RollSpeed: 300
 --- !u!114 &7746051476083300528
 MonoBehaviour:
   m_ObjectHideFlags: 0
