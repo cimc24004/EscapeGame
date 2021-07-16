@@ -781,7 +781,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7644315275348297304, guid: a9d3e9174729a16428354f29e38350ac, type: 3}
       propertyPath: MoveSpeed
-      value: 1
+      value: 1.3
       objectReference: {fileID: 0}
     - target: {fileID: 9002157506243353403, guid: a9d3e9174729a16428354f29e38350ac, type: 3}
       propertyPath: m_RootOrder
@@ -1406,7 +1406,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5798361326245126874, guid: 89b392cc988bcb6459158aa9a8cfd18f, type: 3}
       propertyPath: m_LocalScale.x
-      value: 47.136868
+      value: 52.439762
       objectReference: {fileID: 0}
     - target: {fileID: 5798361326245126874, guid: 89b392cc988bcb6459158aa9a8cfd18f, type: 3}
       propertyPath: m_LocalScale.y

@@ -56,6 +56,7 @@ public class SceneMoveScript : MonoBehaviour
     }
     public void OnClick()
     {
+
         if (SceneMoveMode.OnClick == scene_move_mode)
         {
             SceneMove();
