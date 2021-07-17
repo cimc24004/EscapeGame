@@ -2,17 +2,22 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 public class ButtonSelectMine : MonoBehaviour
 {
     public bool StartSelect;
     Button my_button;
     Selectable my_selectable;
+    EventTrigger event_trigger;
+
+    public bool TestSelect;
 
     // Start is called before the first frame update
     void Start()
     {
         my_button = this.gameObject.GetComponent<Button>();
         my_selectable = this.gameObject.GetComponent<Selectable>();
+        event_trigger = this.gameObject.GetComponent<EventTrigger>();
         if (StartSelect)
         {
             SelectGO();
@@ -22,6 +27,12 @@ public class ButtonSelectMine : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (TestSelect)
+        {
+            my_selectable.Select();
+
+        }
+        Debug.Log("Select:" + EventSystem.current.currentSelectedGameObject.name);
     }
 
     public void SelectGO()
@@ -32,6 +43,7 @@ public class ButtonSelectMine : MonoBehaviour
         }
         if (my_selectable != null)
         {
+            Debug.Log("HelloMySelectable" + name);
             my_selectable.Select();
         }
     }

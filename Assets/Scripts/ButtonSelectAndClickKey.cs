@@ -19,7 +19,6 @@ public class ButtonSelectAndClick : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
     }
 
     public void OnSelectNow()

@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public class MenuDisplayScript : MonoBehaviour
 {
     public KeyCode MenuDisplayKey;
-    bool Display = false;
+    public bool Display = false;
     public GameObject MenuObject;
     Toggle menu_toggle;
     // Start is called before the first frame update
@@ -16,6 +16,7 @@ public class MenuDisplayScript : MonoBehaviour
         {
             Debug.LogError("MenuObjectをセットしてください！！！！");
         }
+        MenuObject.gameObject.SetActive(false);
     }
 
     // Update is called once per frame
@@ -28,10 +29,12 @@ public class MenuDisplayScript : MonoBehaviour
                 if (!menu_toggle.isOn)
                 {
                     menu_toggle.isOn = true;
+                    Display = true;
                 }
                 else
                 {
                     menu_toggle.isOn = false;
+                    Display = false;
                 }
             }
         }

@@ -982,6 +982,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MenuDisplayKey: 27
+  Display: 0
   MenuObject: {fileID: 2261513791556690602}
 --- !u!1 &1328852418463527394
 GameObject:
@@ -1803,6 +1804,10 @@ PrefabInstance:
     - target: {fileID: 5780357622421096320, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715719007462265854, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
+      propertyPath: player_now_skin
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
