@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 public class ButtonSelectMine : MonoBehaviour
 {
+    public bool StartSelect;
     Button my_button;
     Selectable my_selectable;
 
@@ -12,19 +13,27 @@ public class ButtonSelectMine : MonoBehaviour
     {
         my_button = this.gameObject.GetComponent<Button>();
         my_selectable = this.gameObject.GetComponent<Selectable>();
-        if(my_button != null)
+        if (StartSelect)
         {
-            my_button.Select();
-        }
-        if(my_selectable != null)
-        {
-            my_selectable.Select();
+            SelectGO();
         }
     }
 
     // Update is called once per frame
     void Update()
     {
+    }
+
+    public void SelectGO()
+    {
+        if (my_button != null)
+        {
+            my_button.Select();
+        }
+        if (my_selectable != null)
+        {
+            my_selectable.Select();
+        }
     }
 
 }
