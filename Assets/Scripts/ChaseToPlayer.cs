@@ -38,6 +38,10 @@ public class ChaseToPlayer : MonoBehaviour
     void Update()
     {
         GroundMode = ground_check_script.Ground;
+        if(Player == null)
+        {
+            Player = GameObject.FindWithTag("Player");
+        }
         if (!WalkMode)
         {
             StartCoroutine(WalkModeTrue());

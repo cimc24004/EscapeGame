@@ -9,6 +9,7 @@ public class GameControllerScript : MonoBehaviour
         SwordMan,
         GunMan
     }
+    public ChaseCameraToPlayer chase_camera_to_player;
 
     public GameObject BackGroundCamera;
     public GameObject AttackSoundObject;
@@ -22,9 +23,27 @@ public class GameControllerScript : MonoBehaviour
     public PlayerNowSkin player_now_skin;
 
     GameObject Player;
+
+
+    GameObject DontDestroySaveDuring;
+    public bool Create;
+
+    public GameObject PlayerSwordMan;
+    public GameObject PlayerGunMan;
+
+    GameObject DontDestroyOnLoadObject;
+
+    StatusSave status_save;
+
+    PlayerStatus player_status;
+    PlayerStatusGunMan player_status_gun_man;
+    GroundCheckScript ground_check_script;
     // Start is called before the first frame update
     void Start()
     {
+        DontDestroySaveDuring = GameObject.FindWithTag("DontDestroySaveDuring");
+        DontDestroyOnLoadObject = GameObject.FindWithTag("DontDestroyOnLoad");
+        status_save = this.gameObject.GetComponent<StatusSave>();
         Player = GameObject.FindWithTag("Player");
         if (Player.GetComponent<PlayerStatusGunMan>() != null)
         {
@@ -45,6 +64,7 @@ public class GameControllerScript : MonoBehaviour
         }
         else
         {
+            /*
             if (Player.GetComponent<PlayerStatusGunMan>() != null)
             {
                 player_now_skin = PlayerNowSkin.GunMan;
@@ -52,8 +72,109 @@ public class GameControllerScript : MonoBehaviour
             else if (Player.GetComponent<PlayerStatus>() != null)
             {
                 player_now_skin = PlayerNowSkin.SwordMan;
-            }
+            }*/
         }
 
     }
+
+    public void PlayerSkinChange(GameObject ChangePlayer)
+    {
+        Player = GameObject.FindWithTag("Player");
+
+        player_status = Player.GetComponent<PlayerStatus>();
+        player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
+        status_save.MyPosition = Player.transform.position;
+
+        ground_check_script = Player.transform.Find("GroundCheck").gameObject.GetComponent<GroundCheckScript>();
+        Debug.Log(status_save.MyPosition);
+        if(player_status != null)
+        {
+            status_save.HP = player_status.HP;
+            status_save.Attack = player_status.Attack;
+            status_save.InitAttack = player_status.InitAttack;
+
+            status_save.AttackUp = player_status.AttackUp;
+            status_save.Defense = player_status.Defense;
+
+            status_save.SpecialAttackIncreaseTime = player_status.SpecialAttackDecreaseTime;
+            status_save.SpecialAttackIncreaseTimeForIncreaseGeji = player_status.SpecialAttackIncreaseTimeForIncreaseGeji;
+            status_save.SpecialAttackRange = player_status.SpecialAttackRange;
+
+            status_save.SpecialAttackDecreaseTime = player_status.SpecialAttackDecreaseTime;
+            status_save.SpecialAttackDecreaseTimeForDecreaseGeji = player_status.SpecialAttackDecreaseTimeForDecreaseGeji;
+            status_save.DefaultObject = ground_check_script.DefaultParentGame;
+        }
+        else if(player_status_gun_man != null)
+        {
+            status_save.HP = player_status_gun_man.HP;
+            status_save.Attack = player_status_gun_man.Attack;
+            status_save.InitAttack = player_status_gun_man.InitAttack;
+
+            status_save.AttackUp = player_status_gun_man.AttackUp;
+            status_save.Defense = player_status_gun_man.Defense;
+
+            status_save.SpecialAttackIncreaseTime = player_status_gun_man.SpecialAttackDecreaseTime;
+            status_save.SpecialAttackIncreaseTimeForIncreaseGeji = player_status_gun_man.SpecialAttackIncreaseTimeForIncreaseGeji;
+            status_save.SpecialAttackRange = player_status_gun_man.SpecialAttackRange;
+
+            status_save.SpecialAttackDecreaseTime = player_status_gun_man.SpecialAttackDecreaseTime;
+            status_save.SpecialAttackDecreaseTimeForDecreaseGeji = player_status_gun_man.SpecialAttackDecreaseTimeForDecreaseGeji;
+            status_save.DefaultObject = ground_check_script.DefaultParentGame;
+        }
+        Destroy(Player);
+        GameObject PlayerNew = Instantiate(ChangePlayer, DontDestroyOnLoadObject.transform);
+        ground_check_script = PlayerNew.transform.Find("GroundCheck").gameObject.GetComponent<GroundCheckScript>();
+        if (PlayerNew.GetComponent<PlayerStatus>() != null)
+        {
+            player_status = PlayerNew.GetComponent<PlayerStatus>();
+
+            player_status.HP = status_save.HP;
+            player_status.Attack = status_save.Attack;
+            player_status.AttackUp = status_save.AttackUp;
+            
+            player_status.Defense = status_save.Defense;
+            player_status.InitAttack = status_save.InitAttack;
+
+            player_status.KnockPower = status_save.KnockPower;
+
+            player_status.SpecialAttackRange = status_save.SpecialAttackRange;
+
+            player_status.SpecialAttackDecreaseTime = status_save.SpecialAttackDecreaseTime;
+            player_status.SpecialAttackDecreaseTimeForDecreaseGeji = status_save.SpecialAttackDecreaseTimeForDecreaseGeji;
+
+            player_status.SpecialAttackIncreaseTime = status_save.SpecialAttackIncreaseTime;
+            player_status.SpecialAttackIncreaseTimeForIncreaseGeji = status_save.SpecialAttackIncreaseTimeForIncreaseGeji;
+            ground_check_script.DefaultParentGame = status_save.DefaultObject;
+
+
+        }
+        else if (PlayerNew.GetComponent<PlayerStatusGunMan>() != null)
+        {
+            player_status_gun_man = PlayerNew.GetComponent<PlayerStatusGunMan>();
+
+            player_status_gun_man.HP = status_save.HP;
+            player_status_gun_man.Attack = status_save.Attack;
+            player_status_gun_man.AttackUp = status_save.AttackUp;
+            
+            player_status_gun_man.Defense = status_save.Defense;
+            player_status_gun_man.InitAttack = status_save.InitAttack;
+
+            player_status_gun_man.KnockPower = status_save.KnockPower;
+
+            player_status_gun_man.SpecialAttackRange = status_save.SpecialAttackRange;
+
+            player_status_gun_man.SpecialAttackDecreaseTime = status_save.SpecialAttackDecreaseTime;
+            player_status_gun_man.SpecialAttackDecreaseTimeForDecreaseGeji = status_save.SpecialAttackDecreaseTimeForDecreaseGeji;
+
+            player_status_gun_man.SpecialAttackIncreaseTime = status_save.SpecialAttackIncreaseTime;
+            player_status_gun_man.SpecialAttackIncreaseTimeForIncreaseGeji = status_save.SpecialAttackIncreaseTimeForIncreaseGeji;
+            ground_check_script.DefaultParentGame = status_save.DefaultObject;
+        }
+        PlayerNew.transform.position = new Vector3(status_save.MyPosition.x, status_save.MyPosition.y + 1, status_save.MyPosition.z);
+        chase_camera_to_player.Player = PlayerNew;
+
+    }
+
+
+
 }

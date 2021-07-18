@@ -32,7 +32,6 @@ public class ButtonSelectMine : MonoBehaviour
             my_selectable.Select();
 
         }
-        Debug.Log("Select:" + EventSystem.current.currentSelectedGameObject.name);
     }
 
     public void SelectGO()
@@ -43,7 +42,6 @@ public class ButtonSelectMine : MonoBehaviour
         }
         if (my_selectable != null)
         {
-            Debug.Log("HelloMySelectable" + name);
             my_selectable.Select();
         }
     }

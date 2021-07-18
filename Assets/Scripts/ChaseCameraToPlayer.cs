@@ -5,7 +5,7 @@ using UnityEngine;
 public class ChaseCameraToPlayer : MonoBehaviour
 {
     public float smoothing;
-    GameObject Player;
+    public GameObject Player;
     public GameObject Boss;
 
     public bool ChaseMode = true;
@@ -13,6 +13,8 @@ public class ChaseCameraToPlayer : MonoBehaviour
     private bool once = false;
 
     PlayerSwordManControllerScript player_controller_script;
+
+
     // Start is called before the first frame update
     void Start()
     {
@@ -23,7 +25,7 @@ public class ChaseCameraToPlayer : MonoBehaviour
     // Update is called once per frame
     void LateUpdate()
     {
-        if (ChaseMode)
+        if (ChaseMode && Player != null)
         {
             Vector3 TargetTransform = new Vector3(Player.transform.position.x, Player.transform.position.y + 2.3f, transform.position.z);
             this.gameObject.transform.position = Vector3.Lerp(transform.position, TargetTransform, smoothing);

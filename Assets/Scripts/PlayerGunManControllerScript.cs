@@ -191,6 +191,8 @@ public class PlayerGunManControllerScript : MonoBehaviour
         }
 
     }
+
+
     public void ResetAttacks()
     {
         Attack1 = false;

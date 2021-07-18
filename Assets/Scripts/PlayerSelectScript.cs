@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+using UnityEngine.EventSystems;
 public class PlayerSelectScript : MonoBehaviour
 {
 
@@ -11,6 +11,8 @@ public class PlayerSelectScript : MonoBehaviour
     MenuDisplayScript menu_display_script;
 
     public GameControllerScript.PlayerNowSkin player_now_skin;
+
+
     // Start is called before the first frame update
     void Start()
     {
@@ -25,25 +27,6 @@ public class PlayerSelectScript : MonoBehaviour
     {
         if (menu_display_script.Display)
         {
-            if (game_controller_script.player_now_skin == GameControllerScript.PlayerNowSkin.GunMan)
-            {
-                if (game_controller_script.player_now_skin == player_now_skin)
-                {
-                    Debug.Log("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa111111111111");
-                    button_select_mine.SelectGO();
-                }
-            }
-            else if (game_controller_script.player_now_skin == GameControllerScript.PlayerNowSkin.SwordMan)
-            {
-                if (game_controller_script.player_now_skin == player_now_skin)
-                {
-                    Debug.Log("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa2222222222222222222");
-                    button_select_mine.SelectGO();
-                }
-            }
-        }
-        else
-        {
 
         }
 
@@ -51,6 +34,12 @@ public class PlayerSelectScript : MonoBehaviour
 
     public void OnClick()
     {
-
+        if(player_now_skin == GameControllerScript.PlayerNowSkin.GunMan)
+        {
+            game_controller_script.PlayerSkinChange(game_controller_script.PlayerGunMan);
+        }else if(player_now_skin == GameControllerScript.PlayerNowSkin.SwordMan)
+        {
+            game_controller_script.PlayerSkinChange(game_controller_script.PlayerSwordMan);
+        }
     }
 }

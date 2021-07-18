@@ -18,6 +18,7 @@ TagManager:
   - Boss
   - MoveFloor
   - FloatFloor
+  - DontDestroySaveDuring
   layers:
   - Default
   - TransparentFX

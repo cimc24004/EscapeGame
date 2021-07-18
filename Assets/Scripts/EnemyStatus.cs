@@ -11,8 +11,8 @@ public class EnemyStatus : MonoBehaviour
     public float Attack;
 
     public Slider HPSlider;
-    PlayerSwordManControllerScript PlayerControllerScript;
-    PlayerGunManControllerScript PlayerGunManControllerScript;
+    public PlayerSwordManControllerScript PlayerControllerScript;
+    public PlayerGunManControllerScript PlayerGunManControllerScript;
 
     PlayerStatus player_status;
     PlayerStatusGunMan player_status_gun_man;
@@ -39,6 +39,19 @@ public class EnemyStatus : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(Player == null)
+        {
+            Player = GameObject.FindWithTag("Player");
+        }
+        if (PlayerControllerScript == null && PlayerGunManControllerScript == null && player_status == null && player_status_gun_man == null)
+        {
+            PlayerControllerScript = Player.GetComponent<PlayerSwordManControllerScript>();
+            PlayerGunManControllerScript = Player.GetComponent<PlayerGunManControllerScript>();
+            player_status = Player.GetComponent<PlayerStatus>();
+            player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
+
+        }
+
         if (HP <= 0)
         {
             Invoke("AttackEvent", 0.2f);

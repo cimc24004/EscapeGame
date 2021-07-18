@@ -3,12 +3,16 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-public class ButtonSelectAndClick : MonoBehaviour
+using UnityEngine.Events;
+
+public class ButtonSelectAndClickKey : MonoBehaviour
 {
     public KeyCode ButtonClickKey;
     Button my_button;
-
+    PlayerSelectScript player_select_script;
     EventTrigger event_trigger;
+    [SerializeField]
+    public UnityEvent ClickEvent;
     // Start is called before the first frame update
     void Start()
     {
@@ -25,7 +29,17 @@ public class ButtonSelectAndClick : MonoBehaviour
     {
         if (Input.GetKeyDown(ButtonClickKey))
         {
-            my_button.onClick.Invoke();
+            if(my_button != null)
+            {
+                my_button.onClick.Invoke();
+            }
+            else
+            {
+                if(ClickEvent != null)
+                {
+                    ClickEvent.Invoke();
+                }
+            }
         }
     }
 }

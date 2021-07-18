@@ -2,12 +2,17 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+
+
 public class MenuDisplayScript : MonoBehaviour
 {
     public KeyCode MenuDisplayKey;
     public bool Display = false;
     public GameObject MenuObject;
-    Toggle menu_toggle;
+    public Toggle menu_toggle;
+    public bool Once = true;
+
+    public ButtonSelectMine button_select_mine;
     // Start is called before the first frame update
     void Start()
     {
@@ -26,15 +31,18 @@ public class MenuDisplayScript : MonoBehaviour
         {
             if(menu_toggle != null)
             {
-                if (!menu_toggle.isOn)
+                if (!Display)
                 {
                     menu_toggle.isOn = true;
                     Display = true;
+                    Once = true;
+                    button_select_mine.SelectGO();
                 }
                 else
                 {
                     menu_toggle.isOn = false;
                     Display = false;
+                    button_select_mine.SelectGO();
                 }
             }
         }
