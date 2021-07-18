@@ -86,7 +86,33 @@ public class AttackColliderEvent : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (PlayerControllerScript == null && player_status == null && PlayerGunManControllerScript == null && player_status_gun_man == null)
+        {
+            Debug.Log("PlayerOneMoreFind!!!!!!!!!!!!");
+            Player = GameObject.FindWithTag("Player");
+            if (AttackToOr.Boss == Attackto_or || AttackToOr.Enemy == Attackto_or)
+            {
+                if (mine_status == MineStatus.Player)
+                {
+                    player_status = Player.GetComponent<PlayerStatus>();
+                    player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
+                }
+            }
+            else if (AttackToOr.Player == Attackto_or)
+            {
+                if (mine_status == MineStatus.Boss)
+                {
+                    EnemyBossSimilarPlayerControllerScript = EnemyBossSimilarPlayerControllerScript.enemy_boss_controller;
+                    boss_status_player_similar = EnemyBossSimilarPlayerControllerScript.enemy_boss_controller.gameObject.GetComponent<BossStatusSimilarPlayer>();
+                    gun_boss_status = GunBossStatusScript.gun_boss_status;
+                }
+                else if (mine_status == MineStatus.Enemy)
+                {
 
+                }
+
+            }
+        }
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -199,7 +225,9 @@ public class AttackColliderEvent : MonoBehaviour
                     // SimilarBossPlayerÇÃçUåÇ
                     EnemyBossSimilarPlayerControllerScript.AttackColliderMode = true;
                     PlayerStatus player_status = collision.gameObject.GetComponent<PlayerStatus>();
+
                     PlayerStatusGunMan player_status_gun_man = collision.gameObject.GetComponent<PlayerStatusGunMan>();
+                    
                     if (EnemyBossSimilarPlayerControllerScript.SpecialAttackMode)
                     {
                         Instantiate(ExplosionObject, collision.gameObject.transform.position, Quaternion.identity);

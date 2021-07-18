@@ -69,6 +69,10 @@ public class PlayerGunManMoveScript : MonoBehaviour
     }
     private void Update()
     {
+        if (joystick == null)
+        {
+            joystick = GameObject.FindWithTag("Joystick").GetComponent<VariableJoystick>();
+        }
         x = joystick.Horizontal;
         y = joystick.Vertical;
         float Absolute_value_x = Mathf.Abs(x);

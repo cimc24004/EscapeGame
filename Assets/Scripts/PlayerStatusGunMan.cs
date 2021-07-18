@@ -41,6 +41,7 @@ public class PlayerStatusGunMan : MonoBehaviour
     public float DeadTransformPositionY;
     public bool Bullet;
 
+    public float Defense;
     // Start is called before the first frame update
     void Start()
     {

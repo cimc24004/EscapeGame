@@ -18,6 +18,8 @@ TagManager:
   - Boss
   - MoveFloor
   - FloatFloor
+  - DontDestroySaveDuring
+  - Joystick
   layers:
   - Default
   - TransparentFX

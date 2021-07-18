@@ -19,6 +19,10 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(Target == null)
+        {
+            Target = GameObject.FindWithTag("Player");
+        }
         if (Vector2.Distance(Target.transform.position, this.transform.position) <= OnColliderRange)
         {
             enemy_animation_change.anim_status = EnemyAnimationChange.AnimationStatus.Attack;

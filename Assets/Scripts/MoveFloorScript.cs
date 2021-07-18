@@ -29,7 +29,7 @@ public class MoveFloorScript : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-
+       
        MoveGo();
     }
 

@@ -67,17 +67,22 @@ public class BulletScript : MonoBehaviour
             if (collision.gameObject.tag == "Player")
             {
                 //player_status.BlockDefenseHere = false;
-                if(player_status != null)
+                if(gun_boss_status != null)
                 {
-                    if (player_status.BlockDefenseHere == false)
+                    if (player_status != null)
                     {
-                        player_status.Attacked(gun_boss_status.Attack_fire, Vector2.zero);
+                        if (player_status.BlockDefenseHere == false)
+                        {
+                            player_status.Attacked(gun_boss_status.Attack_fire, Vector2.zero);
+                        }
+                        player_status.BlockDefenseHere = false;
                     }
-                    player_status.BlockDefenseHere = false;
-                }else if(player_status_gun_man != null)
-                {
-                    player_status_gun_man.Attacked(gun_boss_status.Attack_fire, Vector2.zero);
+                    else if (player_status_gun_man != null)
+                    {
+                        player_status_gun_man.Attacked(gun_boss_status.Attack_fire, Vector2.zero);
+                    }
                 }
+
 
                 Destroy(this.gameObject);
             }
