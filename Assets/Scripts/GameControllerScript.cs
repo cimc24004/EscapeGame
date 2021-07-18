@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+using UnityEngine.UI;
 public class GameControllerScript : MonoBehaviour
 {
     public enum PlayerNowSkin
@@ -38,6 +38,11 @@ public class GameControllerScript : MonoBehaviour
     PlayerStatus player_status;
     PlayerStatusGunMan player_status_gun_man;
     GroundCheckScript ground_check_script;
+
+    public Image PlayerIconImage;
+
+    public Sprite PlayerGunManSprite;
+    public Sprite PlayerSwordManSprite;
     // Start is called before the first frame update
     void Start()
     {
@@ -146,7 +151,7 @@ public class GameControllerScript : MonoBehaviour
             player_status.SpecialAttackIncreaseTimeForIncreaseGeji = status_save.SpecialAttackIncreaseTimeForIncreaseGeji;
             ground_check_script.DefaultParentGame = status_save.DefaultObject;
 
-
+            PlayerIconImage.sprite = PlayerSwordManSprite;
         }
         else if (PlayerNew.GetComponent<PlayerStatusGunMan>() != null)
         {
@@ -169,10 +174,11 @@ public class GameControllerScript : MonoBehaviour
             player_status_gun_man.SpecialAttackIncreaseTime = status_save.SpecialAttackIncreaseTime;
             player_status_gun_man.SpecialAttackIncreaseTimeForIncreaseGeji = status_save.SpecialAttackIncreaseTimeForIncreaseGeji;
             ground_check_script.DefaultParentGame = status_save.DefaultObject;
+
+            PlayerIconImage.sprite = PlayerGunManSprite;
         }
         PlayerNew.transform.position = new Vector3(status_save.MyPosition.x, status_save.MyPosition.y + 1, status_save.MyPosition.z);
         chase_camera_to_player.Player = PlayerNew;
-
     }
 
 
