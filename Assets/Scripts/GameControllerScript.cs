@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+using UnityEngine.UI;
 public class GameControllerScript : MonoBehaviour
 {
     public enum PlayerNowSkin
@@ -39,11 +39,19 @@ public class GameControllerScript : MonoBehaviour
     PlayerStatusGunMan player_status_gun_man;
     GroundCheckScript ground_check_script;
 
+    public Image PlayerIconImage;
+
+    public Sprite PlayerGunManSprite;
+    public Sprite PlayerSwordManSprite;
+
+    GameControllerSoundChange game_controller_sound_change; 
+    
     //OnlySmartphone
     public GameObject GunManControl;
     public GameObject SwordManControl;
 
     GameObject CreateControl;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -51,6 +59,7 @@ public class GameControllerScript : MonoBehaviour
         DontDestroyOnLoadObject = GameObject.FindWithTag("DontDestroyOnLoad");
         status_save = this.gameObject.GetComponent<StatusSave>();
         Player = GameObject.FindWithTag("Player");
+        game_controller_sound_change = this.gameObject.GetComponent<GameControllerSoundChange>();
         if (Player.GetComponent<PlayerStatusGunMan>() != null)
         {
             player_now_skin = PlayerNowSkin.GunMan;
@@ -93,7 +102,6 @@ public class GameControllerScript : MonoBehaviour
 
 
         ground_check_script = Player.transform.Find("GroundCheck").gameObject.GetComponent<GroundCheckScript>();
-
         if(player_status != null)
         {
             status_save.HP = player_status.HP;
@@ -133,7 +141,7 @@ public class GameControllerScript : MonoBehaviour
         Debug.Log(joystick_canvas);
         if(joystick_canvas != null)
         {
-            Debug.Log("Destroy‚³‚ê‚é‚Í‚¸‚¾‚æ‚¨");
+            Debug.Log("Destroyï¿½ï¿½ï¿½ï¿½ï¿½Í‚ï¿½ï¿½ï¿½ï¿½æ‚¨");
             Destroy(joystick_canvas); 
         }
 
@@ -162,6 +170,8 @@ public class GameControllerScript : MonoBehaviour
             ground_check_script.DefaultParentGame = status_save.DefaultObject;
 
             CreateControl = Instantiate(SwordManControl, this.transform);
+            PlayerIconImage.sprite = PlayerSwordManSprite;
+            game_controller_sound_change.ManSoundChangeGo(GameControllerScript.PlayerNowSkin.SwordMan);
         }
         else if (PlayerNew.GetComponent<PlayerStatusGunMan>() != null)
         {
@@ -186,6 +196,8 @@ public class GameControllerScript : MonoBehaviour
             ground_check_script.DefaultParentGame = status_save.DefaultObject;
 
             CreateControl = Instantiate(GunManControl, this.transform);
+            PlayerIconImage.sprite = PlayerGunManSprite;
+            game_controller_sound_change.ManSoundChangeGo(GameControllerScript.PlayerNowSkin.GunMan);
         }
         PlayerNew.transform.position = new Vector3(status_save.MyPosition.x, status_save.MyPosition.y + 1, status_save.MyPosition.z);
         chase_camera_to_player.Player = PlayerNew;

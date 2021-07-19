@@ -70,6 +70,18 @@ public class PlayerStatus : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(GardSoundObject == null)
+        {
+            GardSoundObject = game_controller_script.GardSoundObject;
+        }
+        if(AttackedSoundObject == null)
+        {
+            AttackedSoundObject = game_controller_script.AttackedSoundObject;
+        }
+        if(DeadSoundObject == null)
+        {
+            DeadSoundObject = game_controller_script.DeadSoundObject;
+        }
         float timeNow = Time.deltaTime;
         sliderHP.value = HP / 100.0f;
         sliderSpecialAttack.value = SpecialAttackRange / 100.0f;

@@ -910,6 +910,7 @@ GameObject:
   - component: {fileID: 5114169527263250230}
   - component: {fileID: 9020367045153601333}
   - component: {fileID: 4433423198861912083}
+  - component: {fileID: 2888275963565232601}
   m_Layer: 0
   m_Name: GameController
   m_TagString: GameController
@@ -962,8 +963,9 @@ MonoBehaviour:
   Create: 0
   PlayerSwordMan: {fileID: 7189178524166390491, guid: 7abe0f9625b5c354a80ebdb8ac061d05, type: 3}
   PlayerGunMan: {fileID: 7189178524166390491, guid: ff8da480efcdf5045ac460dc48f7cb0a, type: 3}
-  GunManControl: {fileID: 874814471314857735, guid: e004b73c8c3a7a0449b67006cc4f00e8, type: 3}
-  SwordManControl: {fileID: 158653071055155218, guid: ada5c7f630fed4847ba1086e8f4e4c65, type: 3}
+  PlayerIconImage: {fileID: 4765459262065332974}
+  PlayerGunManSprite: {fileID: 21300000, guid: fb2e6ce848ab1bb428b66c394c707308, type: 3}
+  PlayerSwordManSprite: {fileID: 21300000, guid: 48f7696524726a1469c656c5f91f8dcf, type: 3}
 --- !u!114 &5114169527263250230
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1022,6 +1024,27 @@ MonoBehaviour:
   SpecialAttackDecreaseTime: 0
   SpecialAttackDecreaseTimeForDecreaseGeji: 0
   SpecialAttackRange: 0
+--- !u!114 &2888275963565232601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1328852418397844558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13a15c9a35e215949b6933345bfe0ce9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  PlayerSwordManHurt: {fileID: 8300000, guid: 74f1470e01db6e14e874d240eb0bc7e4, type: 3}
+  PlayerSwordManAttackHit: {fileID: 8300000, guid: 0a47b839fc84c444aad56bcba057d34d, type: 3}
+  PlayerSwordManAttackNone: {fileID: 8300000, guid: f3517e51e5b41c14f89b40c1a9de5280, type: 3}
+  PlayerSwordManGard: {fileID: 8300000, guid: 95bfc2da164830b41a65d4187441d8e0, type: 3}
+  PlayerSwordManDead: {fileID: 8300000, guid: 5776b9c9dcb3bf148abece5f4104d323, type: 3}
+  PlayerGunManHurt: {fileID: 8300000, guid: 74f1470e01db6e14e874d240eb0bc7e4, type: 3}
+  PlayerGunManAttackHit: {fileID: 8300000, guid: a14e0a811d7f3a546ab28b29fea4b2c7, type: 3}
+  PlayerGunManAttackNone: {fileID: 8300000, guid: f3517e51e5b41c14f89b40c1a9de5280, type: 3}
+  PlayerGunManDead: {fileID: 8300000, guid: 5776b9c9dcb3bf148abece5f4104d323, type: 3}
 --- !u!1 &1328852418463527394
 GameObject:
   m_ObjectHideFlags: 0
@@ -1953,6 +1976,17 @@ PrefabInstance:
     - {fileID: 2565467789315151108, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
     - {fileID: 8700922665722874686, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
+--- !u!114 &4765459262065332974 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4934275873300151724, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
+  m_PrefabInstance: {fileID: 457218925670313794}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &6228384349525092546 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5780357622421096320, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}

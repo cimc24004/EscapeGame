@@ -68,6 +68,15 @@ public class PlayerStatusGunMan : MonoBehaviour
         float timeNow = Time.deltaTime;
         sliderHP.value = HP / 100.0f;
         sliderSpecialAttack.value = SpecialAttackRange / 100.0f;
+        if(AttackedSoundObject == null)
+        {
+            AttackedSoundObject = game_controller_script.AttackedSoundObject;
+        }
+        if(DeadSoundObject == null)
+        {
+            DeadSoundObject = game_controller_script.DeadSoundObject;
+        }
+
         if (HP > 0)
         {
             if (this.transform.position.y < DeadTransformPositionY)
@@ -110,7 +119,6 @@ public class PlayerStatusGunMan : MonoBehaviour
                     //Ž€‚ñ‚¾‚Æ‚«‚ÌƒCƒxƒ“ƒg‚ð‘‚­
                     player_controller_script.Dead = true;
                     anim.SetTrigger("Death");
-                    rigid.bodyType = RigidbodyType2D.Static;
                     audio_play_script.AudioPlay(0f);
                     player_controller_script.ResetAttacks();
                     StartCoroutine(SceneMoveTimeWait(1.5f));
@@ -199,5 +207,10 @@ public class PlayerStatusGunMan : MonoBehaviour
         {
             player_controller_script.ResetAttacks();
         }
+    }
+
+    public void StaticGo()
+    {
+        rigid.bodyType = RigidbodyType2D.Static;
     }
 }
