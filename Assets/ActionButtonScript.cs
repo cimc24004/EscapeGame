@@ -27,7 +27,18 @@ public class ActionButtonScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if(Player == null)
+        {
+            Player = GameObject.FindWithTag("Player");
+        }
+        if(player_stauts == null && player_controller == null && player_gun_man_controller == null && player_move == null && player_gun_man_move == null)
+        {
+            player_stauts = Player.GetComponent<PlayerStatus>();
+            player_controller = Player.GetComponent<PlayerSwordManControllerScript>();
+            player_gun_man_controller = Player.GetComponent<PlayerGunManControllerScript>();
+            player_move = Player.GetComponent<PlayerMoveScript>();
+            player_gun_man_move = Player.GetComponent<PlayerGunManMoveScript>();
+        }
     }
 
     public void AttackEvent()

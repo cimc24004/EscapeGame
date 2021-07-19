@@ -95,14 +95,7 @@ public class PlayerGunManMoveScript : MonoBehaviour
         if (player_controller_script.TouchEscape && !RollMode && !TouchEscapeMode)
         {
             //ƒ[ƒ‹‰ñ”ğ‚·‚éB
-            if (SpeedUpMode)
-            {
-                rigid.velocity = new Vector2(RollUpSpeed * x * 0.03f, rigid.velocity.y);
-            }
-            else if (!SpeedUpMode)
-            {
-                rigid.velocity = new Vector2(RollSpeed * x * 0.03f, rigid.velocity.y);
-            }
+            rigid.velocity = new Vector2(10f * this.transform.localScale.x, rigid.velocity.y);
             RollMode = true;
             //“§‚«’Ê‚è‚ğ–h‚®‚½‚ß‚ÌÄ¶
             if (once)
