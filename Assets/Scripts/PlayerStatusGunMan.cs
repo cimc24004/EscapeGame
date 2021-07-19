@@ -119,7 +119,6 @@ public class PlayerStatusGunMan : MonoBehaviour
                     //€‚ñ‚¾‚Æ‚«‚ÌƒCƒxƒ“ƒg‚ğ‘‚­
                     player_controller_script.Dead = true;
                     anim.SetTrigger("Death");
-                    rigid.bodyType = RigidbodyType2D.Static;
                     audio_play_script.AudioPlay(0f);
                     player_controller_script.ResetAttacks();
                     StartCoroutine(SceneMoveTimeWait(1.5f));
@@ -208,5 +207,10 @@ public class PlayerStatusGunMan : MonoBehaviour
         {
             player_controller_script.ResetAttacks();
         }
+    }
+
+    public void StaticGo()
+    {
+        rigid.bodyType = RigidbodyType2D.Static;
     }
 }
