@@ -68,6 +68,15 @@ public class PlayerStatusGunMan : MonoBehaviour
         float timeNow = Time.deltaTime;
         sliderHP.value = HP / 100.0f;
         sliderSpecialAttack.value = SpecialAttackRange / 100.0f;
+        if(AttackedSoundObject == null)
+        {
+            AttackedSoundObject = game_controller_script.AttackedSoundObject;
+        }
+        if(DeadSoundObject == null)
+        {
+            DeadSoundObject = game_controller_script.DeadSoundObject;
+        }
+
         if (HP > 0)
         {
             if (this.transform.position.y < DeadTransformPositionY)

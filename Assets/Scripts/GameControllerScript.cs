@@ -43,6 +43,8 @@ public class GameControllerScript : MonoBehaviour
 
     public Sprite PlayerGunManSprite;
     public Sprite PlayerSwordManSprite;
+
+    GameControllerSoundChange game_controller_sound_change; 
     // Start is called before the first frame update
     void Start()
     {
@@ -50,6 +52,7 @@ public class GameControllerScript : MonoBehaviour
         DontDestroyOnLoadObject = GameObject.FindWithTag("DontDestroyOnLoad");
         status_save = this.gameObject.GetComponent<StatusSave>();
         Player = GameObject.FindWithTag("Player");
+        game_controller_sound_change = this.gameObject.GetComponent<GameControllerSoundChange>();
         if (Player.GetComponent<PlayerStatusGunMan>() != null)
         {
             player_now_skin = PlayerNowSkin.GunMan;
@@ -91,7 +94,6 @@ public class GameControllerScript : MonoBehaviour
         status_save.MyPosition = Player.transform.position;
 
         ground_check_script = Player.transform.Find("GroundCheck").gameObject.GetComponent<GroundCheckScript>();
-        Debug.Log(status_save.MyPosition);
         if(player_status != null)
         {
             status_save.HP = player_status.HP;
@@ -152,6 +154,7 @@ public class GameControllerScript : MonoBehaviour
             ground_check_script.DefaultParentGame = status_save.DefaultObject;
 
             PlayerIconImage.sprite = PlayerSwordManSprite;
+            game_controller_sound_change.ManSoundChangeGo(GameControllerScript.PlayerNowSkin.SwordMan);
         }
         else if (PlayerNew.GetComponent<PlayerStatusGunMan>() != null)
         {
@@ -176,6 +179,7 @@ public class GameControllerScript : MonoBehaviour
             ground_check_script.DefaultParentGame = status_save.DefaultObject;
 
             PlayerIconImage.sprite = PlayerGunManSprite;
+            game_controller_sound_change.ManSoundChangeGo(GameControllerScript.PlayerNowSkin.GunMan);
         }
         PlayerNew.transform.position = new Vector3(status_save.MyPosition.x, status_save.MyPosition.y + 1, status_save.MyPosition.z);
         chase_camera_to_player.Player = PlayerNew;

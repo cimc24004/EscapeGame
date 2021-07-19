@@ -90,28 +90,16 @@ public class AttackColliderEvent : MonoBehaviour
         {
             Debug.Log("PlayerOneMoreFind!!!!!!!!!!!!");
             Player = GameObject.FindWithTag("Player");
-            if (AttackToOr.Boss == Attackto_or || AttackToOr.Enemy == Attackto_or)
+            player_status = Player.GetComponent<PlayerStatus>();
+            player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
+            PlayerControllerScript = Player.GetComponent<PlayerSwordManControllerScript>();
+            PlayerGunManControllerScript = Player.GetComponent<PlayerGunManControllerScript>();
+            EnemyBossSimilarPlayerControllerScript = EnemyBossSimilarPlayerControllerScript.enemy_boss_controller;
+            if (EnemyBossSimilarPlayerControllerScript.enemy_boss_controller != null)
             {
-                if (mine_status == MineStatus.Player)
-                {
-                    player_status = Player.GetComponent<PlayerStatus>();
-                    player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
-                }
+                boss_status_player_similar = EnemyBossSimilarPlayerControllerScript.enemy_boss_controller.gameObject.GetComponent<BossStatusSimilarPlayer>();
             }
-            else if (AttackToOr.Player == Attackto_or)
-            {
-                if (mine_status == MineStatus.Boss)
-                {
-                    EnemyBossSimilarPlayerControllerScript = EnemyBossSimilarPlayerControllerScript.enemy_boss_controller;
-                    boss_status_player_similar = EnemyBossSimilarPlayerControllerScript.enemy_boss_controller.gameObject.GetComponent<BossStatusSimilarPlayer>();
-                    gun_boss_status = GunBossStatusScript.gun_boss_status;
-                }
-                else if (mine_status == MineStatus.Enemy)
-                {
-
-                }
-
-            }
+            gun_boss_status = GunBossStatusScript.gun_boss_status;
         }
     }
     private void OnTriggerEnter2D(Collider2D collision)
@@ -126,6 +114,7 @@ public class AttackColliderEvent : MonoBehaviour
                     if (PlayerControllerScript != null)
                     {
                         PlayerControllerScript.AttackColliderMode = true;
+                        Debug.Log("AttackColliderModeTRUEEEEEEEEEEEEEEEEEEEEEee");
                     }
                     else if(PlayerGunManControllerScript != null)
                     {

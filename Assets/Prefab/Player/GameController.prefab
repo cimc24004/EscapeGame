@@ -909,6 +909,7 @@ GameObject:
   - component: {fileID: 5114169527263250230}
   - component: {fileID: 9020367045153601333}
   - component: {fileID: 4433423198861912083}
+  - component: {fileID: 2888275963565232601}
   m_Layer: 0
   m_Name: GameController
   m_TagString: GameController
@@ -1021,6 +1022,27 @@ MonoBehaviour:
   SpecialAttackDecreaseTime: 0
   SpecialAttackDecreaseTimeForDecreaseGeji: 0
   SpecialAttackRange: 0
+--- !u!114 &2888275963565232601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1328852418397844558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13a15c9a35e215949b6933345bfe0ce9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  PlayerSwordManHurt: {fileID: 8300000, guid: 74f1470e01db6e14e874d240eb0bc7e4, type: 3}
+  PlayerSwordManAttackHit: {fileID: 8300000, guid: 0a47b839fc84c444aad56bcba057d34d, type: 3}
+  PlayerSwordManAttackNone: {fileID: 8300000, guid: f3517e51e5b41c14f89b40c1a9de5280, type: 3}
+  PlayerSwordManGard: {fileID: 8300000, guid: 95bfc2da164830b41a65d4187441d8e0, type: 3}
+  PlayerSwordManDead: {fileID: 8300000, guid: 5776b9c9dcb3bf148abece5f4104d323, type: 3}
+  PlayerGunManHurt: {fileID: 8300000, guid: 74f1470e01db6e14e874d240eb0bc7e4, type: 3}
+  PlayerGunManAttackHit: {fileID: 8300000, guid: a14e0a811d7f3a546ab28b29fea4b2c7, type: 3}
+  PlayerGunManAttackNone: {fileID: 8300000, guid: f3517e51e5b41c14f89b40c1a9de5280, type: 3}
+  PlayerGunManDead: {fileID: 8300000, guid: 5776b9c9dcb3bf148abece5f4104d323, type: 3}
 --- !u!1 &1328852418463527394
 GameObject:
   m_ObjectHideFlags: 0
@@ -2199,11 +2221,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
---- !u!224 &3403638085244965118 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 5780357622421096320, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
-  m_PrefabInstance: {fileID: 9154642045504444286}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &6259319199495056318 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3014671535123905728, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
@@ -2215,3 +2232,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ea95695ce0ac43468398ec975ac625f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!224 &3403638085244965118 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5780357622421096320, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
+  m_PrefabInstance: {fileID: 9154642045504444286}
+  m_PrefabAsset: {fileID: 0}
