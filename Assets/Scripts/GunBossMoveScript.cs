@@ -45,6 +45,10 @@ public class GunBossMoveScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(Player == null)
+        {
+            Player = GameObject.FindWithTag("Player");
+        }
         if (!MoveMode)
         {
             return;

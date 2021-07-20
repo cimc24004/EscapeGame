@@ -42,6 +42,8 @@ public class PlayerStatusGunMan : MonoBehaviour
     public bool Bullet;
 
     public float Defense;
+
+    public float Attack_fire;
     // Start is called before the first frame update
     void Start()
     {
@@ -109,7 +111,7 @@ public class PlayerStatusGunMan : MonoBehaviour
         Attacked_mode = true;
         if (HP > 0)
         {
-              HP -= (down);
+            HP -= (down);
             if (HP <= 0)
             {
                 //Ž€‚ñ‚¾‚çH
