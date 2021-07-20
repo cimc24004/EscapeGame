@@ -82,6 +82,10 @@ public class PlayerStatus : MonoBehaviour
         {
             DeadSoundObject = game_controller_script.DeadSoundObject;
         }
+        if(SliderHPObject == null)
+        {
+            SliderHPObject = game_controller_script.SliderHPObject;
+        }
         float timeNow = Time.deltaTime;
         sliderHP.value = HP / 100.0f;
         sliderSpecialAttack.value = SpecialAttackRange / 100.0f;

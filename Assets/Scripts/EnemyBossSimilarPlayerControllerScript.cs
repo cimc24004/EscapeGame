@@ -93,7 +93,10 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
     void Update()
     {
 
-
+        if(Player == null)
+        {
+            Player = GameObject.FindWithTag("Player");
+        }
         if (Dead)
         {
             AttackPermit = false;

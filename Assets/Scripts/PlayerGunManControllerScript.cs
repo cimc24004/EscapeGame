@@ -26,7 +26,10 @@ public class PlayerGunManControllerScript : MonoBehaviour
     public bool Attack2End;
     Animator anim;
     public float AttackStartCanTime;
+
+    public GameObject GunBulletGoPositionSetObject;
     GameObject AttackSoundObject;
+
 
     GameObject GameController;
 
@@ -67,6 +70,8 @@ public class PlayerGunManControllerScript : MonoBehaviour
     public float time = 0;
     public float time_2 = 0;
 
+    public float time_fire_permit;
+
     public bool GunHold;
     public bool StrikeAndKick;
     
@@ -76,6 +81,15 @@ public class PlayerGunManControllerScript : MonoBehaviour
     public bool TouchChangeWeapon;
     public bool TouchAwakeing;
 
+    public float GunFireSpeed;
+
+    public bool GunFirePermit;
+
+    public float GunBulletCreateTime;
+
+    public bool GunBulletTimeMeasureMode;
+
+    public AudioSource gun_source;
     // Start is called before the first frame update
     void Start()
     {
@@ -106,7 +120,23 @@ public class PlayerGunManControllerScript : MonoBehaviour
                 time = 0;
             }
         }
-        
+        if(GunBulletTimeMeasureMode == true)
+        {
+            time_fire_permit += Time.deltaTime;
+            if(time_fire_permit > GunBulletCreateTime)
+            {
+                GunFirePermit = true;
+                GunBulletTimeMeasureMode = false;
+            }
+            else
+            {
+                GunFirePermit = false;
+            }
+        }
+        else
+        {
+            time_fire_permit = 0;
+        }
 
         if (player_status.SpecialAttackMode && !player_status.SpecialAttackPermit && TouchAwakeing)
         {
@@ -164,10 +194,17 @@ public class PlayerGunManControllerScript : MonoBehaviour
             } else if (PlayerAttackMode.GunFire == player_attack_mode)
             {
                 //èeÇóêéÀÇ∑ÇÈ
-                Attack1_collider_toggle.isOn = false;
-                ResetAttacks();
-                GunFireAttack();
-                anim.SetTrigger("GunFire");
+                if (GunFirePermit)
+                {
+                    anim.SetTrigger("GunFire");
+                    Attack1_collider_toggle.isOn = false;
+                    ResetAttacks();
+                    GunFireAttack();
+                    GunFirePermit = false;
+                    GunBulletTimeMeasureMode = true;
+
+                }
+
             }
             TouchReset();
         }
@@ -257,7 +294,10 @@ public class PlayerGunManControllerScript : MonoBehaviour
     }
     public void GunFireAttack()
     {
-        Instantiate(GunBulletPrefab, this.transform.position, Quaternion.identity);
+        //èeÇî≠éÀÇ∑ÇÈÇ∆Ç´ÇÃä÷êî
+        gun_source.Play();
+        GameObject bullet_clone = Instantiate(GunBulletPrefab, GunBulletGoPositionSetObject.transform.position, Quaternion.identity);
+        bullet_clone.GetComponent<BulletScript>().DirectionAndSpeedSet(this.transform.localScale.x, GunFireSpeed, MineNameOfBullet.Player);
     }
     public void AttacksMiddle()
     {

@@ -71,6 +71,10 @@ public class EnemyBossSimilarPlayerMoveScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(Player == null)
+        {
+            Player = GameObject.FindWithTag("Player");
+        }
         if (enemy_boss_controller.Dead || !enemy_boss_controller.PermitAll)
         {
             return;

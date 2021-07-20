@@ -17,6 +17,10 @@ public class PlayerPositionEventBoss : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(Player == null)
+        {
+            Player = GameObject.FindWithTag("Player");
+        }
         if(Player.transform.position.x >= Position.x)
         {
             boss_controller_script.Permit = true;

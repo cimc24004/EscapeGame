@@ -42,12 +42,14 @@ public class PlayerStatusGunMan : MonoBehaviour
     public bool Bullet;
 
     public float Defense;
+
+    public float Attack_fire;
     // Start is called before the first frame update
     void Start()
     {
         rigid = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
-        player_controller_script = GetComponent<PlayerGunManControllerScript>();
+        player_controller_script = this.gameObject.GetComponent<PlayerGunManControllerScript>();
         GameController = GameObject.FindWithTag("GameController");
         game_controller_script = GameController.GetComponent<GameControllerScript>();
         SliderHPObject = game_controller_script.SliderHPObject;
@@ -109,12 +111,13 @@ public class PlayerStatusGunMan : MonoBehaviour
         Attacked_mode = true;
         if (HP > 0)
         {
-              HP -= (down);
+            HP -= (down);
             if (HP <= 0)
             {
                 //死んだら？
                 if (once)
                 {
+                    Debug.Log("Death!!!!!!!!!!!!!!!!!!!!!!!!!");
                     audio_play_script = DeadSoundObject.GetComponent<AudioPlayScript>();
                     //死んだときのイベントを書く
                     player_controller_script.Dead = true;
@@ -141,6 +144,7 @@ public class PlayerStatusGunMan : MonoBehaviour
             //死んだら
             if (once)
             {
+                Debug.Log("Death!!!!!!!!!!!!!!!!!!!!!!!!!");
                 audio_play_script = DeadSoundObject.GetComponent<AudioPlayScript>();
                 //死んだときのイベントを書く
                 player_controller_script.Dead = true;

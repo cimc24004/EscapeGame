@@ -147,6 +147,7 @@ public class AttackColliderEvent : MonoBehaviour
             if (collision.CompareTag("Boss"))
             {
                 //敵がダメージを受けたとき。
+                Debug.Log(collision.gameObject);
                 boss_status_player_similar = collision.gameObject.GetComponent<BossStatusSimilarPlayer>();
                 gun_boss_status = collision.gameObject.GetComponent<GunBossStatusScript>();
 
@@ -170,6 +171,7 @@ public class AttackColliderEvent : MonoBehaviour
                             Instantiate(ExplosionObject, collision.gameObject.transform.position, Quaternion.identity);
                         }
                         gun_boss_status.Attacked(player_status_gun_man.Attack);
+                        Debug.Log("gunPlayerAttack!!!!");
                     }
 
                 }

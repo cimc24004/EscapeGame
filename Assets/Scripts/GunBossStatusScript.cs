@@ -72,6 +72,15 @@ public class GunBossStatusScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(Player == null)
+        {
+            Player = GameObject.FindWithTag("Player");
+        }
+        if(PlayerControllerScript == null && player_gun_man_controller == null)
+        {
+            PlayerControllerScript = Player.GetComponent<PlayerSwordManControllerScript>();
+            player_gun_man_controller = Player.GetComponent<PlayerGunManControllerScript>();
+        }
         if (enemy_boss_move.RollNowMode)
         {
             return;
@@ -157,7 +166,6 @@ public class GunBossStatusScript : MonoBehaviour
         {
             if (i == 1)
             {
-
                 enemy_boss_move.RollGoMode = true;
                 PlayerControllerScript.AttackColliderMode = false;
                 return;
@@ -169,7 +177,6 @@ public class GunBossStatusScript : MonoBehaviour
         {
             if (i == 1)
             {
-
                 enemy_boss_move.RollGoMode = true;
                 player_gun_man_controller.AttackColliderMode = false;
                 return;

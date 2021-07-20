@@ -412,8 +412,8 @@ MonoBehaviour:
   RunMode: 0
   RollGoMode: 0
   RollNowMode: 0
-  Speed: 3
-  SpeedUp: 5
+  Speed: 5
+  SpeedUp: 8
   SpeedInit: 0
   JumpFlap: 500
   JumpMode: 0
@@ -447,7 +447,7 @@ MonoBehaviour:
   Dead: 0
   PermitAll: 1
   AttackFireRange: 0
-  AttackFireGoSpeed: 800
+  AttackFireGoSpeed: 13
   GunHoldSound: {fileID: 7432351119816280042}
 --- !u!50 &8318083017733913892
 Rigidbody2D:
@@ -725,7 +725,9 @@ MonoBehaviour:
   MoveFloorMode: 0
   FloatFloorMode: 0
   parent_null_or: 0
+  PermitParentMode: 1
   DefaultParentGame: {fileID: 0}
+  MoveFloorParentDestroy: 0
 --- !u!61 &507731052403612046
 BoxCollider2D:
   m_ObjectHideFlags: 0
