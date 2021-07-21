@@ -121,6 +121,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         {
             return;
         }
+
         if (Dead)
         {
             AttackPermit = false;
