@@ -37,6 +37,9 @@ public class GameControllerScript : MonoBehaviour
 
     PlayerStatus player_status;
     PlayerStatusGunMan player_status_gun_man;
+    PlayerGunManControllerScript player_controller_gun_man;
+    PlayerSwordManControllerScript player_controller_sowrd_man;
+
     GroundCheckScript ground_check_script;
 
     public Image PlayerIconImage;
@@ -84,6 +87,7 @@ public class GameControllerScript : MonoBehaviour
         Debug.Log(Player.transform.position);
         player_status = Player.GetComponent<PlayerStatus>();
         player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
+
         status_save.MyPosition = Player.transform.position;
 
 
@@ -106,13 +110,14 @@ public class GameControllerScript : MonoBehaviour
             status_save.AttackUp = player_status.AttackUp;
             status_save.Defense = player_status.Defense;
 
-            status_save.SpecialAttackIncreaseTime = player_status.SpecialAttackDecreaseTime;
+            status_save.SpecialAttackIncreaseTime = player_status.SpecialAttackIncreaseTime;
             status_save.SpecialAttackIncreaseTimeForIncreaseGeji = player_status.SpecialAttackIncreaseTimeForIncreaseGeji;
             status_save.SpecialAttackRange = player_status.SpecialAttackRange;
 
             status_save.SpecialAttackDecreaseTime = player_status.SpecialAttackDecreaseTime;
             status_save.SpecialAttackDecreaseTimeForDecreaseGeji = player_status.SpecialAttackDecreaseTimeForDecreaseGeji;
             status_save.DefaultObject = ground_check_script.DefaultParentGame;
+
         }
         else if(player_status_gun_man != null)
         {
@@ -123,7 +128,7 @@ public class GameControllerScript : MonoBehaviour
             status_save.AttackUp = player_status_gun_man.AttackUp;
             status_save.Defense = player_status_gun_man.Defense;
 
-            status_save.SpecialAttackIncreaseTime = player_status_gun_man.SpecialAttackDecreaseTime;
+            status_save.SpecialAttackIncreaseTime = player_status_gun_man.SpecialAttackIncreaseTime;
             status_save.SpecialAttackIncreaseTimeForIncreaseGeji = player_status_gun_man.SpecialAttackIncreaseTimeForIncreaseGeji;
             status_save.SpecialAttackRange = player_status_gun_man.SpecialAttackRange;
 
@@ -141,6 +146,8 @@ public class GameControllerScript : MonoBehaviour
 
         GameObject PlayerNew = Instantiate(ChangePlayer, PlayerNewPositionSet, Quaternion.identity, DontDestroyOnLoadObject.transform);
         ground_check_script = PlayerNew.transform.Find("GroundCheck").gameObject.GetComponent<GroundCheckScript>();
+        player_controller_gun_man = PlayerNew.GetComponent<PlayerGunManControllerScript>();
+        player_controller_sowrd_man = PlayerNew.GetComponent<PlayerSwordManControllerScript>();
         if (PlayerNew.GetComponent<PlayerStatus>() != null)
         {
             player_status = PlayerNew.GetComponent<PlayerStatus>();
@@ -158,6 +165,9 @@ public class GameControllerScript : MonoBehaviour
 
             player_status.SpecialAttackDecreaseTime = status_save.SpecialAttackDecreaseTime;
             player_status.SpecialAttackDecreaseTimeForDecreaseGeji = status_save.SpecialAttackDecreaseTimeForDecreaseGeji;
+            
+            player_controller_sowrd_man.time = 0;
+            player_controller_sowrd_man.time_2 = 0;
 
             player_status.SpecialAttackIncreaseTime = status_save.SpecialAttackIncreaseTime;
             player_status.SpecialAttackIncreaseTimeForIncreaseGeji = status_save.SpecialAttackIncreaseTimeForIncreaseGeji;
@@ -166,6 +176,7 @@ public class GameControllerScript : MonoBehaviour
             CreateControl = Instantiate(SwordManControl, this.transform);
             PlayerIconImage.sprite = PlayerSwordManSprite;
             game_controller_sound_change.ManSoundChangeGo(GameControllerScript.PlayerNowSkin.SwordMan);
+            player_now_skin = PlayerNowSkin.SwordMan;
         }
         else if (PlayerNew.GetComponent<PlayerStatusGunMan>() != null)
         {
@@ -187,13 +198,18 @@ public class GameControllerScript : MonoBehaviour
 
             player_status_gun_man.SpecialAttackIncreaseTime = status_save.SpecialAttackIncreaseTime;
             player_status_gun_man.SpecialAttackIncreaseTimeForIncreaseGeji = status_save.SpecialAttackIncreaseTimeForIncreaseGeji;
+
+            player_controller_gun_man.time = 0;
+            player_controller_gun_man.time_2 = 0;
+
             ground_check_script.DefaultParentGame = status_save.DefaultObject;
 
             CreateControl = Instantiate(GunManControl, this.transform);
             PlayerIconImage.sprite = PlayerGunManSprite;
             game_controller_sound_change.ManSoundChangeGo(GameControllerScript.PlayerNowSkin.GunMan);
+            player_now_skin = PlayerNowSkin.GunMan;
         }
-        if(ground_check_script != null)
+        if (ground_check_script != null)
         {
             if (GroundMode)
             {
