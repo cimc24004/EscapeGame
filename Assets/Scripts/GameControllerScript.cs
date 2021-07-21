@@ -44,6 +44,8 @@ public class GameControllerScript : MonoBehaviour
     public Sprite PlayerGunManSprite;
     public Sprite PlayerSwordManSprite;
 
+    bool GroundMode;
+
     GameControllerSoundChange game_controller_sound_change; 
     
     //OnlySmartphone
@@ -73,36 +75,29 @@ public class GameControllerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(Player == null)
-        {
-            Player = GameObject.FindWithTag("Player");
-        }
-        else
-        {
-            /*
-            if (Player.GetComponent<PlayerStatusGunMan>() != null)
-            {
-                player_now_skin = PlayerNowSkin.GunMan;
-            }
-            else if (Player.GetComponent<PlayerStatus>() != null)
-            {
-                player_now_skin = PlayerNowSkin.SwordMan;
-            }*/
-        }
-
     }
 
     public void PlayerSkinChange(GameObject ChangePlayer)
     {
         Player = GameObject.FindWithTag("Player");
-
+        Vector3 PlayerNewPositionSet;
+        Debug.Log(Player.transform.position);
         player_status = Player.GetComponent<PlayerStatus>();
         player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
         status_save.MyPosition = Player.transform.position;
 
 
         ground_check_script = Player.transform.Find("GroundCheck").gameObject.GetComponent<GroundCheckScript>();
-        if(player_status != null)
+        GroundMode = ground_check_script.Ground;
+        if (GroundMode)
+        {
+             PlayerNewPositionSet = new Vector3(status_save.MyPosition.x, status_save.MyPosition.y + 1, status_save.MyPosition.z);
+        }
+        else
+        {
+            PlayerNewPositionSet = status_save.MyPosition;
+        }
+        if (player_status != null)
         {
             status_save.HP = player_status.HP;
             status_save.Attack = player_status.Attack;
@@ -141,11 +136,10 @@ public class GameControllerScript : MonoBehaviour
         Debug.Log(joystick_canvas);
         if(joystick_canvas != null)
         {
-            Debug.Log("Destroy�����͂����您");
             Destroy(joystick_canvas); 
         }
 
-        GameObject PlayerNew = Instantiate(ChangePlayer, DontDestroyOnLoadObject.transform);
+        GameObject PlayerNew = Instantiate(ChangePlayer, PlayerNewPositionSet, Quaternion.identity, DontDestroyOnLoadObject.transform);
         ground_check_script = PlayerNew.transform.Find("GroundCheck").gameObject.GetComponent<GroundCheckScript>();
         if (PlayerNew.GetComponent<PlayerStatus>() != null)
         {
@@ -201,10 +195,11 @@ public class GameControllerScript : MonoBehaviour
         }
         if(ground_check_script != null)
         {
-            if (ground_check_script.Ground)
+            if (GroundMode)
             {
-                PlayerNew.transform.position = new Vector3(status_save.MyPosition.x, status_save.MyPosition.y + 1, status_save.MyPosition.z);
 
+                //PlayerNew.transform.parent.position = new Vector3(status_save.MyPosition.x, status_save.MyPosition.y + 1, status_save.MyPosition.z);
+            //Player.transform.position = new Vector3(status_save.MyPosition.x, status_save.MyPosition.y + 1, status_save.MyPosition.z);
             }
         }
         chase_camera_to_player.Player = PlayerNew;
