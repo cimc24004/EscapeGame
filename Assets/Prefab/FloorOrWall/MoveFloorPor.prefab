@@ -201,10 +201,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1edd9b031662d6245a9d72518b17a56f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Range: {x: 0, y: 0}
+  Range: {x: 0, y: 3}
   x: 0
   y: 0
-  MoveSpeed: 10
+  MoveSpeed: 5
 --- !u!50 &6268165854240396477
 Rigidbody2D:
   serializedVersion: 4
