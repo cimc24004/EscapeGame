@@ -116,6 +116,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
             ResetAttacks();
             return;
         }
+
         if (Dead)
         {
             AttackPermit = false;

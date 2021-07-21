@@ -107,6 +107,10 @@ public class PlayerGunManControllerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!PermitAll)
+        {
+            return;
+        }
         if (!player_status.SpecialAttackMode && !player_status.SpecialAttackPermit && player_status.SliderSpecialAttackObject.GetComponent<Slider>().value != 1)
         {
             //覚醒モードじゃないとき、増やしていく マックスになったら実行できる

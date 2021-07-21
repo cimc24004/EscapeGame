@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-
+using UnityEngine.Events;
 
 public class MenuDisplayScript : MonoBehaviour
 {
@@ -13,6 +13,7 @@ public class MenuDisplayScript : MonoBehaviour
     public bool Once = true;
 
     public ButtonSelectMine button_select_mine;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -33,13 +34,22 @@ public class MenuDisplayScript : MonoBehaviour
             {
                 if (!Display)
                 {
+                    if (Time.timeScale == 1.0f)
+                    {
+                        Time.timeScale = 0;
+                    }
                     menu_toggle.isOn = true;
                     Display = true;
                     Once = true;
                     button_select_mine.SelectGO();
+
                 }
                 else
                 {
+                    if (Time.timeScale == 0f)
+                    {
+                        Time.timeScale = 1f;
+                    }
                     menu_toggle.isOn = false;
                     Display = false;
                     button_select_mine.SelectGO();

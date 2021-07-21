@@ -181,7 +181,14 @@ public class GameControllerScript : MonoBehaviour
             PlayerIconImage.sprite = PlayerGunManSprite;
             game_controller_sound_change.ManSoundChangeGo(GameControllerScript.PlayerNowSkin.GunMan);
         }
-        PlayerNew.transform.position = new Vector3(status_save.MyPosition.x, status_save.MyPosition.y + 1, status_save.MyPosition.z);
+        if(ground_check_script != null)
+        {
+            if (ground_check_script.Ground)
+            {
+                PlayerNew.transform.position = new Vector3(status_save.MyPosition.x, status_save.MyPosition.y + 1, status_save.MyPosition.z);
+
+            }
+        }
         chase_camera_to_player.Player = PlayerNew;
     }
 

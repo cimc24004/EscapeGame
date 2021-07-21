@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 public class PlayerStatusGunMan : MonoBehaviour
 {
+
     public GameObject SliderHPObject;
     public GameObject SliderSpecialAttackObject;
     Slider sliderHP;
@@ -67,6 +68,10 @@ public class PlayerStatusGunMan : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!player_controller_script.PermitAll)
+        {
+            return;
+        }
         float timeNow = Time.deltaTime;
         sliderHP.value = HP / 100.0f;
         sliderSpecialAttack.value = SpecialAttackRange / 100.0f;
@@ -120,8 +125,10 @@ public class PlayerStatusGunMan : MonoBehaviour
                     Debug.Log("Death!!!!!!!!!!!!!!!!!!!!!!!!!");
                     audio_play_script = DeadSoundObject.GetComponent<AudioPlayScript>();
                     //死んだときのイベントを書く
-                    player_controller_script.Dead = true;
                     anim.SetTrigger("Death");
+
+                    player_controller_script.Dead = true;
+                    player_controller_script.PermitAll = false;
                     audio_play_script.AudioPlay(0f);
                     player_controller_script.ResetAttacks();
                     StartCoroutine(SceneMoveTimeWait(1.5f));
@@ -148,8 +155,9 @@ public class PlayerStatusGunMan : MonoBehaviour
                 audio_play_script = DeadSoundObject.GetComponent<AudioPlayScript>();
                 //死んだときのイベントを書く
                 player_controller_script.Dead = true;
+                player_controller_script.PermitAll = false;
+                //anim.SetBool("Dead", true);
                 anim.SetTrigger("Death");
-                rigid.bodyType = RigidbodyType2D.Static;
                 audio_play_script.AudioPlay(0f);
                 player_controller_script.ResetAttacks();
                 StartCoroutine(SceneMoveTimeWait(1.5f));
