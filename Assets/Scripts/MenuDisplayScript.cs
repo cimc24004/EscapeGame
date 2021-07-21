@@ -32,29 +32,35 @@ public class MenuDisplayScript : MonoBehaviour
         {
             if(menu_toggle != null)
             {
-                if (!Display)
-                {
-                    if (Time.timeScale == 1.0f)
-                    {
-                        Time.timeScale = 0;
-                    }
-                    menu_toggle.isOn = true;
-                    Display = true;
-                    Once = true;
-                    button_select_mine.SelectGO();
-
-                }
-                else
-                {
-                    if (Time.timeScale == 0f)
-                    {
-                        Time.timeScale = 1f;
-                    }
-                    menu_toggle.isOn = false;
-                    Display = false;
-                    button_select_mine.SelectGO();
-                }
+                MenuDisplay();
             }
+        }
+    }
+
+
+    public void MenuDisplay()
+    {
+        if (!Display)
+        {
+            if (Time.timeScale == 1.0f)
+            {
+                Time.timeScale = 0;
+            }
+            menu_toggle.isOn = true;
+            Display = true;
+            Once = true;
+            button_select_mine.SelectGO();
+
+        }
+        else
+        {
+            if (Time.timeScale == 0f)
+            {
+                Time.timeScale = 1f;
+            }
+            menu_toggle.isOn = false;
+            Display = false;
+            button_select_mine.SelectGO();
         }
     }
 }
