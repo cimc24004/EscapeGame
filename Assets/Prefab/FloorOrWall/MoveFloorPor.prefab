@@ -201,7 +201,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1edd9b031662d6245a9d72518b17a56f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Range: {x: 0, y: 3}
+  Range: {x: 0, y: 0}
   x: 0
   y: 0
   MoveSpeed: 5

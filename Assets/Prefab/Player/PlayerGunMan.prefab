@@ -720,7 +720,7 @@ MonoBehaviour:
   Attack: 20
   AttackUp: 25
   SpecialAttackIncreaseTime: 1.1
-  SpecialAttackIncreaseTimeForIncreaseGeji: 0.03
+  SpecialAttackIncreaseTimeForIncreaseGeji: 0.01
   SpecialAttackDecreaseTime: 0.03
   SpecialAttackDecreaseTimeForDecreaseGeji: 0.04
   SpecialAttackRange: 0
