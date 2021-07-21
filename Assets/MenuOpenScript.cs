@@ -23,19 +23,7 @@ public class MenuOpenScript : MonoBehaviour
     {
         if(menu_display_script != null)
         {
-            if (!menu_display_script.Display)
-            {
-                menu_display_script.menu_toggle.isOn = true;
-                menu_display_script.Display = true;
-                menu_display_script.Once = true;
-                menu_display_script.button_select_mine.SelectGO();
-            }
-            else
-            {
-                menu_display_script.menu_toggle.isOn = false;
-                menu_display_script.Display = false;
-                menu_display_script.button_select_mine.SelectGO();
-            }
+            menu_display_script.MenuDisplay();
         }
     }
 }
