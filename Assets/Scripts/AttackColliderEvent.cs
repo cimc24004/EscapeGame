@@ -114,13 +114,12 @@ public class AttackColliderEvent : MonoBehaviour
                     if (PlayerControllerScript != null)
                     {
                         PlayerControllerScript.AttackColliderMode = true;
-                        Debug.Log("AttackColliderModeTRUEEEEEEEEEEEEEEEEEEEEEee");
                     }
                     else if(PlayerGunManControllerScript != null)
                     {
                         PlayerGunManControllerScript.AttackColliderMode = true;
                     }
-
+                    Debug.Log("AttackColliderModeTRUEEEEEEEEEEEEEEEEEEEEEee");
                     enemy_status.Damage = true;
                     collision.gameObject.GetComponent<AudioSource>().Play();
                     collision.gameObject.GetComponent<ChaseToPlayer>().WalkMode = false;
@@ -132,6 +131,7 @@ public class AttackColliderEvent : MonoBehaviour
                         }
 
                         enemy_status.Attacked(player_status.Attack);
+
                     }else if(player_status_gun_man != null)
                     {
                         if (player_status_gun_man.SpecialAttackMode)
@@ -140,6 +140,7 @@ public class AttackColliderEvent : MonoBehaviour
                         }
 
                         enemy_status.Attacked(player_status_gun_man.Attack);
+
                     }
 
                 }
@@ -147,7 +148,6 @@ public class AttackColliderEvent : MonoBehaviour
             if (collision.CompareTag("Boss"))
             {
                 //敵がダメージを受けたとき。
-                Debug.Log(collision.gameObject);
                 boss_status_player_similar = collision.gameObject.GetComponent<BossStatusSimilarPlayer>();
                 gun_boss_status = collision.gameObject.GetComponent<GunBossStatusScript>();
 
@@ -171,7 +171,6 @@ public class AttackColliderEvent : MonoBehaviour
                             Instantiate(ExplosionObject, collision.gameObject.transform.position, Quaternion.identity);
                         }
                         gun_boss_status.Attacked(player_status_gun_man.Attack);
-                        Debug.Log("gunPlayerAttack!!!!");
                     }
 
                 }
