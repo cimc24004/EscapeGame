@@ -134,6 +134,10 @@ PrefabInstance:
       propertyPath: Range.y
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 7644315275348297304, guid: a9d3e9174729a16428354f29e38350ac, type: 3}
+      propertyPath: MoveSpeed
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 9002157506243353403, guid: a9d3e9174729a16428354f29e38350ac, type: 3}
       propertyPath: m_RootOrder
       value: 15
@@ -1201,6 +1205,10 @@ PrefabInstance:
       propertyPath: Range.y
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 7644315275348297304, guid: a9d3e9174729a16428354f29e38350ac, type: 3}
+      propertyPath: MoveSpeed
+      value: 4.5
+      objectReference: {fileID: 0}
     - target: {fileID: 9002157506243353403, guid: a9d3e9174729a16428354f29e38350ac, type: 3}
       propertyPath: m_RootOrder
       value: 16
@@ -1260,6 +1268,10 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 7644315275348297304, guid: a9d3e9174729a16428354f29e38350ac, type: 3}
       propertyPath: Range.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7644315275348297304, guid: a9d3e9174729a16428354f29e38350ac, type: 3}
+      propertyPath: MoveSpeed
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 9002157506243353403, guid: a9d3e9174729a16428354f29e38350ac, type: 3}

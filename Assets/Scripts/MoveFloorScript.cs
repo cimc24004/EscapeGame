@@ -58,8 +58,7 @@ public class MoveFloorScript : MonoBehaviour
                 y = -1;
             }
         }
-
-        transform.Translate(new Vector2(x * MoveSpeed * 0.02f,y * MoveSpeed * 0.02f));
+        transform.position += new Vector3(x * MoveSpeed * 0.01f, y * MoveSpeed * 0.01f, 0);
     }
 
     public void DefaultPositionSet()
