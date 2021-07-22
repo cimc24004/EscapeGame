@@ -186,7 +186,7 @@ public class PlayerGunManMoveScript : MonoBehaviour
 
         if (x != 0)
         {
-            this.transform.localScale = new Vector2(x, this.transform.localScale.y);
+            this.transform.localScale = new Vector2(VectorX, this.transform.localScale.y);
 
             Xpower = x * speed;
             lastX = x;
