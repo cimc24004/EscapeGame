@@ -12,13 +12,13 @@ GameObject:
   - component: {fileID: 5855330658063165507}
   - component: {fileID: 8115098848616717091}
   - component: {fileID: 3177354496786121142}
-  m_Layer: 0
+  m_Layer: 16
   m_Name: Attack3ColliderObject
   m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7072246860565317413
 RectTransform:
   m_ObjectHideFlags: 0
@@ -166,13 +166,13 @@ GameObject:
   - component: {fileID: 4199346036693535964}
   - component: {fileID: 323619934607261733}
   - component: {fileID: 9057103864746777646}
-  m_Layer: 0
+  m_Layer: 16
   m_Name: Attack1ColliderObject
   m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7075851724916855622
 RectTransform:
   m_ObjectHideFlags: 0
@@ -415,13 +415,13 @@ GameObject:
   - component: {fileID: 4493089300103401744}
   - component: {fileID: 4169949922973284904}
   - component: {fileID: 3019814711976296981}
-  m_Layer: 0
+  m_Layer: 16
   m_Name: Attack2ColliderObject
   m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7752849068758137284
 RectTransform:
   m_ObjectHideFlags: 0
@@ -634,6 +634,7 @@ MonoBehaviour:
   parent_null_or: 1
   PermitParentMode: 1
   DefaultParentGame: {fileID: 0}
+  MoveFloorParentDestroy: 0
 --- !u!1 &5647946911854253112
 GameObject:
   m_ObjectHideFlags: 0
@@ -709,7 +710,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6672170649621690257
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1051,6 +1052,7 @@ MonoBehaviour:
   Dead: 0
   AttackPermit: 1
   PermitAll: 1
+  StoreNow: 0
   Myinitcolor:
     serializedVersion: 2
     rgba: 0
@@ -1059,6 +1061,10 @@ MonoBehaviour:
     rgba: 4278255610
   time: 0
   time_2: 0
+  time_now_big_attack: 0
+  StoreSpecialBigAttackTimePermit: 3
+  BigAttackPrefabForwardsSpeed: 3
+  BigAttackPrefab: {fileID: 746051360614827081, guid: 933ce923882774446bfe5a88c48d8d87, type: 3}
 --- !u!114 &6792175198665520830
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1075,6 +1081,7 @@ MonoBehaviour:
   SliderSpecialAttackObject: {fileID: 0}
   HP: 100
   Attack: 20
+  BigAttackPower: 18.1
   AttackUp: 25
   SpecialAttackIncreaseTime: 1.1
   SpecialAttackIncreaseTimeForIncreaseGeji: 0.03

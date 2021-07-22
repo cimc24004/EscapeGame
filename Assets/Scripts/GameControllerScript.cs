@@ -16,6 +16,7 @@ public class GameControllerScript : MonoBehaviour
     public GameObject GardSoundObject;
     public GameObject AttackedSoundObject;
     public GameObject DeadSoundObject;
+    public GameObject BigAttackOrStoreChangeAudioObject;
 
     public GameObject SliderHPObject;
     public GameObject SliderSpecialAttackObject;

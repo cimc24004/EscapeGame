@@ -11,6 +11,8 @@ public class PlayerStatus : MonoBehaviour
     Slider sliderSpecialAttack;
     public float HP;
     public float Attack;
+    public float BigAttackPower;
+
     public float AttackUp;
     public float SpecialAttackIncreaseTime;
     public float SpecialAttackIncreaseTimeForIncreaseGeji;
@@ -45,6 +47,7 @@ public class PlayerStatus : MonoBehaviour
     public bool BlockDefenseHere;
     public float DeadTransformPositionY;
     public bool Bullet;
+
 
     // Start is called before the first frame update
     void Start()
