@@ -88,7 +88,7 @@ AreaEffector2D:
   m_UseColliderMask: 1
   m_ColliderMask:
     serializedVersion: 2
-    m_Bits: 73759
+    m_Bits: 8223
   m_UseGlobalAngle: 0
   m_ForceAngle: 10
   m_ForceMagnitude: 15000

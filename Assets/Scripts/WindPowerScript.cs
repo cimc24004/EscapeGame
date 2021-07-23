@@ -14,9 +14,18 @@ public class WindPowerScript : MonoBehaviour
     float time;
 
     AreaEffector2D area_effector;
+    GameObject MainCamera;
+    CameraShakeScript camera_shake_script;
     private void Start()
     {
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
+        MainCamera = Camera.main.gameObject;
+        camera_shake_script = MainCamera.GetComponent<CameraShakeScript>();
+        if (!camera_shake_script.ShakingNow)
+        {
+            StartCoroutine(camera_shake_script.Shake(1, 0.3f));
+        }
+        StartCoroutine(DestroyMineWaitTime());
     }
     private void Update()
     {
@@ -44,6 +53,11 @@ public class WindPowerScript : MonoBehaviour
         }
     }
 
+    IEnumerator DestroyMineWaitTime()
+    {
+        yield return new WaitForSeconds(DestroyMine);
+        Destroy(this.gameObject);
+    }
     private void OnCollisionStay2D(Collision2D collision)
     {
         Debug.Log(collision.gameObject.name);

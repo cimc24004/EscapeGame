@@ -77,6 +77,9 @@ public class PlayerMoveScript : MonoBehaviour
         }
         if(x != 0 && y <= -1 && !RollMode)
         {
+            player_controller_script.big_attack_or_store_audio_play_script.AudioReset();
+
+
             //ƒ[ƒ‹‰ñ”ð‚·‚éB
             if (!player_controller_script.BlockMode)
             {
@@ -109,9 +112,9 @@ public class PlayerMoveScript : MonoBehaviour
         !JumpNow)
         {
                 //Jump
-                rigid.AddForce(Vector2.up * JumpFlap);
-                JumpNow = true;
-                Ypower = 1;
+            rigid.AddForce(Vector2.up * JumpFlap);
+            JumpNow = true;
+            Ypower = 1;
 
         }
         if (JumpNow && !ground_check_script.Ground) {
@@ -191,12 +194,18 @@ public class PlayerMoveScript : MonoBehaviour
     {
         //box_collider2d.isTrigger = true;
         this.gameObject.layer = LayerMask.NameToLayer("Roll");
+        player_controller_script.StoreReset();
+        player_controller_script.StorePermit = false;
+        player_controller_script.StoreNow = false;
+        anim.SetBool("Store", false);
     }
     public void RollReset()
     {
         //box_collider2d.isTrigger = false;
         RollMode = false;
         //StartCoroutine();
+        player_controller_script.StorePermit = true;
+        player_controller_script.StoreNow = false;
         this.gameObject.layer = LayerMask.NameToLayer("Player");
     }
 }

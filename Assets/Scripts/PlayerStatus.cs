@@ -131,7 +131,7 @@ public class PlayerStatus : MonoBehaviour
     public void Attacked(float down, Vector2 KnockPower)
     {
         BlockDefense = down;
-
+        //player_controller_script.StorePermit = false;
         if (player_controller_script.Dead || player_move_script.RollMode)
         {
             return;
@@ -236,7 +236,9 @@ public class PlayerStatus : MonoBehaviour
     public IEnumerator AnimationTimeChange()
     {
         yield return new WaitForSeconds(0.5f);
+        player_controller_script.time_now_big_attack = 0;
         animation_mode = false;
+        yield return null;
     }
 
     IEnumerator SceneMoveTimeWait(float Time)

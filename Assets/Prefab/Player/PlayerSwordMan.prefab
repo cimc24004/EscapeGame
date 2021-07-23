@@ -1035,6 +1035,7 @@ MonoBehaviour:
   AttackEnd: 1
   AttackStartCanTime: 1.5
   GardObject: {fileID: 5785648933861715367}
+  big_attack_or_store_audio_play_script: {fileID: 0}
   AttackColliderMode: 0
   AttackSoundMode: 0
   AttackKey: 106
@@ -1053,6 +1054,7 @@ MonoBehaviour:
   AttackPermit: 1
   PermitAll: 1
   StoreNow: 0
+  StorePermit: 1
   Myinitcolor:
     serializedVersion: 2
     rgba: 0
@@ -1062,8 +1064,10 @@ MonoBehaviour:
   time: 0
   time_2: 0
   time_now_big_attack: 0
+  time_now_big_attack_next: 0
   StoreSpecialBigAttackTimePermit: 3
-  BigAttackPrefabForwardsSpeed: 3
+  big_attack_next_permit_time: 1
+  BigAttackPrefabForwardsSpeed: 12
   BigAttackPrefab: {fileID: 746051360614827081, guid: 933ce923882774446bfe5a88c48d8d87, type: 3}
 --- !u!114 &6792175198665520830
 MonoBehaviour:

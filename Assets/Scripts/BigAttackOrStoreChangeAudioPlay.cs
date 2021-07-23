@@ -28,6 +28,7 @@ public class BigAttackOrStoreChangeAudioPlay : MonoBehaviour
     }
     public void PlayAudio(BigAttackOrStore big_attack_or_store, StoreCharge store_charge)
     {
+        //audio_source.Stop();
         if (big_attack_or_store == BigAttackOrStore.BigAttack)
         {
             audio_source.loop = false;
@@ -38,6 +39,7 @@ public class BigAttackOrStoreChangeAudioPlay : MonoBehaviour
         {
             if(store_charge == StoreCharge.half_until)
             {
+                Debug.Log("Ç‹ÇæèIÇÌÇ¡ÇƒÇ»Ç¢Ç©ÇÁÇΩÇﬂÇƒÇÈÇ»Ç§");
                 audio_source.loop = true;
                 audio_source.clip = half_until_store;
                 audio_source.Play();
@@ -55,7 +57,7 @@ public class BigAttackOrStoreChangeAudioPlay : MonoBehaviour
     {
         audio_source.clip = half_until_store;
         audio_source.Stop();
-        audio_source.loop = false;
+        //audio_source.loop = false;
     }
 
 }

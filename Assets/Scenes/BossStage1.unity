@@ -266,7 +266,7 @@ Transform:
   m_LocalScale: {x: -56.158005, y: 1.5875, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 6
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &237860421
 BoxCollider2D:
@@ -359,7 +359,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7178392458210032822, guid: de8d1d336423db8459e593262c5a6d7e, type: 3}
       propertyPath: m_RootOrder
-      value: 7
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7178392458210032822, guid: de8d1d336423db8459e593262c5a6d7e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -618,91 +618,6 @@ PrefabInstance:
     m_RemovedComponents:
     - {fileID: 7195664575159822227, guid: bd2e240d7bece2148a260f8377107273, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: bd2e240d7bece2148a260f8377107273, type: 3}
---- !u!1 &408636665
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 408636666}
-  - component: {fileID: 408636667}
-  - component: {fileID: 408636668}
-  - component: {fileID: 408636669}
-  m_Layer: 0
-  m_Name: BossController
-  m_TagString: BossController
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &408636666
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 408636665}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_RootOrder: 8
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &408636667
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 408636665}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c9db41ff95090ca4387d136b682eb70c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  EventCameraMode: 1
-  MainCamera: {fileID: 1322310478}
-  EventCamera: {fileID: 2023921000}
-  Boss: {fileID: 828086742}
-  BackGroundCamera: {fileID: 1617457252}
-  TimeEventCamera: 5
-  ColorChangeTime: 1
-  BackGroundChangeColor32:
-    serializedVersion: 2
-    rgba: 4280624625
-  BackGroundImages: {fileID: 254074456}
-  Permit: 0
---- !u!114 &408636668
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 408636665}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b6316d9a69a08645829a51e5b24c695, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  MainBGM: {fileID: 1278080464}
-  audio_init: {fileID: 8300000, guid: 98737820ea738784e8ce71c6ff59bf96, type: 3}
-  audio_twice: {fileID: 8300000, guid: d27953dbadb6c4b4e97465f7f9b7ad5f, type: 3}
---- !u!114 &408636669
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 408636665}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 962d6a2b1cc5f744297bffe0516e98fd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  BossGet: {fileID: 828086742}
 --- !u!1001 &632801315
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -773,11 +688,6 @@ GameObject:
 --- !u!1 &1322310478 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2134561566371449030, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
-  m_PrefabInstance: {fileID: 1787169924}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1617457252 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3047429984792850017, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
   m_PrefabInstance: {fileID: 1787169924}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1663680421
@@ -1327,6 +1237,107 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Position: {x: -5, y: 0}
+--- !u!1001 &1902898618
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1210912468754331469, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: BossGet
+      value: 
+      objectReference: {fileID: 828086742}
+    - target: {fileID: 1443484013293089114, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: m_Name
+      value: BossController (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1443484013293089117, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: m_RootOrder
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1443484013293089117, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.2408768
+      objectReference: {fileID: 0}
+    - target: {fileID: 1443484013293089117, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.097396865
+      objectReference: {fileID: 0}
+    - target: {fileID: 1443484013293089117, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.027922543
+      objectReference: {fileID: 0}
+    - target: {fileID: 1443484013293089117, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1443484013293089117, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1443484013293089117, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1443484013293089117, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1443484013293089117, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1443484013293089117, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1443484013293089117, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1563482649948745620, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: MainBGM
+      value: 
+      objectReference: {fileID: 1278080464}
+    - target: {fileID: 1563482649948745620, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: audio_init
+      value: 
+      objectReference: {fileID: 8300000, guid: 98737820ea738784e8ce71c6ff59bf96, type: 3}
+    - target: {fileID: 1563482649948745620, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: audio_twice
+      value: 
+      objectReference: {fileID: 8300000, guid: d27953dbadb6c4b4e97465f7f9b7ad5f, type: 3}
+    - target: {fileID: 5247448699175493926, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: Boss
+      value: 
+      objectReference: {fileID: 828086742}
+    - target: {fileID: 5247448699175493926, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: MainCamera
+      value: 
+      objectReference: {fileID: 1322310478}
+    - target: {fileID: 5247448699175493926, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: EventCamera
+      value: 
+      objectReference: {fileID: 2023921000}
+    - target: {fileID: 5247448699175493926, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: ColorChangeTime
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5247448699175493926, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: TimeEventCamera
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5247448699175493926, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: BackGroundImages
+      value: 
+      objectReference: {fileID: 254074456}
+    - target: {fileID: 5247448699175493926, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: BackGroundChangeColor32.rgba
+      value: 4280098204
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
 --- !u!1 &2023921000
 GameObject:
   m_ObjectHideFlags: 0

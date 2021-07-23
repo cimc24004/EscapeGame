@@ -79,6 +79,7 @@ public class BossControllerOfGunMan : MonoBehaviour
                 gun_boss_controller.GunHold = true;
                 gun_boss_controller.GunAttack = false;
                 hold_once = true;
+                this.gameObject.GetComponent<BossInitStatusSet>().BodyTypeChange(RigidbodyType2D.Dynamic);
             }
         }
     }
