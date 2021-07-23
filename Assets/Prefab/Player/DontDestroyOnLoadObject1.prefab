@@ -72,6 +72,7 @@ GameObject:
   - component: {fileID: 2134561566371449029}
   - component: {fileID: 2134561566371449028}
   - component: {fileID: 7239050859262130467}
+  - component: {fileID: 6414754029504915544}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -160,6 +161,18 @@ AudioListener:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2134561566371449030}
   m_Enabled: 1
+--- !u!114 &6414754029504915544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2134561566371449030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08a9b98be9d7f364db27d0d6318b681b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3047429984792850017
 GameObject:
   m_ObjectHideFlags: 0
@@ -358,11 +371,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 374672006194941650, guid: 7abe0f9625b5c354a80ebdb8ac061d05, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 764497551787712096, guid: 7abe0f9625b5c354a80ebdb8ac061d05, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 881667011782828285, guid: 7abe0f9625b5c354a80ebdb8ac061d05, type: 3}
       propertyPath: m_RootOrder
@@ -414,11 +427,11 @@ PrefabInstance:
       objectReference: {fileID: 2134561565054039818}
     - target: {fileID: 4805187445487163343, guid: 7abe0f9625b5c354a80ebdb8ac061d05, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5785648933861715367, guid: 7abe0f9625b5c354a80ebdb8ac061d05, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6792175198665520830, guid: 7abe0f9625b5c354a80ebdb8ac061d05, type: 3}
       propertyPath: SliderHPObject

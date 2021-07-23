@@ -10,7 +10,6 @@ public class BossControllerScript : MonoBehaviour
     public GameObject EventCamera;
     public GameObject Boss;
 
-    public GameObject BackGroundCamera;
     EnemyBossSimilarPlayerControllerScript enemy_boss_similar_player_controller;
     PlayerSwordManControllerScript playerController;
     PlayerGunManControllerScript player_gun_man_controller;
@@ -79,12 +78,16 @@ public class BossControllerScript : MonoBehaviour
         {
             if (!once)
             {
+                //
                 foreach (Transform t in BackGroundImages.gameObject.transform)
                 {
                     Debug.Log(t.gameObject);
                     t.gameObject.GetComponent<SpriteRenderer>().color = BackGroundChangeColor32;
                 }
+                Debug.Log(this.gameObject.GetComponent<BossInitStatusSet>());
+                this.gameObject.GetComponent<BossInitStatusSet>().BodyTypeChange(RigidbodyType2D.Dynamic);
                 once = true;
+
             }
         }
         if(time > TimeEventCamera)

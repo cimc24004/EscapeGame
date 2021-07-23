@@ -94,7 +94,14 @@ public class PlayerMoveScript : MonoBehaviour
         }
         if(player_controller_script.TouchEscape && !RollMode && !TouchEscapeMode)
         {
+<<<<<<< HEAD
             //ï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½B
+=======
+            player_controller_script.big_attack_or_store_audio_play_script.AudioReset();
+
+
+            //ƒ[ƒ‹‰ñ”ð‚·‚éB
+>>>>>>> edit
             if (!player_controller_script.BlockMode)
             {
                 rigid.velocity = new Vector2(10f * this.transform.localScale.x, rigid.velocity.y);
@@ -114,7 +121,11 @@ public class PlayerMoveScript : MonoBehaviour
 
         if (y > 0.3f && JumpNow == false && ground_check_script.Ground && !player_controller_script.BlockMode)
         {
+<<<<<<< HEAD
             //ï¿½Wï¿½ï¿½ï¿½ï¿½ï¿½v
+=======
+                //Jump
+>>>>>>> edit
             rigid.AddForce(Vector2.up * JumpFlap);
             JumpNow = true;
             Ypower = 1;
@@ -196,13 +207,23 @@ public class PlayerMoveScript : MonoBehaviour
     {
         //box_collider2d.isTrigger = true;
         this.gameObject.layer = LayerMask.NameToLayer("Roll");
+        player_controller_script.StoreReset();
+        player_controller_script.StorePermit = false;
+        player_controller_script.StoreNow = false;
+        anim.SetBool("Store", false);
     }
     public void RollReset()
     {
         //box_collider2d.isTrigger = false;
         RollMode = false;
+<<<<<<< HEAD
         //StartCoroutine(TouchEscapeModeFalse());
         TouchEscapeMode = false;
+=======
+        //StartCoroutine();
+        player_controller_script.StorePermit = true;
+        player_controller_script.StoreNow = false;
+>>>>>>> edit
         this.gameObject.layer = LayerMask.NameToLayer("Player");
     }
 
