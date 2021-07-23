@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+using UnityEngine.Events;
 public class WindPowerScript : MonoBehaviour
 {
     Rigidbody2D rigid;
@@ -16,6 +16,11 @@ public class WindPowerScript : MonoBehaviour
     AreaEffector2D area_effector;
     GameObject MainCamera;
     CameraShakeScript camera_shake_script;
+
+    public UnityEvent unity_event;
+
+    private float target_mass;
+    private float target_gravity_scale;
     private void Start()
     {
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
@@ -56,6 +61,7 @@ public class WindPowerScript : MonoBehaviour
     IEnumerator DestroyMineWaitTime()
     {
         yield return new WaitForSeconds(DestroyMine);
+        Debug.Log("ê∂ê¨Ç≥ÇÍÇƒÇ©ÇÁÇÃéûä‘Ç≥Ç≈îjâÛÇµÇøÇ·Ç§ÇÊ");
         Destroy(this.gameObject);
     }
     private void OnCollisionStay2D(Collision2D collision)
@@ -64,14 +70,8 @@ public class WindPowerScript : MonoBehaviour
     }
     private void OnTriggerStay2D(Collider2D collision)
     {
-        Debug.Log(collision.gameObject.name);
-        Rigidbody2D rigid_collision_target = collision.gameObject.GetComponent<Rigidbody2D>();
-        if(rigid_collision_target != null)
-        {
-            rigid_collision_target.velocity = Vector2.zero;
-            time += Time.deltaTime;
-        }
-        if(collision.gameObject.tag == "Enemy")
+      
+        if (collision.gameObject.tag == "Enemy")
         {
             EnemyStatus enemy_status = collision.gameObject.GetComponent<EnemyStatus>();
             if(enemy_status != null)
@@ -81,6 +81,7 @@ public class WindPowerScript : MonoBehaviour
         }
         if(collision.gameObject.tag == "Wall")
         {
+            Debug.Log("WindPowerÇ≥ÇÒÇ™WallÇ…Ç‘Ç¬Ç©Ç¡ÇøÇ‚Ç¡ÇΩÇÊ");
             Destroy(this.gameObject);
         }
         if (collision.gameObject.tag == "Boss")
@@ -97,6 +98,11 @@ public class WindPowerScript : MonoBehaviour
             {
                 gun_boss_stauts.Attacked(AttackPower);
             }
+            StartCoroutine(DestroyMineWaitTime());
+
         }
+    }
+    private void OnTriggerExit2D(Collider2D collision)
+    {
     }
 }

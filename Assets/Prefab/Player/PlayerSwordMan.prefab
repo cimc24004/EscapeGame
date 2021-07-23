@@ -403,6 +403,36 @@ Transform:
   m_Father: {fileID: 881667011782828285}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4772401472581065620
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 682062342533480185}
+  m_Layer: 0
+  m_Name: WindPowerMakingPlaceObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &682062342533480185
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4772401472581065620}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 3.94, y: 0.862, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 881667011782828285}
+  m_RootOrder: 5
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4805187445487163343
 GameObject:
   m_ObjectHideFlags: 0
@@ -869,6 +899,7 @@ Transform:
   - {fileID: 3786058703752863184}
   - {fileID: 6672170649621690257}
   - {fileID: 7675853701598000730}
+  - {fileID: 682062342533480185}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -990,6 +1021,7 @@ MonoBehaviour:
   SpeedIncrease: 3
   GroudCheck: {fileID: 5579946920438435574}
   JumpKey: 119
+  PermitMove: 1
 --- !u!61 &1277301983955887896
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1069,6 +1101,7 @@ MonoBehaviour:
   big_attack_next_permit_time: 1
   BigAttackPrefabForwardsSpeed: 12
   BigAttackPrefab: {fileID: 746051360614827081, guid: 933ce923882774446bfe5a88c48d8d87, type: 3}
+  WindPowerMakingPlaceObject: {fileID: 4772401472581065620}
 --- !u!114 &6792175198665520830
 MonoBehaviour:
   m_ObjectHideFlags: 0

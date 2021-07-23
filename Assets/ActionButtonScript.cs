@@ -41,8 +41,9 @@ public class ActionButtonScript : MonoBehaviour
         }
     }
 
-    public void AttackEvent()
+    public void AttackDownEvent()
     {
+        Debug.Log("HelloDownNow");
         if(player_controller != null)
         {
             if (!player_move.RollMode && !player_controller.BlockMode && player_controller.AttackEnd)
@@ -69,6 +70,11 @@ public class ActionButtonScript : MonoBehaviour
         }
 
 
+    }
+
+    public void AttackUpEvent()
+    {
+        Debug.Log("HelloUpNow");
     }
 
     public void WeaponChangeEvent()

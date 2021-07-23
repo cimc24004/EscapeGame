@@ -44,6 +44,10 @@ public class PlayerMoveScript : MonoBehaviour
     Vector2 SaveColliderInitSize;
     Vector2 SaveColliderInitOffset;
 
+
+    VectorFloatScript vector_float;
+
+    public bool PermitMove = true;
     // Start is called before the first frame update
     void Start()
     {
@@ -88,20 +92,16 @@ public class PlayerMoveScript : MonoBehaviour
 
         anim.SetBool("Grounded", ground_check_script.Ground);
 
-        if (player_controller_script.BlockMode)
+        if (player_controller_script.BlockMode && PermitMove)
         {
             rigid.AddForce(Vector2.down * (JumpFlap / 1.5f));
         }
         if(player_controller_script.TouchEscape && !RollMode && !TouchEscapeMode)
         {
-<<<<<<< HEAD
-            //ï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½B
-=======
             player_controller_script.big_attack_or_store_audio_play_script.AudioReset();
 
 
             //ƒ[ƒ‹‰ñ”ð‚·‚éB
->>>>>>> edit
             if (!player_controller_script.BlockMode)
             {
                 rigid.velocity = new Vector2(10f * this.transform.localScale.x, rigid.velocity.y);
@@ -118,14 +118,13 @@ public class PlayerMoveScript : MonoBehaviour
             }
             TouchEscapeMode = true;
         }
-
+        if (RollMode || !PermitMove)
+        {
+            return;
+        }
         if (y > 0.3f && JumpNow == false && ground_check_script.Ground && !player_controller_script.BlockMode)
         {
-<<<<<<< HEAD
-            //ï¿½Wï¿½ï¿½ï¿½ï¿½ï¿½v
-=======
                 //Jump
->>>>>>> edit
             rigid.AddForce(Vector2.up * JumpFlap);
             JumpNow = true;
             Ypower = 1;
@@ -188,8 +187,16 @@ public class PlayerMoveScript : MonoBehaviour
             rigid.velocity = Vector2.zero;
             return;
         }
-
-        rigid.velocity = new Vector2(Xpower, rigid.velocity.y);
+        if (PermitMove)
+        {
+            rigid.velocity = new Vector2(Xpower, rigid.velocity.y);
+        }
+        else
+        {
+            Xpower = 0;
+            x = 0;
+            y = 0;
+        }
         if (rigid.velocity.x != 0 || rigid.velocity.y != 0)
         {
             background_camera_move_script.x = x;
@@ -216,14 +223,11 @@ public class PlayerMoveScript : MonoBehaviour
     {
         //box_collider2d.isTrigger = false;
         RollMode = false;
-<<<<<<< HEAD
         //StartCoroutine(TouchEscapeModeFalse());
         TouchEscapeMode = false;
-=======
         //StartCoroutine();
         player_controller_script.StorePermit = true;
         player_controller_script.StoreNow = false;
->>>>>>> edit
         this.gameObject.layer = LayerMask.NameToLayer("Player");
     }
 

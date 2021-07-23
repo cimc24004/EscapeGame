@@ -935,6 +935,7 @@ Transform:
   - {fileID: 1328852418102722380}
   - {fileID: 1328852416988025456}
   - {fileID: 5496904921592733320}
+  - {fileID: 3107937570279882767}
   - {fileID: 5951575603443734126}
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -1437,7 +1438,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 8752079354073794388}
-  m_RootOrder: 6
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!82 &3778771834269768304
 AudioSource:
@@ -2136,11 +2137,6 @@ PrefabInstance:
     - {fileID: 2565467789315151108, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
     - {fileID: 8700922665722874686, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
---- !u!224 &6228384349525092546 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 5780357622421096320, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
-  m_PrefabInstance: {fileID: 457218925670313794}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &4765459262065332974 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4934275873300151724, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
@@ -2152,6 +2148,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!224 &6228384349525092546 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5780357622421096320, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
+  m_PrefabInstance: {fileID: 457218925670313794}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1652191572587468601
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2360,6 +2361,10 @@ PrefabInstance:
     - target: {fileID: 5602397901767717236, guid: ada5c7f630fed4847ba1086e8f4e4c65, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6604325587550740478, guid: ada5c7f630fed4847ba1086e8f4e4c65, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -7.0000076
       objectReference: {fileID: 0}
     - target: {fileID: 7360461258360067706, guid: ada5c7f630fed4847ba1086e8f4e4c65, type: 3}
       propertyPath: m_Pivot.x
