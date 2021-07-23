@@ -44,6 +44,8 @@ public class PlayerMoveScript : MonoBehaviour
     public KeyCode JumpKey;
 
     VectorFloatScript vector_float;
+
+    public bool PermitMove = true;
     // Start is called before the first frame update
     void Start()
     {
@@ -71,7 +73,7 @@ public class PlayerMoveScript : MonoBehaviour
 
         anim.SetBool("Grounded", ground_check_script.Ground);
 
-        if (player_controller_script.BlockMode)
+        if (player_controller_script.BlockMode && PermitMove)
         {
             rigid.AddForce(Vector2.down * (JumpFlap / 1.5f));
         }
@@ -102,7 +104,7 @@ public class PlayerMoveScript : MonoBehaviour
                 RollEvent();
             }
         }
-        if (RollMode)
+        if (RollMode || !PermitMove)
         {
 
             return;
@@ -175,8 +177,16 @@ public class PlayerMoveScript : MonoBehaviour
             rigid.velocity = Vector2.zero;
             return;
         }
-
-        rigid.velocity = new Vector2(Xpower, rigid.velocity.y);
+        if (PermitMove)
+        {
+            rigid.velocity = new Vector2(Xpower, rigid.velocity.y);
+        }
+        else
+        {
+            Xpower = 0;
+            x = 0;
+            y = 0;
+        }
         if (rigid.velocity.x != 0 || rigid.velocity.y != 0)
         {
             background_camera_move_script.x = x;

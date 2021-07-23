@@ -83,7 +83,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
 
     public GameObject BigAttackPrefab;
 
-
+    public GameObject WindPowerMakingPlaceObject;
 
     float time_store_now_go;
 
@@ -339,6 +339,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         time_now_big_attack += Time.deltaTime;
         time_store_now_go += Time.deltaTime;
         Debug.Log("ためてるなうーーーーー");
+        player_move_script.PermitMove = false;
         if (time_now_big_attack_next > big_attack_next_permit_time)
         {
             if (time_store_now_go > 0.2f && StorePermit)
@@ -362,11 +363,12 @@ public class PlayerSwordManControllerScript : MonoBehaviour
     public void AttackUpAndBIgAttackStore()
     {
         StoreNow = false;
+        player_move_script.PermitMove = true;
         if (time_now_big_attack > StoreSpecialBigAttackTimePermit)
         {
 
             Debug.Log("たまったぞって話したあああああああー！");
-            GameObject BigAttackClone = Instantiate(BigAttackPrefab, this.transform.position, Quaternion.identity);
+            GameObject BigAttackClone = Instantiate(BigAttackPrefab, WindPowerMakingPlaceObject.transform.position, Quaternion.identity);
             BigAttackClone.GetComponent<WindPowerScript>().SpeedAndVectorAttackSet(BigAttackPrefabForwardsSpeed, this.transform.localScale.x, player_status.BigAttackPower);
             anim.SetTrigger("BigAttack");
             big_attack_or_store_audio.PlayAudio(BigAttackOrStore.BigAttack, StoreCharge.None);
