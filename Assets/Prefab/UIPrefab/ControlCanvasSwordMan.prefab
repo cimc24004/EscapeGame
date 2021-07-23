@@ -116,6 +116,7 @@ GameObject:
   - component: {fileID: 5711073775388084355}
   - component: {fileID: 1093895444938687265}
   - component: {fileID: 9181483375832625068}
+  - component: {fileID: 5219489018355118688}
   m_Layer: 5
   m_Name: GardButton
   m_TagString: Untagged
@@ -254,19 +255,7 @@ MonoBehaviour:
   - eventID: 2
     callback:
       m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 1093895444938687265}
-          m_TargetAssemblyTypeName: ActionButtonScript, Assembly-CSharp
-          m_MethodName: GardEvent
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
+        m_Calls: []
   - eventID: 3
     callback:
       m_PersistentCalls:
@@ -283,6 +272,35 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!114 &5219489018355118688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 494313448423411198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6fa387fd2b230e41be383884a636a49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _event:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1093895444938687265}
+        m_TargetAssemblyTypeName: ActionButtonScript, Assembly-CSharp
+        m_MethodName: GardEvent
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  _longPressTime: 0.02
+  _invokeInterval: 0.02
 --- !u!1 &1477247969755543074
 GameObject:
   m_ObjectHideFlags: 0
@@ -658,6 +676,7 @@ GameObject:
   - component: {fileID: 4524580541563832552}
   - component: {fileID: 1526739577351941652}
   - component: {fileID: 5708938505106495777}
+  - component: {fileID: 8980125029333923794}
   m_Layer: 5
   m_Name: AttackButton
   m_TagString: Untagged
@@ -793,22 +812,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Delegates:
-  - eventID: 2
-    callback:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 1526739577351941652}
-          m_TargetAssemblyTypeName: ActionButtonScript, Assembly-CSharp
-          m_MethodName: AttackDownEvent
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
   - eventID: 3
     callback:
       m_PersistentCalls:
@@ -825,14 +828,35 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
-  - eventID: 0
-    callback:
-      m_PersistentCalls:
-        m_Calls: []
-  - eventID: 4
-    callback:
-      m_PersistentCalls:
-        m_Calls: []
+--- !u!114 &8980125029333923794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7005494008088164058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6fa387fd2b230e41be383884a636a49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _event:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1526739577351941652}
+        m_TargetAssemblyTypeName: ActionButtonScript, Assembly-CSharp
+        m_MethodName: AttackDownEvent
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  _longPressTime: 0.02
+  _invokeInterval: 0.02
 --- !u!1 &7203014862784028492
 GameObject:
   m_ObjectHideFlags: 0

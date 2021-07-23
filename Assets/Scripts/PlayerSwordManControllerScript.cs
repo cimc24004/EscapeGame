@@ -93,7 +93,9 @@ public class PlayerSwordManControllerScript : MonoBehaviour
     public bool TouchEscape;
     public bool TouchGard;
     public bool TouchAwakeing;
+    public bool TouchDown;
 
+    public bool TouchNow;
     // Start is called before the first frame update
     void Start()
     {
@@ -173,6 +175,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
             TouchReset();
             AwakingGoPlayer();
         }
+        /*
         if (TouchAttack)
         {
             AttackGoAndBigAttackStore();
@@ -180,14 +183,8 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         else if(!TouchAttack)
         {
             AttackUpAndBIgAttackStore();
-        }
-
-        if (TouchGard && BlockPermit)
-        {
-            GardOn();
-        }else if(!TouchGard) {
-            GardUp();
-        }
+        }*/
+        anim.SetBool("Store", StoreNow);
     }
 
     public void BlockReset()
@@ -323,21 +320,29 @@ public class PlayerSwordManControllerScript : MonoBehaviour
 
     public void GardOn()
     {
-        BlockMode = true;
-        ResetAttacks();
-        anim.SetTrigger("Block");
-        anim.SetBool("IdleBlock", true);
-        GardObject_toggle.isOn = true;
-        StoreReset();
+        if (BlockPermit)
+        {
+            BlockMode = true;
+            ResetAttacks();
+            anim.SetTrigger("Block");
+            anim.SetBool("IdleBlock", true);
+            GardObject_toggle.isOn = true;
+            StoreReset();
+        }
+
     }
 
     public void GardUp()
     {
-        BlockMode = false;
-        GardObject_toggle.isOn = false;
-        player_status.BlockDefenseHere = false;
-        anim.SetBool("IdleBlock", false);
-        StoreReset();
+        if (BlockPermit)
+        {
+            Debug.Log("GardUP");
+            BlockMode = false;
+            GardObject_toggle.isOn = false;
+            player_status.BlockDefenseHere = false;
+            anim.SetBool("IdleBlock", false);
+            StoreReset();
+        }
     }
 
     public void StoreReset()
@@ -353,8 +358,20 @@ public class PlayerSwordManControllerScript : MonoBehaviour
 
     public void AttackGoAndBigAttackStore()
     {
+        Debug.Log("関数実行中ううう宇");
         time_now_big_attack += Time.deltaTime;
         time_store_now_go += Time.deltaTime;
+        //Debug.Log(time_store_now_go);
+        //Debug.Log(time_now_big_attack);
+        if(GameController == null)
+        {
+            GameController = GameObject.FindWithTag("GameController");
+        }
+        game_controller_script = GameController.GetComponent<GameControllerScript>();
+        player_move_script = this.gameObject.GetComponent<PlayerMoveScript>();
+
+        big_attack_or_store_audio = game_controller_script.BigAttackOrStoreChangeAudioObject.GetComponent<BigAttackOrStoreChangeAudioPlay>();
+        big_attack_or_store_audio_play_script = big_attack_or_store_audio.GetComponent<AudioPlayScript>();
         Debug.Log("ためてるなうーーーーー");
         player_move_script.PermitMove = false;
         if (time_now_big_attack_next > big_attack_next_permit_time)
@@ -381,6 +398,15 @@ public class PlayerSwordManControllerScript : MonoBehaviour
     {
         StoreNow = false;
         player_move_script.PermitMove = true;
+        if(GameController == null)
+        {
+            GameController = GameObject.FindWithTag("GameController");
+        }
+        game_controller_script = GameController.GetComponent<GameControllerScript>();
+        player_move_script = this.gameObject.GetComponent<PlayerMoveScript>();
+
+        big_attack_or_store_audio = game_controller_script.BigAttackOrStoreChangeAudioObject.GetComponent<BigAttackOrStoreChangeAudioPlay>();
+        big_attack_or_store_audio_play_script = big_attack_or_store_audio.GetComponent<AudioPlayScript>();
         if (time_now_big_attack > StoreSpecialBigAttackTimePermit)
         {
 

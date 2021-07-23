@@ -44,11 +44,15 @@ public class ActionButtonScript : MonoBehaviour
     public void AttackDownEvent()
     {
         Debug.Log("HelloDownNow");
-        if(player_controller != null)
+        if (player_controller != null)
         {
+            player_controller.TouchDown = true;
+            player_controller.AttackGoAndBigAttackStore();
+
+            Debug.Log("HelloPlayerController‚ ‚é‚æ");
             if (!player_move.RollMode && !player_controller.BlockMode && player_controller.AttackEnd)
             {
-                player_controller.TouchAttack = true;
+               // player_controller.TouchAttack = true;
             }
         }else if(player_gun_man_controller != null)
         {
@@ -74,7 +78,12 @@ public class ActionButtonScript : MonoBehaviour
 
     public void AttackUpEvent()
     {
-        Debug.Log("HelloUpNow");
+        player_controller.TouchDown = false;
+        player_controller.AttackUpAndBIgAttackStore();
+        //player_controller.StoreReset();
+        player_controller.TouchAttack = false;
+        Debug.Log("˜b‚µ‚½‚æ!!!upeVENT");
+
     }
 
     public void WeaponChangeEvent()
@@ -124,6 +133,7 @@ public class ActionButtonScript : MonoBehaviour
             if (!player_move.RollMode && !player_controller.BlockMode)
             {
                 player_controller.TouchGard = true;
+                player_controller.GardOn();
             }
         }
 
@@ -136,7 +146,7 @@ public class ActionButtonScript : MonoBehaviour
             if (!player_move.RollMode)
             {
                 player_controller.BlockReset();
-                player_controller.TouchGard = false;
+                player_controller.GardUp();
             }
         }
     }
