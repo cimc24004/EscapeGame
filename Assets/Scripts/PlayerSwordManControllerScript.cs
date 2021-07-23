@@ -164,111 +164,24 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         time_now_big_attack_next += Time.deltaTime;
         if (Input.GetKey(AttackKey))
         {
-            time_now_big_attack += Time.deltaTime;
-            time_store_now_go += Time.deltaTime;
-            Debug.Log("ためてるなうーーーーー");
-            if(time_now_big_attack_next > big_attack_next_permit_time)
-            {
-                if (time_store_now_go > 0.2f && StorePermit)
-                {
-                    StorePlayAudio(time_now_big_attack);
-                    StoreNow = true;
-                }
-                else
-                {
-                    if (!StorePermit)
-                    {
-                        big_attack_or_store_audio_play_script.AudioReset();
-                    }
-                    StoreNow = false;
-                }
-                time_now_big_attack_next = 0;
-            }
-
+            AttackGoAndBigAttackStore();
         }
         else if(Input.GetKeyUp(AttackKey))
         {
-            StoreNow = false;
-            if (time_now_big_attack > StoreSpecialBigAttackTimePermit)
-            {
-
-                Debug.Log("たまったぞって話したあああああああー！");
-                GameObject BigAttackClone = Instantiate(BigAttackPrefab, this.transform.position, Quaternion.identity);
-                BigAttackClone.GetComponent<WindPowerScript>().SpeedAndVectorAttackSet(BigAttackPrefabForwardsSpeed, this.transform.localScale.x, player_status.BigAttackPower);
-                anim.SetTrigger("BigAttack");
-                big_attack_or_store_audio.PlayAudio(BigAttackOrStore.BigAttack, StoreCharge.None);
-                
-            }
-            else
-            {
-                big_attack_or_store_audio.AudioReset();
-                Debug.Log("すぐ話しちゃったじゃん");
-                if (Attack1 == false && Attack2 == false && Attack3 == false && AttackEnd == true && !BlockMode)
-                {
-                    //anim.SetBool("Attack1", true);
-                    anim.SetTrigger("Attack1");
-                }
-                else if (Attack2 == false && Attack1 == true && Attack3 == false && AttackEnd == true && !BlockMode)
-                {
-                    //anim.SetBool("Attack2", true);
-                    anim.SetTrigger("Attack2");
-
-
-                }
-                else if (Attack3 == false && Attack1 == true && Attack2 == true && AttackEnd == true && !BlockMode)
-                {
-                    //anim.SetBool("Attack3", true);
-                    anim.SetTrigger("Attack3");
-                }
-            }
-            StoreReset();
+            AttackUpAndBIgAttackStore();
         }
         if (Input.GetKeyDown(SpecialAttackKey) && !player_status.SpecialAttackMode && player_status.SpecialAttackPermit && !StoreNow)
         {
-            //覚醒モード
-            this.gameObject.GetComponent<SpriteRenderer>().material.SetColor("_Color", SpecialAttackMyColor);
-            PlayerStatusUp();
-            game_controller_script.SliderSpecialAttackObject.GetComponent<FillColorChange>().ColorChangeReset();
-            player_status.SpecialAttackMode = true;
-            player_status.SpecialAttackPermit = false;
+            AwakingGoPlayer();
         }
         anim.SetBool("Store", StoreNow);
-        /*
-        if (Input.GetKeyDown(AttackKey) && Attack1 == false && Attack2 == false && Attack3 == false && AttackEnd == true && !BlockMode && !StoreNow)
-        {
-            //anim.SetBool("Attack1", true);
-            anim.SetTrigger("Attack1");
-        }
-        else if (Input.GetKeyDown(AttackKey) && Attack2 == false && Attack1 == true && Attack3 == false && AttackEnd == true && !BlockMode && !StoreNow)
-        {
-            //anim.SetBool("Attack2", true);
-            anim.SetTrigger("Attack2");
-
-
-        }
-        else if (Input.GetKeyDown(AttackKey) && Attack3 == false && Attack1 == true && Attack2 == true && AttackEnd == true && !BlockMode && !StoreNow)
-        {
-            //anim.SetBool("Attack3", true);
-            anim.SetTrigger("Attack3");
-        }
-        */
         if (Input.GetKey(GardKey) && BlockPermit && !StoreNow)
         {
-            BlockMode = true;
-            ResetAttacks();
-            anim.SetTrigger("Block");
-            anim.SetBool("IdleBlock", true);
-            GardObject_toggle.isOn = true;
-            StoreReset();
-
+            GardOn();
         }
         if (Input.GetKeyUp(GardKey) && !StoreNow)
         {
-            BlockMode = false;
-            GardObject_toggle.isOn = false;
-            player_status.BlockDefenseHere = false;
-            anim.SetBool("IdleBlock", false);
-            StoreReset();
+            GardUp();
         }
 
         //anim.*("Block", BlockMode);
@@ -378,6 +291,38 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         }
 
     }
+
+    //こうげきなどスマホに合わせるため関数としてまとめておく
+
+    public void AwakingGoPlayer()
+    {
+        //覚醒モード
+        this.gameObject.GetComponent<SpriteRenderer>().material.SetColor("_Color", SpecialAttackMyColor);
+        PlayerStatusUp();
+        game_controller_script.SliderSpecialAttackObject.GetComponent<FillColorChange>().ColorChangeReset();
+        player_status.SpecialAttackMode = true;
+        player_status.SpecialAttackPermit = false;
+    }
+
+    public void GardOn()
+    {
+        BlockMode = true;
+        ResetAttacks();
+        anim.SetTrigger("Block");
+        anim.SetBool("IdleBlock", true);
+        GardObject_toggle.isOn = true;
+        StoreReset();
+    }
+
+    public void GardUp()
+    {
+        BlockMode = false;
+        GardObject_toggle.isOn = false;
+        player_status.BlockDefenseHere = false;
+        anim.SetBool("IdleBlock", false);
+        StoreReset();
+    }
+
     public void StoreReset()
     {
         StoreNow = false;
@@ -387,6 +332,70 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         once_audio_play_bigAttack = false;
     }
 
+
+
+    public void AttackGoAndBigAttackStore()
+    {
+        time_now_big_attack += Time.deltaTime;
+        time_store_now_go += Time.deltaTime;
+        Debug.Log("ためてるなうーーーーー");
+        if (time_now_big_attack_next > big_attack_next_permit_time)
+        {
+            if (time_store_now_go > 0.2f && StorePermit)
+            {
+                StorePlayAudio(time_now_big_attack);
+                StoreNow = true;
+            }
+            else
+            {
+                if (!StorePermit)
+                {
+                    big_attack_or_store_audio_play_script.AudioReset();
+                }
+                StoreNow = false;
+            }
+            time_now_big_attack_next = 0;
+        }
+
+    }
+
+    public void AttackUpAndBIgAttackStore()
+    {
+        StoreNow = false;
+        if (time_now_big_attack > StoreSpecialBigAttackTimePermit)
+        {
+
+            Debug.Log("たまったぞって話したあああああああー！");
+            GameObject BigAttackClone = Instantiate(BigAttackPrefab, this.transform.position, Quaternion.identity);
+            BigAttackClone.GetComponent<WindPowerScript>().SpeedAndVectorAttackSet(BigAttackPrefabForwardsSpeed, this.transform.localScale.x, player_status.BigAttackPower);
+            anim.SetTrigger("BigAttack");
+            big_attack_or_store_audio.PlayAudio(BigAttackOrStore.BigAttack, StoreCharge.None);
+
+        }
+        else
+        {
+            big_attack_or_store_audio.AudioReset();
+            Debug.Log("すぐ話しちゃったじゃん");
+            if (Attack1 == false && Attack2 == false && Attack3 == false && AttackEnd == true && !BlockMode)
+            {
+                //anim.SetBool("Attack1", true);
+                anim.SetTrigger("Attack1");
+            }
+            else if (Attack2 == false && Attack1 == true && Attack3 == false && AttackEnd == true && !BlockMode)
+            {
+                //anim.SetBool("Attack2", true);
+                anim.SetTrigger("Attack2");
+
+
+            }
+            else if (Attack3 == false && Attack1 == true && Attack2 == true && AttackEnd == true && !BlockMode)
+            {
+                //anim.SetBool("Attack3", true);
+                anim.SetTrigger("Attack3");
+            }
+        }
+        StoreReset();
+    }
     private void OnCollisionStay2D(Collision2D collision)
     {
 
