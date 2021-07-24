@@ -90,7 +90,6 @@ public class PlayerSwordManControllerScript : MonoBehaviour
 
     Rigidbody2D rigid;
 
-    public bool AttackNow;
     // Start is called before the first frame update
     void Start()
     {
@@ -168,12 +167,10 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         time_now_big_attack_next += Time.deltaTime;
         if (Input.GetKey(AttackKey))
         {
-            AttackNow = true;
             AttackGoAndBigAttackStore();
         }
         else if(Input.GetKeyUp(AttackKey))
         {
-            AttackNow = false;
             AttackUpAndBIgAttackStore();
         }
         if (Input.GetKeyDown(SpecialAttackKey) && !player_status.SpecialAttackMode && player_status.SpecialAttackPermit && !StoreNow)

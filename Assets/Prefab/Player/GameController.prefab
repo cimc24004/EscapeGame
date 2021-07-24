@@ -1558,8 +1558,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   audio_big_attack: {fileID: 8300000, guid: 80a002db785d97f4db8724059d091cc1, type: 3}
-  half_until_store: {fileID: 8300000, guid: d23491c0465596a45a40feb15ffdf849, type: 3}
-  last_until_store: {fileID: 8300000, guid: 3c1474a2d926ae24b838825528873339, type: 3}
+  half_until_store: {fileID: 8300000, guid: 5686d99d22627e44dab178ce370371f7, type: 3}
+  last_until_store: {fileID: 8300000, guid: a75c92ee4971c9d488d8105a89b030b7, type: 3}
 --- !u!1 &2261513791556690602
 GameObject:
   m_ObjectHideFlags: 0
