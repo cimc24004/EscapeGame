@@ -96,10 +96,13 @@ public class PlayerMoveScript : MonoBehaviour
         {
             rigid.AddForce(Vector2.down * (JumpFlap / 1.5f));
         }
-        if(player_controller_script.TouchEscape && !RollMode && !TouchEscapeMode)
+        if (!PermitMove)
+        {
+            anim.SetInteger("AnimState", 0);
+        }
+        if (player_controller_script.TouchEscape && !RollMode && !TouchEscapeMode)
         {
             player_controller_script.big_attack_or_store_audio_play_script.AudioReset();
-
 
             //ƒ[ƒ‹‰ñ”ð‚·‚éB
             if (!player_controller_script.BlockMode)
@@ -118,19 +121,20 @@ public class PlayerMoveScript : MonoBehaviour
             }
             TouchEscapeMode = true;
         }
-        if (RollMode || !PermitMove)
+        if (RollMode || !PermitMove || player_controller_script.StoreNow)
         {
             return;
         }
         if (y > 0.3f && JumpNow == false && ground_check_script.Ground && !player_controller_script.BlockMode)
         {
                 //Jump
-            rigid.AddForce(Vector2.up * JumpFlap);
+            rigid.AddForce(new Vector2(0, y * JumpFlap));
             JumpNow = true;
             Ypower = 1;
 
         }
-        if (JumpNow && !ground_check_script.Ground) {
+        if(!ground_check_script.Ground && JumpNow)
+        {
             JumpNow = false;
         }
         if (!ground_check_script.Ground)

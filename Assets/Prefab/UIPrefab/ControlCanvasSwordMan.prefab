@@ -855,8 +855,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  _longPressTime: 0.02
-  _invokeInterval: 0.02
+  _longPressTime: 0.01
+  _invokeInterval: 0.01
 --- !u!1 &7203014862784028492
 GameObject:
   m_ObjectHideFlags: 0
