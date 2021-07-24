@@ -347,6 +347,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
 
     public void StoreReset()
     {
+        Debug.Log("StoreReset!!!!!!!!!!!!!!!!!!!!!!é¿çs");
         StoreNow = false;
         time_now_big_attack = 0;
         time_store_now_go = 0;
