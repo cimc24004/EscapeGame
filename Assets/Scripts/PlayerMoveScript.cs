@@ -221,6 +221,8 @@ public class PlayerMoveScript : MonoBehaviour
         //StartCoroutine();
         player_controller_script.StorePermit = true;
         player_controller_script.StoreNow = false;
+        player_controller_script.StoreReset();
+        JumpNow = false;
         this.gameObject.layer = LayerMask.NameToLayer("Player");
     }
 }
