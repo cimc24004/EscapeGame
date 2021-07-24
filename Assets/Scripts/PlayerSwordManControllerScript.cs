@@ -73,6 +73,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
     public float time_2 = 0;
     public float time_now_big_attack = 0;
     public float time_now_big_attack_next = 0;
+    float time_attack_now = 0;
 
     [Header("時間を指定")]
     public float StoreSpecialBigAttackTimePermit;
@@ -87,7 +88,9 @@ public class PlayerSwordManControllerScript : MonoBehaviour
 
     float time_store_now_go;
 
+    Rigidbody2D rigid;
 
+    public bool AttackNow;
     // Start is called before the first frame update
     void Start()
     {
@@ -105,6 +108,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         SoundChangeAttack = AttackSoundObject.GetComponent<SoundChnageAttack>();
         Myinitcolor = this.gameObject.GetComponent<SpriteRenderer>().color;
         player_move_script = this.gameObject.GetComponent<PlayerMoveScript>();
+        rigid = this.gameObject.GetComponent<Rigidbody2D>();
 
         big_attack_or_store_audio = game_controller_script.BigAttackOrStoreChangeAudioObject.GetComponent<BigAttackOrStoreChangeAudioPlay>();
         big_attack_or_store_audio_play_script = big_attack_or_store_audio.GetComponent<AudioPlayScript>();
@@ -164,10 +168,12 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         time_now_big_attack_next += Time.deltaTime;
         if (Input.GetKey(AttackKey))
         {
+            AttackNow = true;
             AttackGoAndBigAttackStore();
         }
         else if(Input.GetKeyUp(AttackKey))
         {
+            AttackNow = false;
             AttackUpAndBIgAttackStore();
         }
         if (Input.GetKeyDown(SpecialAttackKey) && !player_status.SpecialAttackMode && player_status.SpecialAttackPermit && !StoreNow)
@@ -307,6 +313,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
     public void GardOn()
     {
         BlockMode = true;
+        player_move_script.JumpNow = false;
         ResetAttacks();
         anim.SetTrigger("Block");
         anim.SetBool("IdleBlock", true);
@@ -317,6 +324,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
     public void GardUp()
     {
         BlockMode = false;
+        player_move_script.JumpNow = false;
         GardObject_toggle.isOn = false;
         player_status.BlockDefenseHere = false;
         anim.SetBool("IdleBlock", false);
@@ -329,7 +337,9 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         time_now_big_attack = 0;
         time_store_now_go = 0;
         time_now_big_attack_next = 0;
+        time_attack_now = 0;
         once_audio_play_bigAttack = false;
+        //rigid.velocity = Vector2.zero;
     }
 
 
@@ -339,6 +349,11 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         time_now_big_attack += Time.deltaTime;
         time_store_now_go += Time.deltaTime;
         Debug.Log("ためてるなうーーーーー");
+        time_attack_now += Time.deltaTime;
+        if(time_attack_now > 0.1f)
+        {
+            rigid.velocity = new Vector2(0, rigid.velocity.y);
+        }
         player_move_script.PermitMove = false;
         if (time_now_big_attack_next > big_attack_next_permit_time)
         {

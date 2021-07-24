@@ -77,6 +77,10 @@ public class PlayerMoveScript : MonoBehaviour
         {
             rigid.AddForce(Vector2.down * (JumpFlap / 1.5f));
         }
+        if (!PermitMove)
+        {
+            anim.SetInteger("AnimState", 0);
+        }
         if(x != 0 && y <= -1 && !RollMode)
         {
             player_controller_script.big_attack_or_store_audio_play_script.AudioReset();
@@ -104,7 +108,7 @@ public class PlayerMoveScript : MonoBehaviour
                 RollEvent();
             }
         }
-        if (RollMode || !PermitMove)
+        if (RollMode || !PermitMove || player_controller_script.StoreNow)
         {
 
             return;
@@ -114,12 +118,13 @@ public class PlayerMoveScript : MonoBehaviour
         !JumpNow)
         {
                 //Jump
-            rigid.AddForce(Vector2.up * JumpFlap);
+            rigid.AddForce(new Vector2(0, y * JumpFlap));
             JumpNow = true;
             Ypower = 1;
 
         }
-        if (JumpNow && !ground_check_script.Ground) {
+        if(!ground_check_script.Ground && JumpNow)
+        {
             JumpNow = false;
         }
         if (!ground_check_script.Ground)
