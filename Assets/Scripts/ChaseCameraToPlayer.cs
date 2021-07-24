@@ -25,6 +25,10 @@ public class ChaseCameraToPlayer : MonoBehaviour
     // Update is called once per frame
     void LateUpdate()
     {
+        if(Player == null)
+        {
+            Player = GameObject.FindWithTag("Player");
+        }
         if (ChaseMode && Player != null)
         {
             Vector3 TargetTransform = new Vector3(Player.transform.position.x, Player.transform.position.y + 1.3f, transform.position.z);

@@ -1102,7 +1102,6 @@ MonoBehaviour:
   BigAttackPrefabForwardsSpeed: 12
   BigAttackPrefab: {fileID: 746051360614827081, guid: 933ce923882774446bfe5a88c48d8d87, type: 3}
   WindPowerMakingPlaceObject: {fileID: 4772401472581065620}
-  AttackNow: 0
 --- !u!114 &6792175198665520830
 MonoBehaviour:
   m_ObjectHideFlags: 0

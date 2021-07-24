@@ -223,7 +223,6 @@ public class GameControllerScript : MonoBehaviour
             //Player.transform.position = new Vector3(status_save.MyPosition.x, status_save.MyPosition.y + 1, status_save.MyPosition.z);
             }
         }
-        chase_camera_to_player.Player = PlayerNew;
     }
 
 
