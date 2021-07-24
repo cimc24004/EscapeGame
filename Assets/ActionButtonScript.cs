@@ -60,17 +60,6 @@ public class ActionButtonScript : MonoBehaviour
             {
                 player_gun_man_controller.TouchAttack = true;
             }
-            ImageChange Image_change = this.transform.GetChild(0).gameObject.GetComponent<ImageChange>();
-            if (Image_change.MyNumber == 0)
-            {
-                Image_change.ImageChangeGo(1);
-                WeaponChange = false;
-            }
-            else if (Image_change.MyNumber == 1)
-            {
-                Image_change.ImageChangeGo(0);
-                WeaponChange = true;
-            }
         }
 
 
