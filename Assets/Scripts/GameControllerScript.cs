@@ -94,6 +94,10 @@ public class GameControllerScript : MonoBehaviour
 
         ground_check_script = Player.transform.Find("GroundCheck").gameObject.GetComponent<GroundCheckScript>();
         GroundMode = ground_check_script.Ground;
+        if (!GroundMode)
+        {
+            return;
+        }
         if (GroundMode)
         {
              PlayerNewPositionSet = new Vector3(status_save.MyPosition.x, status_save.MyPosition.y + 1, status_save.MyPosition.z);
