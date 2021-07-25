@@ -50,6 +50,8 @@ public class GameControllerScript : MonoBehaviour
 
     bool GroundMode;
 
+    public bool PlayerSkinChangeMode;
+
     GameControllerSoundChange game_controller_sound_change; 
     
     //OnlySmartphone
@@ -83,6 +85,7 @@ public class GameControllerScript : MonoBehaviour
 
     public void PlayerSkinChange(GameObject ChangePlayer)
     {
+        PlayerSkinChangeMode = true;
         Player = GameObject.FindWithTag("Player");
         Vector3 PlayerNewPositionSet;
         Debug.Log(Player.transform.position);

@@ -98,6 +98,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
     public bool TouchDown;
 
     public bool TouchNow;
+    GroundCheckScript ground_check_script;
     // Start is called before the first frame update
     void Start()
     {
@@ -119,6 +120,8 @@ public class PlayerSwordManControllerScript : MonoBehaviour
 
         big_attack_or_store_audio = game_controller_script.BigAttackOrStoreChangeAudioObject.GetComponent<BigAttackOrStoreChangeAudioPlay>();
         big_attack_or_store_audio_play_script = big_attack_or_store_audio.GetComponent<AudioPlayScript>();
+
+        ground_check_script = this.gameObject.transform.Find("GroundCheck").GetComponent<GroundCheckScript>();
     }
 
     // Update is called once per frame
@@ -178,15 +181,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
             TouchReset();
             AwakingGoPlayer();
         }
-        /*
-        if (TouchAttack)
-        {
-            AttackGoAndBigAttackStore();
-        }
-        else if(!TouchAttack)
-        {
-            AttackUpAndBIgAttackStore();
-        }*/
+
         anim.SetBool("Store", StoreNow);
     }
 
@@ -404,7 +399,10 @@ public class PlayerSwordManControllerScript : MonoBehaviour
             }
             time_now_big_attack_next = 0;
         }
-
+        if (ground_check_script.Ground)
+        {
+            player_move_script.JumpNow = false;
+        }
     }
 
     public void AttackUpAndBIgAttackStore()

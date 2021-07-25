@@ -119,7 +119,6 @@ public class AttackColliderEvent : MonoBehaviour
                     {
                         PlayerGunManControllerScript.AttackColliderMode = true;
                     }
-                    Debug.Log("AttackColliderModeTRUEEEEEEEEEEEEEEEEEEEEEee");
                     enemy_status.Damage = true;
                     collision.gameObject.GetComponent<AudioSource>().Play();
                     collision.gameObject.GetComponent<ChaseToPlayer>().WalkMode = false;

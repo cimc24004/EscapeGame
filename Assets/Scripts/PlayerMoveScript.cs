@@ -127,11 +127,11 @@ public class PlayerMoveScript : MonoBehaviour
         }
         if (y > 0.3f && JumpNow == false && ground_check_script.Ground && !player_controller_script.BlockMode)
         {
-                //Jump
+            //Jump
             rigid.AddForce(new Vector2(0, JumpFlap));
             JumpNow = true;
             Ypower = 1;
-
+            player_controller_script.StoreReset();
         }
 
         if(!ground_check_script.Ground && JumpNow)
