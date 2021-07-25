@@ -27,6 +27,7 @@ public class BossControllerScript : MonoBehaviour
     private bool once_2 = false;
 
     public Color32 BackGroundChangeColor32;
+    public Color32 EventCameraBackgroundChangeColor32;
 
     public GameObject BackGroundImages;
 
@@ -90,7 +91,7 @@ public class BossControllerScript : MonoBehaviour
                     Debug.Log(t.gameObject);
                     t.gameObject.GetComponent<SpriteRenderer>().color = BackGroundChangeColor32;
                 }
-
+                
 
                 Debug.Log(this.gameObject.GetComponent<BossInitStatusSet>());
                 this.gameObject.GetComponent<BossInitStatusSet>().BodyTypeChange(RigidbodyType2D.Dynamic);
@@ -133,7 +134,7 @@ public class BossControllerScript : MonoBehaviour
             {
                 player_gun_man_controller.PermitAll = false;
             }
-            EventCamera.GetComponent<Camera>().backgroundColor = BackGroundChangeColor32;
+            EventCamera.GetComponent<Camera>().backgroundColor = EventCameraBackgroundChangeColor32;
             EventCamera.transform.position = Vector3.Lerp(EventCamera.transform.position, new Vector3(Boss.transform.position.x, Boss.transform.position.y + 1, EventCamera.transform.position.z), 0.01f);
         }
     }

@@ -25,11 +25,15 @@ public class WindPowerScript : MonoBehaviour
     {
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
         MainCamera = GameObject.FindWithTag("MainCamera");
-        camera_shake_script = MainCamera.GetComponent<CameraShakeScript>();
-        if (!camera_shake_script.ShakingNow)
+        if(MainCamera != null)
         {
-            StartCoroutine(camera_shake_script.Shake(1, 0.3f));
+            camera_shake_script = MainCamera.GetComponent<CameraShakeScript>();
+            if (!camera_shake_script.ShakingNow)
+            {
+                StartCoroutine(camera_shake_script.Shake(1, 0.3f));
+            }
         }
+
         StartCoroutine(DestroyMineWaitTime());
     }
     private void Update()
