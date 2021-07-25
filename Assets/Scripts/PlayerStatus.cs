@@ -251,14 +251,6 @@ public class PlayerStatus : MonoBehaviour
 
     public void DamageEvent()
     {
-        if (!player_controller_script.Attack1 || !player_controller_script.Attack2 || !player_controller_script.Attack3 && player_controller_script.AttackEnd)
-        {
-
-            player_controller_script.Attack1 = false;
-            player_controller_script.Attack2 = false;
-            player_controller_script.Attack3 = false;
-            player_controller_script.AttackEnd = true;
-
-        }
+        player_controller_script.ResetAttacks();
     }
 }
