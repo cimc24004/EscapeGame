@@ -63,7 +63,6 @@ public class GameControllerScript : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        DontDestroySaveDuring = GameObject.FindWithTag("DontDestroySaveDuring");
         DontDestroyOnLoadObject = GameObject.FindWithTag("DontDestroyOnLoad");
         status_save = this.gameObject.GetComponent<StatusSave>();
         Player = GameObject.FindWithTag("Player");
