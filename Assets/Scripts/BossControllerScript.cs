@@ -10,8 +10,6 @@ public class BossControllerScript : MonoBehaviour
     public GameObject EventCamera;
     public GameObject Boss;
 
-    public GameObject[] Lights;
-
     EnemyBossSimilarPlayerControllerScript enemy_boss_similar_player_controller;
     PlayerSwordManControllerScript playerController;
     PlayerGunManControllerScript player_gun_man_controller;
@@ -66,10 +64,7 @@ public class BossControllerScript : MonoBehaviour
         enemy_boss_similar_player_controller.PermitAll = false;
         MainCamera = GameObject.FindWithTag("MainCamera");
         Permit = false;
-        foreach(GameObject Light in Lights)
-        {
-            Light.SetActive(false);
-        }
+
     }
 
     // Update is called once per frame
@@ -118,10 +113,6 @@ public class BossControllerScript : MonoBehaviour
             }
             MainCamera.SetActive(true);
             EventCamera.SetActive(false);
-            foreach (GameObject Light in Lights)
-            {
-                Light.SetActive(true);
-            }
         }
         else
         {
