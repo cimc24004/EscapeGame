@@ -968,12 +968,9 @@ MonoBehaviour:
   PlayerIconImage: {fileID: 4765459262065332974}
   PlayerGunManSprite: {fileID: 21300000, guid: fb2e6ce848ab1bb428b66c394c707308, type: 3}
   PlayerSwordManSprite: {fileID: 21300000, guid: 48f7696524726a1469c656c5f91f8dcf, type: 3}
-<<<<<<< HEAD
   GunManControl: {fileID: 874814471314857735, guid: e004b73c8c3a7a0449b67006cc4f00e8, type: 3}
   SwordManControl: {fileID: 158653071055155218, guid: ada5c7f630fed4847ba1086e8f4e4c65, type: 3}
-=======
   PlayerSkinChangeMode: 0
->>>>>>> edit
 --- !u!114 &5114169527263250230
 MonoBehaviour:
   m_ObjectHideFlags: 0
