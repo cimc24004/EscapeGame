@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 3538445204929214616}
   - component: {fileID: 3538445204929214617}
   - component: {fileID: 3538445204929214618}
-  - component: {fileID: 6168068555806701704}
   - component: {fileID: 4480024131849744585}
   m_Layer: 5
   m_Name: Button
@@ -123,19 +122,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &6168068555806701704
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3538445204929214620}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c00e7f2702bf6bd46970d4d9a7482c5c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ButtonClickKey: 106
 --- !u!114 &4480024131849744585
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -153,9 +139,9 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 6168068555806701704}
+        - m_Target: {fileID: 3538445204929214620}
           m_TargetAssemblyTypeName: ButtonSelectAndClickKey, Assembly-CSharp
-          m_MethodName: OnSelectNow
+          m_MethodName: 
           m_Mode: 0
           m_Arguments:
             m_ObjectArgument: {fileID: 0}

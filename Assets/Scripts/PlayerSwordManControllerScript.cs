@@ -61,6 +61,8 @@ public class PlayerSwordManControllerScript : MonoBehaviour
     public bool PermitAll = true;
     public bool StoreNow = false;
     public bool StorePermit = true;
+    bool once = false;
+
     bool once_audio_play_bigAttack;
 
     public Color32 Myinitcolor;
@@ -328,21 +330,23 @@ public class PlayerSwordManControllerScript : MonoBehaviour
             player_move_script.JumpNow = false;
             StoreReset();
         }
-
+        if (!once)
+        {
+            rigid.velocity = Vector2.zero;
+            once = true;
+        }
     }
 
     public void GardUp()
     {
-        if (BlockPermit)
-        {
-            Debug.Log("GardUP");
-            BlockMode = false;
-            GardObject_toggle.isOn = false;
-            player_move_script.JumpNow = false;
-            player_status.BlockDefenseHere = false;
-            anim.SetBool("IdleBlock", false);
-            StoreReset();
-        }
+
+        BlockMode = false;
+        player_move_script.JumpNow = false;
+        GardObject_toggle.isOn = false;
+        player_status.BlockDefenseHere = false;
+        anim.SetBool("IdleBlock", false);
+        StoreReset();
+        once = false;
     }
 
     public void StoreReset()

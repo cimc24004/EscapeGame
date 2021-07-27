@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Events;
-
+using UnityEngine.EventSystems;
 public class MenuDisplayScript : MonoBehaviour
 {
     public KeyCode MenuDisplayKey;
@@ -35,13 +35,24 @@ public class MenuDisplayScript : MonoBehaviour
                 MenuDisplay();
             }
         }
+        Debug.Log("SelectNowObject: " + EventSystem.current.currentSelectedGameObject);
+        if (Display)
+        {
+            if (EventSystem.current.currentSelectedGameObject == null)
+            {
+                button_select_mine.SelectGO();
+            }
+        }
     }
 
 
     public void MenuDisplay()
     {
+
         if (!Display)
         {
+            Debug.Log("Select‚³‚ê‚é‚Í‚¸‚æ");
+            button_select_mine.SelectGO();
             if (Time.timeScale == 1.0f)
             {
                 Time.timeScale = 0;
@@ -49,7 +60,6 @@ public class MenuDisplayScript : MonoBehaviour
             menu_toggle.isOn = true;
             Display = true;
             Once = true;
-            button_select_mine.SelectGO();
 
         }
         else
@@ -60,7 +70,6 @@ public class MenuDisplayScript : MonoBehaviour
             }
             menu_toggle.isOn = false;
             Display = false;
-            button_select_mine.SelectGO();
         }
     }
 }
