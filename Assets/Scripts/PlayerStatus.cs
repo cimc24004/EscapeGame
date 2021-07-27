@@ -153,12 +153,14 @@ public class PlayerStatus : MonoBehaviour
             }
             if(HP <= 0)
             {
+                Debug.Log("You are deadx!!!!111");
                 //死んだら？
                 if (once)
                 {
                     audio_play_script = DeadSoundObject.GetComponent<AudioPlayScript>();
                     //死んだときのイベントを書く
                     player_controller_script.Dead = true;
+                    Debug.Log("You are Dead-1");
                     anim.SetTrigger("Death");
                     rigid.bodyType = RigidbodyType2D.Static;
                     audio_play_script.AudioPlay(0f);
@@ -182,11 +184,14 @@ public class PlayerStatus : MonoBehaviour
         }
         else
         {
+            Debug.Log("You are deadx!!!!222");
+
             //死んだら
             if (once)
             {
                 audio_play_script = DeadSoundObject.GetComponent<AudioPlayScript>();
                 //死んだときのイベントを書く
+                Debug.Log("You are Dead-2");
                 player_controller_script.Dead = true;
                 anim.SetTrigger("Death");
                 rigid.bodyType = RigidbodyType2D.Static;
