@@ -61,6 +61,8 @@ public class PlayerSwordManControllerScript : MonoBehaviour
     public bool PermitAll = true;
     public bool StoreNow = false;
     public bool StorePermit = true;
+    bool once = false;
+
     bool once_audio_play_bigAttack;
 
     public Color32 Myinitcolor;
@@ -323,6 +325,11 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         anim.SetBool("IdleBlock", true);
         GardObject_toggle.isOn = true;
         StoreReset();
+        if (!once)
+        {
+            rigid.velocity = Vector2.zero;
+            once = true;
+        }
     }
 
     public void GardUp()
@@ -333,6 +340,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         player_status.BlockDefenseHere = false;
         anim.SetBool("IdleBlock", false);
         StoreReset();
+        once = false;
     }
 
     public void StoreReset()

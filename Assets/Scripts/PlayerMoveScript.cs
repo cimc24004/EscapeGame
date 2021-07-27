@@ -180,7 +180,7 @@ public class PlayerMoveScript : MonoBehaviour
 
         if (player_controller_script.BlockMode)
         {
-            rigid.velocity = Vector2.zero;
+            //rigid.velocity = Vector2.zero;
             return;
         }
         if (PermitMove)
@@ -213,6 +213,7 @@ public class PlayerMoveScript : MonoBehaviour
         player_controller_script.StoreReset();
         player_controller_script.StorePermit = false;
         player_controller_script.StoreNow = false;
+        player_controller_script.BlockPermit = false;
         anim.SetBool("Store", false);
     }
     public void RollReset()
@@ -222,6 +223,7 @@ public class PlayerMoveScript : MonoBehaviour
         //StartCoroutine();
         player_controller_script.StorePermit = true;
         player_controller_script.StoreNow = false;
+        player_controller_script.BlockPermit = true;
         player_controller_script.StoreReset();
         JumpNow = false;
         this.gameObject.layer = LayerMask.NameToLayer("Player");
