@@ -110,14 +110,14 @@ public class PlayerStatus : MonoBehaviour
         {
             return;
         }
-            audio_play_script = GardSoundObject.GetComponent<AudioPlayScript>();
-            if (BlockDefenseHere)
-            {
-                rigid.AddForce(new Vector2(Vector * 1200, 100));
-                audio_play_script.AudioPlay(0.5f);
-                //BlockDefenseHere = false;
-                //çUåÇéÛÇØÇƒÇÈÇ∆Ç´ÅAÉKÅ[ÉhÇµÇƒÇ¢ÇΩÇÁ
-            }
+        audio_play_script = GardSoundObject.GetComponent<AudioPlayScript>();
+        if (BlockDefenseHere)
+        {
+            rigid.AddForce(new Vector2(Vector * 1200, 100));
+            audio_play_script.AudioPlay(0.5f);
+            //BlockDefenseHere = false;
+            //çUåÇéÛÇØÇƒÇÈÇ∆Ç´ÅAÉKÅ[ÉhÇµÇƒÇ¢ÇΩÇÁ
+        }
     }
 
     public void HPSet(float HP)
@@ -165,6 +165,7 @@ public class PlayerStatus : MonoBehaviour
                     rigid.bodyType = RigidbodyType2D.Static;
                     audio_play_script.AudioPlay(0f);
                     player_controller_script.ResetAttacks();
+                    player_controller_script.StoreReset();
                     StartCoroutine(SceneMoveTimeWait(1.5f));
                     once = false;
                 }
@@ -198,6 +199,7 @@ public class PlayerStatus : MonoBehaviour
                 audio_play_script.AudioPlay(0f);
                 player_controller_script.ResetAttacks();
                 StartCoroutine(SceneMoveTimeWait(1.5f));
+                player_controller_script.StoreReset();
                 once = false;
             }
         }

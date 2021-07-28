@@ -87,6 +87,7 @@ public class PlayerMoveScript : MonoBehaviour
         }
         if (RollMode)
         {
+            player_controller_script.StoreReset();
             return;
         }
 

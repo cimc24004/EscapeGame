@@ -328,13 +328,13 @@ public class PlayerSwordManControllerScript : MonoBehaviour
             anim.SetBool("IdleBlock", true);
             GardObject_toggle.isOn = true;
             player_move_script.JumpNow = false;
-            StoreReset();
         }
         if (!once)
         {
             rigid.velocity = Vector2.zero;
             once = true;
         }
+        StoreReset();
     }
 
     public void GardUp()
