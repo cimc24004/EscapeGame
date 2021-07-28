@@ -34,12 +34,17 @@ public class PlayerSelectScript : MonoBehaviour
 
     public void OnClick()
     {
-        if(player_now_skin == GameControllerScript.PlayerNowSkin.GunMan)
+        if(player_now_skin != game_controller_script.player_now_skin)
         {
-            game_controller_script.PlayerSkinChange(game_controller_script.PlayerGunMan);
-        }else if(player_now_skin == GameControllerScript.PlayerNowSkin.SwordMan)
-        {
-            game_controller_script.PlayerSkinChange(game_controller_script.PlayerSwordMan);
+            if (player_now_skin == GameControllerScript.PlayerNowSkin.GunMan)
+            {
+                game_controller_script.PlayerSkinChange(game_controller_script.PlayerGunMan);
+            }
+            else if (player_now_skin == GameControllerScript.PlayerNowSkin.SwordMan)
+            {
+                game_controller_script.PlayerSkinChange(game_controller_script.PlayerSwordMan);
+            }
         }
+
     }
 }
