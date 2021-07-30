@@ -21,6 +21,7 @@ TagManager:
   - DontDestroySaveDuring
   - WindPower
   - Wall
+  - PlayerSelectPanel
   layers:
   - Default
   - TransparentFX

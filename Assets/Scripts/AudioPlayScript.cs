@@ -5,6 +5,7 @@ using UnityEngine;
 public class AudioPlayScript : MonoBehaviour
 {
     public bool AudioMode = true;
+    public bool once = true;
 
     AudioSource audio_source;
     // Start is called before the first frame update
@@ -21,12 +22,20 @@ public class AudioPlayScript : MonoBehaviour
 
     public void AudioPlay(float Time)
     {
-        if(AudioMode)
+        if (once)
         {
-            audio_source.Play();
-            AudioMode = false;
-            StartCoroutine(AudioPlayTime(Time));
+            if (AudioMode)
+            {
+                audio_source.Play();
+                AudioMode = false;
+                StartCoroutine(AudioPlayTime(Time));
+            }
         }
+        else
+        {
+            StartCoroutine(AudioWaitPlayTime(Time));
+        }
+
     }
 
     public void AudioPlayLoopBGM()
@@ -44,5 +53,10 @@ public class AudioPlayScript : MonoBehaviour
     {
         yield return new WaitForSeconds(Time);
         AudioMode = true;
+    }
+    IEnumerator AudioWaitPlayTime(float time)
+    {
+        yield return new WaitForSeconds(time);
+        audio_source.Play();
     }
 }
