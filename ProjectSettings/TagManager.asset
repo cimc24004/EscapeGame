@@ -22,6 +22,7 @@ TagManager:
   - Joystick
   - WindPower
   - Wall
+  - PlayerSelectPanel
   layers:
   - Default
   - TransparentFX

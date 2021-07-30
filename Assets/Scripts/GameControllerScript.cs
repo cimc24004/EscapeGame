@@ -21,6 +21,8 @@ public class GameControllerScript : MonoBehaviour
     public GameObject SliderHPObject;
     public GameObject SliderSpecialAttackObject;
 
+    public Text CharactorDetailText;
+
     public PlayerNowSkin player_now_skin;
 
     GameObject Player;

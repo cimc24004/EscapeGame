@@ -146,10 +146,11 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
         }
         else if (Vector2.Distance(this.transform.position, Player.transform.position) > 2)
         {
+            //プレイヤーと近くはない状態
             similar_boss_move_script.MoveMode = true;
 
-            //プレイヤーと近くはない状態
             AttackGoMode = false;
+            ResetAttacks();
         }
         if (AttackGoMode && Attack1 == false && Attack2 == false && Attack3 == false && AttackEnd == true && !BlockMode) {
             //anim.SetBool("Attack1", true);

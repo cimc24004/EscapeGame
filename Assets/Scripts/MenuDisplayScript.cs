@@ -12,6 +12,7 @@ public class MenuDisplayScript : MonoBehaviour
     public Toggle menu_toggle;
     public bool Once = true;
 
+    bool once_select = false;
     public ButtonSelectMine button_select_mine;
 
     // Start is called before the first frame update
@@ -36,19 +37,19 @@ public class MenuDisplayScript : MonoBehaviour
             }
         }
         Debug.Log("SelectNowObject: " + EventSystem.current.currentSelectedGameObject);
-        if (Display)
+        if (Display && !once_select)
         {
-            if (EventSystem.current.currentSelectedGameObject == null)
-            {
-                button_select_mine.SelectGO();
-            }
+            Debug.Log("Select‚³‚ê‚é‚æ ‚È‚¢‚©‚ç");
+            button_select_mine.SelectGO();
+            button_select_mine.GetComponent<CharactorDetailSet>().SetDetail();
         }
+
     }
 
 
     public void MenuDisplay()
     {
-
+        
         if (!Display)
         {
             Debug.Log("Select‚³‚ê‚é‚Í‚¸‚æ");
@@ -60,7 +61,7 @@ public class MenuDisplayScript : MonoBehaviour
             menu_toggle.isOn = true;
             Display = true;
             Once = true;
-
+            once_select = true;
         }
         else
         {
@@ -70,6 +71,7 @@ public class MenuDisplayScript : MonoBehaviour
             }
             menu_toggle.isOn = false;
             Display = false;
+            once_select = false;
         }
     }
 }
