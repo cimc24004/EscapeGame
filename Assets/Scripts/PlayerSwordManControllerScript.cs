@@ -362,6 +362,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         time_store_now_go += Time.deltaTime;
         Debug.Log("ためてるなうーーーーー");
         time_attack_now += Time.deltaTime;
+        player_move_script.RollReset();
         if(time_attack_now > 0.1f)
         {
             rigid.velocity = new Vector2(0, rigid.velocity.y);
