@@ -363,12 +363,6 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         Debug.Log("ためてるなうーーーーー");
         time_attack_now += Time.deltaTime;
         // player_move_script.RollReset();
-        if(player_move_script.RollMode){
-            player_move_script.RollMode = false;
-            player_move_script.JumpNow = false;
-            this.gameObject.layer = LayerMask.NameToLayer("Player");
-            // player_move_script.RollReset();
-        }
 
         if(time_attack_now > 0.1f)
         {
@@ -391,6 +385,12 @@ public class PlayerSwordManControllerScript : MonoBehaviour
                 StoreNow = false;
             }
             time_now_big_attack_next = 0;
+        }else{
+            Debug.Log("HelloWOrld");
+            if(player_move_script.RollMode){
+                Debug.Log("ROllMOdeTrueだからResetするね！！");
+                player_move_script.RollReset();
+            }
         }
         if (ground_check_script.Ground)
         {
