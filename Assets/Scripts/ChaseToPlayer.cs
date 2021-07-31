@@ -26,14 +26,14 @@ public class ChaseToPlayer : MonoBehaviour
         Player = GameObject.FindWithTag("Player");
         rigid = GetComponent<Rigidbody2D>();
         GroundCheck = this.gameObject.transform.Find("GroundCheck").gameObject;
+        
         if(GroundCheck == null)
         {
-            Debug.LogError("GroundCheckÇ™å©Ç¬Ç©ÇËÇ‹ÇπÇÒÇ≈ÇµÇΩÅB" + this.gameObject.name);
+            Debug.LogError("GroundCheck??????????????????B" + this.gameObject.name);
         }
         ground_check_script = GroundCheck.GetComponent<GroundCheckScript>();
         enemy_animation_change = this.gameObject.GetComponent<EnemyAnimationChange>();
     }
-
     // Update is called once per frame
     void Update()
     {
@@ -57,7 +57,6 @@ public class ChaseToPlayer : MonoBehaviour
                 }
                 else if (Player.transform.position.x - this.transform.position.x > 0)
                 {
-
                     this.transform.localScale = new Vector3(-1, this.transform.localScale.y, 1);
                 }
                 if (Player.transform.position.x - this.transform.position.x > 0)
@@ -90,6 +89,7 @@ public class ChaseToPlayer : MonoBehaviour
     {
         yield return new WaitForSeconds(1f);
         WalkMode = true;
+        
     }
 
 }

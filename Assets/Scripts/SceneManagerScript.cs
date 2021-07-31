@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 public class SceneManagerScript : MonoBehaviour
 {
-    public new List<string> SceneHistroyName;
+    public List<string> SceneHistroyName = new List<string>();
     public string SceneBeforeHistroyName;
     public string SceneNowName;
     MoveFloorScript move_floor;

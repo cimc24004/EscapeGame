@@ -33,7 +33,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
 
     public bool collisionAttack;
 
-    [Header("UŒ‚ƒRƒ‰ƒCƒ_[ˆê——")]
+    [Header("æ”»æ’ƒã‚³ãƒ©ã‚¤ãƒ€ãƒ¼ä¸€è¦§")]
     public GameObject Attack1ColliderObject;
     public GameObject Attack2ColliderObject;
     public GameObject Attack3ColliderObject;
@@ -70,14 +70,14 @@ public class PlayerSwordManControllerScript : MonoBehaviour
 
     PlayerMoveScript player_move_script;
     
-    [Header("ŠÔ‚ğ‘ª‚é‚æ‚¤")]
+    [Header("æ™‚é–“ã‚’æ¸¬ã‚‹ã‚ˆã†")]
     public float time = 0;
     public float time_2 = 0;
     public float time_now_big_attack = 0;
     public float time_now_big_attack_next = 0;
     float time_attack_now = 0;
 
-    [Header("ŠÔ‚ğw’è")]
+    [Header("æ™‚é–“ã‚’æŒ‡å®š")]
     public float StoreSpecialBigAttackTimePermit;
     public float big_attack_next_permit_time = 0;
 
@@ -123,7 +123,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
     {
         if (!player_status.SpecialAttackMode && !player_status.SpecialAttackPermit && player_status.SliderSpecialAttackObject.GetComponent<Slider>().value != 1)
         {
-            //ŠoÁƒ‚[ƒh‚¶‚á‚È‚¢‚Æ‚«A‘‚â‚µ‚Ä‚¢‚­ ƒ}ƒbƒNƒX‚É‚È‚Á‚½‚çÀs‚Å‚«‚é
+            //è¦šé†’ãƒ¢ãƒ¼ãƒ‰ã˜ã‚ƒãªã„ã¨ãã€å¢—ã‚„ã—ã¦ã„ã ãƒãƒƒã‚¯ã‚¹ã«ãªã£ãŸã‚‰å®Ÿè¡Œã§ãã‚‹
             time += Time.deltaTime;
             if (time > player_status.SpecialAttackIncreaseTime)
             {
@@ -134,7 +134,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
 
         if (player_status.SpecialAttackMode && !player_status.SpecialAttackPermit)
         {
-            //ŠoÁƒ‚[ƒh‚Ì‚É”­¶‚³‚¹‚éB
+            //è¦šé†’ãƒ¢ãƒ¼ãƒ‰ã®æ™‚ã«ç™ºç”Ÿã•ã›ã‚‹ã€‚
             time_2 += Time.deltaTime;
             if(time_2 > player_status.SpecialAttackDecreaseTime)
             {
@@ -231,12 +231,12 @@ public class PlayerSwordManControllerScript : MonoBehaviour
     {
         if (AttackColliderMode)
         {
-            //“–‚½‚Á‚½ê‡
+            //å½“ãŸã£ãŸå ´åˆ
             SoundChangeAttack.AudioPlay(AttackMode.AttackHit);
             AttackColliderMode = false;
         }else if (!AttackColliderMode)
         {
-            //‹óU‚è‚Ìê‡
+            //ç©ºæŒ¯ã‚Šã®å ´åˆ
             SoundChangeAttack.AudioPlay(AttackMode.AttackNone);
         }
 
@@ -304,11 +304,11 @@ public class PlayerSwordManControllerScript : MonoBehaviour
 
     }
 
-    //‚±‚¤‚°‚«‚È‚ÇƒXƒ}ƒz‚É‡‚í‚¹‚é‚½‚ßŠÖ”‚Æ‚µ‚Ä‚Ü‚Æ‚ß‚Ä‚¨‚­
+    //ã“ã†ã’ããªã©ã‚¹ãƒãƒ›ã«åˆã‚ã›ã‚‹ãŸã‚é–¢æ•°ã¨ã—ã¦ã¾ã¨ã‚ã¦ãŠã
 
     public void AwakingGoPlayer()
     {
-        //ŠoÁƒ‚[ƒh
+        //è¦šé†’ãƒ¢ãƒ¼ãƒ‰
         this.gameObject.GetComponent<SpriteRenderer>().material.SetColor("_Color", SpecialAttackMyColor);
         PlayerStatusUp();
         game_controller_script.SliderSpecialAttackObject.GetComponent<FillColorChange>().ColorChangeReset();
@@ -360,7 +360,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
     {
         time_now_big_attack += Time.deltaTime;
         time_store_now_go += Time.deltaTime;
-        Debug.Log("‚½‚ß‚Ä‚é‚È‚¤[[[[[");
+        Debug.Log("ãŸã‚ã¦ã‚‹ãªã†ãƒ¼ãƒ¼ãƒ¼ãƒ¼ãƒ¼");
         time_attack_now += Time.deltaTime;
         if(time_attack_now > 0.1f)
         {
@@ -397,7 +397,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         if (time_now_big_attack > StoreSpecialBigAttackTimePermit)
         {
 
-            Debug.Log("‚½‚Ü‚Á‚½‚¼‚Á‚Ä˜b‚µ‚½‚ ‚ ‚ ‚ ‚ ‚ ‚ [I");
+            Debug.Log("ãŸã¾ã£ãŸãã£ã¦è©±ã—ãŸã‚ã‚ã‚ã‚ã‚ã‚ã‚ãƒ¼ï¼");
             GameObject BigAttackClone = Instantiate(BigAttackPrefab, WindPowerMakingPlaceObject.transform.position, Quaternion.identity);
             BigAttackClone.GetComponent<WindPowerScript>().SpeedAndVectorAttackSet(BigAttackPrefabForwardsSpeed, this.transform.localScale.x, player_status.BigAttackPower);
             anim.SetTrigger("BigAttack");
@@ -407,7 +407,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         else
         {
             big_attack_or_store_audio.AudioReset();
-            Debug.Log("‚·‚®˜b‚µ‚¿‚á‚Á‚½‚¶‚á‚ñ");
+            Debug.Log("ã™ãè©±ã—ã¡ã‚ƒã£ãŸã˜ã‚ƒã‚“");
             if (Attack1 == false && Attack2 == false && Attack3 == false && AttackEnd == true && !BlockMode)
             {
                 //anim.SetBool("Attack1", true);
