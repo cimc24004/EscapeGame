@@ -223,7 +223,7 @@ public class PlayerMoveScript : MonoBehaviour
         player_controller_script.StoreNow = false;
         player_controller_script.BlockPermit = false;
         player_controller_script.AttackPermit = false;
-        // anim.SetBool("Store", false);
+        anim.SetBool("Store", false);
         Debug.Log("RollEventNow!!!!");
     }
     public void RollReset()

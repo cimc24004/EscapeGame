@@ -377,14 +377,14 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         }
         game_controller_script = GameController.GetComponent<GameControllerScript>();
         player_move_script = this.gameObject.GetComponent<PlayerMoveScript>();
-        player_move_script.RollReset();
+
         big_attack_or_store_audio = game_controller_script.BigAttackOrStoreChangeAudioObject.GetComponent<BigAttackOrStoreChangeAudioPlay>();
         big_attack_or_store_audio_play_script = big_attack_or_store_audio.GetComponent<AudioPlayScript>();
         Debug.Log("ためてるなうーーーーー");
         time_attack_now += Time.deltaTime;
-        // player_move_script.RollReset();
-        player_move_script.RollMode = false;
-        player_move_script.JumpNow = false;
+        // player_move_script.RollMode = false;
+        // player_move_script.JumpNow = false;
+
         this.gameObject.layer = LayerMask.NameToLayer("Player");
         if(time_attack_now > 0.1f)
         {
@@ -407,6 +407,10 @@ public class PlayerSwordManControllerScript : MonoBehaviour
                 StoreNow = false;
             }
             time_now_big_attack_next = 0;
+        }else{
+            if(player_move_script.RollMode){
+                player_move_script.RollReset();
+            }
         }
         if (ground_check_script.Ground)
         {
