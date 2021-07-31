@@ -65,7 +65,7 @@ public class WindPowerScript : MonoBehaviour
     IEnumerator DestroyMineWaitTime()
     {
         yield return new WaitForSeconds(DestroyMine);
-        Debug.Log("¶¬‚³‚ê‚Ä‚©‚ç‚ÌŠÔ‚³‚Å”j‰ó‚µ‚¿‚á‚¤‚æ");
+        Debug.Log("ç”Ÿæˆã•ã‚Œã¦ã‹ã‚‰ã®æ™‚é–“ã•ã§ç ´å£Šã—ã¡ã‚ƒã†ã‚ˆ");
         Destroy(this.gameObject);
     }
     private void OnCollisionStay2D(Collision2D collision)
@@ -85,7 +85,7 @@ public class WindPowerScript : MonoBehaviour
         }
         if(collision.gameObject.tag == "Wall")
         {
-            Debug.Log("WindPower‚³‚ñ‚ªWall‚É‚Ô‚Â‚©‚Á‚¿‚â‚Á‚½‚æ");
+            Debug.Log("WindPowerã•ã‚“ãŒWallã«ã¶ã¤ã‹ã£ã¡ã‚„ã£ãŸã‚ˆ");
             Destroy(this.gameObject);
         }
         if (collision.gameObject.tag == "Boss")

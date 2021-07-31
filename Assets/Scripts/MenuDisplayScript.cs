@@ -21,7 +21,7 @@ public class MenuDisplayScript : MonoBehaviour
         menu_toggle = MenuObject.GetComponent<Toggle>();
         if(MenuObject == null)
         {
-            Debug.LogError("MenuObject‚ğƒZƒbƒg‚µ‚Ä‚­‚¾‚³‚¢IIII");
+            Debug.LogError("MenuObjectã‚’ã‚»ãƒƒãƒˆã—ã¦ãã ã•ã„ï¼ï¼ï¼ï¼");
         }
         MenuObject.gameObject.SetActive(false);
     }
@@ -39,7 +39,7 @@ public class MenuDisplayScript : MonoBehaviour
         Debug.Log("SelectNowObject: " + EventSystem.current.currentSelectedGameObject);
         if (Display && !once_select)
         {
-            Debug.Log("Select‚³‚ê‚é‚æ ‚È‚¢‚©‚ç");
+            Debug.Log("Selectã•ã‚Œã‚‹ã‚ˆ ãªã„ã‹ã‚‰");
             button_select_mine.SelectGO();
             button_select_mine.GetComponent<CharactorDetailSet>().SetDetail();
         }
@@ -52,7 +52,7 @@ public class MenuDisplayScript : MonoBehaviour
         
         if (!Display)
         {
-            Debug.Log("Select‚³‚ê‚é‚Í‚¸‚æ");
+            Debug.Log("Selectã•ã‚Œã‚‹ã¯ãšã‚ˆ");
             button_select_mine.SelectGO();
             if (Time.timeScale == 1.0f)
             {

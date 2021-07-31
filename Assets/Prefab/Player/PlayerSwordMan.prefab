@@ -661,9 +661,11 @@ MonoBehaviour:
   usually_ground: 0
   MoveFloorMode: 0
   FloatFloorMode: 0
+  PermitDownFromFloor: 0
   parent_null_or: 1
   PermitParentMode: 1
   DefaultParentGame: {fileID: 0}
+  KeyDownFloor: 0
   MoveFloorParentDestroy: 0
 --- !u!1 &5647946911854253112
 GameObject:
@@ -1008,6 +1010,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   x: 0
   y: 0
+  VectorX: 0
   speed: 2
   speedInit: 0
   speedSpecialInit: 0
@@ -1020,7 +1023,8 @@ MonoBehaviour:
   RollMode: 0
   SpeedIncrease: 3
   GroudCheck: {fileID: 5579946920438435574}
-  JumpKey: 119
+  joystick: {fileID: 0}
+  FloatFloor: {fileID: 0}
   PermitMove: 1
 --- !u!61 &1277301983955887896
 BoxCollider2D:
@@ -1102,6 +1106,12 @@ MonoBehaviour:
   BigAttackPrefabForwardsSpeed: 12
   BigAttackPrefab: {fileID: 746051360614827081, guid: 933ce923882774446bfe5a88c48d8d87, type: 3}
   WindPowerMakingPlaceObject: {fileID: 4772401472581065620}
+  TouchAttack: 0
+  TouchEscape: 0
+  TouchGard: 0
+  TouchAwakeing: 0
+  TouchDown: 0
+  TouchNow: 0
 --- !u!114 &6792175198665520830
 MonoBehaviour:
   m_ObjectHideFlags: 0

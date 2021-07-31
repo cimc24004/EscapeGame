@@ -447,9 +447,11 @@ MonoBehaviour:
   usually_ground: 0
   MoveFloorMode: 0
   FloatFloorMode: 0
+  PermitDownFromFloor: 0
   parent_null_or: 1
   PermitParentMode: 1
   DefaultParentGame: {fileID: 0}
+  KeyDownFloor: 0
   MoveFloorParentDestroy: 0
 --- !u!1 &5647946911854253112
 GameObject:
@@ -630,7 +632,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 3.125, y: 1.71875}
+  m_Size: {x: 0.52, y: 1.16}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -694,7 +696,7 @@ BoxCollider2D:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 0.52, y: 1.16}
-    newSize: {x: 3.125, y: 1.71875}
+    newSize: {x: 0.52, y: 1.16}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -770,9 +772,6 @@ MonoBehaviour:
   GunBulletGoPositionSetObject: {fileID: 1874745333319610298}
   AttackColliderMode: 0
   AttackSoundMode: 0
-  AttackKey: 106
-  ChangeWeaponKey: 107
-  SpecialAttackKey: 108
   collisionAttack: 0
   Attack1ColliderObject: {fileID: 7406301576450236705}
   Attack2ColliderObject: {fileID: 4963037906978213833}
@@ -793,6 +792,10 @@ MonoBehaviour:
   time_fire_permit: 0
   GunHold: 0
   StrikeAndKick: 0
+  TouchAttack: 0
+  TouchEscape: 0
+  TouchChangeWeapon: 0
+  TouchAwakeing: 0
   GunFireSpeed: 13
   GunFirePermit: 1
   GunBulletCreateTime: 0.5
@@ -819,12 +822,14 @@ MonoBehaviour:
   speedRunUp_SpecialMode: 6
   JumpFlap: 450
   JumpNow: 0
+  VectorX: 0
   RollSpeed: 300
   RollUpSpeed: 400
   RollMode: 0
   SpeedIncrease: 3
   GroudCheck: {fileID: 5579946920438435574}
-  JumpKey: 119
+  TouchEscapeMode: 0
+  joystick: {fileID: 0}
 --- !u!114 &7334690659305074111
 MonoBehaviour:
   m_ObjectHideFlags: 0

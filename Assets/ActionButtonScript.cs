@@ -49,7 +49,7 @@ public class ActionButtonScript : MonoBehaviour
             player_controller.TouchDown = true;
             player_controller.AttackGoAndBigAttackStore();
 
-            Debug.Log("HelloPlayerControllerÇ†ÇÈÇÊ");
+            Debug.Log("HelloPlayerController„ÅÇ„Çã„Çà");
             if (!player_move.RollMode && !player_controller.BlockMode && player_controller.AttackEnd)
             {
                // player_controller.TouchAttack = true;
@@ -71,7 +71,7 @@ public class ActionButtonScript : MonoBehaviour
         player_controller.AttackUpAndBIgAttackStore();
         //player_controller.StoreReset();
         player_controller.TouchAttack = false;
-        Debug.Log("òbÇµÇΩÇÊ!!!upeVENT");
+        Debug.Log("Ë©±„Åó„Åü„Çà!!!upeVENT");
 
     }
 

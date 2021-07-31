@@ -273,7 +273,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 20.390001, y: 28.938824}
+  m_Size: {x: 2.039, y: 2.8938823}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -297,7 +297,7 @@ BoxCollider2D:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 2.039, y: 2.8938823}
-    newSize: {x: 20.390001, y: 28.938824}
+    newSize: {x: 2.039, y: 2.8938823}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -775,9 +775,11 @@ MonoBehaviour:
   usually_ground: 0
   MoveFloorMode: 0
   FloatFloorMode: 0
+  PermitDownFromFloor: 0
   parent_null_or: 0
   PermitParentMode: 1
   DefaultParentGame: {fileID: 0}
+  KeyDownFloor: 0
   MoveFloorParentDestroy: 0
 --- !u!1 &9061170679465788150
 GameObject:

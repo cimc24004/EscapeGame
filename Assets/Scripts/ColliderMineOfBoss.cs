@@ -31,7 +31,6 @@ public class ColliderMineOfBoss : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        Debug.Log("ó£ÇÍÇΩÅI");
         Debug.Log(collision.gameObject);
         if (collision.gameObject.tag == "WindPower")
         {
