@@ -239,6 +239,7 @@ public class PlayerMoveScript : MonoBehaviour
         player_controller_script.StoreNow = false;
         player_controller_script.BlockPermit = true;
         player_controller_script.AttackPermit = true;
+        // player_controller_script.StoreReset();
         JumpNow = false;
         Debug.Log("RollReset!!!!");
     }
