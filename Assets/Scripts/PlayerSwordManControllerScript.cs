@@ -363,8 +363,11 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         Debug.Log("ためてるなうーーーーー");
         time_attack_now += Time.deltaTime;
         // player_move_script.RollReset();
-        player_move_script.RollMode = false;
-        player_move_script.JumpNow = false;
+        if(player_move_script.RollMode){
+            player_move_script.RollMode = false;
+            player_move_script.JumpNow = false;
+        }
+
         this.gameObject.layer = LayerMask.NameToLayer("Player");
         if(time_attack_now > 0.1f)
         {
