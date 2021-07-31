@@ -366,12 +366,13 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         if(player_move_script.RollMode){
             player_move_script.RollMode = false;
             player_move_script.JumpNow = false;
+            this.gameObject.layer = LayerMask.NameToLayer("Player");
+            // player_move_script.RollReset();
         }
 
-        this.gameObject.layer = LayerMask.NameToLayer("Player");
         if(time_attack_now > 0.1f)
         {
-            rigid.velocity = new Vector2(0, 0);
+            rigid.velocity = new Vector2(0, rigid.velocity.y);
         }
         player_move_script.PermitMove = false;
         if (time_now_big_attack_next > big_attack_next_permit_time)
