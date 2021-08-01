@@ -35,7 +35,7 @@ public class BossControllerScript : MonoBehaviour
     GameObject Player;
 
     GameControllerScript game_controller_script;
-
+    
     // Start is called before the first frame update
     void Start()
     {
