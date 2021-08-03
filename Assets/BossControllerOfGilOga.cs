@@ -15,6 +15,7 @@ public class BossControllerOfGilOga : MonoBehaviour
 
 
     public AudioClip audio_1;
+    public AudioClip audio_boss;
     CameraShakeScript camera_shake_script;
     ChaseToGunBossCameraScript chase_to_gun_boss_camera_script;
 
@@ -71,6 +72,7 @@ public class BossControllerOfGilOga : MonoBehaviour
             }
 
             if(start_boss_fight < time_2 && !once_2){
+                MainBGMObject.GetComponent<AudioPlayScript>().AudioChangeAndPlay(audio_boss, 0);
                 GameObject.FindWithTag("Boss").GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
                 MainCamera.SetActive(true);
                 EventCamera.SetActive(false);
