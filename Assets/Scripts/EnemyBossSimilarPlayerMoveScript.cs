@@ -50,6 +50,7 @@ public class EnemyBossSimilarPlayerMoveScript : MonoBehaviour
 
     bool JumpGet = false;
 
+    Vector2 MyLocalScale;
     private void Awake()
     {
         enemy_boss_similar_player = this;
@@ -59,6 +60,7 @@ public class EnemyBossSimilarPlayerMoveScript : MonoBehaviour
     void Start()
     {
         Player = GameObject.FindWithTag("Player");
+        MyLocalScale = this.transform.localScale;
         rigid = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         GroundCheckScript = GroundCheckObj.GetComponent<GroundCheckScript>();
@@ -91,14 +93,14 @@ public class EnemyBossSimilarPlayerMoveScript : MonoBehaviour
         
         if (PlayerToEnemy <= -0.1f)
         {
-            this.transform.localScale = new Vector2(-1, this.transform.localScale.y);
+            this.transform.localScale = new Vector2(-1 * MyLocalScale.x, this.transform.localScale.y);
             x = -1;
             RunX = 1;
 
         }
         else if (PlayerToEnemy >= 0.1f)
         {
-            this.transform.localScale = new Vector2(1, this.transform.localScale.y);
+            this.transform.localScale = new Vector2(1 * MyLocalScale.x, this.transform.localScale.y);
             x = 1;
             RunX = 1;
 

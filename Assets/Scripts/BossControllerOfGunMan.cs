@@ -23,6 +23,8 @@ public class BossControllerOfGunMan : MonoBehaviour
     Camera Camera;
 
     GameObject MainBGM;
+
+    public bool BossStart = false;
     // Start is called before the first frame update
     void Start()
     {
@@ -32,7 +34,9 @@ public class BossControllerOfGunMan : MonoBehaviour
         player_gun_man_controller = GameObject.FindWithTag("Player").GetComponent<PlayerGunManControllerScript>();
         gun_boss_move = Boss.GetComponent<GunBossMoveScript>();
         gun_boss_controller.PermitAll = true;
-        gun_boss_move.MoveMode = false;
+        if(!BossStart){
+            gun_boss_move.MoveMode = false;
+        }
         if(player_controller != null)
         {
             player_controller.PermitAll = false;

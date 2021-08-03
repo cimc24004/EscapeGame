@@ -87,7 +87,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fedefc8bb14610428b0b4523f5d787d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 0
+  speed: 3
   x: 0
   y: 0
   MoveMaxPermit: {x: -372.17, y: -380.18, z: -10}
