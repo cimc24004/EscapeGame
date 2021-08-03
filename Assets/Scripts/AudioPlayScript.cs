@@ -38,6 +38,11 @@ public class AudioPlayScript : MonoBehaviour
 
     }
 
+    public void AudioChangeAndPlay(AudioClip audio_clip, float time){
+        Debug.Log("AudioChangeAndPlayNOWGOGOGOGO");
+        audio_source.clip = audio_clip;
+        AudioPlay(time);
+    }
     public void AudioPlayLoopBGM()
     {
         if (AudioMode)

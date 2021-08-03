@@ -6,6 +6,7 @@ public class BossControllerOfGilOga : MonoBehaviour
 {
     public GameObject GilOgaBoss;
 
+    public GameObject GilOgaBoss_VoiceObject;
     GameObject MainCamera;
     GameObject Player;
     public GameObject EventCamera;
@@ -29,6 +30,8 @@ public class BossControllerOfGilOga : MonoBehaviour
     float time_2;
 
     bool once;
+
+    bool once_2;
     // Start is called before the first frame update
     void Start()
     {
@@ -61,8 +64,13 @@ public class BossControllerOfGilOga : MonoBehaviour
             Debug.Log("aaaaaaaaaaaaaaa-------------------------");
             if(Vector2.Distance(EventCamera.transform.position, chase_to_gun_boss_camera_script.Target.transform.position) < 4f){
                 StartCoroutine(camera_shake_script.Shake(shaking_camera_during_time, shaking_camera_magnitude));
+                if(!once){
+                    GilOgaBoss_VoiceObject.GetComponent<AudioPlayScript>().AudioChangeAndPlay(audio_1,0);
+                    once = true;
+                }
             }
-            if(start_boss_fight < time_2 && !once){
+
+            if(start_boss_fight < time_2 && !once_2){
                 GameObject.FindWithTag("Boss").GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
                 MainCamera.SetActive(true);
                 EventCamera.SetActive(false);
@@ -71,7 +79,7 @@ public class BossControllerOfGilOga : MonoBehaviour
                 }else if(Player.GetComponent<PlayerGunManMoveScript>() != null){
                     Player.GetComponent<PlayerMoveScript>().PermitMove = true;
                 }
-                once = true;
+                once_2 = true;
             }
         }
     }
