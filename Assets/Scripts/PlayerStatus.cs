@@ -171,14 +171,16 @@ public class PlayerStatus : MonoBehaviour
             }
             if (!animation_mode)
             {
+                //ダメージを食らう
                 audio_play_script = AttackedSoundObject.GetComponent<AudioPlayScript>();
                 //player_controller_script.ResetAttacks();
                 animation_mode = true;
                 player_controller_script.BlockPermit = false;
                 anim.SetTrigger("Hurt");
+                player_controller_script.ResetAttacks();
                 player_controller_script.BlockPermit = true;
+                
                 StartCoroutine(AnimationTimeChange());
-                DamageEvent();
                 rigid.AddForce(new Vector2(-1 * this.transform.localScale.x * KnockPower.x, KnockPower.y));
             }
         }
@@ -250,12 +252,5 @@ public class PlayerStatus : MonoBehaviour
     {
         yield return new WaitForSeconds(Time);
         SceneManager.LoadScene("GameOver");
-    }
-
-
-
-    public void DamageEvent()
-    {
-        player_controller_script.ResetAttacks();
     }
 }

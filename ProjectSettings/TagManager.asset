@@ -22,6 +22,7 @@ TagManager:
   - WindPower
   - Wall
   - PlayerSelectPanel
+  - SelectorManager
   layers:
   - Default
   - TransparentFX
@@ -61,4 +62,7 @@ TagManager:
     locked: 0
   - name: Object
     uniqueID: 1541564973
+    locked: 0
+  - name: Char2
+    uniqueID: 2226905501
     locked: 0

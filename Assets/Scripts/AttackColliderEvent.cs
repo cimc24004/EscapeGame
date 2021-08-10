@@ -121,7 +121,7 @@ public class AttackColliderEvent : MonoBehaviour
                     }
                     Debug.Log("AttackColliderModeTRUEEEEEEEEEEEEEEEEEEEEEee");
                     enemy_status.Damage = true;
-                    collision.gameObject.GetComponent<AudioSource>().Play();
+                    // collision.gameObject.GetComponent<AudioSource>().Play();
                     collision.gameObject.GetComponent<ChaseToPlayer>().WalkMode = false;
                     if(player_status != null)
                     {

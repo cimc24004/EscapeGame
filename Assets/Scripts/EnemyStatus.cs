@@ -10,6 +10,10 @@ public class EnemyStatus : MonoBehaviour
     public float HP;
     public float Attack;
 
+    public bool Dead;
+
+    public bool DeadAnimationExist;
+
     public Slider HPSlider;
     public PlayerSwordManControllerScript PlayerControllerScript;
     public PlayerGunManControllerScript PlayerGunManControllerScript;
@@ -29,11 +33,13 @@ public class EnemyStatus : MonoBehaviour
         
         PlayerControllerScript = Player.GetComponent<PlayerSwordManControllerScript>();
         PlayerGunManControllerScript = Player.GetComponent<PlayerGunManControllerScript>();
+
+
         player_status = Player.GetComponent<PlayerStatus>();
         player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
 
         enemy_animation_change = this.gameObject.GetComponent<EnemyAnimationChange>();
-        this.gameObject.transform.GetChild(0).gameObject.GetComponent<Canvas>().worldCamera = Camera.main;
+        this.gameObject.transform.Find("Canvas").gameObject.GetComponent<Canvas>().worldCamera = Camera.main;
     }
 
     // Update is called once per frame
@@ -54,7 +60,14 @@ public class EnemyStatus : MonoBehaviour
 
         if (HP <= 0)
         {
-            Invoke("AttackEvent", 0.2f);
+            rigid.velocity = Vector2.zero;
+            if(DeadAnimationExist){
+                if(enemy_animation_change != null){
+                    enemy_animation_change.anim_status = EnemyAnimationChange.AnimationStatus.Death;
+                }
+            }
+            Debug.Log("Dead!!!!");
+            Invoke("Deaded", 1f);
         }
         if(enemy_animation_change == null)
         {
@@ -82,7 +95,7 @@ public class EnemyStatus : MonoBehaviour
         }
     }
 
-    void AttackEvent()
+    void Deaded()
     {
         Destroy(this.gameObject);
     }

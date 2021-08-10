@@ -60,8 +60,6 @@ public class BossControllerOfGilOga : MonoBehaviour
         time_1 += Time.deltaTime;
 
         if(until_start_shaking < time_1){
-            Debug.Log(Vector2.Distance(EventCamera.transform.position, chase_to_gun_boss_camera_script.Target.transform.position));
-            Debug.Log("aaaaaaaaaaaaaaa-------------------------");
             if(Vector2.Distance(EventCamera.transform.position, chase_to_gun_boss_camera_script.Target.transform.position) < 4f){
                 if(!once){
                     StartCoroutine(camera_shake_script.Shake(shaking_camera_during_time, shaking_camera_magnitude));

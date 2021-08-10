@@ -14,11 +14,14 @@ public class MenuDisplayScript : MonoBehaviour
 
     bool once_select = false;
     public ButtonSelectMine button_select_mine;
+    
 
+    SelectorManagerScript selector_manager;
     // Start is called before the first frame update
     void Start()
     {
         menu_toggle = MenuObject.GetComponent<Toggle>();
+        selector_manager = GameObject.FindWithTag("SelectorManager").GetComponent<SelectorManagerScript>();
         if(MenuObject == null)
         {
             Debug.LogError("MenuObjectをセットしてください！！！！");
@@ -40,7 +43,8 @@ public class MenuDisplayScript : MonoBehaviour
         if (Display && !once_select)
         {
             Debug.Log("Selectされるよ ないから");
-            button_select_mine.SelectGO();
+            // button_select_mine.SelectGO();
+            Debug.Log("ButtonSelectMineはありまーす！:" + button_select_mine);
             button_select_mine.GetComponent<CharactorDetailSet>().SetDetail();
         }
 
@@ -53,7 +57,7 @@ public class MenuDisplayScript : MonoBehaviour
         if (!Display)
         {
             Debug.Log("Selectされるはずよ");
-            button_select_mine.SelectGO();
+            // button_select_mine.SelectGO();
             if (Time.timeScale == 1.0f)
             {
                 Time.timeScale = 0;
@@ -61,6 +65,13 @@ public class MenuDisplayScript : MonoBehaviour
             menu_toggle.isOn = true;
             Display = true;
             Once = true;
+            if(selector_manager.lastSelectedObject == null){
+                EventSystem.current.SetSelectedGameObject(button_select_mine.gameObject);
+            }
+            if(EventSystem.current.currentSelectedGameObject != null){
+                EventSystem.current.currentSelectedGameObject.GetComponent<Animator>().SetTrigger("Selected");
+            }
+            // selector_manager.lastSelectedObject = button_select_mine.gameObject;
             once_select = true;
         }
         else
@@ -69,6 +80,7 @@ public class MenuDisplayScript : MonoBehaviour
             {
                 Time.timeScale = 1f;
             }
+            EventSystem.current.SetSelectedGameObject(null);
             menu_toggle.isOn = false;
             Display = false;
             once_select = false;

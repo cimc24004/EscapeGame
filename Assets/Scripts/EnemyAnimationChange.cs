@@ -7,11 +7,14 @@ public class EnemyAnimationChange : MonoBehaviour
     public enum AnimationStatus {
         Walk,
         Attack,
-        Stop
+        Stop,
+        Death
     }
     public AnimationStatus anim_status;
     Animator anim;
     public GameObject AttackCollider;
+
+    public bool AttackColiderFromAnimation;
     // Start is called before the first frame update
     void Start()
     {
@@ -29,7 +32,9 @@ public class EnemyAnimationChange : MonoBehaviour
         if (anim_status == AnimationStatus.Attack)
         {
             anim.SetTrigger("Attack");
-            AttackCollider.SetActive(true);
+            if(!AttackColiderFromAnimation){
+                AttackCollider.SetActive(true);
+            }
         }
         else if(anim_status == AnimationStatus.Walk)
         {
@@ -38,7 +43,10 @@ public class EnemyAnimationChange : MonoBehaviour
         }
         else if(anim_status == AnimationStatus.Stop)
         {
-
+            Debug.Log("STOP!!!!!!!!");
+             anim.SetTrigger("Stop");
+        }else if(anim_status == AnimationStatus.Death){
+            anim.SetTrigger("Death");
         }
     }
 }

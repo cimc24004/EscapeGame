@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 public class ButtonSelectMine : MonoBehaviour
 {
+    public bool SelectNow;
     public bool StartSelect;
     Button my_button;
     Selectable my_selectable;
@@ -20,7 +21,7 @@ public class ButtonSelectMine : MonoBehaviour
         event_trigger = this.gameObject.GetComponent<EventTrigger>();
         if (StartSelect)
         {
-            SelectGO();
+            // SelectGO();
         }
     }
 
@@ -31,6 +32,12 @@ public class ButtonSelectMine : MonoBehaviour
         {
             my_selectable.Select();
 
+        }
+
+        if(EventSystem.current.currentSelectedGameObject == this.gameObject){
+            SelectNow = true;
+        }else{
+            SelectNow = false;
         }
     }
 
