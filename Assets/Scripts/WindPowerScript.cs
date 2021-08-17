@@ -92,6 +92,7 @@ public class WindPowerScript : MonoBehaviour
         {
             BossStatusSimilarPlayer boss_stauts_similar_player = collision.gameObject.GetComponent<BossStatusSimilarPlayer>();
             GunBossStatusScript gun_boss_stauts = collision.gameObject.GetComponent<GunBossStatusScript>();
+            KingBossStatusScript king_boss_status = collision.gameObject.GetComponent<KingBossStatusScript>();
             //Debug.Log("HElloBOSSSSSSSSSSSSSS");
             //Debug.Log(collision.gameObject.name);
 
@@ -101,6 +102,8 @@ public class WindPowerScript : MonoBehaviour
             }else if (gun_boss_stauts != null)
             {
                 gun_boss_stauts.Attacked(AttackPower);
+            }else if(king_boss_status != null){
+                king_boss_status.Attacked(AttackPower);
             }
             StartCoroutine(DestroyMineWaitTime());
 

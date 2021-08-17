@@ -66,3 +66,6 @@ TagManager:
   - name: Char2
     uniqueID: 2226905501
     locked: 0
+  - name: Tile
+    uniqueID: 2406798681
+    locked: 0

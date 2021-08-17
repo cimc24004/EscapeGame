@@ -5,8 +5,6 @@ using UnityEngine.SceneManagement;
 
 public class GroundCheckScript : MonoBehaviour
 {
-    GameObject Player;
-    GameObject GroundCheck;
     public enum ParentNullOrParentExits
     {
         ParentNull,

@@ -29,7 +29,6 @@ public class PlayerSwordManControllerScript : MonoBehaviour
     public KeyCode GardKey;
     public KeyCode SpecialAttackKey;
     private SoundChnageAttack SoundChangeAttack;
-    float NowTime = 0;
 
     public bool collisionAttack;
 
@@ -277,8 +276,6 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         Attack1 = false;
         Attack2 = false;
         Attack3End = true;
-        NowTime = 0;
-
     }
     public void StorePlayAudio(float time_now)
     {

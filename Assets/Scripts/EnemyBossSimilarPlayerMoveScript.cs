@@ -60,7 +60,7 @@ public class EnemyBossSimilarPlayerMoveScript : MonoBehaviour
     void Start()
     {
         Player = GameObject.FindWithTag("Player");
-        MyLocalScale = this.transform.localScale;
+        MyLocalScale = new Vector2(Mathf.Abs(this.transform.localScale.x), Mathf.Abs(this.transform.localScale.y));
         rigid = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         GroundCheckScript = GroundCheckObj.GetComponent<GroundCheckScript>();
