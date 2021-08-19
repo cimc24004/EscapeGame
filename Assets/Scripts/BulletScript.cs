@@ -27,6 +27,8 @@ public class BulletScript : MonoBehaviour
     GunBossStatusScript gun_boss_status;
     BossStatusSimilarPlayer boss_status_similar_player;
 
+    KingBossStatusScript king_boss_status;
+
     MineNameOfBullet mine_name;
     // Start is called before the first frame update
     void Start()
@@ -51,6 +53,7 @@ public class BulletScript : MonoBehaviour
             boss_get_script = BossController.GetComponent<BossControllerOfBossGet>();
             gun_boss_status = boss_get_script.BossGet.GetComponent<GunBossStatusScript>();
             boss_status_similar_player = boss_get_script.BossGet.GetComponent<BossStatusSimilarPlayer>();
+            king_boss_status = boss_get_script.BossGet.GetComponent<KingBossStatusScript>();
         }
 
     }
@@ -89,6 +92,8 @@ public class BulletScript : MonoBehaviour
                 if (boss_status_similar_player != null)
                 {
                     boss_status_similar_player.Attacked(player_status_gun_man.Attack_fire);
+                }else if(king_boss_status != null){
+                    king_boss_status.Attacked(player_status_gun_man.Attack_fire);
                 }
                 Destroy(this.gameObject);
             }

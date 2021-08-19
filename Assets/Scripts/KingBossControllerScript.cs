@@ -7,7 +7,7 @@ public class KingBossControllerScript : MonoBehaviour
     Animator anim;
     Rigidbody2D rigid;
     public bool AttackGO;
-
+    public bool AttackPermit = true;
     public bool Attack1;
     public bool Attack2;
     public bool Attack3;
@@ -61,6 +61,9 @@ public class KingBossControllerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(Player == null){
+            Player = GameObject.FindWithTag("Player");
+        }
         X_PlayerToMe_Distance = this.transform.position.x - Player.transform.position.x;
         if(RangeAttack > Mathf.Abs(X_PlayerToMe_Distance)){
             king_boss_move.MoveMode = false;
@@ -72,7 +75,7 @@ public class KingBossControllerScript : MonoBehaviour
         }
         
         if(AttackGO){
-            if(AttackEnd){  
+            if(AttackEnd && AttackPermit){  
                 if(!Attack1 && !Attack2 && !Attack3){
                     // AttackEnd = true;
                     anim.SetTrigger("Attack1");
@@ -130,7 +133,6 @@ public class KingBossControllerScript : MonoBehaviour
         Attack1 = false;
         Attack2 = false;
         Attack3End = true;
-        CreateLighting();
     }
 
     public void AttacksEnd(){
@@ -141,7 +143,7 @@ public class KingBossControllerScript : MonoBehaviour
         Attack1_toggle.isOn = false;
         Attack2_toggle.isOn = false;
         Attack3_toggle.isOn = false;
-
+        CreateLighting();
     }
 
 }

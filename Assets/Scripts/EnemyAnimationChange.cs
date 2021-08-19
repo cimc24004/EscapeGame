@@ -13,13 +13,14 @@ public class EnemyAnimationChange : MonoBehaviour
     public AnimationStatus anim_status;
     Animator anim;
     public GameObject AttackCollider;
-
+    ChaseToPlayer chase_to_player;
     public bool AttackColiderFromAnimation;
     // Start is called before the first frame update
     void Start()
     {
         anim = this.gameObject.GetComponent<Animator>();
         AttackCollider.SetActive(false);
+        chase_to_player = this.gameObject.GetComponent<ChaseToPlayer>();
     }
 
     // Update is called once per frame
@@ -41,7 +42,7 @@ public class EnemyAnimationChange : MonoBehaviour
             anim.SetTrigger("Walk");
 
         }
-        else if(anim_status == AnimationStatus.Stop)
+        else if(anim_status == AnimationStatus.Stop && chase_to_player.StopExist)
         {
             Debug.Log("STOP!!!!!!!!");
              anim.SetTrigger("Stop");

@@ -10,7 +10,7 @@ public class BossStatusSimilarPlayer : MonoBehaviour
     Rigidbody2D rigid;
     public float HP;
 
-    public Slider HPSlider;
+    public Image HpImageInto;
     PlayerSwordManControllerScript PlayerSwordManControllerScript;
     PlayerGunManControllerScript PlayerGunManControllerScript;
     EnemyBossSimilarPlayerMoveScript enemy_boss_move;
@@ -114,7 +114,7 @@ public class BossStatusSimilarPlayer : MonoBehaviour
         {
             HP -= (Attacked - Defense);
         }
-        HPSlider.value = HP / 100.0f;
+        HpImageInto.fillAmount = HP / 100.0f;
         if(PlayerSwordManControllerScript != null)
         {
             rigid.AddForce(new Vector2(PlayerSwordManControllerScript.gameObject.transform.localScale.x * player_status.KnockPower.x, player_status.KnockPower.y));

@@ -35,8 +35,6 @@ public class PlayerGunManMoveScript : MonoBehaviour
 
     bool SpeedUpMode = false;
 
-    Vector2 SaveColliderInitSize;
-    Vector2 SaveColliderInitOffset;
 
     public KeyCode JumpKey;
 
@@ -58,8 +56,6 @@ public class PlayerGunManMoveScript : MonoBehaviour
         player_controller_script = this.gameObject.GetComponent<PlayerGunManControllerScript>();
         player_status = this.gameObject.GetComponent<PlayerStatusGunMan>();
         box_collider2d = this.gameObject.GetComponent<BoxCollider2D>();
-        SaveColliderInitSize = this.gameObject.GetComponent<BoxCollider2D>().size;
-        SaveColliderInitOffset = this.gameObject.GetComponent<BoxCollider2D>().offset;
     }
     private void Update()
     {
@@ -88,9 +84,9 @@ public class PlayerGunManMoveScript : MonoBehaviour
             if (once)
             {
                 Destroy(this.gameObject.GetComponent<BoxCollider2D>());
-                BoxCollider2D colider = this.gameObject.AddComponent<BoxCollider2D>();
-                colider.size = SaveColliderInitSize;
-                colider.offset = SaveColliderInitOffset;
+                // BoxCollider2D colider = this.gameObject.AddComponent<BoxCollider2D>();
+                // colider.size = SaveColliderInitSize;
+                // colider.offset = SaveColliderInitOffset;
                 once = true;
             }
 
@@ -102,18 +98,19 @@ public class PlayerGunManMoveScript : MonoBehaviour
 
             return;
         }
-        if (Input.GetKey(JumpKey) && ground_check_script.Ground && !JumpNow)
-        {
-            //Jump
-            rigid.AddForce(Vector2.up * JumpFlap);
-            JumpNow = true;
-            Ypower = 1;
+            Debug.Log("GroundMode‚ðŠm”F‚µ‚æ‚¤ FromGunManMoveScript" + ground_check_script.Ground);
+        if(ground_check_script.Ground){
+            if (Input.GetKeyDown(JumpKey))
+            {
+                //Jump
+                Debug.Log("Jump‚³‚ê‚é‚Í‚¸‚È‚ñ‚Å‚·‚ª‚Ë FromGunManMoveScript");
+                rigid.AddForce(Vector2.up * JumpFlap);
+                Ypower = 1;
 
+            }
         }
-        if (JumpNow && !ground_check_script.Ground)
-        {
-            JumpNow = false;
-        }
+
+
         if (!ground_check_script.Ground)
         {
             Ypower = -1;

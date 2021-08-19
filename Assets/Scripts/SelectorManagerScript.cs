@@ -20,7 +20,6 @@ public class SelectorManagerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Debug.Log( EventSystem.current.currentSelectedGameObject);
         if(EventSystem.current.currentSelectedGameObject == null){
             if(select_button != null || select_selectable !=  null){
                 Debug.Log(EventSystem.current.gameObject);

@@ -31,15 +31,13 @@ public class PlayerMoveScript : MonoBehaviour
     BackgroundCameraMovement background_camera_move_script;
     PlayerSwordManControllerScript player_controller_script;
     PlayerStatus player_status;
-    BoxCollider2D box_collider2d;
 
 
     bool once = false;
 
     bool SpeedUpMode = false;
 
-    Vector2 SaveColliderInitSize;
-    Vector2 SaveColliderInitOffset;
+
 
     public KeyCode JumpKey;
 
@@ -57,9 +55,6 @@ public class PlayerMoveScript : MonoBehaviour
         speedInit = speed;
         player_controller_script = this.gameObject.GetComponent<PlayerSwordManControllerScript>();
         player_status = this.gameObject.GetComponent<PlayerStatus>();
-        box_collider2d = this.gameObject.GetComponent<BoxCollider2D>();
-        SaveColliderInitSize = this.gameObject.GetComponent<BoxCollider2D>().size;
-        SaveColliderInitOffset = this.gameObject.GetComponent<BoxCollider2D>().offset;
     }
     private void Update()
     {
@@ -98,12 +93,6 @@ public class PlayerMoveScript : MonoBehaviour
                     rigid.velocity = new Vector2(RollSpeed * x * 0.03f, rigid.velocity.y);
                 }
                 RollMode = true;
-                /*
-                Destroy(this.gameObject.GetComponent<BoxCollider2D>());
-                BoxCollider2D colider = this.gameObject.AddComponent<BoxCollider2D>();
-                colider.size = SaveColliderInitSize;
-                colider.offset = SaveColliderInitOffset;
-                */
                 anim.SetBool("Roll", true);
                 RollEvent();
             }
@@ -114,20 +103,16 @@ public class PlayerMoveScript : MonoBehaviour
             return;
         }
 
-        if (Input.GetKey(JumpKey) && 
+        if (Input.GetKeyDown(JumpKey) && 
         ground_check_script.Ground && !player_controller_script.BlockMode &&
         !JumpNow)
         {
                 //Jump
             rigid.AddForce(new Vector2(0, y * JumpFlap));
-            JumpNow = true;
             Ypower = 1;
             player_controller_script.StoreReset();
         }
-        if (!ground_check_script.Ground && JumpNow)
-        {
-            JumpNow = false;
-        }
+
         if (!ground_check_script.Ground)
         {
             Ypower = -1;

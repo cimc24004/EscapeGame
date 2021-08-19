@@ -67,7 +67,7 @@ public class SceneMoveScript : MonoBehaviour
     {
         if (GameOverMode)
         {
-            Instantiate(PlayerPrefab);
+            //Instantiate(PlayerPrefab);
         }
         GameObject Player = GameObject.FindWithTag("Player");
         if(Player != null)

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using DG.Tweening;
 public class KingBossStatusScript : MonoBehaviour
 {
     public static KingBossStatusScript king_boss_status;
@@ -10,7 +11,7 @@ public class KingBossStatusScript : MonoBehaviour
     Rigidbody2D rigid;
     public float HP;
 
-    public Slider HPSlider;
+    public Image HpIntoImage;
     PlayerSwordManControllerScript PlayerSwordManControllerScript;
     PlayerGunManControllerScript PlayerGunManControllerScript;
     KingBossMoveScript enemy_boss_move;
@@ -66,11 +67,14 @@ public class KingBossStatusScript : MonoBehaviour
 
     public void Attacked(float Attacked)
     {
-        
+        int random = Random.Range(0, 3);
         enemy_boss_controller.ResetAttacks();
+        if(random == 0){
+            enemy_boss_move.Teleport = true;
+        }
         Damage = true;
         HP -= (Attacked - Defense);
-        HPSlider.value = HP / 100.0f;
+        HpIntoImage.DOFillAmount(HP / 100.0f, 0.1f).SetEase(Ease.Linear);
         if(HP > 0){
             anim.SetTrigger("Hurt");
         }

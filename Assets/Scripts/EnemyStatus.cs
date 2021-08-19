@@ -14,7 +14,6 @@ public class EnemyStatus : MonoBehaviour
 
     public bool DeadAnimationExist;
 
-    public Slider HPSlider;
     public PlayerSwordManControllerScript PlayerControllerScript;
     public PlayerGunManControllerScript PlayerGunManControllerScript;
 
@@ -85,7 +84,6 @@ public class EnemyStatus : MonoBehaviour
         Damage = true;
         StartCoroutine(DamageFalse());
         HP -= Attacked;
-        HPSlider.value = HP / 100.0f;
         if(PlayerControllerScript != null)
         {
             rigid.AddForce(new Vector2(PlayerControllerScript.gameObject.transform.localScale.x * player_status.KnockPower.x, player_status.KnockPower.y));

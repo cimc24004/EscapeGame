@@ -35,7 +35,7 @@ public class LightingDownScript : MonoBehaviour
             if(player_status != null){
                 player_status.Attacked(Attack, KnockPower);
             }else if(player_status_gun_man != null){
-                player_status.Attacked(Attack, KnockPower);
+                player_status_gun_man.Attacked(Attack, KnockPower);
             }
         }
     }

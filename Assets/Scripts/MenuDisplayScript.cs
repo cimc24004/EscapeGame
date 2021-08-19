@@ -39,7 +39,6 @@ public class MenuDisplayScript : MonoBehaviour
                 MenuDisplay();
             }
         }
-        Debug.Log("SelectNowObject: " + EventSystem.current.currentSelectedGameObject);
         if (Display && !once_select)
         {
             Debug.Log("Selectされるよ ないから");

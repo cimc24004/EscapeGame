@@ -33,23 +33,20 @@ public class ButtonSelectMine : MonoBehaviour
             my_selectable.Select();
 
         }
-
-        if(EventSystem.current.currentSelectedGameObject == this.gameObject){
-            SelectNow = true;
-        }else{
-            SelectNow = false;
+        if(EventSystem.current.currentSelectedGameObject != null){
+            if(EventSystem.current.currentSelectedGameObject == this.gameObject){
+                SelectNow = true;
+            }else{
+                SelectNow = false;
+            }
         }
     }
 
     public void SelectGO()
     {
-        if (my_button != null)
+        if (my_button != null || my_selectable != null)
         {
-            my_button.Select();
-        }
-        if (my_selectable != null)
-        {
-            my_selectable.Select();
+            EventSystem.current.SetSelectedGameObject(this.gameObject);
         }
     }
 

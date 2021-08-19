@@ -12,7 +12,7 @@ public class GunBossStatusScript : MonoBehaviour
 
     GameObject Player;
 
-    public Slider HPSlider;
+    public Image ImageIntoHP;
     PlayerSwordManControllerScript PlayerControllerScript;
     PlayerGunManControllerScript player_gun_man_controller;
 
@@ -172,7 +172,7 @@ public class GunBossStatusScript : MonoBehaviour
             }
             PlayerControllerScript.AttackColliderMode = true;
             HP -= Attacked - Defense;
-            HPSlider.value = HP / 100.0f;
+            ImageIntoHP.fillAmount = HP / 100.0f;
         }else if(player_gun_man_controller != null)
         {
             if (i == 1)
@@ -183,7 +183,7 @@ public class GunBossStatusScript : MonoBehaviour
             }
             player_gun_man_controller.AttackColliderMode = true;
             HP -= Attacked - Defense;
-            HPSlider.value = HP / 100.0f;
+            ImageIntoHP.fillAmount = HP / 100.0f;
         }
 
     }

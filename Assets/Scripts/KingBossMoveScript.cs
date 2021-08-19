@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+using DG.Tweening;
 public class KingBossMoveScript : MonoBehaviour
 {
     //Objects
@@ -13,6 +13,7 @@ public class KingBossMoveScript : MonoBehaviour
 
     //Class
     GroundCheckScript ground_check_script;
+    KingBossControllerScript king_boss_controller;
 
     //variable
     public bool MoveMode;
@@ -23,15 +24,29 @@ public class KingBossMoveScript : MonoBehaviour
     float X;
 
     public float speed;
+
+    public bool Teleport;
+
+    public GameObject TelePortingObject;
+
+    bool once = false;
+    public float TeleporingSpeed;
+    public float TeleportingMovingRangeMax;
+    public float TeleportingDestroyWhileTime;
+    
+    public float TeleportingObjectCreateWhileTime;
+    float time_teleporting_while;
+    float get_once_forward_x = 0;
     // Start is called before the first frame update
     void Start()
     {
         GroundCheck = this.gameObject.transform.Find("GroundCheck").gameObject;
+        king_boss_controller = this.gameObject.GetComponent<KingBossControllerScript>();
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
         animator = this.gameObject.GetComponent<Animator>();
         ground_check_script = GroundCheck.GetComponent<GroundCheckScript>();
         Player = GameObject.FindWithTag("Player");
-
+        X = -1;
         MyLocalScale = new Vector2(Mathf.Abs(this.transform.localScale.x), Mathf.Abs(this.transform.localScale.y));
     }
 
@@ -41,6 +56,8 @@ public class KingBossMoveScript : MonoBehaviour
         if(Player == null){
             Player = GameObject.FindWithTag("Player");
         }
+        time_teleporting_while += Time.deltaTime;
+        // TelepotingMovingRangeNow = Player.transform.position.x;
         if(Player.transform.position.x - this.transform.position.x > 0.1f){
             X = 1;
         }else if(Player.transform.position.x - this.transform.position.x < -0.1f){
@@ -50,10 +67,38 @@ public class KingBossMoveScript : MonoBehaviour
         if(MoveMode){
             rigid.velocity = new Vector2(X * speed, rigid.velocity.y);
         }else{
-            X = 0;
             rigid.velocity = new Vector2(0, 0);
+        }
+        if(Teleport){
+            king_boss_controller.AttackPermit = false;
+            king_boss_controller.ResetAttacks();
+            animator.SetTrigger("Teleport");
+            if(!once){
+                get_once_forward_x = X;
+                once = true;
+            }
+                rigid.velocity = new Vector2(TeleporingSpeed * get_once_forward_x, rigid.velocity.y);
+            if(time_teleporting_while > TeleportingObjectCreateWhileTime){
+                TeleportingKingBossCreatePrefab();
+                time_teleporting_while = 0;
+            }
+            if(Mathf.Abs((this.transform.position.x - Player.transform.position.x) + (get_once_forward_x * -2)) < TeleportingMovingRangeMax){
+                Teleport = false;
+            }
+        }else{
+            king_boss_controller.AttackPermit = true;
+            time_teleporting_while = 0;
+            once = false;
         }
         animator.SetBool("Run", MoveMode);
         animator.SetBool("Ground", ground_check_script.Ground);
+    }
+
+    private void TeleportingKingBossCreatePrefab(){
+
+        GameObject tele_g = Instantiate(TelePortingObject, this.transform.position, Quaternion.identity);
+        tele_g.transform.localScale = new Vector2(this.transform.localScale.x, this.transform.localScale.y);
+        tele_g.GetComponent<TeleportingKingBoss>().Destroyspeed = TeleportingDestroyWhileTime;
+
     }
 }

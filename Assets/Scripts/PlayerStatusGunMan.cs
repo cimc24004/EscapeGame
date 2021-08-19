@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using DG.Tweening;
 public class PlayerStatusGunMan : MonoBehaviour
 {
 
-    public GameObject SliderHPObject;
-    public GameObject SliderSpecialAttackObject;
+
+    public Image ImageHPInto;
+    public Image ImageSpecialInto;
     Slider sliderHP;
     Slider sliderSpecialAttack;
     public float HP;
@@ -53,14 +55,14 @@ public class PlayerStatusGunMan : MonoBehaviour
         player_controller_script = this.gameObject.GetComponent<PlayerGunManControllerScript>();
         GameController = GameObject.FindWithTag("GameController");
         game_controller_script = GameController.GetComponent<GameControllerScript>();
-        SliderHPObject = game_controller_script.SliderHPObject;
-        SliderSpecialAttackObject = game_controller_script.SliderSpecialAttackObject;
+
+        ImageHPInto = game_controller_script.ImageHPInto;
+        ImageSpecialInto = game_controller_script.ImageSpecialInto;
+
         AttackedSoundObject = game_controller_script.AttackedSoundObject;
         DeadSoundObject = game_controller_script.DeadSoundObject;
         InitAttack = Attack;
         player_move_script = this.gameObject.GetComponent<PlayerGunManMoveScript>();
-        sliderHP = SliderHPObject.GetComponent<Slider>();
-        sliderSpecialAttack = SliderSpecialAttackObject.GetComponent<Slider>();
 
         SpecialAttackRange = 100;
     }
@@ -73,8 +75,10 @@ public class PlayerStatusGunMan : MonoBehaviour
             return;
         }
         float timeNow = Time.deltaTime;
-        sliderHP.value = HP / 100.0f;
-        sliderSpecialAttack.value = SpecialAttackRange / 100.0f;
+        ImageHPInto.fillAmount = HP / 100.0f;
+        ImageSpecialInto.fillAmount = SpecialAttackRange / 100.0f;
+        ImageHPInto.DOFillAmount(HP / 100.0f, 0.1f).SetEase(Ease.Linear);
+        ImageHPInto.DOFillAmount(SpecialAttackRange / 100.0f, 0.1f).SetEase(Ease.Linear);
         if(AttackedSoundObject == null)
         {
             AttackedSoundObject = game_controller_script.AttackedSoundObject;

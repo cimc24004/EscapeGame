@@ -18,8 +18,8 @@ public class GameControllerScript : MonoBehaviour
     public GameObject DeadSoundObject;
     public GameObject BigAttackOrStoreChangeAudioObject;
 
-    public GameObject SliderHPObject;
-    public GameObject SliderSpecialAttackObject;
+    public Image ImageHPInto;
+    public Image ImageSpecialInto;
 
     public Text CharactorDetailText;
 

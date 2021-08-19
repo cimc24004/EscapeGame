@@ -3,12 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using DG.Tweening;
 public class PlayerStatus : MonoBehaviour
 {
-    public GameObject SliderHPObject;
-    public GameObject SliderSpecialAttackObject;
-    Slider sliderHP;
-    Slider sliderSpecialAttack;
+    public Image ImageHPInto;
+    public Image ImageSpecialInto;
     public float HP;
     public float Attack;
     public float BigAttackPower;
@@ -57,16 +56,13 @@ public class PlayerStatus : MonoBehaviour
         player_controller_script = GetComponent<PlayerSwordManControllerScript>();
         GameController = GameObject.FindWithTag("GameController");
         game_controller_script = GameController.GetComponent<GameControllerScript>();
-        SliderHPObject = game_controller_script.SliderHPObject;
-        SliderSpecialAttackObject = game_controller_script.SliderSpecialAttackObject;
         GardSoundObject = game_controller_script.GardSoundObject;
         AttackedSoundObject = game_controller_script.AttackedSoundObject;
         DeadSoundObject = game_controller_script.DeadSoundObject;
         InitAttack = Attack;
         player_move_script = this.gameObject.GetComponent<PlayerMoveScript>();
-        sliderHP = SliderHPObject.GetComponent<Slider>();
-        sliderSpecialAttack = SliderSpecialAttackObject.GetComponent<Slider>();
-
+        ImageHPInto = game_controller_script.ImageHPInto;
+        ImageSpecialInto = game_controller_script.ImageSpecialInto;
         SpecialAttackRange = 100;
     }
 
@@ -85,13 +81,13 @@ public class PlayerStatus : MonoBehaviour
         {
             DeadSoundObject = game_controller_script.DeadSoundObject;
         }
-        if(SliderHPObject == null)
+        if(ImageHPInto == null)
         {
-            SliderHPObject = game_controller_script.SliderHPObject;
+            ImageHPInto = game_controller_script.ImageHPInto;
         }
         float timeNow = Time.deltaTime;
-        sliderHP.value = HP / 100.0f;
-        sliderSpecialAttack.value = SpecialAttackRange / 100.0f;
+        // ImageHPInto.fillAmount = HP / 100.0f;
+        ImageSpecialInto.DOFillAmount(SpecialAttackRange / 100.0f, 0.1f).SetEase(Ease.Linear);
         if (HP > 0)
         {
             if(this.transform.position.y < DeadTransformPositionY)
@@ -110,14 +106,14 @@ public class PlayerStatus : MonoBehaviour
         {
             return;
         }
-            audio_play_script = GardSoundObject.GetComponent<AudioPlayScript>();
-            if (BlockDefenseHere)
-            {
-                rigid.AddForce(new Vector2(Vector * 1200, 100));
-                audio_play_script.AudioPlay(0.5f);
-                //BlockDefenseHere = false;
-                //çUåÇéÛÇØÇƒÇÈÇ∆Ç´ÅAÉKÅ[ÉhÇµÇƒÇ¢ÇΩÇÁ
-            }
+        audio_play_script = GardSoundObject.GetComponent<AudioPlayScript>();
+        if (BlockDefenseHere)
+        {
+            rigid.AddForce(new Vector2(Vector * 1200, 100));
+            audio_play_script.AudioPlay(0.5f);
+            //BlockDefenseHere = false;
+            //çUåÇéÛÇØÇƒÇÈÇ∆Ç´ÅAÉKÅ[ÉhÇµÇƒÇ¢ÇΩÇÁ
+        }
     }
 
     public void HPSet(float HP)
@@ -203,7 +199,7 @@ public class PlayerStatus : MonoBehaviour
                 once = false;
             }
         }
-
+        ImageHPInto.DOFillAmount(HP / 100.0f, 0.1f).SetEase(Ease.Linear);
     }
 
     public void SliderAttackSpecialSet(float value)
