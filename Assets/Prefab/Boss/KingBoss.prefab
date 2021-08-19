@@ -805,7 +805,7 @@ MonoBehaviour:
   TeleporingSpeed: 12
   TeleportingMovingRangeMax: 1
   TeleportingDestroyWhileTime: 0.8
-  TeleportingObjectCreateWhileTime: 0.2
+  TeleportingObjectCreateWhileTime: 0.15
 --- !u!95 &6693458682701996778
 Animator:
   serializedVersion: 3

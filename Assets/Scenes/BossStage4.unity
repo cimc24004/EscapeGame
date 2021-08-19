@@ -133,7 +133,7 @@ PrefabInstance:
     - target: {fileID: 1210912468754331469, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
       propertyPath: BossGet
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1551732534}
     - target: {fileID: 1443484013293089114, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
       propertyPath: m_Name
       value: BossController
@@ -23375,6 +23375,10 @@ PrefabInstance:
       propertyPath: m_BackGroundColor.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5668609476060405941, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -89
+      objectReference: {fileID: 0}
     - target: {fileID: 8539779552017473785, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
       propertyPath: m_SortingLayer
       value: 2
@@ -23499,6 +23503,11 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1551732534 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6693458682701996782, guid: 06b237a2cdf351c47a10c6fa230e4eed, type: 3}
+  m_PrefabInstance: {fileID: 177143626}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2075530599
 PrefabInstance:
   m_ObjectHideFlags: 0

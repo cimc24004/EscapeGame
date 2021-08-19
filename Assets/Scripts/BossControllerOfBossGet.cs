@@ -22,6 +22,9 @@ public class BossControllerOfBossGet : MonoBehaviour
         GameControllerScript = GameController.GetComponent<GameControllerScript>();
         player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
         player_status = Player.GetComponent<PlayerStatus>();
+        if(BossGet == null){
+            BossGet = GameObject.FindWithTag("Boss");
+        }
         // if (GameControllerScript.PlayerSkinChangeMode)
         // {
         //     if (GameControllerScript.player_now_skin == GameControllerScript.PlayerNowSkin.SwordMan && player_status != null)

@@ -15,6 +15,8 @@ public class KingBossMoveScript : MonoBehaviour
     GroundCheckScript ground_check_script;
     KingBossControllerScript king_boss_controller;
 
+    KingBossStatusScript king_boss_status;
+
     //variable
     public bool MoveMode;
     
@@ -47,6 +49,7 @@ public class KingBossMoveScript : MonoBehaviour
         ground_check_script = GroundCheck.GetComponent<GroundCheckScript>();
         Player = GameObject.FindWithTag("Player");
         X = -1;
+        king_boss_status = this.gameObject.GetComponent<KingBossStatusScript>();
         MyLocalScale = new Vector2(Mathf.Abs(this.transform.localScale.x), Mathf.Abs(this.transform.localScale.y));
     }
 
@@ -77,7 +80,8 @@ public class KingBossMoveScript : MonoBehaviour
                 get_once_forward_x = X;
                 once = true;
             }
-                rigid.velocity = new Vector2(TeleporingSpeed * get_once_forward_x, rigid.velocity.y);
+            rigid.velocity = new Vector2(TeleporingSpeed * get_once_forward_x, rigid.velocity.y);
+            king_boss_status.AttackedPermit = false;
             if(time_teleporting_while > TeleportingObjectCreateWhileTime){
                 TeleportingKingBossCreatePrefab();
                 time_teleporting_while = 0;
@@ -86,6 +90,7 @@ public class KingBossMoveScript : MonoBehaviour
                 Teleport = false;
             }
         }else{
+            king_boss_status.AttackedPermit = true;
             king_boss_controller.AttackPermit = true;
             time_teleporting_while = 0;
             once = false;

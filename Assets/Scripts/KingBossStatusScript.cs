@@ -35,6 +35,8 @@ public class KingBossStatusScript : MonoBehaviour
     public float Attack;
 
     private bool once = false;
+
+    public bool AttackedPermit;
     // Start is called before the first frame update
     void Start()
     {
@@ -67,6 +69,9 @@ public class KingBossStatusScript : MonoBehaviour
 
     public void Attacked(float Attacked)
     {
+        if(!AttackedPermit){
+            return;
+        }
         int random = Random.Range(0, 3);
         enemy_boss_controller.ResetAttacks();
         if(random == 0){
