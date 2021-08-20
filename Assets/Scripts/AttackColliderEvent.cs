@@ -274,13 +274,16 @@ public class AttackColliderEvent : MonoBehaviour
             {
                 // SimilarBossPlayerÇÃçUåÇ
                 PlayerStatus player_status = collision.gameObject.GetComponent<PlayerStatus>();
-
+                
                 PlayerStatusGunMan player_status_gun_man = collision.gameObject.GetComponent<PlayerStatusGunMan>();
                 if(player_status != null)
                 {
                     if (EnemyBossSimilarPlayerControllerScript != null)
                     {
-                        EnemyBossSimilarPlayerControllerScript.AttackColliderMode = true;
+                        if(!player_status.GetComponent<PlayerMoveScript>().RollMode){
+                            EnemyBossSimilarPlayerControllerScript.AttackColliderMode = true;
+                        }
+
                         if (!player_status.BlockDefenseHere)
                         {
                             player_status.Attacked(EnemyBossSimilarPlayerControllerScript.gameObject.GetComponent<BossStatusSimilarPlayer>().Attack, boss_status_player_similar.KnockPower);
@@ -290,6 +293,10 @@ public class AttackColliderEvent : MonoBehaviour
                     }
                     if(KingBossController != null){
                         Debug.Log("ìñÇΩÇ¡ÇΩÅI");
+                        if(!player_status.GetComponent<PlayerMoveScript>().RollMode){
+                            KingBossController.AttackColiderMode = true;
+                        }
+
                         if (!player_status.BlockDefenseHere)
                         {
                             Debug.Log("player_statusÇÃê∂ë∂ämîF: " + player_status);
@@ -298,7 +305,25 @@ public class AttackColliderEvent : MonoBehaviour
                         }
                         player_status.BlockDefenseHere = false;
                     }
+                }else if(player_status_gun_man != null){
+                    if (EnemyBossSimilarPlayerControllerScript != null)
+                    {
+                        if(!player_status_gun_man.GetComponent<PlayerGunManMoveScript>().RollMode){
+                            EnemyBossSimilarPlayerControllerScript.AttackColliderMode = true;
+                        }
+                        EnemyBossSimilarPlayerControllerScript.AttackColliderMode = true;
+                        
+                        player_status_gun_man.Attacked(EnemyBossSimilarPlayerControllerScript.gameObject.GetComponent<BossStatusSimilarPlayer>().Attack, boss_status_player_similar.KnockPower);
+                    }
+                    if(KingBossController != null){
+                        if(!player_status_gun_man.GetComponent<PlayerGunManMoveScript>().RollMode){
+                            KingBossController.AttackColiderMode = true;
+                        }
+                        
+                        player_status_gun_man.Attacked(king_boss_status.Attack, king_boss_status.KnockPower);
+                    }
                 }
+
             }
         }
     }

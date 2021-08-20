@@ -21,7 +21,7 @@ public class ButtonSelectMine : MonoBehaviour
         event_trigger = this.gameObject.GetComponent<EventTrigger>();
         if (StartSelect)
         {
-            // SelectGO();
+            SelectGO();
         }
     }
 

@@ -21,6 +21,8 @@ public class KingBossControllerScript : MonoBehaviour
     public GameObject Attack2_Object;
     public GameObject Attack3_Object;
 
+    public GameObject AttackSoundObject;
+
     GameObject Player;
 
     Toggle Attack1_toggle;
@@ -34,12 +36,15 @@ public class KingBossControllerScript : MonoBehaviour
     KingBossMoveScript king_boss_move;
     KingBossControllerScript king_boss_controller;
     KingBossStatusScript king_boss_status;
+    SoundChnageAttack sound_change_attack_script;
 
     public GameObject Lighting;
     public GameObject LightingSoundObject;
     public GameObject LightingPositionObject;
 
     public bool once = false;
+
+    public bool AttackColiderMode;
     // Start is called before the first frame update
     void Start()
     {
@@ -56,6 +61,7 @@ public class KingBossControllerScript : MonoBehaviour
         king_boss_controller = this.gameObject.GetComponent<KingBossControllerScript>();
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
         king_boss_status = this.gameObject.GetComponent<KingBossStatusScript>();
+        sound_change_attack_script = AttackSoundObject.GetComponent<SoundChnageAttack>();
     }
 
     // Update is called once per frame
@@ -133,6 +139,15 @@ public class KingBossControllerScript : MonoBehaviour
         Attack1 = false;
         Attack2 = false;
         Attack3End = true;
+    }
+
+    public void AttacksMiddle(){
+        if(AttackColiderMode){
+            sound_change_attack_script.AudioPlay(AttackMode.AttackHit);
+            AttackColiderMode = false;
+        }else{
+            sound_change_attack_script.AudioPlay(AttackMode.AttackNone);
+        }
     }
 
     public void AttacksEnd(){

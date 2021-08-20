@@ -133,6 +133,7 @@ public class PlayerStatus : MonoBehaviour
             return;
         }
         Attacked_mode = true;
+        // player_move_script.RollMode = false;
         if (HP > 0)
         {
             if (!BlockDefenseHere)

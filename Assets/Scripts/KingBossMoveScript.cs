@@ -6,7 +6,7 @@ public class KingBossMoveScript : MonoBehaviour
 {
     //Objects
     GameObject GroundCheck;
-
+    
     //Component
     Rigidbody2D rigid;
     Animator animator;
@@ -32,6 +32,8 @@ public class KingBossMoveScript : MonoBehaviour
     public GameObject TelePortingObject;
 
     bool once = false;
+
+    public float TeleportingMoveDistanceToPlayer;
     public float TeleporingSpeed;
     public float TeleportingMovingRangeMax;
     public float TeleportingDestroyWhileTime;
@@ -66,11 +68,17 @@ public class KingBossMoveScript : MonoBehaviour
         }else if(Player.transform.position.x - this.transform.position.x < -0.1f){
             X = -1;
         }
+        if(!ground_check_script.Ground){
+
+        }
         this.transform.localScale = new Vector2(X * MyLocalScale.x, MyLocalScale.y);
         if(MoveMode){
             rigid.velocity = new Vector2(X * speed, rigid.velocity.y);
         }else{
             rigid.velocity = new Vector2(0, 0);
+        }
+        if(Mathf.Abs(this.transform.position.x - Player.transform.position.x) > TeleportingMoveDistanceToPlayer){
+            Teleport = true;
         }
         if(Teleport){
             king_boss_controller.AttackPermit = false;

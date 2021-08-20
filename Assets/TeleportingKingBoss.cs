@@ -15,8 +15,17 @@ public class TeleportingKingBoss : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        sprite_renderer.DOFade(0, Destroyspeed).OnComplete(() => {
-            Destroy(this.gameObject);
-        });
+        if(this != null && sprite_renderer != null && this.gameObject != null){
+            sprite_renderer.DOFade(0, Destroyspeed).OnComplete(() => {
+                if(this.gameObject != null){
+                    Destroy(this.gameObject);
+                }
+            });
+        }
+
+    }
+
+    private void OnDisable() {
+        sprite_renderer.DOKill();
     }
 }
