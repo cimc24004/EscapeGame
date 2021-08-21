@@ -38,7 +38,6 @@ public class EnemyStatus : MonoBehaviour
         player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
 
         enemy_animation_change = this.gameObject.GetComponent<EnemyAnimationChange>();
-        this.gameObject.transform.Find("Canvas").gameObject.GetComponent<Canvas>().worldCamera = Camera.main;
     }
 
     // Update is called once per frame

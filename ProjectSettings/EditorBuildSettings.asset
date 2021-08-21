@@ -23,4 +23,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/GameOver.unity
     guid: 49f75678f7e4e4d42b85704fdf504528
+  - enabled: 1
+    path: Assets/Scenes/BossStage4.unity
+    guid: 91692b79c4e476a41afcb03acf8b0bd3
+  - enabled: 1
+    path: Assets/Scenes/BossStage3.unity
+    guid: 8bb16eca6cb1db04ba01e182ac2dd42b
   m_configObjects: {}

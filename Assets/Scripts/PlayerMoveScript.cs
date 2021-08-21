@@ -65,7 +65,9 @@ public class PlayerMoveScript : MonoBehaviour
         {
             return;
         }
-
+        if(!anim.GetCurrentAnimatorStateInfo(0).IsName("Roll")){
+            RollMode = false;
+        }
         anim.SetBool("Grounded", ground_check_script.Ground);
 
         if (player_controller_script.BlockMode && PermitMove)
