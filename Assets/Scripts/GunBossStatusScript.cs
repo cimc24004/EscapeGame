@@ -37,7 +37,6 @@ public class GunBossStatusScript : MonoBehaviour
 
     public float Attack_fire;
     public float Attack_kick;
-    public float Attack;
     public float Attack_strike;
     private bool once = false;
 

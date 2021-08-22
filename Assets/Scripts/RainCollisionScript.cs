@@ -17,6 +17,5 @@ public class RainCollisionScript : MonoBehaviour
     }
 
     void OnParticleCollision(GameObject collision){
-        Debug.Log(collision.gameObject);
     }
 }

@@ -9,7 +9,7 @@ public class GardObjectColliderScript : MonoBehaviour
     PlayerStatus player_status;
     GameObject Parent;
     public bool GardCollider;
-    BossControllerOfBossGet boss_get;
+    GameObject Boss;
     // Start is called before the first frame update
     void Start()
     {
@@ -18,6 +18,7 @@ public class GardObjectColliderScript : MonoBehaviour
         Parent = this.transform.parent.gameObject;
         SceneManager.sceneLoaded += SceneLoaded;
         this.gameObject.SetActive(false);
+        Boss = GameObject.FindWithTag("Boss");;
     }
 
     // Update is called once per frame
@@ -38,27 +39,30 @@ public class GardObjectColliderScript : MonoBehaviour
         {
             if (player_status != null)
             {
-                player_status.GardAttacked(collision.gameObject.transform.localScale.x);
                 GardCollider = true;
                 player_status.BlockDefenseHere = true;
+                player_status.GardAttacked(collision.gameObject.transform.localScale.x);
             }
         }
         if (collision.gameObject.tag == "Boss")
         {
             if (player_status != null)
             {
-                player_status.GardAttacked(player_status.gameObject.transform.localScale.x * -1);
                 GardCollider = true;
-                player_status.BlockDefenseHere = true;
+                player_status.BlockDefenseHere = true;    
+                player_status.GardAttacked(player_status.gameObject.transform.localScale.x * -1);
+
             }
         }
         if (collision.gameObject.tag == "AttackColliderObject")
         {
             if (player_status != null)
             {
-                boss_get.BossGet.gameObject.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
+                // boss_get.BossGet.gameObject.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
                 player_status.BlockDefenseHere = true;
                 GardCollider = true;
+                Boss.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
+
             }
         }
 
@@ -93,19 +97,20 @@ public class GardObjectColliderScript : MonoBehaviour
         {
             if (player_status != null)
             {
-                player_status.GardAttacked(collision.gameObject.transform.localScale.x);
                 GardCollider = true;
                 player_status.BlockDefenseHere = true;
+                player_status.GardAttacked(collision.gameObject.transform.localScale.x);
+
             }
         }
         if(collision.gameObject.tag == "Boss")
         {
-            boss_get = GameObject.FindWithTag("BossController").GetComponent<BossControllerOfBossGet>();
             if (player_status != null)
             {
-                player_status.GardAttacked(player_status.gameObject.transform.localScale.x * -1);
                 GardCollider = true;
                 player_status.BlockDefenseHere = true;
+                player_status.GardAttacked(player_status.gameObject.transform.localScale.x * -1);
+
             }
         }
         if (collision.gameObject.tag == "AttackColliderObject")
@@ -117,8 +122,8 @@ public class GardObjectColliderScript : MonoBehaviour
                     if (player_status != null)
                     {
                         player_status.BlockDefenseHere = true;
-                        player_status.GardAttacked(player_status.transform.localScale.x * -1);
                         GardCollider = true;
+                        player_status.GardAttacked(player_status.transform.localScale.x * -1);
                     }
 
 
@@ -129,8 +134,7 @@ public class GardObjectColliderScript : MonoBehaviour
                     {
                         Instantiate(ExplosionObject, collision.gameObject.transform.position, Quaternion.identity);
                     }*/
-                    boss_get = GameObject.FindWithTag("BossController").GetComponent<BossControllerOfBossGet>();
-                    boss_get.BossGet.gameObject.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
+                    Boss.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
                     GardCollider = true;
                 }
             }

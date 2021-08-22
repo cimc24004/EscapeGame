@@ -170,7 +170,7 @@ GameObject:
   - component: {fileID: 6693458681195147270}
   m_Layer: 0
   m_Name: Attack1Object
-  m_TagString: Boss
+  m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -400,7 +400,7 @@ GameObject:
   - component: {fileID: 6693458681873429492}
   m_Layer: 0
   m_Name: Attack2Object
-  m_TagString: Boss
+  m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -554,7 +554,7 @@ GameObject:
   - component: {fileID: 6693458682118817020}
   m_Layer: 0
   m_Name: Attack3Object
-  m_TagString: Boss
+  m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

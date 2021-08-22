@@ -41,15 +41,12 @@ public class ChaseToPlayer : MonoBehaviour
             
             if(GroundCheck == null)
             {
-                Debug.LogError("GroundCheck??????????????????B" + this.gameObject.name);
             }
             ground_check_script = GroundCheck.GetComponent<GroundCheckScript>();
         } 
         DefaultLocalScale = this.transform.localScale;
         enemy_animation_change = this.gameObject.GetComponent<EnemyAnimationChange>();
-        Debug.Log(name + "__speed : "  + speed);
         InitSpeed = speed;
-        Debug.Log(name + "__InitSpeed : "  + InitSpeed);
     }
     // Update is called once per frame
     void Update()

@@ -28,14 +28,10 @@ public class StopCharactor : MonoBehaviour
     {
         if(stop_or_move == StopOrMove.Stop)
         {
-            Debug.Log(unity_events_stop.GetPersistentTarget(0));
-            Debug.Log(unity_events_stop);
             unity_events_stop.Invoke();
         }
         else
         {
-            Debug.Log(unity_events_move.GetPersistentTarget(0));
-            Debug.Log(unity_events_move);
             unity_events_move.Invoke();
         }
 

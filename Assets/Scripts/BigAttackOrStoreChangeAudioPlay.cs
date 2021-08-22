@@ -39,7 +39,6 @@ public class BigAttackOrStoreChangeAudioPlay : MonoBehaviour
         {
             if(store_charge == StoreCharge.half_until)
             {
-                Debug.Log("まだ終わってないからためてるなう");
                 audio_source.loop = true;
                 audio_source.clip = half_until_store;
                 audio_source.Play();

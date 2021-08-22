@@ -82,7 +82,6 @@ public class GameControllerScript : MonoBehaviour
         PlayerSkinChangeMode = true;
         Player = GameObject.FindWithTag("Player");
         Vector3 PlayerNewPositionSet;
-        Debug.Log(Player.transform.position);
         player_status = Player.GetComponent<PlayerStatus>();
         player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
 

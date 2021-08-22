@@ -37,7 +37,7 @@ public class PlayerMoveScript : MonoBehaviour
 
     bool SpeedUpMode = false;
 
-
+    int VectorX;
 
     public KeyCode JumpKey;
 
@@ -60,7 +60,6 @@ public class PlayerMoveScript : MonoBehaviour
     {
         x = Input.GetAxisRaw("Horizontal");
         y = Input.GetAxisRaw("Vertical");
-
         if (player_controller_script.Dead || !player_controller_script.PermitAll)
         {
             return;
@@ -164,7 +163,18 @@ public class PlayerMoveScript : MonoBehaviour
             Xpower = 0;
         }
 
-
+        if(x > 0){
+            VectorX = 1;
+        }else if(x < 0){
+            VectorX = -1;
+        }
+        if(RollMode){
+            if(this.transform.localScale.x < 0){
+                VectorX = -1;
+            }else if(this.transform.localScale.x > 0){
+                VectorX = 1;
+            }
+        }
         if (player_controller_script.BlockMode)
         {
             //rigid.velocity = Vector2.zero;
@@ -182,8 +192,8 @@ public class PlayerMoveScript : MonoBehaviour
         }
         if (rigid.velocity.x != 0 || rigid.velocity.y != 0)
         {
-            background_camera_move_script.x = x;
-            background_camera_move_script.speed = 0.0595f * Time.deltaTime;
+            background_camera_move_script.x = VectorX;
+            background_camera_move_script.speed = speed;
         }
 
     }

@@ -15,7 +15,6 @@ public class BossInitStatusSet : MonoBehaviour
     }
     public void BodyTypeChange(RigidbodyType2D type)
     {
-        Debug.Log(Boss);
         Boss_rigid.bodyType = type;
     }
 

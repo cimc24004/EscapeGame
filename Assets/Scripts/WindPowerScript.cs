@@ -65,13 +65,12 @@ public class WindPowerScript : MonoBehaviour
     IEnumerator DestroyMineWaitTime()
     {
         yield return new WaitForSeconds(DestroyMine);
-        Debug.Log("生成されてからの時間さで破壊しちゃうよ");
         Destroy(this.gameObject);
     }
-    private void OnCollisionStay2D(Collision2D collision)
-    {
-        Debug.Log(collision.gameObject.name);
-    }
+    // private void OnCollisionStay2D(Collision2D collision)
+    // {
+    //     Debug.Log(collision.gameObject.name);
+    // }
     private void OnTriggerStay2D(Collider2D collision)
     {
       
@@ -85,7 +84,6 @@ public class WindPowerScript : MonoBehaviour
         }
         if(collision.gameObject.tag == "Wall")
         {
-            Debug.Log("WindPowerさんがWallにぶつかっちやったよ");
             Destroy(this.gameObject);
         }
         if (collision.gameObject.tag == "Boss")

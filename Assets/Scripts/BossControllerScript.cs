@@ -83,12 +83,10 @@ public class BossControllerScript : MonoBehaviour
                 //
                 foreach (Transform t in BackGroundImages.gameObject.transform)
                 {
-                    Debug.Log(t.gameObject);
                     t.gameObject.GetComponent<SpriteRenderer>().color = BackGroundChangeColor32;
                 }
                 
 
-                Debug.Log(this.gameObject.GetComponent<BossInitStatusSet>());
                 this.gameObject.GetComponent<BossInitStatusSet>().BodyTypeChange(RigidbodyType2D.Dynamic);
                 once = true;
 

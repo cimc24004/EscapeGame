@@ -101,7 +101,6 @@ public class AttackColliderEvent : MonoBehaviour
     {
         if (PlayerControllerScript == null && player_status == null && PlayerGunManControllerScript == null && player_status_gun_man == null)
         {
-            Debug.Log("PlayerOneMoreFind!!!!!!!!!!!!");
             Player = GameObject.FindWithTag("Player");
             player_status = Player.GetComponent<PlayerStatus>();
             player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
@@ -114,8 +113,10 @@ public class AttackColliderEvent : MonoBehaviour
                 boss_status_player_similar = EnemyBossSimilarPlayerControllerScript.enemy_boss_controller.gameObject.GetComponent<BossStatusSimilarPlayer>();
             }
             gun_boss_status = GunBossStatusScript.gun_boss_status;
-            king_boss_status = KingBossStatusScript.king_boss_status;
-            KingBossController = KingBossStatusScript.king_boss_status.gameObject.GetComponent<KingBossControllerScript>();
+            if(KingBossStatusScript.king_boss_status != null){
+                king_boss_status = KingBossStatusScript.king_boss_status;
+                KingBossController = KingBossStatusScript.king_boss_status.gameObject.GetComponent<KingBossControllerScript>();
+            }
         }
     }
     private void OnTriggerEnter2D(Collider2D collision)
@@ -142,7 +143,6 @@ public class AttackColliderEvent : MonoBehaviour
                     {
                         PlayerGunManControllerScript.AttackColliderMode = true;
                     }
-                    Debug.Log("AttackColliderModeTRUEEEEEEEEEEEEEEEEEEEEEee");
                     enemy_status.Damage = true;
                     // collision.gameObject.GetComponent<AudioSource>().Play();
                     collision.gameObject.GetComponent<ChaseToPlayer>().WalkMode = false;
@@ -292,14 +292,12 @@ public class AttackColliderEvent : MonoBehaviour
                         player_status.BlockDefenseHere = false;
                     }
                     if(KingBossController != null){
-                        Debug.Log("ìñÇΩÇ¡ÇΩÅI");
                         if(!player_status.GetComponent<PlayerMoveScript>().RollMode){
                             KingBossController.AttackColiderMode = true;
                         }
 
                         if (!player_status.BlockDefenseHere)
                         {
-                            Debug.Log("player_statusÇÃê∂ë∂ämîF: " + player_status);
                             player_status.Attacked(king_boss_status.Attack, king_boss_status.KnockPower);
 
                         }

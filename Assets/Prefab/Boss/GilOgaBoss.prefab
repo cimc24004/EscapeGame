@@ -9,8 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5232015132265937790}
-  - component: {fileID: 5449599333200825193}
   - component: {fileID: 1455267934863548967}
+  - component: {fileID: 1855756164374649930}
   m_Layer: 8
   m_Name: GroundCheck
   m_TagString: GroundCheck
@@ -26,38 +26,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 418324078225720428}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -0.016, y: 0.061, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 2489415671840561795}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &5449599333200825193
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 418324078225720428}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: -0.07129142, y: 0.056307763}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.85741717, y: 0.016978681}
-  m_EdgeRadius: 0
 --- !u!114 &1455267934863548967
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -78,6 +52,28 @@ MonoBehaviour:
   PermitParentMode: 1
   DefaultParentGame: {fileID: 3217848891670583592}
   MoveFloorParentDestroy: 0
+--- !u!68 &1855756164374649930
+EdgeCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 418324078225720428}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_EdgeRadius: 0
+  m_Points:
+  - {x: -0.5, y: 0}
+  - {x: 0.5, y: 0}
+  m_AdjacentStartPoint: {x: 0, y: 0}
+  m_AdjacentEndPoint: {x: 0, y: 0}
+  m_UseAdjacentStartPoint: 0
+  m_UseAdjacentEndPoint: 0
 --- !u!1 &2451240729935989254
 GameObject:
   m_ObjectHideFlags: 0
@@ -166,12 +162,12 @@ GameObject:
   - component: {fileID: 2489415671840561795}
   - component: {fileID: 4256860490894670958}
   - component: {fileID: 3196752905379665331}
-  - component: {fileID: 5395910300153178567}
-  - component: {fileID: 6747999061038533355}
   - component: {fileID: 1521794828382471101}
   - component: {fileID: 6980250574432126237}
   - component: {fileID: 6048355149220162190}
   - component: {fileID: 245224150359364908}
+  - component: {fileID: 2719042531818621538}
+  - component: {fileID: 7709727181163444412}
   m_Layer: 3
   m_Name: GilOgaBoss
   m_TagString: Boss
@@ -271,53 +267,6 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!50 &5395910300153178567
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3217848891670583592}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 20
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 5
-  m_Material: {fileID: 0}
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 4
---- !u!61 &6747999061038533355
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3217848891670583592}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: -0.055552006, y: 0.68443984}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0}
-    oldSize: {x: 3.125, y: 1.71875}
-    newSize: {x: 3.125, y: 1.71875}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.8658763, y: 1.2044748}
-  m_EdgeRadius: 0
 --- !u!114 &1521794828382471101
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -402,7 +351,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Damage: 0
   HP: 100
-  HPSlider: {fileID: 0}
+  HpImageInto: {fileID: 0}
   GardSoundObject: {fileID: 8439412970446791548}
   isGardCollision: 0
   KnockedPower: 0
@@ -422,6 +371,43 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8627d3731908a0141823e07b3544d759, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!50 &2719042531818621538
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3217848891670583592}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
+--- !u!70 &7709727181163444412
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3217848891670583592}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -0.050709616, y: 0.69743186}
+  m_Size: {x: 0.7580709, y: 1.2428354}
+  m_Direction: 0
 --- !u!1 &3769867874952181700
 GameObject:
   m_ObjectHideFlags: 0
@@ -1091,7 +1077,7 @@ GameObject:
   - component: {fileID: 6665969535183894357}
   m_Layer: 0
   m_Name: Attack3ColliderObject
-  m_TagString: Boss
+  m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1488,7 +1474,7 @@ GameObject:
   - component: {fileID: 2990365826629854189}
   m_Layer: 0
   m_Name: Attack1ColliderObject
-  m_TagString: Boss
+  m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1675,7 +1661,7 @@ GameObject:
   - component: {fileID: 6542038818837183911}
   m_Layer: 0
   m_Name: Attack2ColliderObject
-  m_TagString: Boss
+  m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

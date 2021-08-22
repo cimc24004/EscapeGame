@@ -46,8 +46,6 @@ public class MainBGMScript : MonoBehaviour
 
         if (audioMode == AudioMode.Init)
         {
-            Debug.Log(audio_init);
-            Debug.Log(audioSource);
             audioSource.clip = audio_init;
             audioSource.volume = 1;
             audioSource.Play();

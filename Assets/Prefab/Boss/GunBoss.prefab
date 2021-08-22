@@ -219,12 +219,12 @@ GameObject:
   - component: {fileID: 5914341488909902563}
   - component: {fileID: 5914341488909902564}
   - component: {fileID: 5914341488909902561}
-  - component: {fileID: 5914341488909902560}
   - component: {fileID: 1374455934255265138}
   - component: {fileID: 2565713837038108224}
   - component: {fileID: 8318083017733913892}
   - component: {fileID: 1043746979285230094}
   - component: {fileID: 5196915641752791021}
+  - component: {fileID: 3546662213644943087}
   m_Layer: 3
   m_Name: GunBoss
   m_TagString: Boss
@@ -291,8 +291,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -2068061795
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_Sprite: {fileID: -5020789215304445507, guid: b4d15b34096a5ba4c8dff9ea21c747a2, type: 3}
   m_Color: {r: 1, g: 0, b: 0, a: 1}
@@ -336,32 +336,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c18e0c2081646204b9f5053399ad2e3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!61 &5914341488909902560
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5914341488909902565}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.52, y: 1.2}
-    newSize: {x: 0.13, y: 0.3}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.52, y: 1.2}
-  m_EdgeRadius: 0
 --- !u!114 &1374455934255265138
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -404,8 +378,8 @@ MonoBehaviour:
   KickAttack: 0
   EscapeAndAttack: 0
   GunAttackPermit: 0
-  GunBulletCreateTime: 0.3
-  EscapeAndAttackToPlayerTime: 0
+  GunBulletCreateTime: 0.5
+  EscapeAndAttackToPlayerTime: 1.5
   Bullet: {fileID: 5959480682717018580, guid: 8fc8a014554289e4a94d6821137c13c2, type: 3}
   GunCreatePlace: {fileID: 1688876851337532674}
   KickAttackObject: {fileID: 7250273467378563969}
@@ -413,7 +387,7 @@ MonoBehaviour:
   PlayerToEnemy: 0
   Dead: 0
   PermitAll: 1
-  AttackFireRange: 0
+  AttackFireRange: 4
   AttackFireGoSpeed: 13
   GunHoldSound: {fileID: 7432351119816280042}
 --- !u!50 &8318083017733913892
@@ -436,7 +410,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!114 &1043746979285230094
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -456,11 +430,10 @@ MonoBehaviour:
   isGardCollision: 0
   KnockedPower: 30
   KnockPower: {x: 0, y: 0}
-  Defense: 0
+  Defense: 18.9
   DefenseBlock: 0
   Attack_fire: 10
   Attack_kick: 5
-  Attack: 0
   Attack_strike: 5
   SpecialAttackMode: 0
   attack_status: 0
@@ -479,6 +452,22 @@ MonoBehaviour:
   audio_fire: {fileID: 8300000, guid: c683c59f06ba1444fb8c2162fefbf203, type: 3}
   audio_having: {fileID: 8300000, guid: 3e064843bc039484e8ac00b4842c413f, type: 3}
   Sound: {fileID: 7067348080528131470}
+--- !u!70 &3546662213644943087
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5914341488909902565}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 0.52, y: 1.2}
+  m_Direction: 0
 --- !u!1 &5953502822486493495
 GameObject:
   m_ObjectHideFlags: 0
@@ -643,11 +632,11 @@ GameObject:
   - component: {fileID: 6448207579388527701}
   m_Layer: 13
   m_Name: StrikeAttack
-  m_TagString: Enemy
+  m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2680857212053530602
 RectTransform:
   m_ObjectHideFlags: 0
@@ -664,7 +653,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.033128515, y: 0.03418516}
+  m_AnchoredPosition: {x: 0.14087127, y: 0.03418516}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!61 &5003370522541497503
@@ -908,11 +897,11 @@ GameObject:
   - component: {fileID: 8530591837722947827}
   m_Layer: 13
   m_Name: KickAttack
-  m_TagString: Enemy
+  m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1606689455382594710
 RectTransform:
   m_ObjectHideFlags: 0
@@ -929,7 +918,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0.174, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!61 &1901767478064152007

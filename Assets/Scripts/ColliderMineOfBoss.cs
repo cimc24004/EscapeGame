@@ -20,10 +20,8 @@ public class ColliderMineOfBoss : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Debug.Log(collision.gameObject);
         if(collision.gameObject.tag == "WindPower")
         {
-            Debug.Log("HelloWorld");
             Debug.Log(enemy_boss_similar_player_move);
             enemy_boss_similar_player_move.enabled = false;
         }
@@ -31,7 +29,6 @@ public class ColliderMineOfBoss : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        Debug.Log(collision.gameObject);
         if (collision.gameObject.tag == "WindPower")
         {
             enemy_boss_similar_player_move.enabled = true;

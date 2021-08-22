@@ -59,7 +59,7 @@ Camera:
   far clip plane: 1000
   field of view: 26.991467
   orthographic: 1
-  orthographic size: 5.76
+  orthographic size: 5.14
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -87,7 +87,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fedefc8bb14610428b0b4523f5d787d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  MovingPermit: 1
   speed: 3
+  LateSpeed: 0.1
   x: 0
   y: 0
   MoveMaxPermit: {x: -372.17, y: -380.18, z: -10}

@@ -98,12 +98,10 @@ public class PlayerGunManMoveScript : MonoBehaviour
 
             return;
         }
-            Debug.Log("GroundMode‚ðŠm”F‚µ‚æ‚¤ FromGunManMoveScript" + ground_check_script.Ground);
         if(ground_check_script.Ground){
             if (Input.GetKeyDown(JumpKey))
             {
                 //Jump
-                Debug.Log("Jump‚³‚ê‚é‚Í‚¸‚È‚ñ‚Å‚·‚ª‚Ë FromGunManMoveScript");
                 rigid.AddForce(Vector2.up * JumpFlap);
                 Ypower = 1;
 
@@ -182,7 +180,7 @@ public class PlayerGunManMoveScript : MonoBehaviour
         if (rigid.velocity.x != 0 || rigid.velocity.y != 0)
         {
             background_camera_move_script.x = x;
-            background_camera_move_script.speed = 0.0595f * Time.deltaTime;
+            background_camera_move_script.speed = speed;
         }
 
     }

@@ -41,9 +41,6 @@ public class MenuDisplayScript : MonoBehaviour
         }
         if (Display && !once_select)
         {
-            Debug.Log("Selectされるよ ないから");
-            // button_select_mine.SelectGO();
-            Debug.Log("ButtonSelectMineはありまーす！:" + button_select_mine);
             button_select_mine.GetComponent<CharactorDetailSet>().SetDetail();
         }
 
@@ -55,7 +52,6 @@ public class MenuDisplayScript : MonoBehaviour
         
         if (!Display)
         {
-            Debug.Log("Selectされるはずよ");
             // button_select_mine.SelectGO();
             if (Time.timeScale == 1.0f)
             {

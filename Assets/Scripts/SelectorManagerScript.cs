@@ -22,7 +22,6 @@ public class SelectorManagerScript : MonoBehaviour
     {
         if(EventSystem.current.currentSelectedGameObject == null){
             if(select_button != null || select_selectable !=  null){
-                Debug.Log(EventSystem.current.gameObject);
                 EventSystem.current.SetSelectedGameObject(lastSelectedObject);
             }
         }else{

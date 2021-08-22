@@ -44,7 +44,6 @@ public class EnemyAnimationChange : MonoBehaviour
         }
         else if(anim_status == AnimationStatus.Stop && chase_to_player.StopExist)
         {
-            Debug.Log("STOP!!!!!!!!");
              anim.SetTrigger("Stop");
         }else if(anim_status == AnimationStatus.Death){
             anim.SetTrigger("Death");

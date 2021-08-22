@@ -64,7 +64,6 @@ public class EnemyStatus : MonoBehaviour
                     enemy_animation_change.anim_status = EnemyAnimationChange.AnimationStatus.Death;
                 }
             }
-            Debug.Log("Dead!!!!");
             Invoke("Deaded", 1f);
         }
         if(enemy_animation_change == null)

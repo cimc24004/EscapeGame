@@ -357,7 +357,6 @@ public class PlayerSwordManControllerScript : MonoBehaviour
     {
         time_now_big_attack += Time.deltaTime;
         time_store_now_go += Time.deltaTime;
-        Debug.Log("ためてるなうーーーーー");
         time_attack_now += Time.deltaTime;
         // player_move_script.RollReset();
 
@@ -383,9 +382,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
             }
             time_now_big_attack_next = 0;
         }else{
-            Debug.Log("HelloWOrld");
             if(player_move_script.RollMode){
-                Debug.Log("ROllMOdeTrueだからResetするね！！");
                 player_move_script.RollReset();
             }
         }
@@ -402,7 +399,6 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         if (time_now_big_attack > StoreSpecialBigAttackTimePermit)
         {
 
-            Debug.Log("たまったぞって話したあああああああー！");
             GameObject BigAttackClone = Instantiate(BigAttackPrefab, WindPowerMakingPlaceObject.transform.position, Quaternion.identity);
             BigAttackClone.GetComponent<WindPowerScript>().SpeedAndVectorAttackSet(BigAttackPrefabForwardsSpeed, this.transform.localScale.x, player_status.BigAttackPower);
             anim.SetTrigger("BigAttack");
@@ -412,7 +408,6 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         else
         {
             big_attack_or_store_audio.AudioReset();
-            Debug.Log("すぐ話しちゃったじゃん");
             if (Attack1 == false && Attack2 == false && Attack3 == false && AttackEnd == true && !BlockMode)
             {
                 //anim.SetBool("Attack1", true);
