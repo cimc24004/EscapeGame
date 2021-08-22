@@ -76,14 +76,14 @@ AnimationClip:
   m_HasMotionFloatCurves: 0
   m_Events:
   - time: 0
-    functionName: Attack3Start
+    functionName: AttacksStart
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
   - time: 0
-    functionName: AttacksStart
+    functionName: Attack3Start
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
@@ -96,7 +96,7 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.33333334
+  - time: 0.25
     functionName: AttacksEnd
     data: 
     objectReferenceParameter: {fileID: 0}

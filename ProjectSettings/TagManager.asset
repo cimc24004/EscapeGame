@@ -69,3 +69,6 @@ TagManager:
   - name: Tile
     uniqueID: 2406798681
     locked: 0
+  - name: Hit
+    uniqueID: 2712035953
+    locked: 0

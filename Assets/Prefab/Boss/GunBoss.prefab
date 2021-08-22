@@ -432,9 +432,9 @@ MonoBehaviour:
   KnockPower: {x: 0, y: 0}
   Defense: 18.9
   DefenseBlock: 0
-  Attack_fire: 10
-  Attack_kick: 5
-  Attack_strike: 5
+  Attack_fire: 7
+  Attack_kick: 2
+  Attack_strike: 2
   SpecialAttackMode: 0
   attack_status: 0
 --- !u!114 &5196915641752791021
