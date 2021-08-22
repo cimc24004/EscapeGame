@@ -42,11 +42,11 @@ public class PlayerStatus : MonoBehaviour
     private Vector2 KnockPower_hi = Vector2.zero;
 
     public float Defense;
-    public float BlockDefense;
     public bool BlockDefenseHere;
     public float DeadTransformPositionY;
     public bool Bullet;
 
+    public bool NextAttackedNone;
 
     // Start is called before the first frame update
     void Start()
@@ -107,8 +107,10 @@ public class PlayerStatus : MonoBehaviour
             return;
         }
         audio_play_script = GardSoundObject.GetComponent<AudioPlayScript>();
+        Debug.Log("PlayerStatus‚ÌGardAttacked’Ê‚Á‚Ä‚Ü‚·B@BlockDefenseHere‚Í:" + BlockDefenseHere);
         if (BlockDefenseHere)
         {
+            NextAttackedNone = true;
             rigid.AddForce(new Vector2(Vector * 1200, 100));
             audio_play_script.AudioPlay(0.5f);
             //BlockDefenseHere = false;
@@ -126,28 +128,42 @@ public class PlayerStatus : MonoBehaviour
     }
     public void Attacked(float down, Vector2 KnockPower)
     {
-        BlockDefense = down;
         //player_controller_script.StorePermit = false;
+        StartCoroutine(TimeWaitAttacked(down, KnockPower));
+        BlockDefenseHere = false;
+    }
+
+    public IEnumerator TimeWaitAttacked(float down, Vector2 KnockPower){
+        yield return null;
         if (player_controller_script.Dead || player_move_script.RollMode)
         {
-            return;
+            yield break;
+        }
+        if(NextAttackedNone == true){
+            Debug.Log("NextAttackedNOne");
+            NextAttackedNone = false;
+            yield break;
         }
         Attacked_mode = true;
+        Debug.Log("UŒ‚‚ðŽó‚¯‚Ü‚µ‚½!! AttackedŠÖ” NextAttackedNone‚Í: " + NextAttackedNone);
+        Debug.Log("UŒ‚‚ðŽó‚¯‚Ü‚µ‚½!! AttackedŠÖ”  BlockDefenseHere‚Í: " + BlockDefenseHere);
+        if (!BlockDefenseHere)
+        {
+            HP -= (down);
+        }
+        else
+        {
+            Debug.Log("BlockDefenseHere‚ªTrue‚Æ‚È‚Á‚Ä‚¢‚Ü‚·B From PlayerStauts‚ÌAttacked");
+            HP -= 0;
+            //GardAttacked(this.transform.localScale.x * -1);
+            //GardAttacked(this.transform.localScale.x);
+            //BlockDefenseHere = false;
+            yield break;
+        }
         // player_move_script.RollMode = false;
         if (HP > 0)
         {
-            if (!BlockDefenseHere)
-            {
-                HP -= (down);
-            }
-            else
-            {
-                HP -= 0;
-                //GardAttacked(this.transform.localScale.x * -1);
-                //GardAttacked(this.transform.localScale.x);
-                //BlockDefenseHere = false;
-                return;
-            }
+
             if(HP <= 0)
             {
                 //Ž€‚ñ‚¾‚çH

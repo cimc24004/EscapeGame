@@ -335,6 +335,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         player_move_script.JumpNow = false;
         GardObject_toggle.isOn = false;
         player_status.BlockDefenseHere = false;
+        player_status.NextAttackedNone = false;
         anim.SetBool("IdleBlock", false);
         StoreReset();
         once = false;

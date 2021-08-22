@@ -12,6 +12,7 @@ public class KingBossControllerScript : MonoBehaviour
     public bool Attack2;
     public bool Attack3;
 
+    public bool LightingCreatingPermit = true;
     public bool Attack3End;
     public bool AttackEnd = true;
 
@@ -98,12 +99,15 @@ public class KingBossControllerScript : MonoBehaviour
     }
     
     public void CreateLighting(){
-        float y = LightingPositionObject.transform.position.y;
-        float x = Player.transform.position.x;
-        GameObject LightingObject = Instantiate(Lighting, new Vector2(x, y), Quaternion.identity);
-        Instantiate(LightingSoundObject,this.transform.position, Quaternion.identity);
-        LightingDownScript lighting_down = LightingObject.GetComponent<LightingDownScript>();
-        lighting_down.Attack = king_boss_status.Attack / 2;
+        if(LightingCreatingPermit == true){
+            float y = LightingPositionObject.transform.position.y;
+            float x = Player.transform.position.x;
+            GameObject LightingObject = Instantiate(Lighting, new Vector2(x, y), Quaternion.identity);
+            Instantiate(LightingSoundObject,this.transform.position, Quaternion.identity);
+            LightingDownScript lighting_down = LightingObject.GetComponent<LightingDownScript>();
+            lighting_down.Attack = king_boss_status.Attack / 2;
+        }
+
     }
     public void ResetAttacks()
     {

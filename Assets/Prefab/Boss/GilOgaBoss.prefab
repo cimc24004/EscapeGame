@@ -1081,7 +1081,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &9115822778957606746
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1143,6 +1143,8 @@ MonoBehaviour:
   mine_status: 2
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
+  parent_tag: 
+  StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
 --- !u!114 &6665969535183894357
@@ -1478,7 +1480,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &8200254159465872600
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1540,6 +1542,8 @@ MonoBehaviour:
   mine_status: 2
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
+  parent_tag: 
+  StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
 --- !u!114 &2990365826629854189
@@ -1665,7 +1669,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &5694110693798645802
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1727,6 +1731,8 @@ MonoBehaviour:
   mine_status: 2
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
+  parent_tag: 
+  StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
 --- !u!114 &6542038818837183911

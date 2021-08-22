@@ -23,6 +23,9 @@ public class AttackColliderEvent : MonoBehaviour
     public Vector2 ColliderOffSet;
     public Vector2 ColliderSize;
 
+    public string parent_tag;
+
+    public bool StartHideMe = false;
     GameObject BossController;
 
     BoxCollider2D boxCollider;
@@ -59,6 +62,11 @@ public class AttackColliderEvent : MonoBehaviour
         game_controller_script = GameController.GetComponent<GameControllerScript>();
         Player = GameObject.FindWithTag("Player");
 
+        if(this.transform.root.gameObject != null && this.transform.root.gameObject.tag != "Untagged"){
+            parent_tag = this.transform.root.tag;
+        }else if(this.transform.parent.gameObject != null && this.transform.parent.gameObject.tag != "Untagged"){
+            parent_tag = this.transform.parent.gameObject.tag;
+        }
 
         if(game_controller_script.player_now_skin == GameControllerScript.PlayerNowSkin.SwordMan)
         {
@@ -94,6 +102,9 @@ public class AttackColliderEvent : MonoBehaviour
             // }
 
         }
+        if(StartHideMe){
+            this.gameObject.SetActive(false);
+        }
     }
 
     // Update is called once per frame
@@ -121,8 +132,6 @@ public class AttackColliderEvent : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-
-
         if (mine_status == MineStatus.Player)
         {
             KingBossController = collision.gameObject.GetComponent<KingBossControllerScript>();

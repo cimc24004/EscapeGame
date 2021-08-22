@@ -49,7 +49,6 @@ public class GunBossAttackCollider : MonoBehaviour
                         player_status.Attacked(gun_boss_status.Attack_kick, new Vector2(10, 0));
 
                     }
-                    player_status.BlockDefenseHere = false;
                 }else if(player_status_gun_man != null)
                 {
                     player_status_gun_man.Attacked(gun_boss_status.Attack_kick, new Vector2(10, 0));
@@ -63,7 +62,6 @@ public class GunBossAttackCollider : MonoBehaviour
                     {
                         player_status.Attacked(gun_boss_status.Attack_strike, new Vector2(3, 0));
                     }
-                    player_status.BlockDefenseHere = false;
                 }else if(player_status_gun_man != null)
                 {
                     player_status_gun_man.Attacked(gun_boss_status.Attack_strike, new Vector2(3, 0));

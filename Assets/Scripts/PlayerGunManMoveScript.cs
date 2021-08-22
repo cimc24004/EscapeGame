@@ -65,8 +65,12 @@ public class PlayerGunManMoveScript : MonoBehaviour
         {
             return;
         }
+        if(!anim.GetCurrentAnimatorStateInfo(0).IsName("Escape")){
+            RollMode = false;
+        }
         player_weapon_mode = player_controller_script.player_weapon_mode;
         anim.SetBool("Grounded", ground_check_script.Ground);
+        
 
         if (x != 0 && y <= -1 && !RollMode)
         {
@@ -79,23 +83,13 @@ public class PlayerGunManMoveScript : MonoBehaviour
             {
                 rigid.velocity = new Vector2(RollSpeed * x * 0.03f, rigid.velocity.y);
             }
+            
             RollMode = true;
-            //“§‚«’Ê‚è‚ð–h‚®‚½‚ß‚ÌÄ¶
-            if (once)
-            {
-                Destroy(this.gameObject.GetComponent<BoxCollider2D>());
-                // BoxCollider2D colider = this.gameObject.AddComponent<BoxCollider2D>();
-                // colider.size = SaveColliderInitSize;
-                // colider.offset = SaveColliderInitOffset;
-                once = true;
-            }
-
             anim.SetBool("Roll", true);
             RollEvent();
         }
         if (RollMode)
         {
-
             return;
         }
         if(ground_check_script.Ground){
@@ -193,6 +187,7 @@ public class PlayerGunManMoveScript : MonoBehaviour
     public void RollEvent()
     {
         //box_collider2d.isTrigger = true;
+        Debug.Log("RollEventŒÄ‚Î‚ê‚½GUnMan");
         this.gameObject.layer = LayerMask.NameToLayer("Roll");
     }
     public void RollReset()
@@ -201,6 +196,7 @@ public class PlayerGunManMoveScript : MonoBehaviour
         RollMode = false;
         once = false;
         //StartCoroutine();
+        Debug.Log("RollResetŒÄ‚Î‚ê‚½GUnMan");
         this.gameObject.layer = LayerMask.NameToLayer("Player");
     }
 }

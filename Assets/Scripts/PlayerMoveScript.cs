@@ -64,6 +64,7 @@ public class PlayerMoveScript : MonoBehaviour
         {
             return;
         }
+        
         if(!anim.GetCurrentAnimatorStateInfo(0).IsName("Roll")){
             RollMode = false;
         }
@@ -211,6 +212,10 @@ public class PlayerMoveScript : MonoBehaviour
         player_controller_script.StorePermit = false;
         player_controller_script.StoreNow = false;
         player_controller_script.BlockPermit = false;
+
+        player_status.NextAttackedNone = false;
+        player_status.BlockDefenseHere = false;
+
         anim.SetBool("Store", false);
     }
     public void RollReset()
@@ -221,7 +226,10 @@ public class PlayerMoveScript : MonoBehaviour
         player_controller_script.StorePermit = true;
         player_controller_script.StoreNow = false;
         player_controller_script.BlockPermit = true;
-        // player_controller_script.StoreReset();
+        
+        player_status.NextAttackedNone = false;
+        player_status.BlockDefenseHere = false;
+
         JumpNow = false;
         this.gameObject.layer = LayerMask.NameToLayer("Player");
     }

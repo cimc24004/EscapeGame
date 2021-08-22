@@ -174,7 +174,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &6693458681195147291
 RectTransform:
   m_ObjectHideFlags: 0
@@ -191,7 +191,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1.2399998, y: -0.68000007}
+  m_AnchoredPosition: {x: 1.2399998, y: -0.4}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6693458681195147268
@@ -210,6 +210,8 @@ MonoBehaviour:
   mine_status: 2
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
+  parent_tag: 
+  StartHideMe: 0
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 6693458682701996782}
 --- !u!61 &6693458681195147269
@@ -404,7 +406,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &6693458681873429449
 RectTransform:
   m_ObjectHideFlags: 0
@@ -421,7 +423,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1.2399998, y: -0.68000007}
+  m_AnchoredPosition: {x: 1.2399998, y: -0.4000001}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6693458681873429451
@@ -440,6 +442,8 @@ MonoBehaviour:
   mine_status: 2
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
+  parent_tag: 
+  StartHideMe: 0
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 6693458682701996782}
 --- !u!61 &6693458681873429450
@@ -558,7 +562,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &6693458682118817016
 RectTransform:
   m_ObjectHideFlags: 0
@@ -575,7 +579,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1.2399998, y: -0.68000007}
+  m_AnchoredPosition: {x: 1.2399998, y: -0.4000001}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6693458682118817022
@@ -594,6 +598,8 @@ MonoBehaviour:
   mine_status: 2
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
+  parent_tag: 
+  StartHideMe: 0
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 6693458682701996782}
 --- !u!61 &6693458682118817021
@@ -860,6 +866,7 @@ MonoBehaviour:
   Attack1: 0
   Attack2: 0
   Attack3: 0
+  LightingCreatingPermit: 1
   Attack3End: 0
   AttackEnd: 1
   LightingAttackRange: 5

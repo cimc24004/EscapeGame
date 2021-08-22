@@ -124,7 +124,6 @@ public class BulletScript : MonoBehaviour
                         {
                             player_status.Attacked(gun_boss_status.Attack_fire, Vector2.zero);
                         }
-                        player_status.BlockDefenseHere = false;
                     }
                     else if (player_status_gun_man != null)
                     {
