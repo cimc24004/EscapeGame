@@ -365,11 +365,12 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         {
             rigid.velocity = new Vector2(0, rigid.velocity.y);
         }
-        player_move_script.PermitMove = false;
+        Debug.Log("AttackGOAndBigAttackStore");
         if (time_now_big_attack_next > big_attack_next_permit_time)
         {
             if (time_store_now_go > 0.2f && StorePermit)
             {
+                player_move_script.PermitMove = false;
                 StorePlayAudio(time_now_big_attack);
                 StoreNow = true;
             }

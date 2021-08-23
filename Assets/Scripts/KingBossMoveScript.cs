@@ -80,6 +80,7 @@ public class KingBossMoveScript : MonoBehaviour
         if(Mathf.Abs(this.transform.position.x - Player.transform.position.x) > TeleportingMoveDistanceToPlayer){
             Teleport = true;
         }
+
         if(Teleport){
             king_boss_controller.AttackPermit = false;
             king_boss_controller.ResetAttacks();

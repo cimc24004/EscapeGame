@@ -174,7 +174,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6693458681195147291
 RectTransform:
   m_ObjectHideFlags: 0
@@ -406,7 +406,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6693458681873429449
 RectTransform:
   m_ObjectHideFlags: 0
@@ -562,7 +562,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6693458682118817016
 RectTransform:
   m_ObjectHideFlags: 0
@@ -879,7 +879,10 @@ MonoBehaviour:
   LightingSoundObject: {fileID: 242140381404631081, guid: d19daeceb9fedf540a8c51aacbd11dd4, type: 3}
   LightingPositionObject: {fileID: 0}
   once: 0
+  Attack_Around: 0
   AttackColiderMode: 0
+  NextPermitAttackTime: 0.5
+  Attack_start_permit_attack_time: 1
 --- !u!50 &6693458682701996565
 Rigidbody2D:
   serializedVersion: 4

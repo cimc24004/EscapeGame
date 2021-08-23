@@ -45,7 +45,14 @@ public class KingBossControllerScript : MonoBehaviour
 
     public bool once = false;
 
+    public bool Attack_Around = false;
     public bool AttackColiderMode;
+
+    public float NextPermitAttackTime;
+    float NextAttackTime;
+    public float Attack_start_permit_attack_time;
+
+    float NextAttackStartTime;
     // Start is called before the first frame update
     void Start()
     {
@@ -80,21 +87,30 @@ public class KingBossControllerScript : MonoBehaviour
             king_boss_move.MoveMode = true;
             AttackGO = false;
         }
-        
-        if(AttackGO){
-            if(AttackEnd && AttackPermit){  
-                if(!Attack1 && !Attack2 && !Attack3){
-                    // AttackEnd = true;
-                    anim.SetTrigger("Attack1");
-                }else if(!Attack2 && Attack1 && !Attack3){
-                    // AttackEnd = true;
-                    anim.SetTrigger("Attack2");
-                }else if(!Attack3 && Attack1 && Attack2){
-                    // AttackEnd = true;
-                    anim.SetTrigger("Attack3");
+        NextAttackTime += Time.deltaTime;
+        if(NextAttackTime > NextPermitAttackTime){
+            if(AttackGO){
+                    if(AttackEnd && AttackPermit){  
+                        if(!Attack1 && !Attack2 && !Attack3){
+                            // AttackEnd = true;
+                            if(!Attack_Around){
+                                anim.SetTrigger("Attack1");
+                            }else{
+                                anim.SetTrigger("Attack1");
+                            }
+                        }else if(!Attack2 && Attack1 && !Attack3){
+                            // AttackEnd = true;
+                            anim.SetTrigger("Attack2");
+                        }else if(!Attack3 && Attack1 && Attack2){
+                            // AttackEnd = true;
+                                anim.SetTrigger("Attack3");
+
+                            Attack_Around = true;
+                        }
                 }
+                AttackGO = false;
             }
-            AttackGO = false;
+            NextAttackTime = 0;
         }
     }
     
