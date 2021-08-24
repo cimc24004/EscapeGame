@@ -716,6 +716,7 @@ GameObject:
   - component: {fileID: 6693458682701996564}
   - component: {fileID: 6693458682701996565}
   - component: {fileID: 6693458682701996566}
+  - component: {fileID: 4723381951942296885}
   m_Layer: 13
   m_Name: KingBoss
   m_TagString: Boss
@@ -875,14 +876,16 @@ MonoBehaviour:
   Attack3_Object: {fileID: 6693458682118817011}
   AttackSoundObject: {fileID: 8854942149071453360}
   RangeAttack: 3
-  Lighting: {fileID: 4454003429844235534, guid: cd3b3255befa6fd4ebb791166f3e94f7, type: 3}
-  LightingSoundObject: {fileID: 242140381404631081, guid: d19daeceb9fedf540a8c51aacbd11dd4, type: 3}
-  LightingPositionObject: {fileID: 0}
   once: 0
   Attack_Around: 0
   AttackColiderMode: 0
   NextPermitAttackTime: 0.5
-  Attack_start_permit_attack_time: 1
+  WaitLightingTime: 1
+  WaitSummonTime: 3
+  LightingWhileTime: 10
+  WhileSummonTime: 6
+  SummonGO: 0
+  LightingGO: 0
 --- !u!50 &6693458682701996565
 Rigidbody2D:
   serializedVersion: 4
@@ -926,6 +929,24 @@ MonoBehaviour:
   DefenseBlock: 0
   Attack: 10
   AttackedPermit: 0
+--- !u!114 &4723381951942296885
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6693458682701996782}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 254dc975ec52e3d4f8691b5902003210, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Lighting: {fileID: 4454003429844235534, guid: cd3b3255befa6fd4ebb791166f3e94f7, type: 3}
+  EnemySummon: {fileID: 6820703360377233421, guid: cb62525891d981a4b85b81e78aa471e9, type: 3}
+  EnemyAvatorCreatePositionObject: {fileID: 0}
+  LightingSoundObject: {fileID: 242140381404631081, guid: d19daeceb9fedf540a8c51aacbd11dd4, type: 3}
+  LightingPositionObject: {fileID: 0}
+  MaxUpPositionYOfSummon: -6.5
 --- !u!1 &6693458682828034290
 GameObject:
   m_ObjectHideFlags: 0
@@ -977,7 +998,6 @@ MonoBehaviour:
   parent_null_or: 0
   PermitParentMode: 1
   DefaultParentGame: {fileID: 0}
-  MoveFloorParentDestroy: 0
 --- !u!68 &5547848731864440870
 EdgeCollider2D:
   m_ObjectHideFlags: 0

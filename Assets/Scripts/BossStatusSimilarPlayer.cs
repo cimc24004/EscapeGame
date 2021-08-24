@@ -114,7 +114,9 @@ public class BossStatusSimilarPlayer : MonoBehaviour
         {
             HP -= (Attacked - Defense);
         }
-        HpImageInto.fillAmount = HP / 100.0f;
+        if(HpImageInto != null){
+            HpImageInto.fillAmount = HP / 100.0f;
+        }
         if(PlayerSwordManControllerScript != null)
         {
             rigid.AddForce(new Vector2(PlayerSwordManControllerScript.gameObject.transform.localScale.x * player_status.KnockPower.x, player_status.KnockPower.y));
@@ -129,7 +131,7 @@ public class BossStatusSimilarPlayer : MonoBehaviour
             rigid.bodyType = RigidbodyType2D.Static;
             enemy_boss_controller.ResetAttacks();
             StartCoroutine(DestroyObject());
-            this.gameObject.GetComponent<BoxCollider2D>().isTrigger = true;
+            // this.gameObject.GetComponent<BoxCollider2D>().isTrigger = true;
             this.gameObject.tag = "Untagged";
 
     }

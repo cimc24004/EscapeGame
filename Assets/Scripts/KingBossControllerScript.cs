@@ -38,10 +38,7 @@ public class KingBossControllerScript : MonoBehaviour
     KingBossStatusScript king_boss_status;
     SoundChnageAttack sound_change_attack_script;
 
-    public GameObject Lighting;
-    public GameObject LightingSoundObject;
-    public GameObject LightingPositionObject;
-
+    KingBossMagicScript king_boss_magic;
     public bool once = false;
 
     public bool Attack_Around = false;
@@ -49,9 +46,24 @@ public class KingBossControllerScript : MonoBehaviour
 
     public float NextPermitAttackTime;
     float NextAttackTime;
-    public float Attack_start_permit_attack_time;
 
+    public float WaitLightingTime;
+    public float WaitSummonTime;
+
+    public float LightingWhileTime;
+    public float WhileSummonTime;
+
+    public bool SummonGO;
+    public bool LightingGO;
+
+    
     float NextAttackStartTime;
+    float LightingNowTime;
+    float SummonTimeNow;
+
+    float SummonWhileTimeNow;
+    float LightingWhileTimeNow;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -69,6 +81,7 @@ public class KingBossControllerScript : MonoBehaviour
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
         king_boss_status = this.gameObject.GetComponent<KingBossStatusScript>();
         sound_change_attack_script = AttackSoundObject.GetComponent<SoundChnageAttack>();
+        king_boss_magic = this.gameObject.GetComponent<KingBossMagicScript>();
     }
 
     // Update is called once per frame
@@ -86,26 +99,74 @@ public class KingBossControllerScript : MonoBehaviour
             king_boss_move.MoveMode = true;
             AttackGO = false;
         }
+        LightingNowTime += Time.deltaTime;
+        SummonTimeNow += Time.deltaTime;
+
+
+        if(SummonGO){
+
+            Debug.Log("WaitSummonTime: " + WaitSummonTime);
+            Debug.Log(SummonTimeNow);
+
+            if(SummonTimeNow > WaitSummonTime){
+                Debug.Log("SummonTimeNowのなかですううううううIFIFFIIF");
+                king_boss_magic.SummonEnemy();
+                SummonTimeNow = 0;
+            }
+
+            rigid.velocity = Vector2.zero;
+            anim.SetTrigger("MagicOn");
+            king_boss_move.enabled = false;
+
+            SummonWhileTimeNow += Time.deltaTime;
+
+            if(SummonWhileTimeNow > WhileSummonTime){
+                SummonGO = false;
+                SummonWhileTimeNow = 0;
+            }
+
+        }else{
+            king_boss_move.enabled = true;
+        }
+        
+        if(LightingGO && LightingCreatingPermit){
+
+            if(LightingNowTime > WaitLightingTime){
+                rigid.velocity = Vector2.zero;
+                king_boss_magic.LightingCreate();
+                LightingNowTime = 0;
+            }
+            king_boss_move.enabled = false;
+
+            if(LightingWhileTimeNow > LightingWhileTime){
+                LightingGO = false;
+                LightingWhileTimeNow = 0;
+            }            
+
+            anim.SetTrigger("MagicOn");
+        }else{
+            king_boss_move.enabled = true;
+        }
         NextAttackTime += Time.deltaTime;
         if(NextAttackTime > NextPermitAttackTime){
             if(AttackGO){
-                    if(AttackEnd && AttackPermit){  
-                        if(!Attack1 && !Attack2 && !Attack3){
-                            // AttackEnd = true;
-                            if(!Attack_Around){
-                                anim.SetTrigger("Attack1");
-                            }else{
-                                anim.SetTrigger("Attack1");
-                            }
-                        }else if(!Attack2 && Attack1 && !Attack3){
-                            // AttackEnd = true;
-                            anim.SetTrigger("Attack2");
-                        }else if(!Attack3 && Attack1 && Attack2){
-                            // AttackEnd = true;
-                                anim.SetTrigger("Attack3");
-
-                            Attack_Around = true;
+                if(AttackEnd && AttackPermit){  
+                    if(!Attack1 && !Attack2 && !Attack3){
+                        // AttackEnd = true;
+                        if(!Attack_Around){
+                            anim.SetTrigger("Attack1");
+                        }else{
+                            anim.SetTrigger("Attack1");
                         }
+                    }else if(!Attack2 && Attack1 && !Attack3){
+                        // AttackEnd = true;
+                        anim.SetTrigger("Attack2");
+                    }else if(!Attack3 && Attack1 && Attack2){
+                        // AttackEnd = true;
+                            anim.SetTrigger("Attack3");
+
+                        Attack_Around = true;
+                    }
                 }
                 AttackGO = false;
             }
@@ -113,17 +174,6 @@ public class KingBossControllerScript : MonoBehaviour
         }
     }
     
-    public void CreateLighting(){
-        if(LightingCreatingPermit == true){
-            float y = LightingPositionObject.transform.position.y;
-            float x = Player.transform.position.x;
-            GameObject LightingObject = Instantiate(Lighting, new Vector2(x, y), Quaternion.identity);
-            Instantiate(LightingSoundObject,this.transform.position, Quaternion.identity);
-            LightingDownScript lighting_down = LightingObject.GetComponent<LightingDownScript>();
-            lighting_down.Attack = king_boss_status.Attack / 2;
-        }
-
-    }
     public void ResetAttacks()
     {
         Attack1 = false;
@@ -177,7 +227,6 @@ public class KingBossControllerScript : MonoBehaviour
         Attack1_toggle.isOn = false;
         Attack2_toggle.isOn = false;
         Attack3_toggle.isOn = false;
-        CreateLighting();
     }
 
 }
