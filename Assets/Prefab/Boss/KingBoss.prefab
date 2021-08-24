@@ -876,14 +876,15 @@ MonoBehaviour:
   Attack3_Object: {fileID: 6693458682118817011}
   AttackSoundObject: {fileID: 8854942149071453360}
   RangeAttack: 3
-  once: 0
   Attack_Around: 0
   AttackColiderMode: 0
-  NextPermitAttackTime: 0.5
+  NextPermitAttackTime: 0
   WaitLightingTime: 1
   WaitSummonTime: 3
+  StartLightingTime: 3
   LightingWhileTime: 10
   WhileSummonTime: 6
+  StartSummonTime: 0
   SummonGO: 0
   LightingGO: 0
 --- !u!50 &6693458682701996565

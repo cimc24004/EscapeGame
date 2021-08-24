@@ -39,7 +39,9 @@ public class KingBossControllerScript : MonoBehaviour
     SoundChnageAttack sound_change_attack_script;
 
     KingBossMagicScript king_boss_magic;
-    public bool once = false;
+    bool once = false;
+
+    bool once_2 = false;
 
     public bool Attack_Around = false;
     public bool AttackColiderMode;
@@ -50,9 +52,12 @@ public class KingBossControllerScript : MonoBehaviour
     public float WaitLightingTime;
     public float WaitSummonTime;
 
+    public float StartLightingTime;
+
     public float LightingWhileTime;
     public float WhileSummonTime;
 
+    public float StartSummonTime;
     public bool SummonGO;
     public bool LightingGO;
 
@@ -61,8 +66,13 @@ public class KingBossControllerScript : MonoBehaviour
     float LightingNowTime;
     float SummonTimeNow;
 
+    public float LightingStartTimeNow;
+
+    float SummonStartTimeNow;
+
     float SummonWhileTimeNow;
-    float LightingWhileTimeNow;
+    public float LightingWhileTimeNow;
+
 
     // Start is called before the first frame update
     void Start()
@@ -99,17 +109,22 @@ public class KingBossControllerScript : MonoBehaviour
             king_boss_move.MoveMode = true;
             AttackGO = false;
         }
+
         LightingNowTime += Time.deltaTime;
         SummonTimeNow += Time.deltaTime;
+        LightingStartTimeNow += Time.deltaTime;
 
+        if(LightingStartTimeNow > StartLightingTime){
+            if(!once_2){
+                Player.GetComponent<Rigidbody2D>().AddForce(new Vector2((this.transform.position.x - Player.transform.position.x * 3000 * -1), 500));
+                LightingGO = true;
+                once_2 = true;
+            }
+        }
 
         if(SummonGO){
 
-            Debug.Log("WaitSummonTime: " + WaitSummonTime);
-            Debug.Log(SummonTimeNow);
-
             if(SummonTimeNow > WaitSummonTime){
-                Debug.Log("SummonTimeNowのなかですううううううIFIFFIIF");
                 king_boss_magic.SummonEnemy();
                 SummonTimeNow = 0;
             }
@@ -128,6 +143,8 @@ public class KingBossControllerScript : MonoBehaviour
         }else{
             king_boss_move.enabled = true;
         }
+
+
         
         if(LightingGO && LightingCreatingPermit){
 
@@ -137,10 +154,10 @@ public class KingBossControllerScript : MonoBehaviour
                 LightingNowTime = 0;
             }
             king_boss_move.enabled = false;
+            LightingWhileTimeNow += Time.deltaTime;
 
             if(LightingWhileTimeNow > LightingWhileTime){
-                LightingGO = false;
-                LightingWhileTimeNow = 0;
+                LightingReset();
             }            
 
             anim.SetTrigger("MagicOn");
@@ -229,4 +246,10 @@ public class KingBossControllerScript : MonoBehaviour
         Attack3_toggle.isOn = false;
     }
 
+    public void LightingReset(){
+        LightingGO = false;
+        LightingStartTimeNow = 0;
+        LightingWhileTimeNow = 0;
+        once_2 = false;
+    }
 }

@@ -69,7 +69,11 @@ public class KingBossStatusScript : MonoBehaviour
 
     public void Attacked(float Attacked)
     {
-        enemy_boss_controller.LightingGO = false;
+        if(enemy_boss_controller.LightingGO){
+            enemy_boss_controller.LightingReset();
+        }
+
+
         if(!AttackedPermit){
             return;
         }
