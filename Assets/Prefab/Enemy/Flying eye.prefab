@@ -239,7 +239,7 @@ GameObject:
   - component: {fileID: 4509287856215650251}
   m_Layer: 16
   m_Name: AttackClider
-  m_TagString: Untagged
+  m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -274,6 +274,8 @@ MonoBehaviour:
   mine_status: 1
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
+  parent_tag: 
+  StartHideMe: 0
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 1669243969198914837}
 --- !u!61 &4509287856215650251

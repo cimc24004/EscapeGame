@@ -18,8 +18,6 @@ public class GroundCheckScript : MonoBehaviour
     public ParentNullOrParentExits parent_null_or;
     public bool PermitParentMode = true;
     public GameObject DefaultParentGame;
-
-    public bool MoveFloorParentDestroy;
     // Start is called before the first frame update
     void Start()
     {

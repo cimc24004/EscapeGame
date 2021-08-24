@@ -336,11 +336,13 @@ public class AttackColliderEvent : MonoBehaviour
     }
     private void OnTriggerStay2D(Collider2D collision)
     {
+        Debug.Log("OnTriggerStay2DNow");
         if (mine_status == MineStatus.Enemy)
         {
 
             if (EnemyObject != null && Attackto_or == AttackToOr.Player)
             {
+                Debug.Log("ìñÇΩÇ¡ÇΩÅI   :" + collision.gameObject.name);
                 if (collision.gameObject.CompareTag("Player"))
                 {
                     enemy_status = EnemyObject.GetComponent<EnemyStatus>();
@@ -354,7 +356,6 @@ public class AttackColliderEvent : MonoBehaviour
                         {
                             player_status.Attacked(enemy_status.Attack, Vector2.zero);
                         }
-                        player_status.BlockDefenseHere = false;
                     }else if(player_status_gun_man != null)
                     {
                         player_status_gun_man.Attacked(enemy_status.Attack, Vector2.zero);

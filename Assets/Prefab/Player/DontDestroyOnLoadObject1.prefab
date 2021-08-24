@@ -173,6 +173,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4238342048920001766, guid: 7abe0f9625b5c354a80ebdb8ac061d05, type: 3}
+      propertyPath: DefaultParentGame
+      value: 
+      objectReference: {fileID: 2134561565054039818}
+    - target: {fileID: 4238342048920001766, guid: 7abe0f9625b5c354a80ebdb8ac061d05, type: 3}
+      propertyPath: MoveFloorParentDestroy
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7189178524166390491, guid: 7abe0f9625b5c354a80ebdb8ac061d05, type: 3}
       propertyPath: m_Name
       value: PlayerSwordMan

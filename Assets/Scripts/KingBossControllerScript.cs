@@ -16,7 +16,6 @@ public class KingBossControllerScript : MonoBehaviour
     public bool Attack3End;
     public bool AttackEnd = true;
 
-    bool LightingGo;
     public float LightingAttackRange;
     public GameObject Attack1_Object;
     public GameObject Attack2_Object;

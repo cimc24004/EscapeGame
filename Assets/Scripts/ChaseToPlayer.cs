@@ -62,7 +62,6 @@ public class ChaseToPlayer : MonoBehaviour
         {
             StartCoroutine(WalkModeTrue());
         }
-        Debug.Log(Vector2.Distance(Player.transform.position, this.transform.position));
         if(Vector2.Distance(Player.transform.position, this.transform.position) <= MoveRange && Vector2.Distance(Player.transform.position, this.transform.position) >= 1)
         {
             PermitAnimationMove = true;

@@ -139,7 +139,6 @@ MonoBehaviour:
   parent_null_or: 0
   PermitParentMode: 1
   DefaultParentGame: {fileID: 0}
-  MoveFloorParentDestroy: 0
 --- !u!1 &6399398918439458565
 GameObject:
   m_ObjectHideFlags: 0
@@ -476,9 +475,9 @@ GameObject:
   - component: {fileID: 6375111506551184541}
   - component: {fileID: 1372742647328379257}
   - component: {fileID: 2177696321593474168}
-  m_Layer: 3
+  m_Layer: 16
   m_Name: AttackCollider
-  m_TagString: Enemy
+  m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -539,5 +538,7 @@ MonoBehaviour:
   mine_status: 1
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
+  parent_tag: 
+  StartHideMe: 0
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 6399398918439458565}

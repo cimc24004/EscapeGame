@@ -72,7 +72,7 @@ public class PlayerMoveScript : MonoBehaviour
 
         if (player_controller_script.BlockMode && PermitMove)
         {
-            rigid.AddForce(Vector2.down * (JumpFlap / 1.5f));
+            rigid.AddForce(new Vector2(rigid.velocity.x, rigid.velocity.y));
         }
         if (!PermitMove)
         {
