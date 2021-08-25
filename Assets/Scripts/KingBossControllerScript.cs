@@ -6,6 +6,7 @@ public class KingBossControllerScript : MonoBehaviour
 {
     Animator anim;
     Rigidbody2D rigid;
+
     public bool AttackGO;
     public bool AttackPermit = true;
     public bool Attack1;
@@ -58,6 +59,9 @@ public class KingBossControllerScript : MonoBehaviour
     public float WhileSummonTime;
 
     public float StartSummonTime;
+
+    public float AwaikingWhileTime;
+
     public bool SummonGO;
     public bool LightingGO;
 
@@ -66,13 +70,15 @@ public class KingBossControllerScript : MonoBehaviour
     float LightingNowTime;
     float SummonTimeNow;
 
-    public float LightingStartTimeNow;
+    float LightingStartTimeNow;
 
     float SummonStartTimeNow;
 
     float SummonWhileTimeNow;
-    public float LightingWhileTimeNow;
+    float LightingWhileTimeNow;
+    float AwaikingWhileTimeNow;
 
+    float player_me_x_one;
 
     // Start is called before the first frame update
     void Start()
@@ -92,6 +98,7 @@ public class KingBossControllerScript : MonoBehaviour
         king_boss_status = this.gameObject.GetComponent<KingBossStatusScript>();
         sound_change_attack_script = AttackSoundObject.GetComponent<SoundChnageAttack>();
         king_boss_magic = this.gameObject.GetComponent<KingBossMagicScript>();
+        StartCoroutine(SummonStart(StartSummonTime));
     }
 
     // Update is called once per frame
@@ -110,13 +117,23 @@ public class KingBossControllerScript : MonoBehaviour
             AttackGO = false;
         }
 
+        if(X_PlayerToMe_Distance > 0.1f){
+            player_me_x_one = 1;
+        }else{
+            player_me_x_one = -1;
+        }
+
         LightingNowTime += Time.deltaTime;
         SummonTimeNow += Time.deltaTime;
         LightingStartTimeNow += Time.deltaTime;
-
+        
         if(LightingStartTimeNow > StartLightingTime){
+            if(AwaikingWhileTimeNow < AwaikingWhileTime){
+                AwaikingWhileTimeNow += Time.deltaTime;
+                Player.GetComponent<Rigidbody2D>().AddForce(new Vector2((player_me_x_one * -1 * 20), 10));
+            }
+
             if(!once_2){
-                Player.GetComponent<Rigidbody2D>().AddForce(new Vector2((this.transform.position.x - Player.transform.position.x * 3000 * -1), 500));
                 LightingGO = true;
                 once_2 = true;
             }
@@ -246,10 +263,16 @@ public class KingBossControllerScript : MonoBehaviour
         Attack3_toggle.isOn = false;
     }
 
+    public IEnumerator SummonStart(float waitTime){
+        yield return new WaitForSeconds(waitTime);
+        SummonGO = true;
+    }
+
     public void LightingReset(){
         LightingGO = false;
         LightingStartTimeNow = 0;
         LightingWhileTimeNow = 0;
+        AwaikingWhileTimeNow = 0;
         once_2 = false;
     }
 }

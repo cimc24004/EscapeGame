@@ -93,7 +93,6 @@ public class GunBossStatusScript : MonoBehaviour
             //Ž€‚ñ‚¾‚ç
             enemy_boss_controller.Dead = true;
             anim.SetTrigger("Dead");
-            StartCoroutine(gun_man_boss_controller.SceneMove());
             //Invoke("Dead", 1f);
             once = true;
         }
@@ -116,11 +115,6 @@ public class GunBossStatusScript : MonoBehaviour
     void Dead()
     {
         Destroy(this.gameObject);
-    }
-
-    void SceneMove()
-    {
-        SceneManager.LoadScene("GameClear");
     }
 
     public void AttackToPlayer(AttackStatus attack_status)

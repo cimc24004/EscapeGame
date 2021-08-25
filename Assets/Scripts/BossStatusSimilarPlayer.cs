@@ -72,7 +72,6 @@ public class BossStatusSimilarPlayer : MonoBehaviour
             enemy_boss_controller.Dead = true;
 
             Invoke("Dead", 1f);
-            Invoke("SceneMove", 2f);
             once = true;
 
         }
@@ -134,11 +133,6 @@ public class BossStatusSimilarPlayer : MonoBehaviour
             // this.gameObject.GetComponent<BoxCollider2D>().isTrigger = true;
             this.gameObject.tag = "Untagged";
 
-    }
-
-    void SceneMove()
-    {
-        SceneManager.LoadScene("BossStage2");
     }
 
     IEnumerator DestroyObject()

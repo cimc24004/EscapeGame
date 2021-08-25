@@ -628,6 +628,7 @@ AnimatorStateMachine:
   m_ChildStateMachines: []
   m_AnyStateTransitions:
   - {fileID: -2467338964679988801}
+  - {fileID: 5541618642623760524}
   - {fileID: 1731450675981323432}
   - {fileID: 5515682263935762158}
   - {fileID: 4849692968086156550}
@@ -635,7 +636,6 @@ AnimatorStateMachine:
   - {fileID: 2226439907649982178}
   - {fileID: -6816804196336155289}
   - {fileID: -504135443618925604}
-  - {fileID: 5541618642623760524}
   m_EntryTransitions: []
   m_StateMachineTransitions: {}
   m_StateMachineBehaviours: []

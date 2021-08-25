@@ -9,7 +9,9 @@ public class SceneMoveScript : MonoBehaviour
         Start,
         Collision,
         CollisionAndKey,
-        OnClick
+        OnClick,
+
+        Event
     }
     public SceneMoveMode scene_move_mode;
     public KeyCode MoveKey;

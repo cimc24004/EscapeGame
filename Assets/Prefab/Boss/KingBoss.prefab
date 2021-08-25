@@ -881,10 +881,11 @@ MonoBehaviour:
   NextPermitAttackTime: 0
   WaitLightingTime: 1
   WaitSummonTime: 3
-  StartLightingTime: 3
+  StartLightingTime: 10
   LightingWhileTime: 10
   WhileSummonTime: 6
-  StartSummonTime: 0
+  StartSummonTime: 1
+  AwaikingWhileTime: 1
   SummonGO: 0
   LightingGO: 0
 --- !u!50 &6693458682701996565
@@ -926,7 +927,7 @@ MonoBehaviour:
   isGardCollision: 0
   KnockedPower: 0
   KnockPower: {x: 500, y: 100}
-  Defense: 18.5
+  Defense: 19
   DefenseBlock: 0
   Attack: 10
   AttackedPermit: 0

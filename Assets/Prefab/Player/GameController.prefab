@@ -1503,7 +1503,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8800287891279583681, guid: 2245a9847ba38034caa82d4fcd393f42, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -388.66
+      value: -386.74
       objectReference: {fileID: 0}
     - target: {fileID: 8800287891279583681, guid: 2245a9847ba38034caa82d4fcd393f42, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1544,6 +1544,14 @@ PrefabInstance:
     - target: {fileID: 8800287891279583686, guid: 2245a9847ba38034caa82d4fcd393f42, type: 3}
       propertyPath: m_Name
       value: BackGroundCamera
+      objectReference: {fileID: 0}
+    - target: {fileID: 8800287891279583687, guid: 2245a9847ba38034caa82d4fcd393f42, type: 3}
+      propertyPath: MoveMaxPermit.x
+      value: -375.58
+      objectReference: {fileID: 0}
+    - target: {fileID: 8800287891279583687, guid: 2245a9847ba38034caa82d4fcd393f42, type: 3}
+      propertyPath: MoveMinPermit.x
+      value: -397.13
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2245a9847ba38034caa82d4fcd393f42, type: 3}

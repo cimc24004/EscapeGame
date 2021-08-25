@@ -92,6 +92,6 @@ MonoBehaviour:
   LateSpeed: 0.1
   x: 0
   y: 0
-  MoveMaxPermit: {x: -372.17, y: -380.18, z: -10}
-  MoveMinPermit: {x: -400.61, y: -380.18, z: -10}
+  MoveMaxPermit: {x: -376.23, y: -380.18, z: -10}
+  MoveMinPermit: {x: -397.77, y: -380.18, z: -10}
   InitPosition: {x: 0, y: 0, z: 0}

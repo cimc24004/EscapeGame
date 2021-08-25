@@ -23,6 +23,7 @@ TagManager:
   - Wall
   - PlayerSelectPanel
   - SelectorManager
+  - StageController
   layers:
   - Default
   - TransparentFX

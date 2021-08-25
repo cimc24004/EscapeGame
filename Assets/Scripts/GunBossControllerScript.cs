@@ -76,6 +76,7 @@ public class GunBossControllerScript : MonoBehaviour
         }
         if (Dead)
         {
+            Destroy(this.gameObject);
             return;
         }
         if(PlayerFromBossDistance > AttackFireRange && !gun_boss_move.EscapeMode)

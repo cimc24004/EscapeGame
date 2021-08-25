@@ -624,7 +624,6 @@ MonoBehaviour:
   parent_null_or: 1
   PermitParentMode: 1
   DefaultParentGame: {fileID: 0}
-  MoveFloorParentDestroy: 0
 --- !u!68 &6565595841047580669
 EdgeCollider2D:
   m_ObjectHideFlags: 0
@@ -1074,7 +1073,7 @@ MonoBehaviour:
   ImageSpecialInto: {fileID: 0}
   HP: 100
   Attack: 20
-  BigAttackPower: 18.1
+  BigAttackPower: 20
   AttackUp: 22
   SpecialAttackIncreaseTime: 1.1
   SpecialAttackIncreaseTimeForIncreaseGeji: 0.03
