@@ -24,6 +24,9 @@ public class CharactorDetailSet : MonoBehaviour
 
     public void SetDetail()
     {
+        if(game_controller_script == null){
+            game_controller_script = GameObject.FindWithTag("GameController").GetComponent<GameControllerScript>();
+        }
         game_controller_script.CharactorDetailText.text = CharactorDetail;
     }
 }

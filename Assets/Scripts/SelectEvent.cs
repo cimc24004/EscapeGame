@@ -22,6 +22,9 @@ public class SelectEvent : MonoBehaviour
 
     public void OnSelectNow(){
         Debug.Log("Selectされた！！！！！！！！From SelectEvent");
+        if(animator == null){
+            animator = this.gameObject.GetComponent<Animator>();
+        }
         if(SelectAnimationOn){
             animator.SetTrigger("Selected");
         }
