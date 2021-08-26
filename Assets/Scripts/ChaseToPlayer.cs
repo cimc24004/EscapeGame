@@ -60,6 +60,7 @@ public class ChaseToPlayer : MonoBehaviour
         }
         if (!WalkMode)
         {
+            StartCoroutine(WalkModeTrue());
             // 
         }
         if(Vector2.Distance(Player.transform.position, this.transform.position) <= MoveRange && Vector2.Distance(Player.transform.position, this.transform.position) >= 1 && WalkMode)

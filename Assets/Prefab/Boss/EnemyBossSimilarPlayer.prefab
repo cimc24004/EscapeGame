@@ -51,7 +51,6 @@ MonoBehaviour:
   parent_null_or: 0
   PermitParentMode: 1
   DefaultParentGame: {fileID: 2812863728033416325}
-  MoveFloorParentDestroy: 0
 --- !u!68 &5632277952134405049
 EdgeCollider2D:
   m_ObjectHideFlags: 0
@@ -298,7 +297,7 @@ MonoBehaviour:
   GardSoundObject: {fileID: 9133165135486369489}
   isGardCollision: 0
   KnockedPower: 0
-  KnockPower: {x: 500, y: 100}
+  KnockPower: {x: 5, y: 2}
   Defense: 37
   DefenseBlock: 38.5
   Attack: 5
@@ -791,9 +790,12 @@ MonoBehaviour:
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
   parent_tag: 
+  KnockPower: {x: 0, y: 0}
+  Attack: 0
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  CollisionStayMode: 0
 --- !u!114 &6278884113648560888
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -947,9 +949,12 @@ MonoBehaviour:
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
   parent_tag: 
+  KnockPower: {x: 0, y: 0}
+  Attack: 0
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  CollisionStayMode: 0
 --- !u!114 &5866124916506533898
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1136,9 +1141,12 @@ MonoBehaviour:
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
   parent_tag: 
+  KnockPower: {x: 0, y: 0}
+  Attack: 0
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  CollisionStayMode: 0
 --- !u!114 &2512654329267551808
 MonoBehaviour:
   m_ObjectHideFlags: 0

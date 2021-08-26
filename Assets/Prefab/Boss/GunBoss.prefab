@@ -218,7 +218,6 @@ GameObject:
   - component: {fileID: 5914341488909902562}
   - component: {fileID: 5914341488909902563}
   - component: {fileID: 5914341488909902564}
-  - component: {fileID: 5914341488909902561}
   - component: {fileID: 1374455934255265138}
   - component: {fileID: 2565713837038108224}
   - component: {fileID: 8318083017733913892}
@@ -324,18 +323,6 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!114 &5914341488909902561
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5914341488909902565}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18e0c2081646204b9f5053399ad2e3c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1374455934255265138
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -429,7 +416,8 @@ MonoBehaviour:
   GardSoundObject: {fileID: 0}
   isGardCollision: 0
   KnockedPower: 30
-  KnockPower: {x: 0, y: 0}
+  KnockPower: {x: 4, y: 0}
+  BulletKnockPower: {x: 3, y: 0}
   Defense: 18.9
   DefenseBlock: 0
   Attack_fire: 7
@@ -595,7 +583,6 @@ MonoBehaviour:
   parent_null_or: 0
   PermitParentMode: 1
   DefaultParentGame: {fileID: 0}
-  MoveFloorParentDestroy: 0
 --- !u!68 &527234442072520690
 EdgeCollider2D:
   m_ObjectHideFlags: 0

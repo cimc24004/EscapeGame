@@ -296,7 +296,7 @@ MonoBehaviour:
   GardSoundObject: {fileID: 9133165135486369489}
   isGardCollision: 0
   KnockedPower: 0
-  KnockPower: {x: 500, y: 100}
+  KnockPower: {x: 8, y: 0}
   Defense: 1
   DefenseBlock: 3
   Attack: 2

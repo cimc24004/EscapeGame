@@ -182,7 +182,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: GunBoss
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5914341488909902561, guid: 7510ba915374753499d3444047d113a2, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 7510ba915374753499d3444047d113a2, type: 3}
 --- !u!1 &119301040 stripped
 GameObject:
