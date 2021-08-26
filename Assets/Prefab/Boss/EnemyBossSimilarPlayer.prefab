@@ -301,6 +301,10 @@ MonoBehaviour:
   Defense: 37
   DefenseBlock: 38.5
   Attack: 5
+  AttackColiders:
+  - {fileID: 8345306428560335210}
+  - {fileID: 8163797807057285316}
+  - {fileID: 7784622094571040250}
 --- !u!114 &-8591071228596336511
 MonoBehaviour:
   m_ObjectHideFlags: 0

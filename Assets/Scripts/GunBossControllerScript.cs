@@ -41,6 +41,8 @@ public class GunBossControllerScript : MonoBehaviour
 
     public GameObject GunHoldSound;
     AudioSource gun_hold_audio;
+
+    Rigidbody2D rigid;
     // Start is called before the first frame update
     void Start()
     {
@@ -53,6 +55,7 @@ public class GunBossControllerScript : MonoBehaviour
         gun_hold_audio = GunHoldSound.GetComponent<AudioSource>();
         StrikeToggle.gameObject.SetActive(false);
         KickToggle.gameObject.SetActive(false);
+        rigid = this.gameObject.GetComponent<Rigidbody2D>();
     }
 
     // Update is called once per frame
@@ -97,6 +100,7 @@ public class GunBossControllerScript : MonoBehaviour
         if (KickAttack)
         {
             KickToggle.isOn = true;
+            rigid.WakeUp();
             anim.SetBool("KickAttack", true);
             if (EscapeAndAttack)
             {
@@ -127,6 +131,7 @@ public class GunBossControllerScript : MonoBehaviour
         if (StrikeAttack)
         {
             StrikeToggle.isOn = true;
+            rigid.WakeUp();
             anim.SetBool("StrikeAttack", true);
             if (EscapeAndAttack)
             {

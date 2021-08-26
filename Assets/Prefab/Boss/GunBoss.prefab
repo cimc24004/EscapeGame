@@ -104,7 +104,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 5914341488909902562}
-  m_RootOrder: 1
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1950580935210708779
 GameObject:
@@ -139,7 +139,7 @@ RectTransform:
   - {fileID: 2937816872874624926}
   - {fileID: 2973224899943167728}
   m_Father: {fileID: 5914341488909902562}
-  m_RootOrder: 6
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -207,6 +207,43 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!1 &4844094858367714913
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2721982220257056862}
+  m_Layer: 16
+  m_Name: AttackColiders
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2721982220257056862
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4844094858367714913}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 1606689455382594710}
+  - {fileID: 2680857212053530602}
+  m_Father: {fileID: 5914341488909902562}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.17399979, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &5914341488909902565
 GameObject:
   m_ObjectHideFlags: 0
@@ -242,10 +279,9 @@ Transform:
   m_LocalPosition: {x: -36, y: 30, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
+  - {fileID: 2721982220257056862}
   - {fileID: 1126915136539071177}
   - {fileID: 2917423322494051493}
-  - {fileID: 1606689455382594710}
-  - {fileID: 2680857212053530602}
   - {fileID: 6915547968360513163}
   - {fileID: 1000976701671752928}
   - {fileID: 7085369637300555312}
@@ -562,7 +598,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 5914341488909902562}
-  m_RootOrder: 0
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4495562534556887162
 MonoBehaviour:
@@ -615,15 +651,15 @@ GameObject:
   m_Component:
   - component: {fileID: 2680857212053530602}
   - component: {fileID: 5003370522541497503}
-  - component: {fileID: 3805095051727991585}
   - component: {fileID: 6448207579388527701}
-  m_Layer: 13
+  - component: {fileID: 3225426471392054061}
+  m_Layer: 16
   m_Name: StrikeAttack
   m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2680857212053530602
 RectTransform:
   m_ObjectHideFlags: 0
@@ -635,12 +671,12 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: -1.0681819}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 5914341488909902562}
-  m_RootOrder: 3
+  m_Father: {fileID: 2721982220257056862}
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.14087127, y: 0.03418516}
+  m_AnchoredPosition: {x: -0.033128515, y: 0.03418516}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!61 &5003370522541497503
@@ -669,20 +705,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.6206312, y: 0.19543105}
   m_EdgeRadius: 0
---- !u!114 &3805095051727991585
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6909452213494330347}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ea5dc9192b54ba34b88d4be84e50ee66, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  GunBoss: {fileID: 5914341488909902565}
-  kick_or_strike: 0
 --- !u!114 &6448207579388527701
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -696,13 +718,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 0
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -722,9 +744,9 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 0}
-  toggleTransition: 1
+  toggleTransition: 0
   graphic: {fileID: 0}
   m_Group: {fileID: 0}
   onValueChanged:
@@ -743,6 +765,29 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_IsOn: 0
+--- !u!114 &3225426471392054061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6909452213494330347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61bdd154cdd00694e9d543606067f801, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Attackto_or: 1
+  mine_status: 2
+  ColliderOffSet: {x: 0, y: 0}
+  ColliderSize: {x: 0, y: 0}
+  parent_tag: 
+  KnockPower: {x: 0, y: 0}
+  Attack: 0
+  StartHideMe: 1
+  ExplosionObject: {fileID: 0}
+  EnemyObject: {fileID: 5914341488909902565}
+  CollisionStayMode: 1
 --- !u!1 &7067348080528131470
 GameObject:
   m_ObjectHideFlags: 0
@@ -772,7 +817,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 5914341488909902562}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!82 &5148346637049754387
 AudioSource:
@@ -880,15 +925,15 @@ GameObject:
   m_Component:
   - component: {fileID: 1606689455382594710}
   - component: {fileID: 1901767478064152007}
-  - component: {fileID: 933565038466352519}
   - component: {fileID: 8530591837722947827}
-  m_Layer: 13
+  - component: {fileID: 8947010939169807325}
+  m_Layer: 16
   m_Name: KickAttack
   m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1606689455382594710
 RectTransform:
   m_ObjectHideFlags: 0
@@ -896,16 +941,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7250273467378563969}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 5914341488909902562}
-  m_RootOrder: 2
+  m_Father: {fileID: 2721982220257056862}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.174, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!61 &1901767478064152007
@@ -934,20 +979,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.73580426, y: 0.36481398}
   m_EdgeRadius: 0
---- !u!114 &933565038466352519
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7250273467378563969}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ea5dc9192b54ba34b88d4be84e50ee66, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  GunBoss: {fileID: 5914341488909902565}
-  kick_or_strike: 1
 --- !u!114 &8530591837722947827
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -961,13 +992,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 0
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -987,15 +1018,15 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 0}
-  toggleTransition: 1
+  toggleTransition: 0
   graphic: {fileID: 0}
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7250273467378563969}
+      - m_Target: {fileID: 6909452213494330347}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 0
@@ -1008,6 +1039,29 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_IsOn: 0
+--- !u!114 &8947010939169807325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7250273467378563969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61bdd154cdd00694e9d543606067f801, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Attackto_or: 1
+  mine_status: 2
+  ColliderOffSet: {x: 0, y: 0}
+  ColliderSize: {x: 0, y: 0}
+  parent_tag: 
+  KnockPower: {x: 0, y: 0}
+  Attack: 0
+  StartHideMe: 1
+  ExplosionObject: {fileID: 0}
+  EnemyObject: {fileID: 5914341488909902565}
+  CollisionStayMode: 1
 --- !u!1 &7432351119816280042
 GameObject:
   m_ObjectHideFlags: 0
@@ -1037,7 +1091,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 5914341488909902562}
-  m_RootOrder: 5
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!82 &7518676823267169495
 AudioSource:

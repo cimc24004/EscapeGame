@@ -39,6 +39,8 @@ public class BossStatusSimilarPlayer : MonoBehaviour
 
     GameControllerScript game_controller_script;
 
+    public GameObject[] AttackColiders;
+
     // Start is called before the first frame update
     private void Start()
     {
@@ -60,7 +62,7 @@ public class BossStatusSimilarPlayer : MonoBehaviour
             player_status = Player.GetComponent<PlayerStatus>();
         }
 
-        foreach(GameObject AttackColider in enemy_boss_controller.Attack1ColliderObject.transform.parent.gameObject.transform){
+        foreach(GameObject AttackColider in AttackColiders){
             AttackColliderEvent attack_colider_event = AttackColider.GetComponent<AttackColliderEvent>();
 
             attack_colider_event.Attack = this.Attack;

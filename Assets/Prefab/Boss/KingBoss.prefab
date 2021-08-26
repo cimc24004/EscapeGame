@@ -174,7 +174,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &6693458681195147291
 RectTransform:
   m_ObjectHideFlags: 0
@@ -213,7 +213,7 @@ MonoBehaviour:
   parent_tag: 
   KnockPower: {x: 0, y: 0}
   Attack: 0
-  StartHideMe: 0
+  StartHideMe: 1
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 6693458682701996782}
   CollisionStayMode: 0
@@ -409,7 +409,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &6693458681873429449
 RectTransform:
   m_ObjectHideFlags: 0
@@ -448,7 +448,7 @@ MonoBehaviour:
   parent_tag: 
   KnockPower: {x: 0, y: 0}
   Attack: 0
-  StartHideMe: 0
+  StartHideMe: 1
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 6693458682701996782}
   CollisionStayMode: 0
@@ -568,7 +568,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &6693458682118817016
 RectTransform:
   m_ObjectHideFlags: 0
@@ -607,7 +607,7 @@ MonoBehaviour:
   parent_tag: 
   KnockPower: {x: 0, y: 0}
   Attack: 0
-  StartHideMe: 0
+  StartHideMe: 1
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 6693458682701996782}
   CollisionStayMode: 0
@@ -935,11 +935,15 @@ MonoBehaviour:
   HpIntoImage: {fileID: 7795093487035139476}
   isGardCollision: 0
   KnockedPower: 0
-  KnockPower: {x: 10, y: 10}
+  KnockPower: {x: 7, y: 2}
   Defense: 19
   DefenseBlock: 0
-  Attack: 10
+  Attack: 5
   AttackedPermit: 0
+  AttackColiders:
+  - {fileID: 6693458682118817011}
+  - {fileID: 6693458681873429448}
+  - {fileID: 6693458681195147290}
 --- !u!114 &4723381951942296885
 MonoBehaviour:
   m_ObjectHideFlags: 0

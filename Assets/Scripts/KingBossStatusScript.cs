@@ -37,6 +37,8 @@ public class KingBossStatusScript : MonoBehaviour
     private bool once = false;
 
     public bool AttackedPermit;
+
+    public GameObject[] AttackColiders;
     // Start is called before the first frame update
     void Start()
     {
@@ -51,6 +53,13 @@ public class KingBossStatusScript : MonoBehaviour
         game_controller_script = GameController.GetComponent<GameControllerScript>();
         player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
         player_status = Player.GetComponent<PlayerStatus>();
+        
+        foreach(GameObject AttackColider in AttackColiders){
+            AttackColliderEvent attack_colider_event = AttackColider.GetComponent<AttackColliderEvent>();
+
+            attack_colider_event.Attack = this.Attack;
+            attack_colider_event.KnockPower = this.KnockPower;
+        }
     }
 
     // Update is called once per frame
