@@ -23,6 +23,7 @@ public class PlayerStatusGunMan : MonoBehaviour
 
 
     public Vector2 KnockPower;
+    public Vector2 Attack_fire_KnockPower;
     Animator anim;
     Rigidbody2D rigid;
     bool once = true;
@@ -47,6 +48,10 @@ public class PlayerStatusGunMan : MonoBehaviour
     public float Defense;
 
     public float Attack_fire;
+
+    AttackColliderEvent attack_colider_event;
+
+    public GameObject[] AttackColiders;
     // Start is called before the first frame update
     void Start()
     {
@@ -65,6 +70,13 @@ public class PlayerStatusGunMan : MonoBehaviour
         player_move_script = this.gameObject.GetComponent<PlayerGunManMoveScript>();
 
         SpecialAttackRange = 100;
+
+        GameObject parent_collider = player_controller_script.Attack1ColliderObject.transform.parent.gameObject;
+        foreach(GameObject collider_event in AttackColiders){
+            AttackColliderEvent attack_collider_script = collider_event.GetComponent<AttackColliderEvent>();
+            attack_collider_script.KnockPower = KnockPower;
+            attack_collider_script.Attack = Attack;
+        }
     }
 
     // Update is called once per frame

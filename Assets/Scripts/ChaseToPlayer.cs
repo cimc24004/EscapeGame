@@ -60,32 +60,24 @@ public class ChaseToPlayer : MonoBehaviour
         }
         if (!WalkMode)
         {
-            StartCoroutine(WalkModeTrue());
+            // StartCoroutine(WalkModeTrue());
         }
-        if(Vector2.Distance(Player.transform.position, this.transform.position) <= MoveRange && Vector2.Distance(Player.transform.position, this.transform.position) >= 1)
+        if(Vector2.Distance(Player.transform.position, this.transform.position) <= MoveRange && Vector2.Distance(Player.transform.position, this.transform.position) >= 1 && WalkMode)
         {
             PermitAnimationMove = true;
-            if (Mathf.Abs(Player.transform.position.y - this.transform.position.y) >= 0.1 && Mathf.Abs(Player.transform.position.y - this.transform.position.y) <= 1)
-            {
+            // if (Mathf.Abs(Player.transform.position.y - this.transform.position.y) >= 0.1 && Mathf.Abs(Player.transform.position.y - this.transform.position.y) <= 1)
+            // {
                 if (Player.transform.position.x - this.transform.position.x < 0)
                 {
+                    Forwards = new Vector2(-1 * speed, 0);
                     this.transform.localScale = new Vector3(DefaultLocalScale.x * 1, this.transform.localScale.y, 1);
                 }
                 else if (Player.transform.position.x - this.transform.position.x > 0)
                 {
+                    Forwards = new Vector2(1 * speed, 0);
                     this.transform.localScale = new Vector3(DefaultLocalScale.x * -1, this.transform.localScale.y, 1);
                 }
-                if (Player.transform.position.x - this.transform.position.x > 1)
-                {
-                    Forwards = new Vector2(1 * speed, 0);
-                }
-                else if (Player.transform.position.x - this.transform.position.x < -1)
-                {
-                    Forwards = new Vector2(-1 * speed, 0);
-
-                }
-
-            }
+            // }
 
             // if(Mathf.Abs(Player.transform.position.y - this.transform.position.y) <= 0.6f){
             //     speed = 0;
@@ -105,16 +97,14 @@ public class ChaseToPlayer : MonoBehaviour
             rigid.velocity = Forwards;
             if(enemy_animation_change == null)
             {
-                anim.SetBool("Walk", WalkMode);
             }
         }
         if(!PermitAnimationMove){
             rigid.velocity = Vector2.zero;
-            if(enemy_animation_change == null && StopExist)
-            {
-                anim.SetBool("Stop", true);
-            }
+            WalkMode = false;
         }
+        anim.SetBool("Stop", PermitAnimationMove);
+        anim.SetBool("Walk", WalkMode);
     }
     private IEnumerator WalkModeTrue()
     {

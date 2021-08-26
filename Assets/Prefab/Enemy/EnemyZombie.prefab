@@ -75,6 +75,8 @@ MonoBehaviour:
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
   parent_tag: 
+  KnockPower: {x: 0, y: 0}
+  Attack: 0
   StartHideMe: 0
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 4467731644589653533}
@@ -215,6 +217,9 @@ MonoBehaviour:
   DeadAnimationExist: 0
   PlayerControllerScript: {fileID: 0}
   PlayerGunManControllerScript: {fileID: 0}
+  KnockPower: {x: 0, y: 0}
+  AttackColliders:
+  - {fileID: 4132473527927430879}
 --- !u!95 &4467731644589653529
 Animator:
   serializedVersion: 3

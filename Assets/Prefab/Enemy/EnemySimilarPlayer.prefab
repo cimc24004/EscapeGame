@@ -322,7 +322,7 @@ CapsuleCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: -0.053678513, y: 0.71785855}
@@ -688,6 +688,8 @@ MonoBehaviour:
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
   parent_tag: 
+  KnockPower: {x: 0, y: 0}
+  Attack: 0
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
@@ -844,6 +846,8 @@ MonoBehaviour:
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
   parent_tag: 
+  KnockPower: {x: 0, y: 0}
+  Attack: 0
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
@@ -1033,6 +1037,8 @@ MonoBehaviour:
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
   parent_tag: 
+  KnockPower: {x: 0, y: 0}
+  Attack: 0
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}

@@ -17,12 +17,17 @@ public class EnemyStatus : MonoBehaviour
     public PlayerSwordManControllerScript PlayerControllerScript;
     public PlayerGunManControllerScript PlayerGunManControllerScript;
 
+    public Vector2 KnockPower;
+
+    public GameObject[] AttackColliders;
     PlayerStatus player_status;
     PlayerStatusGunMan player_status_gun_man;
 
     EnemyAnimationChange enemy_animation_change;
 
     GameObject Player;
+
+
     // Start is called before the first frame update
     void Start()
     {
@@ -38,6 +43,12 @@ public class EnemyStatus : MonoBehaviour
         player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
 
         enemy_animation_change = this.gameObject.GetComponent<EnemyAnimationChange>();
+
+        foreach(GameObject AttackColider in AttackColliders){
+            AttackColliderEvent attack_colider_event = AttackColider.GetComponent<AttackColliderEvent>();
+            attack_colider_event.Attack = this.Attack;
+            attack_colider_event.KnockPower = this.KnockPower;
+        }
     }
 
     // Update is called once per frame
@@ -69,6 +80,10 @@ public class EnemyStatus : MonoBehaviour
         if(enemy_animation_change == null)
         {
             anim.SetBool("Damage", Damage);
+        }else{
+            if(Damage){
+                enemy_animation_change.anim_status = EnemyAnimationChange.AnimationStatus.Damage;
+            }
         }
         if (this.transform.position.y <= -30)
         {
@@ -77,18 +92,12 @@ public class EnemyStatus : MonoBehaviour
     }
 
 
-    public void Attacked(float Attacked)
+    public void Attacked(float Attacked, Vector2 KnockedPower)
     {
         Damage = true;
         StartCoroutine(DamageFalse());
         HP -= Attacked;
-        if(PlayerControllerScript != null)
-        {
-            rigid.AddForce(new Vector2(PlayerControllerScript.gameObject.transform.localScale.x * player_status.KnockPower.x, player_status.KnockPower.y));
-        }else if(PlayerGunManControllerScript != null)
-        {
-            rigid.AddForce(new Vector2(PlayerGunManControllerScript.gameObject.transform.localScale.x * player_status_gun_man.KnockPower.x, player_status_gun_man.KnockPower.y));
-        }
+        rigid.velocity = (new Vector2(this.transform.localScale.x * -1 * KnockedPower.x, KnockedPower.y));
     }
 
     void Deaded()

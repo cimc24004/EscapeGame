@@ -8,11 +8,16 @@ public enum MineNameOfBullet
     Boss,
     Enemy
 }
+
 public class BulletScript : MonoBehaviour
 {
     public float speed;
     float PlayerToEnemy;
     public float x;
+
+    public Vector2 KnockPower;
+
+    public float Attack;
     bool go;
     GameObject GameController;
     GameObject BossController;
@@ -30,6 +35,7 @@ public class BulletScript : MonoBehaviour
     KingBossStatusScript king_boss_status;
 
     MineNameOfBullet mine_name;
+    
     // Start is called before the first frame update
     void Start()
     {
@@ -71,12 +77,14 @@ public class BulletScript : MonoBehaviour
         }
     }
     
-    public void DirectionAndSpeedSet(float x, float speed, MineNameOfBullet mine_name)
+    public void StatusSet(float x, float speed,float Attack,Vector2 knockPower, MineNameOfBullet mine_name)
     {
         this.x = x;
         this.speed = speed;
         go = true;
+        this.KnockPower = knockPower;
         this.mine_name = mine_name;
+        this.Attack = Attack;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -87,13 +95,14 @@ public class BulletScript : MonoBehaviour
             {
                 if (gun_boss_status != null)
                 {
-                    gun_boss_status.Attacked(player_status_gun_man.Attack_fire);
+                    gun_boss_status.Attacked(Attack);
                 }
                 if (boss_status_similar_player != null)
                 {
-                    boss_status_similar_player.Attacked(player_status_gun_man.Attack_fire);
-                }else if(king_boss_status != null){
-                    king_boss_status.Attacked(player_status_gun_man.Attack_fire);
+                    boss_status_similar_player.Attacked(Attack);
+                }
+                if(king_boss_status != null){
+                    king_boss_status.Attacked(Attack);
                 }
                 Destroy(this.gameObject);
             }
@@ -106,7 +115,7 @@ public class BulletScript : MonoBehaviour
                 }
                 if(enemy_status != null)
                 {
-                    enemy_status.Attacked(player_status_gun_man.Attack_fire);
+                    enemy_status.Attacked(Attack, this.KnockPower);
                 }
                 Destroy(this.gameObject);
             }
@@ -122,12 +131,12 @@ public class BulletScript : MonoBehaviour
                     {
                         if (player_status.BlockDefenseHere == false)
                         {
-                            player_status.Attacked(gun_boss_status.Attack_fire, Vector2.zero);
+                            player_status.Attacked(Attack, KnockPower);
                         }
                     }
                     else if (player_status_gun_man != null)
                     {
-                        player_status_gun_man.Attacked(gun_boss_status.Attack_fire, Vector2.zero);
+                        player_status_gun_man.Attacked(Attack, KnockPower);
                     }
                 }
                 Destroy(this.gameObject);

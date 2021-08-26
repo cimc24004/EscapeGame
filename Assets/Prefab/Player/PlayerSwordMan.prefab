@@ -82,6 +82,8 @@ MonoBehaviour:
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
   parent_tag: 
+  KnockPower: {x: 0, y: 0}
+  Attack: 0
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
@@ -252,6 +254,8 @@ MonoBehaviour:
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
   parent_tag: 
+  KnockPower: {x: 0, y: 0}
+  Attack: 0
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
@@ -485,6 +489,8 @@ MonoBehaviour:
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
   parent_tag: 
+  KnockPower: {x: 0, y: 0}
+  Attack: 0
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
@@ -1091,6 +1097,10 @@ MonoBehaviour:
   DeadTransformPositionY: -50
   Bullet: 0
   NextAttackedNone: 0
+  AttackColiders:
+  - {fileID: 764497551787712096}
+  - {fileID: 4805187445487163343}
+  - {fileID: 374672006194941650}
 --- !u!114 &3506468309857396549
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -25,6 +25,10 @@ public class AttackColliderEvent : MonoBehaviour
 
     public string parent_tag;
 
+    public Vector2 KnockPower;
+
+    public float Attack;
+
     public bool StartHideMe = false;
     GameObject BossController;
 
@@ -155,26 +159,7 @@ public class AttackColliderEvent : MonoBehaviour
                     enemy_status.Damage = true;
                     // collision.gameObject.GetComponent<AudioSource>().Play();
                     collision.gameObject.GetComponent<ChaseToPlayer>().WalkMode = false;
-                    if(player_status != null)
-                    {
-                        if (player_status.SpecialAttackMode)
-                        {
-                            Instantiate(ExplosionObject, collision.gameObject.transform.position, Quaternion.identity);
-                        }
-
-                        enemy_status.Attacked(player_status.Attack);
-
-                    }else if(player_status_gun_man != null)
-                    {
-                        if (player_status_gun_man.SpecialAttackMode)
-                        {
-                            Instantiate(ExplosionObject, collision.gameObject.transform.position, Quaternion.identity);
-                        }
-
-                        enemy_status.Attacked(player_status_gun_man.Attack);
-
-                    }
-
+                    enemy_status.Attacked(Attack, KnockPower);
                 }
             }
             if (collision.CompareTag("Boss"))
@@ -190,23 +175,8 @@ public class AttackColliderEvent : MonoBehaviour
                 {
                     //BOSSGUNのスクリプト実行
                     gun_boss_status.Damage = true;
-                    //gun_boss_status.gameObject.GetComponent<GunBossMoveScript>().MoveMode = false;
-                    if(player_status != null)
-                    {
-                        if (player_status.SpecialAttackMode)
-                        {
-                            Instantiate(ExplosionObject, collision.gameObject.transform.position, Quaternion.identity);
-                        }
-                        gun_boss_status.Attacked(player_status.Attack);
-                    }else if(player_status_gun_man != null)
-                    {
-                        if (player_status_gun_man.SpecialAttackMode)
-                        {
-                            Instantiate(ExplosionObject, collision.gameObject.transform.position, Quaternion.identity);
-                        }
-                        gun_boss_status.Attacked(player_status_gun_man.Attack);
-                    }
 
+                    gun_boss_status.Attacked(Attack);
                 }
                 //SwordMan
                 if (boss_status_player_similar != null)
@@ -221,22 +191,7 @@ public class AttackColliderEvent : MonoBehaviour
                     }
 
                     boss_status_player_similar.gameObject.GetComponent<EnemyBossSimilarPlayerMoveScript>().MoveMode = false;
-                    if(player_status != null)
-                    {
-                        if (player_status.SpecialAttackMode)
-                        {
-                            Instantiate(ExplosionObject, collision.gameObject.transform.position, Quaternion.identity);
-                        }
-                        boss_status_player_similar.Attacked(player_status.Attack);
-                    }else if(player_status_gun_man != null)
-                    {
-                        if (player_status_gun_man.SpecialAttackMode)
-                        {
-                            Instantiate(ExplosionObject, collision.gameObject.transform.position, Quaternion.identity);
-                        }
-                        boss_status_player_similar.Attacked(player_status_gun_man.Attack);
-                    }
-
+                    boss_status_player_similar.Attacked(Attack);
                 }
 
                 //King
@@ -252,21 +207,7 @@ public class AttackColliderEvent : MonoBehaviour
                     }
 
                     king_boss_status.gameObject.GetComponent<KingBossMoveScript>().MoveMode = false;
-                    if(player_status != null)
-                    {
-                        if (player_status.SpecialAttackMode)
-                        {
-                            Instantiate(ExplosionObject, collision.gameObject.transform.position, Quaternion.identity);
-                        }
-                        king_boss_status.Attacked(player_status.Attack);
-                    }else if(player_status_gun_man != null)
-                    {
-                        if (player_status_gun_man.SpecialAttackMode)
-                        {
-                            Instantiate(ExplosionObject, collision.gameObject.transform.position, Quaternion.identity);
-                        }
-                        king_boss_status.Attacked(player_status_gun_man.Attack);
-                    }
+                    king_boss_status.Attacked(Attack);
                 }
 
             }
@@ -292,26 +233,24 @@ public class AttackColliderEvent : MonoBehaviour
                         if(!player_status.GetComponent<PlayerMoveScript>().RollMode){
                             EnemyBossSimilarPlayerControllerScript.AttackColliderMode = true;
                         }
-
-                        if (!player_status.BlockDefenseHere)
-                        {
-                            player_status.Attacked(EnemyBossSimilarPlayerControllerScript.gameObject.GetComponent<BossStatusSimilarPlayer>().Attack, boss_status_player_similar.KnockPower);
-
-                        }
-                        player_status.BlockDefenseHere = false;
                     }
+
                     if(KingBossController != null){
                         if(!player_status.GetComponent<PlayerMoveScript>().RollMode){
                             KingBossController.AttackColiderMode = true;
                         }
-
-                        if (!player_status.BlockDefenseHere)
-                        {
-                            player_status.Attacked(king_boss_status.Attack, king_boss_status.KnockPower);
-
-                        }
-                        player_status.BlockDefenseHere = false;
                     }
+
+                    if (!player_status.BlockDefenseHere)
+                    {
+                        player_status.Attacked(Attack, KnockPower);
+
+                    }
+
+                    player_status.BlockDefenseHere = false;
+
+
+
                 }else if(player_status_gun_man != null){
                     if (EnemyBossSimilarPlayerControllerScript != null)
                     {
@@ -320,26 +259,24 @@ public class AttackColliderEvent : MonoBehaviour
                         }
                         EnemyBossSimilarPlayerControllerScript.AttackColliderMode = true;
                         
-                        player_status_gun_man.Attacked(EnemyBossSimilarPlayerControllerScript.gameObject.GetComponent<BossStatusSimilarPlayer>().Attack, boss_status_player_similar.KnockPower);
                     }
                     if(KingBossController != null){
                         if(!player_status_gun_man.GetComponent<PlayerGunManMoveScript>().RollMode){
                             KingBossController.AttackColiderMode = true;
                         }
-                        
-                        player_status_gun_man.Attacked(king_boss_status.Attack, king_boss_status.KnockPower);
                     }
+                    player_status_gun_man.Attacked(Attack, KnockPower);
                 }
 
             }
         }
+
     }
     private void OnTriggerStay2D(Collider2D collision)
     {
-        Debug.Log("OnTriggerStay2DNow");
         if (mine_status == MineStatus.Enemy)
         {
-
+            
             if (EnemyObject != null && Attackto_or == AttackToOr.Player)
             {
                 Debug.Log("当たった！   :" + collision.gameObject.name);
@@ -354,11 +291,11 @@ public class AttackColliderEvent : MonoBehaviour
                     {
                         if (!player_status.BlockDefenseHere)
                         {
-                            player_status.Attacked(enemy_status.Attack, Vector2.zero);
+                            player_status.Attacked(Attack, KnockPower);
                         }
                     }else if(player_status_gun_man != null)
                     {
-                        player_status_gun_man.Attacked(enemy_status.Attack, Vector2.zero);
+                        player_status_gun_man.Attacked(Attack, KnockPower);
                     }
 
                 }
@@ -390,6 +327,7 @@ public class AttackColliderEvent : MonoBehaviour
 
     public void ColliderChange(bool mode)
     {
+        Debug.Log("ColliderChange" + mode);
         if (!mode)
         {
             Destroy(boxCollider);

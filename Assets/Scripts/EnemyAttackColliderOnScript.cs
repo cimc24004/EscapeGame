@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+using UnityEngine.UI;
 public class EnemyAttackColliderOnScript : MonoBehaviour
 {
     EnemyAnimationChange enemy_animation_change;
@@ -20,6 +20,10 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
         Target = GameObject.FindWithTag("Player");
         enemy_status = this.gameObject.GetComponent<EnemyStatus>();
         chase_to_player = this.gameObject.GetComponent<ChaseToPlayer>();
+        foreach(GameObject g in enemy_status.AttackColliders){
+            Debug.Log(g);
+            g.SetActive(false);
+        }
     }
 
     // Update is called once per frame
@@ -36,15 +40,22 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
         if (Vector2.Distance(Target.transform.position, this.transform.position) <= OnColliderRange)
         {
             enemy_animation_change.anim_status = EnemyAnimationChange.AnimationStatus.Attack;
-        }
-        else if(Vector2.Distance(Target.transform.position, this.transform.position) <= OnMoveRange)
-        {
+        }else{
             enemy_animation_change.anim_status = EnemyAnimationChange.AnimationStatus.Walk;
         }
-        else if(Vector2.Distance(Target.transform.position, this.transform.position) >= LessStop)
-        {
-            enemy_animation_change.anim_status = EnemyAnimationChange.AnimationStatus.Stop;
-        }
+    }
 
+    public void AttackGo(){
+
+        foreach(GameObject g in enemy_status.AttackColliders){
+            g.GetComponent<Toggle>().isOn = true;
+        }
+    }
+
+    public void AttackReset(){
+        Debug.Log("AttackColiderある？Reset" + enemy_status.AttackColliders[0]);
+        foreach(GameObject g in enemy_status.AttackColliders){
+            g.GetComponent<Toggle>().isOn = false;
+        }
     }
 }

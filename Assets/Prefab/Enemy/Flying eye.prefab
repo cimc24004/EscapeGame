@@ -33,7 +33,7 @@ Transform:
   m_GameObject: {fileID: 1669243969198914837}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.458, y: -0.41385347, z: 0}
-  m_LocalScale: {x: 5, y: 5, z: 1}
+  m_LocalScale: {x: -5, y: 5, z: 1}
   m_Children:
   - {fileID: 211650730898153235}
   m_Father: {fileID: 0}
@@ -129,6 +129,9 @@ MonoBehaviour:
   DeadAnimationExist: 1
   PlayerControllerScript: {fileID: 0}
   PlayerGunManControllerScript: {fileID: 0}
+  KnockPower: {x: 0, y: 0}
+  AttackColliders:
+  - {fileID: 6312029492316702034}
 --- !u!114 &-6722747646515767836
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210,7 +213,7 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0.044728257, y: -0.015974402}
@@ -275,6 +278,8 @@ MonoBehaviour:
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
   parent_tag: 
+  KnockPower: {x: 0, y: 0}
+  Attack: 0
   StartHideMe: 0
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 1669243969198914837}

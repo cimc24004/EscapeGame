@@ -67,10 +67,11 @@ public class GardObjectColliderScript : MonoBehaviour
     {
         if (collision.gameObject.tag == "Bullet")
         {
+            BulletScript bullet_script = collision.gameObject.GetComponent<BulletScript>();
             if(player_status != null)
             {
                 player_status.BlockDefenseHere = true;
-                player_status.GardAttacked(collision.gameObject.GetComponent<BulletScript>().x);
+                player_status.GardAttacked(bullet_script.x, bullet_script.KnockPower);
                 Destroy(collision.gameObject);
                 GardCollider = true;
                 player_status.BlockDefenseHere = false;
@@ -83,32 +84,29 @@ public class GardObjectColliderScript : MonoBehaviour
         if (collision.gameObject.tag == "AttackColliderObject")
         {
             attack_colider_event = collision.gameObject.GetComponent<AttackColliderEvent>();
-            if(collision.gameObject.transform.parent.parent != null)
+
+            if(attack_colider_event.parent_tag == "Boss" || attack_colider_event.parent_tag == "Enemy")
             {
-                if(attack_colider_event.parent_tag == "Boss" || attack_colider_event.parent_tag == "Enemy")
+                //敵類の攻撃だった場合
+                if (player_status != null)
                 {
-                    //敵類の攻撃だった場合
-                    if (player_status != null)
-                    {
-                        player_status.BlockDefenseHere = true;
-                        GardCollider = true;
-                        Debug.Log("ガードをしているかつ、攻撃を受けました From GardObjectColliderScript　始まりはここから-------STARTTTTTTTTTTTTTTTTTT");
-                        player_status.GardAttacked(player_status.transform.localScale.x * -1);
-                    }
-
-
-                }
-                if (attack_colider_event.parent_tag == "Player")
-                {
-                    //プレイヤーからの攻撃だった場合
+                    player_status.BlockDefenseHere = true;
                     GardCollider = true;
-                    BossStatusSimilarPlayer boss_status_similar_player = Boss.GetComponent<BossStatusSimilarPlayer>();
-                    if(boss_status_similar_player != null){
-                        boss_status_similar_player.GardAttacked();
-                    }
+                    Debug.Log("ガードをしているかつ、攻撃を受けました From GardObjectColliderScript　始まりはここから-------STARTTTTTTTTTTTTTTTTTT");
+                    player_status.GardAttacked(player_status.transform.localScale.x * -1, attack_colider_event.KnockPower);
+                }
+
+
+            }
+            if (attack_colider_event.parent_tag == "Player")
+            {
+                //プレイヤーからの攻撃だった場合
+                GardCollider = true;
+                BossStatusSimilarPlayer boss_status_similar_player = Boss.GetComponent<BossStatusSimilarPlayer>();
+                if(boss_status_similar_player != null){
+                    boss_status_similar_player.GardAttacked(attack_colider_event.KnockPower);
                 }
             }
-
         }
     }
     private void OnTriggerExit2D(Collider2D collision)

@@ -79,7 +79,7 @@ public class WindPowerScript : MonoBehaviour
             EnemyStatus enemy_status = collision.gameObject.GetComponent<EnemyStatus>();
             if(enemy_status != null)
             {
-                enemy_status.Attacked(AttackPower);
+                enemy_status.Attacked(AttackPower, Vector2.zero);
             }
         }
         if(collision.gameObject.tag == "Wall")

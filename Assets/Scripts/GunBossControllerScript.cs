@@ -183,7 +183,7 @@ public class GunBossControllerScript : MonoBehaviour
     {
         this.transform.localScale = new Vector2(PlayerToEnemy, this.transform.localScale.y);
         GameObject b = Instantiate(Bullet, GunCreatePlace.transform.position, Quaternion.identity);
-        b.GetComponent<BulletScript>().DirectionAndSpeedSet(this.transform.localScale.x, AttackFireGoSpeed, MineNameOfBullet.Boss);
+        b.GetComponent<BulletScript>().StatusSet(this.transform.localScale.x, AttackFireGoSpeed,gun_boss_status.Attack_fire, gun_boss_status.BulletKnockPower, MineNameOfBullet.Boss);
     }
 
     public void GunHoldAudioPlay()

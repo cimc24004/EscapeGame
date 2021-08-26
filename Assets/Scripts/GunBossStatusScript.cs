@@ -32,6 +32,8 @@ public class GunBossStatusScript : MonoBehaviour
     public float KnockedPower;
     public Vector2 KnockPower;
 
+    public Vector2 BulletKnockPower;
+
     public float Defense;
     public float DefenseBlock;
 
@@ -62,6 +64,16 @@ public class GunBossStatusScript : MonoBehaviour
         PlayerControllerScript = Player.GetComponent<PlayerSwordManControllerScript>();
         player_gun_man_controller = Player.GetComponent<PlayerGunManControllerScript>();
         gun_man_boss_controller = GameObject.FindWithTag("BossController").GetComponent<BossControllerOfGunMan>();
+
+        AttackColliderEvent KickColiderEvent = enemy_boss_controller.KickAttackObject.GetComponent<AttackColliderEvent>();
+        AttackColliderEvent StrikeColiderEvent = enemy_boss_controller.StrikeAttackObject.GetComponent<AttackColliderEvent>();
+
+        KickColiderEvent.Attack = this.Attack_kick;
+        StrikeColiderEvent.Attack = this.Attack_strike;
+
+        KickColiderEvent.KnockPower = this.KnockPower;
+        StrikeColiderEvent.KnockPower = this.KnockPower;     
+        
     }
     private void Awake()
     {

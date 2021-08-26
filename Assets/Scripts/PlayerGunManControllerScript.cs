@@ -294,7 +294,7 @@ public class PlayerGunManControllerScript : MonoBehaviour
         //èeÇî≠éÀÇ∑ÇÈÇ∆Ç´ÇÃä÷êî
         gun_source.Play();
         GameObject bullet_clone = Instantiate(GunBulletPrefab, GunBulletGoPositionSetObject.transform.position, Quaternion.identity);
-        bullet_clone.GetComponent<BulletScript>().DirectionAndSpeedSet(this.transform.localScale.x, GunFireSpeed, MineNameOfBullet.Player);
+        bullet_clone.GetComponent<BulletScript>().StatusSet(this.transform.localScale.x, GunFireSpeed,player_status.Attack_fire, player_status.Attack_fire_KnockPower, MineNameOfBullet.Player);
     }
     public void AttacksMiddle()
     {

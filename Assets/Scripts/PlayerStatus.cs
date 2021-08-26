@@ -48,6 +48,7 @@ public class PlayerStatus : MonoBehaviour
 
     public bool NextAttackedNone;
 
+    public GameObject[] AttackColiders;
     // Start is called before the first frame update
     void Start()
     {
@@ -64,6 +65,16 @@ public class PlayerStatus : MonoBehaviour
         ImageHPInto = game_controller_script.ImageHPInto;
         ImageSpecialInto = game_controller_script.ImageSpecialInto;
         SpecialAttackRange = 100;
+        
+        GameObject parent_collider = player_controller_script.Attack1ColliderObject.transform.parent.gameObject;
+
+        Debug.Log(parent_collider);
+        foreach(GameObject collider_event in AttackColiders){
+            AttackColliderEvent attack_collider_event_script = collider_event.GetComponent<AttackColliderEvent>();
+
+            attack_collider_event_script.Attack = Attack;
+            attack_collider_event_script.KnockPower = KnockPower;
+        }
     }
 
     // Update is called once per frame
@@ -100,7 +111,7 @@ public class PlayerStatus : MonoBehaviour
             return;
         }
     }
-    public void GardAttacked(float Vector)
+    public void GardAttacked(float Vector, Vector2 KnockedPower)
     {
         if (player_controller_script.Dead || player_move_script.RollMode)
         {
@@ -111,7 +122,10 @@ public class PlayerStatus : MonoBehaviour
         if (BlockDefenseHere)
         {
             NextAttackedNone = true;
-            rigid.AddForce(new Vector2(Vector * 1200, 100));
+            Debug.Log("GardAttacked Vector: " + Vector + "," + "KnockedPowerX: " + KnockedPower.x);
+            Debug.Log("AddForceX: " + Vector * KnockedPower.x);
+            rigid.velocity = (new Vector2(Vector * KnockedPower.x, KnockedPower.y));
+            StartCoroutine(ResetVelocity());
             audio_play_script.AudioPlay(0.5f);
             //BlockDefenseHere = false;
             //çUåÇéÛÇØÇƒÇÈÇ∆Ç´ÅAÉKÅ[ÉhÇµÇƒÇ¢ÇΩÇÁ
@@ -250,7 +264,10 @@ public class PlayerStatus : MonoBehaviour
     {
         //animation_mode = false;
     }
-
+    public IEnumerator ResetVelocity(){
+        yield return new WaitForSeconds(0.1f);
+        rigid.velocity = Vector2.zero;
+    }
     public IEnumerator AnimationTimeChange()
     {
         yield return new WaitForSeconds(0.5f);

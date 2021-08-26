@@ -59,6 +59,13 @@ public class BossStatusSimilarPlayer : MonoBehaviour
         {
             player_status = Player.GetComponent<PlayerStatus>();
         }
+
+        foreach(GameObject AttackColider in enemy_boss_controller.Attack1ColliderObject.transform.parent.gameObject.transform){
+            AttackColliderEvent attack_colider_event = AttackColider.GetComponent<AttackColliderEvent>();
+
+            attack_colider_event.Attack = this.Attack;
+            attack_colider_event.KnockPower = this.KnockPower;
+        }
     }
 
     private void Update()
@@ -85,14 +92,14 @@ public class BossStatusSimilarPlayer : MonoBehaviour
             isGardCollision = false;
         }
     }
-    public void GardAttacked()
+    public void GardAttacked(Vector2 KnockPower)
     {
         audio_play_script = GardSoundObject.GetComponent<AudioPlayScript>();
         if (enemy_boss_controller.BlockMode)
         {
-            rigid.AddForce(new Vector2(-1 * this.transform.localScale.x * 3000, 100));
+            rigid.velocity = (new Vector2(-1 * this.transform.localScale.x * KnockPower.x, KnockPower.y));
             audio_play_script.AudioPlay(0.5f);
-
+            StartCoroutine(ResetVelocity());
             //çUåÇéÛÇØÇƒÇÈÇ∆Ç´ÅAÉKÅ[ÉhÇµÇƒÇ¢ÇΩÇÁ
         }
     }
@@ -126,12 +133,12 @@ public class BossStatusSimilarPlayer : MonoBehaviour
     }
     void Dead()
     {
-            anim.SetTrigger("Death");
-            rigid.bodyType = RigidbodyType2D.Static;
-            enemy_boss_controller.ResetAttacks();
-            StartCoroutine(DestroyObject());
-            // this.gameObject.GetComponent<BoxCollider2D>().isTrigger = true;
-            this.gameObject.tag = "Untagged";
+        anim.SetTrigger("Death");
+        rigid.bodyType = RigidbodyType2D.Static;
+        enemy_boss_controller.ResetAttacks();
+        StartCoroutine(DestroyObject());
+        // this.gameObject.GetComponent<BoxCollider2D>().isTrigger = true;
+        this.gameObject.tag = "Untagged";
 
     }
 
@@ -147,4 +154,8 @@ public class BossStatusSimilarPlayer : MonoBehaviour
         Damage = false;
     }
 
+    public IEnumerator ResetVelocity(){
+        yield return new WaitForSeconds(0.1f);
+        rigid.velocity = Vector2.zero;
+    }
 }
