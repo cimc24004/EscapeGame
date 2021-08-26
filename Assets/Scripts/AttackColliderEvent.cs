@@ -55,6 +55,8 @@ public class AttackColliderEvent : MonoBehaviour
     GameObject Player;
     GameObject GameController;
 
+    public bool CollisionStayMode = false;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -270,14 +272,9 @@ public class AttackColliderEvent : MonoBehaviour
 
             }
         }
-
-    }
-    private void OnTriggerStay2D(Collider2D collision)
-    {
         if (mine_status == MineStatus.Enemy)
         {
-            
-            if (EnemyObject != null && Attackto_or == AttackToOr.Player)
+            if (EnemyObject != null && Attackto_or == AttackToOr.Player && !CollisionStayMode)
             {
                 Debug.Log("当たった！   :" + collision.gameObject.name);
                 if (collision.gameObject.CompareTag("Player"))
@@ -301,27 +298,36 @@ public class AttackColliderEvent : MonoBehaviour
                 }
             }
         }
-        // else if(mine_status == MineStatus.Boss){
-        //     Debug.Log("Atatta");
-        //     if (collision.gameObject.CompareTag("Player"))
-        //     {
-        //         KingBossController = this.gameObject.transform.parent.parent.gameObject.GetComponent<KingBossControllerScript>();
-        //         king_boss_status = KingBossController.GetComponent<KingBossStatusScript>();
-        //         PlayerStatus player_status = collision.gameObject.GetComponent<PlayerStatus>();
-        //         PlayerStatusGunMan player_status_gun_man = collision.gameObject.GetComponent<PlayerStatusGunMan>();
-        //         if(player_status != null){
-        //             if(KingBossController != null){
-        //                 player_status.Attacked(king_boss_status.Attack, king_boss_status.KnockPower);
-        //             }
-        //         }
-        //         else if(player_status_gun_man != null)
-        //         {
-        //             if(KingBossController != null){
-        //                 player_status_gun_man.Attacked(king_boss_status.Attack, king_boss_status.KnockPower);
-        //             }
-        //         }
-        //     }
-        // }
+    }
+    private void OnTriggerStay2D(Collider2D collision)
+    {
+        Debug.Log("collision_stay: " + collision.gameObject.tag);
+        if (mine_status == MineStatus.Enemy)
+        {
+            if (EnemyObject != null && Attackto_or == AttackToOr.Player && CollisionStayMode)
+            {
+                Debug.Log("当たった！   :" + collision.gameObject.name);
+                if (collision.gameObject.CompareTag("Player"))
+                {
+                    enemy_status = EnemyObject.GetComponent<EnemyStatus>();
+
+                    //Enemyの攻撃
+                    PlayerStatus player_status = collision.gameObject.GetComponent<PlayerStatus>();
+                    player_status_gun_man = collision.gameObject.GetComponent<PlayerStatusGunMan>();
+                    if(player_status != null)
+                    {
+                        if (!player_status.BlockDefenseHere)
+                        {
+                            player_status.Attacked(Attack, KnockPower);
+                        }
+                    }else if(player_status_gun_man != null)
+                    {
+                        player_status_gun_man.Attacked(Attack, KnockPower);
+                    }
+
+                }
+            }
+        }
 
     }
 
@@ -341,5 +347,13 @@ public class AttackColliderEvent : MonoBehaviour
         }
     }
 
+    public void OneColliderChange(){
+        Debug.Log("コライダー再生成するぜ");
+        Destroy(boxCollider);
+        boxCollider = this.gameObject.AddComponent<BoxCollider2D>();
+        boxCollider.size = ColliderSize;
+        boxCollider.offset = ColliderOffSet;
+        boxCollider.isTrigger = true;
+    }
 
 }

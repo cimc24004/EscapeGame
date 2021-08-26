@@ -80,6 +80,7 @@ MonoBehaviour:
   StartHideMe: 0
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 4467731644589653533}
+  CollisionStayMode: 1
 --- !u!1 &4467731644589653533
 GameObject:
   m_ObjectHideFlags: 0

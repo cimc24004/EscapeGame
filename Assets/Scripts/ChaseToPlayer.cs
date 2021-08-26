@@ -60,19 +60,19 @@ public class ChaseToPlayer : MonoBehaviour
         }
         if (!WalkMode)
         {
-            // StartCoroutine(WalkModeTrue());
+            // 
         }
         if(Vector2.Distance(Player.transform.position, this.transform.position) <= MoveRange && Vector2.Distance(Player.transform.position, this.transform.position) >= 1 && WalkMode)
         {
             PermitAnimationMove = true;
             // if (Mathf.Abs(Player.transform.position.y - this.transform.position.y) >= 0.1 && Mathf.Abs(Player.transform.position.y - this.transform.position.y) <= 1)
             // {
-                if (Player.transform.position.x - this.transform.position.x < 0)
+                if (Player.transform.position.x - this.transform.position.x < -0.01f)
                 {
                     Forwards = new Vector2(-1 * speed, 0);
                     this.transform.localScale = new Vector3(DefaultLocalScale.x * 1, this.transform.localScale.y, 1);
                 }
-                else if (Player.transform.position.x - this.transform.position.x > 0)
+                else if (Player.transform.position.x - this.transform.position.x > 0.01f)
                 {
                     Forwards = new Vector2(1 * speed, 0);
                     this.transform.localScale = new Vector3(DefaultLocalScale.x * -1, this.transform.localScale.y, 1);
@@ -90,7 +90,7 @@ public class ChaseToPlayer : MonoBehaviour
         }
         else
         {
-            PermitAnimationMove = false;
+            // PermitAnimationMove = false;
         }
         if (WalkMode && GroundMode || Fly && PermitAnimationMove)
         {

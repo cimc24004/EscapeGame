@@ -693,6 +693,7 @@ MonoBehaviour:
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  CollisionStayMode: 0
 --- !u!114 &6278884113648560888
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -851,6 +852,7 @@ MonoBehaviour:
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  CollisionStayMode: 0
 --- !u!114 &5866124916506533898
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -947,8 +949,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8206591575937839107}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.85259974, y: 0.3951068, z: -4.086955}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0.496, y: 0.326, z: -4.086955}
+  m_LocalScale: {x: 1.325, y: 1, z: 1}
   m_Children:
   - {fileID: 8821552879619432821}
   - {fileID: 4946324225694928263}
@@ -1042,6 +1044,7 @@ MonoBehaviour:
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  CollisionStayMode: 0
 --- !u!114 &2512654329267551808
 MonoBehaviour:
   m_ObjectHideFlags: 0

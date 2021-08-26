@@ -432,6 +432,7 @@ MonoBehaviour:
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 4467731644589653533}
+  CollisionStayMode: 1
 --- !u!61 &3672005139027710374
 BoxCollider2D:
   m_ObjectHideFlags: 0

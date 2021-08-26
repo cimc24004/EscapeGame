@@ -68,7 +68,6 @@ public class PlayerStatus : MonoBehaviour
         
         GameObject parent_collider = player_controller_script.Attack1ColliderObject.transform.parent.gameObject;
 
-        Debug.Log(parent_collider);
         foreach(GameObject collider_event in AttackColiders){
             AttackColliderEvent attack_collider_event_script = collider_event.GetComponent<AttackColliderEvent>();
 
@@ -218,7 +217,6 @@ public class PlayerStatus : MonoBehaviour
             {
                 audio_play_script = DeadSoundObject.GetComponent<AudioPlayScript>();
                 //€‚ñ‚¾‚Æ‚«‚ÌƒCƒxƒ“ƒg‚ğ‘‚­
-                Debug.Log("You are Dead-2");
                 player_controller_script.Dead = true;
                 anim.SetTrigger("Death");
                 rigid.bodyType = RigidbodyType2D.Static;

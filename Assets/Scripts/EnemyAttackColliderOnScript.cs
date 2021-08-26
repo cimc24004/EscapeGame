@@ -46,15 +46,15 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
     }
 
     public void AttackGo(){
-
         foreach(GameObject g in enemy_status.AttackColliders){
             g.GetComponent<Toggle>().isOn = true;
         }
     }
 
     public void AttackReset(){
-        Debug.Log("AttackColiderある？Reset" + enemy_status.AttackColliders[0]);
+        Debug.Log("リセット Collider");
         foreach(GameObject g in enemy_status.AttackColliders){
+            g.GetComponent<AttackColliderEvent>().OneColliderChange();
             g.GetComponent<Toggle>().isOn = false;
         }
     }

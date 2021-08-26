@@ -16,7 +16,7 @@ public class EnemyStatus : MonoBehaviour
 
     public PlayerSwordManControllerScript PlayerControllerScript;
     public PlayerGunManControllerScript PlayerGunManControllerScript;
-
+    ChaseToPlayer chase_to_player;
     public Vector2 KnockPower;
 
     public GameObject[] AttackColliders;
@@ -38,6 +38,7 @@ public class EnemyStatus : MonoBehaviour
         PlayerControllerScript = Player.GetComponent<PlayerSwordManControllerScript>();
         PlayerGunManControllerScript = Player.GetComponent<PlayerGunManControllerScript>();
 
+        chase_to_player = this.gameObject.GetComponent<ChaseToPlayer>();
 
         player_status = Player.GetComponent<PlayerStatus>();
         player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
@@ -83,6 +84,8 @@ public class EnemyStatus : MonoBehaviour
         }else{
             if(Damage){
                 enemy_animation_change.anim_status = EnemyAnimationChange.AnimationStatus.Damage;
+                StartCoroutine(MoveTrue());
+            
             }
         }
         if (this.transform.position.y <= -30)
@@ -111,5 +114,9 @@ public class EnemyStatus : MonoBehaviour
         Damage = false;
     }
 
+    IEnumerator MoveTrue(){
+        yield return new WaitForSeconds(0.5f);
+        chase_to_player.WalkMode = true;
+    }
 
 }

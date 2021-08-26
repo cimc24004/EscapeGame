@@ -57,9 +57,10 @@ MonoBehaviour:
   parent_tag: 
   KnockPower: {x: 0, y: 0}
   Attack: 0
-  StartHideMe: 0
+  StartHideMe: 1
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 8952340591477719684}
+  CollisionStayMode: 0
 --- !u!61 &4127579644108415111
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -73,7 +74,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.28014702, y: -0.069031715}
+  m_Offset: {x: 0.15021662, y: -0.069031715}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -84,7 +85,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.2720574, y: 0.3589909}
+  m_Size: {x: 0.53191817, y: 0.3589909}
   m_EdgeRadius: 0
 --- !u!114 &5270044105421253061
 MonoBehaviour:
@@ -135,7 +136,19 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 3614482656860629806}
         m_TargetAssemblyTypeName: AttackColliderEvent, Assembly-CSharp
-        m_MethodName: ColliderChange
+        m_MethodName: OneColliderChange
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 4223964551078727883}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -384,7 +397,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 869f69fb80caf1349b66db624ef764fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  OnColliderRange: 4
+  OnColliderRange: 2
   OnMoveRange: 4
   LessStop: 5
 --- !u!114 &-8991957866775050854
