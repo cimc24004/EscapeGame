@@ -76,9 +76,6 @@ public class GardObjectColliderScript : MonoBehaviour
                 GardCollider = true;
                 player_status.BlockDefenseHere = false;
             }
-
-
-
         }
 
         if (collision.gameObject.tag == "AttackColliderObject")

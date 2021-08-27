@@ -27,7 +27,9 @@ public class KingBossMagicScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if(Player == null){
+            Player = GameObject.FindWithTag("Player");
+        }
     }
 
     public void LightingCreate(){
@@ -41,7 +43,6 @@ public class KingBossMagicScript : MonoBehaviour
 
     public void SummonEnemy(){
         int R = Random.Range(1, 3);
-        Debug.Log("SummonEnemy()にいます今はーーーーーーーー");
         GameObject enemy_avator = Instantiate(EnemySummon,new Vector2(this.transform.position.x + R, EnemyAvatorCreatePositionObject.transform.position.y), Quaternion.identity);
         SummonEnemy summon_enemy_script = enemy_avator.GetComponent<SummonEnemy>();
         summon_enemy_script.UppingY = MaxUpPositionYOfSummon;

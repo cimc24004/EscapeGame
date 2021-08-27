@@ -1292,7 +1292,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.8
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -1389,7 +1389,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AttackNone: {fileID: 8300000, guid: f3517e51e5b41c14f89b40c1a9de5280, type: 3}
-  AttackHit: {fileID: 8300000, guid: 0a47b839fc84c444aad56bcba057d34d, type: 3}
+  AttackHit: {fileID: 8300000, guid: ef7dbb3d39f5ad44f854eb193f2875b6, type: 3}
 --- !u!1001 &119037266657687647
 PrefabInstance:
   m_ObjectHideFlags: 0

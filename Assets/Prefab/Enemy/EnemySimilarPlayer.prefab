@@ -514,7 +514,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AttackNone: {fileID: 8300000, guid: f3517e51e5b41c14f89b40c1a9de5280, type: 3}
-  AttackHit: {fileID: 8300000, guid: 0a47b839fc84c444aad56bcba057d34d, type: 3}
+  AttackHit: {fileID: 8300000, guid: ef7dbb3d39f5ad44f854eb193f2875b6, type: 3}
 --- !u!82 &7853463196836862688
 AudioSource:
   m_ObjectHideFlags: 0
@@ -694,7 +694,7 @@ MonoBehaviour:
   parent_tag: 
   KnockPower: {x: 0, y: 0}
   Attack: 0
-  StartHideMe: 0
+  StartHideMe: 1
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
   CollisionStayMode: 0
@@ -853,7 +853,7 @@ MonoBehaviour:
   parent_tag: 
   KnockPower: {x: 0, y: 0}
   Attack: 0
-  StartHideMe: 0
+  StartHideMe: 1
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
   CollisionStayMode: 0
@@ -1045,7 +1045,7 @@ MonoBehaviour:
   parent_tag: 
   KnockPower: {x: 0, y: 0}
   Attack: 0
-  StartHideMe: 0
+  StartHideMe: 1
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
   CollisionStayMode: 0

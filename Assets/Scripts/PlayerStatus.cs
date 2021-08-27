@@ -264,7 +264,9 @@ public class PlayerStatus : MonoBehaviour
     }
     public IEnumerator ResetVelocity(){
         yield return new WaitForSeconds(0.1f);
+        Debug.Log("ResetVelcity‚µ‚½‚¢‚æ‚¨‚¨‚¨‚¨‚¨‚¨‚¨‚¨‚¨‚¨‚¨‚¨‚¨‚¨‚¨-----!!!!!!!!!!");
         rigid.velocity = Vector2.zero;
+        rigid.angularVelocity = 0;
     }
     public IEnumerator AnimationTimeChange()
     {

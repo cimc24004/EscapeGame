@@ -61,10 +61,10 @@ public class BossStatusSimilarPlayer : MonoBehaviour
         {
             player_status = Player.GetComponent<PlayerStatus>();
         }
-
+        Debug.Log(AttackColiders);
         foreach(GameObject AttackColider in AttackColiders){
+            Debug.Log("AttackColider --alllll");
             AttackColliderEvent attack_colider_event = AttackColider.GetComponent<AttackColliderEvent>();
-
             attack_colider_event.Attack = this.Attack;
             attack_colider_event.KnockPower = this.KnockPower;
         }

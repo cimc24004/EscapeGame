@@ -56,6 +56,9 @@ public class GameControllerScript : MonoBehaviour
 
     GameControllerSoundChange game_controller_sound_change; 
     // Start is called before the first frame update
+    private void Awake() {
+        BackGroundCamera = GameObject.FindWithTag("BackgroundCamera");
+    }
     void Start()
     {
         DontDestroyOnLoadObject = GameObject.FindWithTag("DontDestroyOnLoad");

@@ -24,6 +24,7 @@ TagManager:
   - PlayerSelectPanel
   - SelectorManager
   - StageController
+  - BackgroundCamera
   layers:
   - Default
   - TransparentFX
