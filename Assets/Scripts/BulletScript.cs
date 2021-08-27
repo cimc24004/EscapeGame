@@ -57,9 +57,6 @@ public class BulletScript : MonoBehaviour
         if (BossController != null)
         {
             boss_get_script = BossController.GetComponent<BossControllerOfBossGet>();
-            gun_boss_status = boss_get_script.BossGet.GetComponent<GunBossStatusScript>();
-            boss_status_similar_player = boss_get_script.BossGet.GetComponent<BossStatusSimilarPlayer>();
-            king_boss_status = boss_get_script.BossGet.GetComponent<KingBossStatusScript>();
         }
 
     }
@@ -93,6 +90,9 @@ public class BulletScript : MonoBehaviour
         {
             if (collision.gameObject.tag == "Boss")
             {
+                gun_boss_status = collision.gameObject.GetComponent<GunBossStatusScript>();
+                boss_status_similar_player = collision.gameObject.GetComponent<BossStatusSimilarPlayer>();
+                king_boss_status = collision.gameObject.GetComponent<KingBossStatusScript>();
                 if (gun_boss_status != null)
                 {
                     gun_boss_status.Attacked(Attack);
@@ -111,7 +111,7 @@ public class BulletScript : MonoBehaviour
                 EnemyStatus enemy_status = collision.gameObject.GetComponent<EnemyStatus>();
                 if(enemy_status == null)
                 {
-                    enemy_status = collision.gameObject.transform.parent.gameObject.GetComponent<EnemyStatus>();
+                    enemy_status = collision.gameObject.GetComponent<EnemyStatus>();
                 }
                 if(enemy_status != null)
                 {

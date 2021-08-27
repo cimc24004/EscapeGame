@@ -120,7 +120,7 @@ public class PlayerStatus : MonoBehaviour
         Debug.Log("PlayerStatus‚ÌGardAttacked’Ê‚Á‚Ä‚Ü‚·B@BlockDefenseHere‚Í:" + BlockDefenseHere);
         if (BlockDefenseHere)
         {
-            NextAttackedNone = true;
+            // NextAttackedNone = true;
             Debug.Log("GardAttacked Vector: " + Vector + "," + "KnockedPowerX: " + KnockedPower.x);
             Debug.Log("AddForceX: " + Vector * KnockedPower.x);
             rigid.velocity = (new Vector2(Vector * KnockedPower.x, KnockedPower.y));
@@ -152,21 +152,13 @@ public class PlayerStatus : MonoBehaviour
         {
             yield break;
         }
-        if(NextAttackedNone == true){
-            Debug.Log("NextAttackedNOne");
-            NextAttackedNone = false;
-            yield break;
-        }
         Attacked_mode = true;
-        Debug.Log("UŒ‚‚ğó‚¯‚Ü‚µ‚½!! AttackedŠÖ” NextAttackedNone‚Í: " + NextAttackedNone);
-        Debug.Log("UŒ‚‚ğó‚¯‚Ü‚µ‚½!! AttackedŠÖ”  BlockDefenseHere‚Í: " + BlockDefenseHere);
         if (!BlockDefenseHere)
         {
             HP -= (down);
         }
         else
         {
-            Debug.Log("BlockDefenseHere‚ªTrue‚Æ‚È‚Á‚Ä‚¢‚Ü‚·B From PlayerStauts‚ÌAttacked");
             HP -= 0;
             //GardAttacked(this.transform.localScale.x * -1);
             //GardAttacked(this.transform.localScale.x);
@@ -210,7 +202,6 @@ public class PlayerStatus : MonoBehaviour
         }
         else
         {
-            Debug.Log("You are deadx!!!!222");
 
             //€‚ñ‚¾‚ç
             if (once)
@@ -264,7 +255,6 @@ public class PlayerStatus : MonoBehaviour
     }
     public IEnumerator ResetVelocity(){
         yield return new WaitForSeconds(0.1f);
-        Debug.Log("ResetVelcity‚µ‚½‚¢‚æ‚¨‚¨‚¨‚¨‚¨‚¨‚¨‚¨‚¨‚¨‚¨‚¨‚¨‚¨‚¨-----!!!!!!!!!!");
         rigid.velocity = Vector2.zero;
         rigid.angularVelocity = 0;
     }

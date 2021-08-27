@@ -99,6 +99,8 @@ public class KingBossControllerScript : MonoBehaviour
         sound_change_attack_script = AttackSoundObject.GetComponent<SoundChnageAttack>();
         king_boss_magic = this.gameObject.GetComponent<KingBossMagicScript>();
         StartCoroutine(SummonStart(StartSummonTime));
+
+        
     }
 
     // Update is called once per frame

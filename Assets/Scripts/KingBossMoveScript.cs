@@ -6,6 +6,8 @@ public class KingBossMoveScript : MonoBehaviour
 {
     //Objects
     GameObject GroundCheck;
+
+    public GameObject TeleportingAudioObject;
     
     //Component
     Rigidbody2D rigid;
@@ -113,6 +115,6 @@ public class KingBossMoveScript : MonoBehaviour
         GameObject tele_g = Instantiate(TelePortingObject, this.transform.position, Quaternion.identity);
         tele_g.transform.localScale = new Vector2(this.transform.localScale.x, this.transform.localScale.y);
         tele_g.GetComponent<TeleportingKingBoss>().Destroyspeed = TeleportingDestroyWhileTime;
-
+        tele_g.GetComponent<TeleportingKingBoss>().TeleportingSoundObject = TeleportingAudioObject;
     }
 }

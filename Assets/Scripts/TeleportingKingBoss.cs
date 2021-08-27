@@ -6,10 +6,15 @@ public class TeleportingKingBoss : MonoBehaviour
 {
     public float Destroyspeed;
     SpriteRenderer sprite_renderer;
+
+    public GameObject TeleportingSoundObject;
+
+    AudioSource audio_source;
     // Start is called before the first frame update
     void Start()
     {
         sprite_renderer = this.gameObject.GetComponent<SpriteRenderer>();
+        audio_source = TeleportingSoundObject.GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -21,6 +26,11 @@ public class TeleportingKingBoss : MonoBehaviour
                     Destroy(this.gameObject);
                 }
             });
+            if(TeleportingSoundObject != null){
+                if(!audio_source.isPlaying){
+                    audio_source.Play();
+                }
+            }
         }
 
     }
