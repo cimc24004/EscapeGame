@@ -51,7 +51,9 @@ public class PlayerMoveScript : MonoBehaviour
         anim = this.gameObject.GetComponent<Animator>();
         ground_check_script = GroudCheck.GetComponent<GroundCheckScript>();
         game_controller_script = GameObject.FindWithTag("GameController").GetComponent<GameControllerScript>();
-        background_camera_move_script = game_controller_script.BackGroundCamera.GetComponent<BackgroundCameraMovement>();
+        if(game_controller_script.BackGroundCamera != null){
+            background_camera_move_script = game_controller_script.BackGroundCamera.GetComponent<BackgroundCameraMovement>();
+        }
         speedInit = speed;
         player_controller_script = this.gameObject.GetComponent<PlayerSwordManControllerScript>();
         player_status = this.gameObject.GetComponent<PlayerStatus>();
@@ -193,8 +195,11 @@ public class PlayerMoveScript : MonoBehaviour
         }
         if (rigid.velocity.x != 0 || rigid.velocity.y != 0)
         {
-            background_camera_move_script.x = VectorX;
-            background_camera_move_script.speed = speed;
+            if(background_camera_move_script != null){
+                background_camera_move_script.x = VectorX;
+                background_camera_move_script.speed = speed;
+            }
+
         }
 
     }
