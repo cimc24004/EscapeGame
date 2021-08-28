@@ -3,12 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using DG.Tweening;
 public class PlayerStatus : MonoBehaviour
 {
-    public GameObject SliderHPObject;
-    public GameObject SliderSpecialAttackObject;
-    Slider sliderHP;
-    Slider sliderSpecialAttack;
+    public Image ImageHPInto;
+    public Image ImageSpecialInto;
     public float HP;
     public float Attack;
     public float BigAttackPower;
@@ -43,12 +42,13 @@ public class PlayerStatus : MonoBehaviour
     private Vector2 KnockPower_hi = Vector2.zero;
 
     public float Defense;
-    public float BlockDefense;
     public bool BlockDefenseHere;
     public float DeadTransformPositionY;
     public bool Bullet;
 
+    public bool NextAttackedNone;
 
+    public GameObject[] AttackColiders;
     // Start is called before the first frame update
     void Start()
     {
@@ -57,17 +57,23 @@ public class PlayerStatus : MonoBehaviour
         player_controller_script = GetComponent<PlayerSwordManControllerScript>();
         GameController = GameObject.FindWithTag("GameController");
         game_controller_script = GameController.GetComponent<GameControllerScript>();
-        SliderHPObject = game_controller_script.SliderHPObject;
-        SliderSpecialAttackObject = game_controller_script.SliderSpecialAttackObject;
         GardSoundObject = game_controller_script.GardSoundObject;
         AttackedSoundObject = game_controller_script.AttackedSoundObject;
         DeadSoundObject = game_controller_script.DeadSoundObject;
         InitAttack = Attack;
         player_move_script = this.gameObject.GetComponent<PlayerMoveScript>();
-        sliderHP = SliderHPObject.GetComponent<Slider>();
-        sliderSpecialAttack = SliderSpecialAttackObject.GetComponent<Slider>();
-
+        ImageHPInto = game_controller_script.ImageHPInto;
+        ImageSpecialInto = game_controller_script.ImageSpecialInto;
         SpecialAttackRange = 100;
+        
+        GameObject parent_collider = player_controller_script.Attack1ColliderObject.transform.parent.gameObject;
+
+        foreach(GameObject collider_event in AttackColiders){
+            AttackColliderEvent attack_collider_event_script = collider_event.GetComponent<AttackColliderEvent>();
+
+            attack_collider_event_script.Attack = Attack;
+            attack_collider_event_script.KnockPower = KnockPower;
+        }
     }
 
     // Update is called once per frame
@@ -85,13 +91,13 @@ public class PlayerStatus : MonoBehaviour
         {
             DeadSoundObject = game_controller_script.DeadSoundObject;
         }
-        if(SliderHPObject == null)
+        if(ImageHPInto == null)
         {
-            SliderHPObject = game_controller_script.SliderHPObject;
+            ImageHPInto = game_controller_script.ImageHPInto;
         }
         float timeNow = Time.deltaTime;
-        sliderHP.value = HP / 100.0f;
-        sliderSpecialAttack.value = SpecialAttackRange / 100.0f;
+        // ImageHPInto.fillAmount = HP / 100.0f;
+        ImageSpecialInto.DOFillAmount(SpecialAttackRange / 100.0f, 0.1f).SetEase(Ease.Linear);
         if (HP > 0)
         {
             if(this.transform.position.y < DeadTransformPositionY)
@@ -104,16 +110,21 @@ public class PlayerStatus : MonoBehaviour
             return;
         }
     }
-    public void GardAttacked(float Vector)
+    public void GardAttacked(float Vector, Vector2 KnockedPower)
     {
         if (player_controller_script.Dead || player_move_script.RollMode)
         {
             return;
         }
         audio_play_script = GardSoundObject.GetComponent<AudioPlayScript>();
+        Debug.Log("PlayerStatusのGardAttacked通ってます。　BlockDefenseHereは:" + BlockDefenseHere);
         if (BlockDefenseHere)
         {
-            rigid.AddForce(new Vector2(Vector * 1200, 100));
+            // NextAttackedNone = true;
+            Debug.Log("GardAttacked Vector: " + Vector + "," + "KnockedPowerX: " + KnockedPower.x);
+            Debug.Log("AddForceX: " + Vector * KnockedPower.x);
+            rigid.velocity = (new Vector2(Vector * KnockedPower.x, KnockedPower.y));
+            StartCoroutine(ResetVelocity());
             audio_play_script.AudioPlay(0.5f);
             //BlockDefenseHere = false;
             //攻撃受けてるとき、ガードしていたら
@@ -130,37 +141,42 @@ public class PlayerStatus : MonoBehaviour
     }
     public void Attacked(float down, Vector2 KnockPower)
     {
-        BlockDefense = down;
         //player_controller_script.StorePermit = false;
+        StartCoroutine(TimeWaitAttacked(down, KnockPower));
+        BlockDefenseHere = false;
+    }
+
+    public IEnumerator TimeWaitAttacked(float down, Vector2 KnockPower){
+        yield return null;
         if (player_controller_script.Dead || player_move_script.RollMode)
         {
-            return;
+            yield break;
         }
         Attacked_mode = true;
+        if (!BlockDefenseHere)
+        {
+            HP -= (down);
+        }
+        else
+        {
+            HP -= 0;
+            //GardAttacked(this.transform.localScale.x * -1);
+            //GardAttacked(this.transform.localScale.x);
+            //BlockDefenseHere = false;
+            yield break;
+        }
+        // player_move_script.RollMode = false;
         if (HP > 0)
         {
-            if (!BlockDefenseHere)
-            {
-                HP -= (down);
-            }
-            else
-            {
-                HP -= 0;
-                //GardAttacked(this.transform.localScale.x * -1);
-                //GardAttacked(this.transform.localScale.x);
-                //BlockDefenseHere = false;
-                return;
-            }
+
             if(HP <= 0)
             {
-                Debug.Log("You are deadx!!!!111");
                 //死んだら？
                 if (once)
                 {
                     audio_play_script = DeadSoundObject.GetComponent<AudioPlayScript>();
                     //死んだときのイベントを書く
                     player_controller_script.Dead = true;
-                    Debug.Log("You are Dead-1");
                     anim.SetTrigger("Death");
                     rigid.bodyType = RigidbodyType2D.Static;
                     audio_play_script.AudioPlay(0f);
@@ -172,27 +188,27 @@ public class PlayerStatus : MonoBehaviour
             }
             if (!animation_mode)
             {
+                //ダメージを食らう
                 audio_play_script = AttackedSoundObject.GetComponent<AudioPlayScript>();
                 //player_controller_script.ResetAttacks();
                 animation_mode = true;
                 player_controller_script.BlockPermit = false;
                 anim.SetTrigger("Hurt");
+                player_controller_script.ResetAttacks();
                 player_controller_script.BlockPermit = true;
+                
                 StartCoroutine(AnimationTimeChange());
-                DamageEvent();
                 rigid.AddForce(new Vector2(-1 * this.transform.localScale.x * KnockPower.x, KnockPower.y));
             }
         }
         else
         {
-            Debug.Log("You are deadx!!!!222");
 
             //死んだら
             if (once)
             {
                 audio_play_script = DeadSoundObject.GetComponent<AudioPlayScript>();
                 //死んだときのイベントを書く
-                Debug.Log("You are Dead-2");
                 player_controller_script.Dead = true;
                 anim.SetTrigger("Death");
                 rigid.bodyType = RigidbodyType2D.Static;
@@ -203,7 +219,7 @@ public class PlayerStatus : MonoBehaviour
                 once = false;
             }
         }
-
+        ImageHPInto.DOFillAmount(HP / 100.0f, 0.1f).SetEase(Ease.Linear);
     }
 
     public void SliderAttackSpecialSet(float value)
@@ -239,7 +255,11 @@ public class PlayerStatus : MonoBehaviour
     {
         //animation_mode = false;
     }
-
+    public IEnumerator ResetVelocity(){
+        yield return new WaitForSeconds(0.1f);
+        rigid.velocity = Vector2.zero;
+        rigid.angularVelocity = 0;
+    }
     public IEnumerator AnimationTimeChange()
     {
         yield return new WaitForSeconds(0.5f);
@@ -252,12 +272,5 @@ public class PlayerStatus : MonoBehaviour
     {
         yield return new WaitForSeconds(Time);
         SceneManager.LoadScene("GameOver");
-    }
-
-
-
-    public void DamageEvent()
-    {
-        player_controller_script.ResetAttacks();
     }
 }

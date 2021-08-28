@@ -27,7 +27,7 @@ public class BossControllerScript : MonoBehaviour
     public Color32 BackGroundChangeColor32;
     public Color32 EventCameraBackgroundChangeColor32;
 
-    public GameObject BackGroundImages;
+     GameObject BackGroundImages;
 
     public bool Permit = true;
 
@@ -43,6 +43,7 @@ public class BossControllerScript : MonoBehaviour
         chase_to_event_boss_camera = EventCamera.GetComponent<ChaseToBossEventCamera>();
         GameController = GameObject.FindWithTag("GameController");
         game_controller_script = GameController.GetComponent<GameControllerScript>();
+        BackGroundImages = BackgroundImagesMovement.background_image.gameObject;
         Player = GameObject.FindWithTag("Player");
         if(game_controller_script.player_now_skin == GameControllerScript.PlayerNowSkin.SwordMan)
         {
@@ -76,6 +77,7 @@ public class BossControllerScript : MonoBehaviour
         }
         time += Time.deltaTime;
         time_2 += Time.deltaTime;
+
         if(time_2 > ColorChangeTime)
         {
             if (!once)
@@ -83,12 +85,10 @@ public class BossControllerScript : MonoBehaviour
                 //
                 foreach (Transform t in BackGroundImages.gameObject.transform)
                 {
-                    Debug.Log(t.gameObject);
                     t.gameObject.GetComponent<SpriteRenderer>().color = BackGroundChangeColor32;
                 }
                 
 
-                Debug.Log(this.gameObject.GetComponent<BossInitStatusSet>());
                 this.gameObject.GetComponent<BossInitStatusSet>().BodyTypeChange(RigidbodyType2D.Dynamic);
                 once = true;
 

@@ -5,8 +5,6 @@ using UnityEngine.SceneManagement;
 
 public class GroundCheckScript : MonoBehaviour
 {
-    GameObject Player;
-    GameObject GroundCheck;
     public enum ParentNullOrParentExits
     {
         ParentNull,
@@ -21,9 +19,6 @@ public class GroundCheckScript : MonoBehaviour
     public ParentNullOrParentExits parent_null_or;
     public bool PermitParentMode = true;
     public GameObject DefaultParentGame;
-    public bool KeyDownFloor;
-
-    public bool MoveFloorParentDestroy;
     // Start is called before the first frame update
     void Start()
     {

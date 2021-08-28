@@ -114,7 +114,7 @@ public class PlayerGunManControllerScript : MonoBehaviour
         {
             return;
         }
-        if (!player_status.SpecialAttackMode && !player_status.SpecialAttackPermit && player_status.SliderSpecialAttackObject.GetComponent<Slider>().value != 1)
+        if (!player_status.SpecialAttackMode && !player_status.SpecialAttackPermit && player_status.ImageSpecialInto.fillAmount != 1)
         {
             //覚醒モードじゃないとき、増やしていく マックスになったら実行できる
             time += Time.deltaTime;
@@ -234,7 +234,7 @@ public class PlayerGunManControllerScript : MonoBehaviour
             //覚醒モード
             this.gameObject.GetComponent<SpriteRenderer>().material.SetColor("_Color", SpecialAttackMyColor);
             PlayerStatusUp();
-            game_controller_script.SliderSpecialAttackObject.GetComponent<FillColorChange>().ColorChangeReset();
+            game_controller_script.ImageSpecialInto.GetComponent<FillColorChange>().ColorChangeReset();
             player_status.SpecialAttackMode = true;
             player_status.SpecialAttackPermit = false;
         }
@@ -301,7 +301,7 @@ public class PlayerGunManControllerScript : MonoBehaviour
         //銃を発射するときの関数
         gun_source.Play();
         GameObject bullet_clone = Instantiate(GunBulletPrefab, GunBulletGoPositionSetObject.transform.position, Quaternion.identity);
-        bullet_clone.GetComponent<BulletScript>().DirectionAndSpeedSet(this.transform.localScale.x, GunFireSpeed, MineNameOfBullet.Player);
+        bullet_clone.GetComponent<BulletScript>().StatusSet(this.transform.localScale.x, GunFireSpeed,player_status.Attack_fire, player_status.Attack_fire_KnockPower, MineNameOfBullet.Player);
     }
     public void AttacksMiddle()
     {

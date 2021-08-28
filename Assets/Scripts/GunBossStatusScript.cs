@@ -12,7 +12,7 @@ public class GunBossStatusScript : MonoBehaviour
 
     GameObject Player;
 
-    public Slider HPSlider;
+    public Image ImageIntoHP;
     PlayerSwordManControllerScript PlayerControllerScript;
     PlayerGunManControllerScript player_gun_man_controller;
 
@@ -32,12 +32,13 @@ public class GunBossStatusScript : MonoBehaviour
     public float KnockedPower;
     public Vector2 KnockPower;
 
+    public Vector2 BulletKnockPower;
+
     public float Defense;
     public float DefenseBlock;
 
     public float Attack_fire;
     public float Attack_kick;
-    public float Attack;
     public float Attack_strike;
     private bool once = false;
 
@@ -63,6 +64,16 @@ public class GunBossStatusScript : MonoBehaviour
         PlayerControllerScript = Player.GetComponent<PlayerSwordManControllerScript>();
         player_gun_man_controller = Player.GetComponent<PlayerGunManControllerScript>();
         gun_man_boss_controller = GameObject.FindWithTag("BossController").GetComponent<BossControllerOfGunMan>();
+
+        AttackColliderEvent KickColiderEvent = enemy_boss_controller.KickAttackObject.GetComponent<AttackColliderEvent>();
+        AttackColliderEvent StrikeColiderEvent = enemy_boss_controller.StrikeAttackObject.GetComponent<AttackColliderEvent>();
+
+        KickColiderEvent.Attack = this.Attack_kick;
+        StrikeColiderEvent.Attack = this.Attack_strike;
+
+        KickColiderEvent.KnockPower = this.KnockPower;
+        StrikeColiderEvent.KnockPower = this.KnockPower;     
+        
     }
     private void Awake()
     {
@@ -94,7 +105,6 @@ public class GunBossStatusScript : MonoBehaviour
             //Ž€‚ñ‚¾‚ç
             enemy_boss_controller.Dead = true;
             anim.SetTrigger("Dead");
-            StartCoroutine(gun_man_boss_controller.SceneMove());
             //Invoke("Dead", 1f);
             once = true;
         }
@@ -117,11 +127,6 @@ public class GunBossStatusScript : MonoBehaviour
     void Dead()
     {
         Destroy(this.gameObject);
-    }
-
-    void SceneMove()
-    {
-        SceneManager.LoadScene("GameClear");
     }
 
     public void AttackToPlayer(AttackStatus attack_status)
@@ -172,7 +177,7 @@ public class GunBossStatusScript : MonoBehaviour
             }
             PlayerControllerScript.AttackColliderMode = true;
             HP -= Attacked - Defense;
-            HPSlider.value = HP / 100.0f;
+            ImageIntoHP.fillAmount = HP / 100.0f;
         }else if(player_gun_man_controller != null)
         {
             if (i == 1)
@@ -183,7 +188,7 @@ public class GunBossStatusScript : MonoBehaviour
             }
             player_gun_man_controller.AttackColliderMode = true;
             HP -= Attacked - Defense;
-            HPSlider.value = HP / 100.0f;
+            ImageIntoHP.fillAmount = HP / 100.0f;
         }
 
     }

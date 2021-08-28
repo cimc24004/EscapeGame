@@ -95,6 +95,7 @@ GameObject:
   - component: {fileID: 6598377450073866332}
   - component: {fileID: 7001347190052733251}
   - component: {fileID: 526554423202790118}
+  - component: {fileID: 3983280023171319109}
   m_Layer: 5
   m_Name: PlayerSelectPanel
   m_TagString: PlayerSelectPanel
@@ -286,6 +287,18 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 3983280023171319109}
+          m_TargetAssemblyTypeName: SelectEvent, Assembly-CSharp
+          m_MethodName: OnSelectNow
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!114 &7715719007462265854
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -311,6 +324,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ea95695ce0ac43468398ec975ac625f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  SelectNow: 0
   StartSelect: 0
   TestSelect: 0
 --- !u!114 &2565467789315151108
@@ -507,3 +521,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CharactorDetail: 
+--- !u!114 &3983280023171319109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4506978236620479648}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c21d7418c615bbf4a81fd272d756b57e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SelectAnimationOn: 1

@@ -64,7 +64,7 @@ AnimatorStateMachine:
     m_Position: {x: 590, y: 50, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 6327288210512436486}
-    m_Position: {x: 415, y: 115, z: 0}
+    m_Position: {x: 420, y: 120, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 3456505709495241653}
     m_Position: {x: 580, y: 180, z: 0}

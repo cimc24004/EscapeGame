@@ -9,7 +9,9 @@ public class SceneMoveScript : MonoBehaviour
         Start,
         Collision,
         CollisionAndKey,
-        OnClick
+        OnClick,
+
+        Event
     }
     public SceneMoveMode scene_move_mode;
     public KeyCode MoveKey;
@@ -67,7 +69,7 @@ public class SceneMoveScript : MonoBehaviour
     {
         if (GameOverMode)
         {
-            Instantiate(PlayerPrefab);
+            //Instantiate(PlayerPrefab);
         }
         GameObject Player = GameObject.FindWithTag("Player");
         if(Player != null)

@@ -5,11 +5,12 @@ using UnityEngine.SceneManagement;
 
 public class GardObjectColliderScript : MonoBehaviour
 {
+    AttackColliderEvent attack_colider_event;
     PlayerSwordManControllerScript player_controller_script;
     PlayerStatus player_status;
     GameObject Parent;
     public bool GardCollider;
-    BossControllerOfBossGet boss_get;
+    GameObject Boss;
     // Start is called before the first frame update
     void Start()
     {
@@ -18,6 +19,7 @@ public class GardObjectColliderScript : MonoBehaviour
         Parent = this.transform.parent.gameObject;
         SceneManager.sceneLoaded += SceneLoaded;
         this.gameObject.SetActive(false);
+        Boss = GameObject.FindWithTag("Boss");;
     }
 
     // Update is called once per frame
@@ -32,127 +34,76 @@ public class GardObjectColliderScript : MonoBehaviour
         {
         }
     }
-    private void OnCollisionStay2D(Collision2D collision)
-    {
-        if (collision.gameObject.tag == "Enemy")
-        {
-            if (player_status != null)
-            {
-                player_status.GardAttacked(collision.gameObject.transform.localScale.x);
-                GardCollider = true;
-                player_status.BlockDefenseHere = true;
-            }
-        }
-        if (collision.gameObject.tag == "Boss")
-        {
-            if (player_status != null)
-            {
-                player_status.GardAttacked(player_status.gameObject.transform.localScale.x * -1);
-                GardCollider = true;
-                player_status.BlockDefenseHere = true;
-            }
-        }
-        if (collision.gameObject.tag == "AttackColliderObject")
-        {
-            if (player_status != null)
-            {
-                boss_get.BossGet.gameObject.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
-                player_status.BlockDefenseHere = true;
-                GardCollider = true;
-            }
-        }
+    // private void OnCollisionStay2D(Collision2D collision)
+    // {
+    //     if (collision.gameObject.tag == "AttackColliderObject")
+    //     {
+    //         if (player_status != null)
+    //         {
+    //             // boss_get.BossGet.gameObject.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
+    //             player_status.BlockDefenseHere = true;
+    //             GardCollider = true;
+    //             Boss.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
 
-    }
+    //         }
+    //     }
 
-    private void OnCollisionExit2D(Collision2D collision)
-    {
-        if (collision.gameObject.tag == "Enemy")
-        {
-            GardCollider = false;
-        }
+    // }
 
-        if (collision.gameObject.tag == "AttackColliderObject")
-        {
-            GardCollider = false;
+    // private void OnCollisionExit2D(Collision2D collision)
+    // {
+    //     if (collision.gameObject.tag == "AttackColliderObject")
+    //     {
+    //         GardCollider = false;
 
-        }
-        if (collision.gameObject.tag == "Boss")
-        {
-            GardCollider = false;
-        }
-        if (collision.gameObject.tag == "Bullet")
-        {
-            GardCollider = false;
-        }
-    }
+    //     }
+    //     if (collision.gameObject.tag == "Bullet")
+    //     {
+    //         GardCollider = false;
+    //     }
+    // }
 
-    private void OnTriggerStay2D(Collider2D collision)
-    {
-
-        if (collision.gameObject.tag == "Enemy")
-        {
-            if (player_status != null)
-            {
-                player_status.GardAttacked(collision.gameObject.transform.localScale.x);
-                GardCollider = true;
-                player_status.BlockDefenseHere = true;
-            }
-        }
-        if(collision.gameObject.tag == "Boss")
-        {
-            boss_get = GameObject.FindWithTag("BossController").GetComponent<BossControllerOfBossGet>();
-            if (player_status != null)
-            {
-                player_status.GardAttacked(player_status.gameObject.transform.localScale.x * -1);
-                GardCollider = true;
-                player_status.BlockDefenseHere = true;
-            }
-        }
-        if (collision.gameObject.tag == "AttackColliderObject")
-        {
-            if(collision.gameObject.transform.parent.parent != null)
-            {
-                if(collision.gameObject.transform.parent.parent.gameObject.tag == "Boss")
-                {
-                    if (player_status != null)
-                    {
-                        player_status.BlockDefenseHere = true;
-                        player_status.GardAttacked(player_status.transform.localScale.x * -1);
-                        GardCollider = true;
-                    }
-
-
-                }
-                if (collision.gameObject.transform.parent.parent.gameObject.tag == "Player")
-                {
-                    /*if (EnemyBossSimilarPlayerControllerScript.SpecialAttackMode)
-                    {
-                        Instantiate(ExplosionObject, collision.gameObject.transform.position, Quaternion.identity);
-                    }*/
-                    boss_get = GameObject.FindWithTag("BossController").GetComponent<BossControllerOfBossGet>();
-                    boss_get.BossGet.gameObject.GetComponent<BossStatusSimilarPlayer>().GardAttacked();
-                    GardCollider = true;
-                }
-            }
-
-        }
-
-
-    }
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.tag == "Bullet")
         {
+            BulletScript bullet_script = collision.gameObject.GetComponent<BulletScript>();
             if(player_status != null)
             {
                 player_status.BlockDefenseHere = true;
-                player_status.GardAttacked(collision.gameObject.GetComponent<BulletScript>().x);
+                player_status.GardAttacked(bullet_script.x, bullet_script.KnockPower);
                 Destroy(collision.gameObject);
                 GardCollider = true;
+                player_status.BlockDefenseHere = false;
             }
+        }
+
+        if (collision.gameObject.tag == "AttackColliderObject")
+        {
+            attack_colider_event = collision.gameObject.GetComponent<AttackColliderEvent>();
+
+            if(attack_colider_event.parent_tag == "Boss" || attack_colider_event.parent_tag == "Enemy")
+            {
+                //敵類の攻撃だった場合
+                if (player_status != null)
+                {
+                    player_status.BlockDefenseHere = true;
+                    GardCollider = true;
+                    Debug.Log("ガードをしているかつ、攻撃を受けました From GardObjectColliderScript　始まりはここから-------STARTTTTTTTTTTTTTTTTTT");
+                    player_status.GardAttacked(player_status.transform.localScale.x * -1, attack_colider_event.KnockPower);
+                }
 
 
-
+            }
+            if (attack_colider_event.parent_tag == "Player")
+            {
+                //プレイヤーからの攻撃だった場合
+                GardCollider = true;
+                BossStatusSimilarPlayer boss_status_similar_player = Boss.GetComponent<BossStatusSimilarPlayer>();
+                if(boss_status_similar_player != null){
+                    boss_status_similar_player.GardAttacked(attack_colider_event.KnockPower);
+                }
+            }
         }
     }
     private void OnTriggerExit2D(Collider2D collision)

@@ -65,13 +65,12 @@ public class WindPowerScript : MonoBehaviour
     IEnumerator DestroyMineWaitTime()
     {
         yield return new WaitForSeconds(DestroyMine);
-        Debug.Log("生成されてからの時間さで破壊しちゃうよ");
         Destroy(this.gameObject);
     }
-    private void OnCollisionStay2D(Collision2D collision)
-    {
-        Debug.Log(collision.gameObject.name);
-    }
+    // private void OnCollisionStay2D(Collision2D collision)
+    // {
+    //     Debug.Log(collision.gameObject.name);
+    // }
     private void OnTriggerStay2D(Collider2D collision)
     {
       
@@ -80,18 +79,18 @@ public class WindPowerScript : MonoBehaviour
             EnemyStatus enemy_status = collision.gameObject.GetComponent<EnemyStatus>();
             if(enemy_status != null)
             {
-                enemy_status.Attacked(AttackPower);
+                enemy_status.Attacked(AttackPower, Vector2.zero);
             }
         }
         if(collision.gameObject.tag == "Wall")
         {
-            Debug.Log("WindPowerさんがWallにぶつかっちやったよ");
             Destroy(this.gameObject);
         }
         if (collision.gameObject.tag == "Boss")
         {
             BossStatusSimilarPlayer boss_stauts_similar_player = collision.gameObject.GetComponent<BossStatusSimilarPlayer>();
             GunBossStatusScript gun_boss_stauts = collision.gameObject.GetComponent<GunBossStatusScript>();
+            KingBossStatusScript king_boss_status = collision.gameObject.GetComponent<KingBossStatusScript>();
             //Debug.Log("HElloBOSSSSSSSSSSSSSS");
             //Debug.Log(collision.gameObject.name);
 
@@ -101,6 +100,8 @@ public class WindPowerScript : MonoBehaviour
             }else if (gun_boss_stauts != null)
             {
                 gun_boss_stauts.Attacked(AttackPower);
+            }else if(king_boss_status != null){
+                king_boss_status.Attacked(AttackPower);
             }
             StartCoroutine(DestroyMineWaitTime());
 

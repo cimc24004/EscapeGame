@@ -4,7 +4,10 @@ using UnityEngine;
 
 public class BackgroundCameraMovement : MonoBehaviour
 {
+    public bool MovingPermit;
     public float speed;
+
+    public float LateSpeed;
     public float x;
     public float y;
 
@@ -22,23 +25,25 @@ public class BackgroundCameraMovement : MonoBehaviour
     // Update is called once per frame
 
 
-    private void Update()
+    private void FixedUpdate()
     {
+        if(!MovingPermit){
+            return;
+        }
         if(x != 0)
         {
-            transform.Translate(x * speed, 0, 0);
+            transform.position = new Vector3(this.transform.position.x + (x * speed) * LateSpeed * Time.deltaTime, this.transform.position.y, this.transform.position.z);
             x = 0;
         }
-        if (MoveMaxPermit.x <= this.transform.position.x && MoveMaxPermit.y <= this.transform.position.y)
+        if (MoveMaxPermit.x <= this.transform.position.x)
         {
             //MAX‚©‚ç‚Í‚Ýo‚½‚ç
             this.transform.position = InitPosition;
         }
-        if(MoveMinPermit.x >= this.transform.position.x && MoveMinPermit.y >= this.transform.position.y)
+        if(MoveMinPermit.x >= this.transform.position.x)
         {
             this.transform.position = InitPosition;
         }
-
 
     }
 }

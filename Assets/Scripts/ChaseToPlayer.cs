@@ -7,11 +7,16 @@ public class ChaseToPlayer : MonoBehaviour
     Animator anim;
     GameObject Player;
     public float speed;
+    public float InitSpeed;
+
+    
     private float rad;
     private Vector2 Position;
     Rigidbody2D rigid;
     public bool WalkMode;
     public bool GroundMode;
+
+    Vector2 DefaultLocalScale;
     public bool PermitAnimationMove = true;
     Vector2 Forwards;
 
@@ -19,25 +24,36 @@ public class ChaseToPlayer : MonoBehaviour
     GroundCheckScript ground_check_script;
 
     EnemyAnimationChange enemy_animation_change;
+
+    public bool Fly;
+    public bool StopExist;
+
+    public float MoveRange = 5;
+
     // Start is called before the first frame update
     void Start()
     {
         anim = GetComponent<Animator>();
         Player = GameObject.FindWithTag("Player");
         rigid = GetComponent<Rigidbody2D>();
-        GroundCheck = this.gameObject.transform.Find("GroundCheck").gameObject;
-        
-        if(GroundCheck == null)
-        {
-            Debug.LogError("GroundCheck??????????????????B" + this.gameObject.name);
-        }
-        ground_check_script = GroundCheck.GetComponent<GroundCheckScript>();
+        if(!Fly){
+            GroundCheck = this.gameObject.transform.Find("GroundCheck").gameObject;
+            
+            if(GroundCheck == null)
+            {
+            }
+            ground_check_script = GroundCheck.GetComponent<GroundCheckScript>();
+        } 
+        DefaultLocalScale = this.transform.localScale;
         enemy_animation_change = this.gameObject.GetComponent<EnemyAnimationChange>();
+        InitSpeed = speed;
     }
     // Update is called once per frame
     void Update()
     {
-        GroundMode = ground_check_script.Ground;
+        if(!Fly){
+            GroundMode = ground_check_script.Ground;
+        }
         if(Player == null)
         {
             Player = GameObject.FindWithTag("Player");
@@ -45,45 +61,51 @@ public class ChaseToPlayer : MonoBehaviour
         if (!WalkMode)
         {
             StartCoroutine(WalkModeTrue());
+            // 
         }
-        if(Vector2.Distance(Player.transform.position, this.transform.position) <= 5 && Vector2.Distance(Player.transform.position, this.transform.position) >= 1)
+        if(Vector2.Distance(Player.transform.position, this.transform.position) <= MoveRange && Vector2.Distance(Player.transform.position, this.transform.position) >= 1 && WalkMode)
         {
             PermitAnimationMove = true;
-            if (Mathf.Abs(Player.transform.position.y - this.transform.position.y) >= 0.1 && Mathf.Abs(Player.transform.position.y - this.transform.position.y) <= 2)
-            {
-                if (Player.transform.position.x - this.transform.position.x < 0)
-                {
-                    this.transform.localScale = new Vector3(1, this.transform.localScale.y, 1);
-                }
-                else if (Player.transform.position.x - this.transform.position.x > 0)
-                {
-                    this.transform.localScale = new Vector3(-1, this.transform.localScale.y, 1);
-                }
-                if (Player.transform.position.x - this.transform.position.x > 0)
-                {
-                    Forwards = new Vector2(1 * speed, 0);
-                }
-                else if (Player.transform.position.x - this.transform.position.x < 0)
+            // if (Mathf.Abs(Player.transform.position.y - this.transform.position.y) >= 0.1 && Mathf.Abs(Player.transform.position.y - this.transform.position.y) <= 1)
+            // {
+                if (Player.transform.position.x - this.transform.position.x < -0.01f)
                 {
                     Forwards = new Vector2(-1 * speed, 0);
-
+                    this.transform.localScale = new Vector3(DefaultLocalScale.x * 1, this.transform.localScale.y, 1);
                 }
+                else if (Player.transform.position.x - this.transform.position.x > 0.01f)
+                {
+                    Forwards = new Vector2(1 * speed, 0);
+                    this.transform.localScale = new Vector3(DefaultLocalScale.x * -1, this.transform.localScale.y, 1);
+                }
+            // }
 
-            }
+            // if(Mathf.Abs(Player.transform.position.y - this.transform.position.y) <= 0.6f){
+            //     speed = 0;
+            // }else if(Mathf.Abs(Player.transform.position.y - this.transform.position.y) > 0.6f){
+            //     Debug.Log("speedInitうするうう");
+            //     speed = InitSpeed;
+            // }
+
 
         }
         else
         {
-            PermitAnimationMove = false;
+            // PermitAnimationMove = false;
         }
-        if (WalkMode && GroundMode && PermitAnimationMove)
+        if (WalkMode && GroundMode || Fly && PermitAnimationMove)
         {
             rigid.velocity = Forwards;
             if(enemy_animation_change == null)
             {
-                anim.SetBool("Walk", WalkMode);
             }
         }
+        if(!PermitAnimationMove){
+            rigid.velocity = Vector2.zero;
+            WalkMode = false;
+        }
+        anim.SetBool("Stop", PermitAnimationMove);
+        anim.SetBool("Walk", WalkMode);
     }
     private IEnumerator WalkModeTrue()
     {

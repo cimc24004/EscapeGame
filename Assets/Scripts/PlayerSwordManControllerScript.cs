@@ -29,7 +29,6 @@ public class PlayerSwordManControllerScript : MonoBehaviour
     public KeyCode GardKey;
     public KeyCode SpecialAttackKey;
     private SoundChnageAttack SoundChangeAttack;
-    float NowTime = 0;
 
     public bool collisionAttack;
 
@@ -129,7 +128,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!player_status.SpecialAttackMode && !player_status.SpecialAttackPermit && player_status.SliderSpecialAttackObject.GetComponent<Slider>().value != 1)
+        if (!player_status.SpecialAttackMode && !player_status.SpecialAttackPermit && player_status.ImageSpecialInto.fillAmount != 1)
         {
             //覚醒モードじゃないとき、増やしていく マックスになったら実行できる
             time += Time.deltaTime;
@@ -281,8 +280,6 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         Attack1 = false;
         Attack2 = false;
         Attack3End = true;
-        NowTime = 0;
-
     }
     public void StorePlayAudio(float time_now)
     {
@@ -315,7 +312,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         //覚醒モード
         this.gameObject.GetComponent<SpriteRenderer>().material.SetColor("_Color", SpecialAttackMyColor);
         PlayerStatusUp();
-        game_controller_script.SliderSpecialAttackObject.GetComponent<FillColorChange>().ColorChangeReset();
+        game_controller_script.ImageSpecialInto.GetComponent<FillColorChange>().ColorChangeReset();
         player_status.SpecialAttackMode = true;
         player_status.SpecialAttackPermit = false;
     }
@@ -346,6 +343,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         player_move_script.JumpNow = false;
         GardObject_toggle.isOn = false;
         player_status.BlockDefenseHere = false;
+        player_status.NextAttackedNone = false;
         anim.SetBool("IdleBlock", false);
         StoreReset();
         once = false;
@@ -380,18 +378,20 @@ public class PlayerSwordManControllerScript : MonoBehaviour
 
         big_attack_or_store_audio = game_controller_script.BigAttackOrStoreChangeAudioObject.GetComponent<BigAttackOrStoreChangeAudioPlay>();
         big_attack_or_store_audio_play_script = big_attack_or_store_audio.GetComponent<AudioPlayScript>();
-        Debug.Log("ためてるなうーーーーー");
+
+        
         time_attack_now += Time.deltaTime;
         this.gameObject.layer = LayerMask.NameToLayer("Player");
         if(time_attack_now > 0.1f)
         {
             rigid.velocity = new Vector2(0, rigid.velocity.y);
         }
-        player_move_script.PermitMove = false;
+        Debug.Log("AttackGOAndBigAttackStore");
         if (time_now_big_attack_next > big_attack_next_permit_time)
         {
             if (time_store_now_go > 0.2f && StorePermit)
             {
+                player_move_script.PermitMove = false;
                 StorePlayAudio(time_now_big_attack);
                 StoreNow = true;
             }
@@ -431,7 +431,6 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         if (time_now_big_attack > StoreSpecialBigAttackTimePermit)
         {
 
-            Debug.Log("たまったぞって話したあああああああー！");
             GameObject BigAttackClone = Instantiate(BigAttackPrefab, WindPowerMakingPlaceObject.transform.position, Quaternion.identity);
             BigAttackClone.GetComponent<WindPowerScript>().SpeedAndVectorAttackSet(BigAttackPrefabForwardsSpeed, this.transform.localScale.x, player_status.BigAttackPower);
             anim.SetTrigger("BigAttack");
@@ -441,7 +440,6 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         else
         {
             big_attack_or_store_audio.AudioReset();
-            Debug.Log("すぐ話しちゃったじゃん");
             if (Attack1 == false && Attack2 == false && Attack3 == false && AttackEnd == true && !BlockMode)
             {
                 //anim.SetBool("Attack1", true);

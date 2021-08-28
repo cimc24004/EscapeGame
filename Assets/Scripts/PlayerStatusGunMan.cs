@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using DG.Tweening;
 public class PlayerStatusGunMan : MonoBehaviour
 {
 
-    public GameObject SliderHPObject;
-    public GameObject SliderSpecialAttackObject;
+
+    public Image ImageHPInto;
+    public Image ImageSpecialInto;
     Slider sliderHP;
     Slider sliderSpecialAttack;
     public float HP;
@@ -21,6 +23,7 @@ public class PlayerStatusGunMan : MonoBehaviour
 
 
     public Vector2 KnockPower;
+    public Vector2 Attack_fire_KnockPower;
     Animator anim;
     Rigidbody2D rigid;
     bool once = true;
@@ -45,6 +48,10 @@ public class PlayerStatusGunMan : MonoBehaviour
     public float Defense;
 
     public float Attack_fire;
+
+    AttackColliderEvent attack_colider_event;
+
+    public GameObject[] AttackColiders;
     // Start is called before the first frame update
     void Start()
     {
@@ -53,16 +60,23 @@ public class PlayerStatusGunMan : MonoBehaviour
         player_controller_script = this.gameObject.GetComponent<PlayerGunManControllerScript>();
         GameController = GameObject.FindWithTag("GameController");
         game_controller_script = GameController.GetComponent<GameControllerScript>();
-        SliderHPObject = game_controller_script.SliderHPObject;
-        SliderSpecialAttackObject = game_controller_script.SliderSpecialAttackObject;
+
+        ImageHPInto = game_controller_script.ImageHPInto;
+        ImageSpecialInto = game_controller_script.ImageSpecialInto;
+
         AttackedSoundObject = game_controller_script.AttackedSoundObject;
         DeadSoundObject = game_controller_script.DeadSoundObject;
         InitAttack = Attack;
         player_move_script = this.gameObject.GetComponent<PlayerGunManMoveScript>();
-        sliderHP = SliderHPObject.GetComponent<Slider>();
-        sliderSpecialAttack = SliderSpecialAttackObject.GetComponent<Slider>();
 
         SpecialAttackRange = 100;
+
+        GameObject parent_collider = player_controller_script.Attack1ColliderObject.transform.parent.gameObject;
+        foreach(GameObject collider_event in AttackColiders){
+            AttackColliderEvent attack_collider_script = collider_event.GetComponent<AttackColliderEvent>();
+            attack_collider_script.KnockPower = KnockPower;
+            attack_collider_script.Attack = Attack;
+        }
     }
 
     // Update is called once per frame
@@ -73,8 +87,10 @@ public class PlayerStatusGunMan : MonoBehaviour
             return;
         }
         float timeNow = Time.deltaTime;
-        sliderHP.value = HP / 100.0f;
-        sliderSpecialAttack.value = SpecialAttackRange / 100.0f;
+        ImageHPInto.fillAmount = HP / 100.0f;
+        ImageSpecialInto.fillAmount = SpecialAttackRange / 100.0f;
+        ImageHPInto.DOFillAmount(HP / 100.0f, 0.1f).SetEase(Ease.Linear);
+        ImageHPInto.DOFillAmount(SpecialAttackRange / 100.0f, 0.1f).SetEase(Ease.Linear);
         if(AttackedSoundObject == null)
         {
             AttackedSoundObject = game_controller_script.AttackedSoundObject;

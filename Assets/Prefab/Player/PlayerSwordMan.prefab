@@ -12,13 +12,14 @@ GameObject:
   - component: {fileID: 5855330658063165507}
   - component: {fileID: 8115098848616717091}
   - component: {fileID: 3177354496786121142}
+  - component: {fileID: 6462863176476367879}
   m_Layer: 16
   m_Name: Attack3ColliderObject
   m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &7072246860565317413
 RectTransform:
   m_ObjectHideFlags: 0
@@ -80,8 +81,13 @@ MonoBehaviour:
   mine_status: 0
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
+  parent_tag: 
+  KnockPower: {x: 0, y: 0}
+  Attack: 0
+  StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  CollisionStayMode: 0
 --- !u!114 &3177354496786121142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -95,13 +101,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 0
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -121,7 +127,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 0}
   toggleTransition: 1
   graphic: {fileID: 0}
@@ -154,6 +160,19 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_IsOn: 0
+--- !u!114 &6462863176476367879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 374672006194941650}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f05734c7f00d2d045a94f74c77339c55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  HitEffectPrefab: {fileID: 4657219990857876312, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
 --- !u!1 &764497551787712096
 GameObject:
   m_ObjectHideFlags: 0
@@ -166,13 +185,14 @@ GameObject:
   - component: {fileID: 4199346036693535964}
   - component: {fileID: 323619934607261733}
   - component: {fileID: 9057103864746777646}
+  - component: {fileID: 8241396164276854727}
   m_Layer: 16
   m_Name: Attack1ColliderObject
   m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &7075851724916855622
 RectTransform:
   m_ObjectHideFlags: 0
@@ -234,8 +254,13 @@ MonoBehaviour:
   mine_status: 0
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
+  parent_tag: 
+  KnockPower: {x: 0, y: 0}
+  Attack: 0
+  StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  CollisionStayMode: 0
 --- !u!114 &9057103864746777646
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -249,13 +274,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 0
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -275,7 +300,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 0}
   toggleTransition: 1
   graphic: {fileID: 0}
@@ -308,68 +333,19 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_IsOn: 0
---- !u!1 &2966098357636675476
-GameObject:
+--- !u!114 &8241396164276854727
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4037017495961316572}
-  - component: {fileID: 5806430621888474376}
-  m_Layer: 15
-  m_Name: FootObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &4037017495961316572
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2966098357636675476}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.3515625, y: 1, z: 1}
-  m_Children: []
-  m_Father: {fileID: 881667011782828285}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.134, y: -0.43}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!61 &5806430621888474376
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2966098357636675476}
+  m_GameObject: {fileID: 764497551787712096}
   m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0.18173897, y: 0.49699533}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 2.352946, y: 0.00600937}
-  m_EdgeRadius: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f05734c7f00d2d045a94f74c77339c55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  HitEffectPrefab: {fileID: 4657219990857876312, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
 --- !u!1 &3299053967471985724
 GameObject:
   m_ObjectHideFlags: 0
@@ -401,7 +377,7 @@ Transform:
   - {fileID: 7752849068758137284}
   - {fileID: 7072246860565317413}
   m_Father: {fileID: 881667011782828285}
-  m_RootOrder: 1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4772401472581065620
 GameObject:
@@ -431,7 +407,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 881667011782828285}
-  m_RootOrder: 5
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4805187445487163343
 GameObject:
@@ -445,13 +421,14 @@ GameObject:
   - component: {fileID: 4493089300103401744}
   - component: {fileID: 4169949922973284904}
   - component: {fileID: 3019814711976296981}
+  - component: {fileID: 2589735319439281568}
   m_Layer: 16
   m_Name: Attack2ColliderObject
   m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &7752849068758137284
 RectTransform:
   m_ObjectHideFlags: 0
@@ -513,8 +490,13 @@ MonoBehaviour:
   mine_status: 0
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
+  parent_tag: 
+  KnockPower: {x: 0, y: 0}
+  Attack: 0
+  StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  CollisionStayMode: 0
 --- !u!114 &3019814711976296981
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -528,13 +510,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 0
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -554,7 +536,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 0}
   toggleTransition: 1
   graphic: {fileID: 0}
@@ -587,6 +569,19 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_IsOn: 0
+--- !u!114 &2589735319439281568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4805187445487163343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f05734c7f00d2d045a94f74c77339c55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  HitEffectPrefab: {fileID: 4657219990857876312, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
 --- !u!1 &5579946920438435574
 GameObject:
   m_ObjectHideFlags: 0
@@ -596,8 +591,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3786058703752863184}
-  - component: {fileID: 461741963420905609}
   - component: {fileID: 4238342048920001766}
+  - component: {fileID: 6565595841047580669}
   m_Layer: 8
   m_Name: GroundCheck
   m_TagString: GroundCheck
@@ -613,38 +608,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5579946920438435574}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.005, z: 0}
+  m_LocalPosition: {x: -0.074, y: 0.062, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 881667011782828285}
-  m_RootOrder: 2
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &461741963420905609
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5579946920438435574}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: -0.07129142, y: 0.056307763}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.85741717, y: 0.016978681}
-  m_EdgeRadius: 0
 --- !u!114 &4238342048920001766
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -665,8 +634,28 @@ MonoBehaviour:
   parent_null_or: 1
   PermitParentMode: 1
   DefaultParentGame: {fileID: 0}
-  KeyDownFloor: 0
-  MoveFloorParentDestroy: 0
+--- !u!68 &6565595841047580669
+EdgeCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5579946920438435574}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_EdgeRadius: 0
+  m_Points:
+  - {x: -0.5, y: 0}
+  - {x: 0.5, y: 0}
+  m_AdjacentStartPoint: {x: 0, y: 0}
+  m_AdjacentEndPoint: {x: 0, y: 0}
+  m_UseAdjacentStartPoint: 0
+  m_UseAdjacentEndPoint: 0
 --- !u!1 &5647946911854253112
 GameObject:
   m_ObjectHideFlags: 0
@@ -696,7 +685,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 881667011782828285}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &1255341658829366264
 BoxCollider2D:
@@ -733,16 +722,16 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6672170649621690257}
-  - component: {fileID: 4529246009542054340}
   - component: {fileID: 7387980949556199659}
   - component: {fileID: 8976046107090332757}
+  - component: {fileID: 5456131374384831216}
   m_Layer: 6
   m_Name: GardObject
   m_TagString: GardObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &6672170649621690257
 RectTransform:
   m_ObjectHideFlags: 0
@@ -752,42 +741,16 @@ RectTransform:
   m_GameObject: {fileID: 5785648933861715367}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.3515625, y: 1, z: 1}
+  m_LocalScale: {x: 0.07470703, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 881667011782828285}
-  m_RootOrder: 3
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.333, y: -0.006}
+  m_AnchoredPosition: {x: 0.526, y: 0.707}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!61 &4529246009542054340
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5785648933861715367}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0.007260233, y: 0.71880096}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.9720499, y: 1.2366346}
-  m_EdgeRadius: 0
 --- !u!114 &7387980949556199659
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -801,13 +764,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 0
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -827,9 +790,9 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 0}
-  toggleTransition: 1
+  toggleTransition: 0
   graphic: {fileID: 0}
   m_Group: {fileID: 0}
   onValueChanged:
@@ -861,6 +824,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   GardCollider: 0
+--- !u!61 &5456131374384831216
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5785648933861715367}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -3.9262824, y: 0.020187497}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 7.7052326, y: 1.172513}
+  m_EdgeRadius: 0
 --- !u!1 &7189178524166390491
 GameObject:
   m_ObjectHideFlags: 0
@@ -874,10 +863,10 @@ GameObject:
   - component: {fileID: 4520813427820139436}
   - component: {fileID: 5544489406830624251}
   - component: {fileID: 6321206577063116958}
-  - component: {fileID: 1277301983955887896}
   - component: {fileID: 6858472904458107101}
   - component: {fileID: 6792175198665520830}
   - component: {fileID: 3506468309857396549}
+  - component: {fileID: 2980652441789225678}
   m_Layer: 7
   m_Name: PlayerSwordMan
   m_TagString: Player
@@ -896,7 +885,6 @@ Transform:
   m_LocalPosition: {x: -10.45, y: -3.58, z: 10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 4037017495961316572}
   - {fileID: 3049721164476596317}
   - {fileID: 3786058703752863184}
   - {fileID: 6672170649621690257}
@@ -916,6 +904,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -1016,7 +1005,7 @@ MonoBehaviour:
   speedSpecialInit: 0
   speedRunUp: 4
   speedRunUp_SpecialMode: 6
-  JumpFlap: 500
+  JumpFlap: 8
   JumpNow: 0
   RollSpeed: 300
   RollUpSpeed: 400
@@ -1026,32 +1015,6 @@ MonoBehaviour:
   joystick: {fileID: 0}
   FloatFloor: {fileID: 0}
   PermitMove: 1
---- !u!61 &1277301983955887896
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7189178524166390491}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: -0.055552006, y: 0.68443984}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0}
-    oldSize: {x: 3.125, y: 1.71875}
-    newSize: {x: 3.125, y: 1.71875}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.8658763, y: 1.2044748}
-  m_EdgeRadius: 0
 --- !u!114 &6858472904458107101
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1124,12 +1087,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 500b10977dd51e64290e30a89cf93a7a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SliderHPObject: {fileID: 0}
-  SliderSpecialAttackObject: {fileID: 0}
+  ImageHPInto: {fileID: 0}
+  ImageSpecialInto: {fileID: 0}
   HP: 100
   Attack: 20
-  BigAttackPower: 18.1
-  AttackUp: 25
+  BigAttackPower: 20
+  AttackUp: 22
   SpecialAttackIncreaseTime: 1.1
   SpecialAttackIncreaseTimeForIncreaseGeji: 0.03
   SpecialAttackDecreaseTime: 0.03
@@ -1142,10 +1105,14 @@ MonoBehaviour:
   SpecialAttackPermit: 1
   InitAttack: 0
   Defense: 1
-  BlockDefense: 5
   BlockDefenseHere: 0
   DeadTransformPositionY: -50
   Bullet: 0
+  NextAttackedNone: 0
+  AttackColiders:
+  - {fileID: 764497551787712096}
+  - {fileID: 4805187445487163343}
+  - {fileID: 374672006194941650}
 --- !u!114 &3506468309857396549
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1160,3 +1127,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Vector: {x: 0, y: 0, z: 0}
   VectorFloatMode: 0
+--- !u!70 &2980652441789225678
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7189178524166390491}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -0.012259066, y: 0.6989988}
+  m_Size: {x: 0.7045182, y: 1.2318232}
+  m_Direction: 0

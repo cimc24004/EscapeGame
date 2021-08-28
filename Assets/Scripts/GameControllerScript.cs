@@ -18,8 +18,8 @@ public class GameControllerScript : MonoBehaviour
     public GameObject DeadSoundObject;
     public GameObject BigAttackOrStoreChangeAudioObject;
 
-    public GameObject SliderHPObject;
-    public GameObject SliderSpecialAttackObject;
+    public Image ImageHPInto;
+    public Image ImageSpecialInto;
 
     public Text CharactorDetailText;
 
@@ -63,6 +63,9 @@ public class GameControllerScript : MonoBehaviour
     GameObject CreateControl;
 
     // Start is called before the first frame update
+    private void Awake() {
+        BackGroundCamera = GameObject.FindWithTag("BackgroundCamera");
+    }
     void Start()
     {
         DontDestroyOnLoadObject = GameObject.FindWithTag("DontDestroyOnLoad");
@@ -89,7 +92,6 @@ public class GameControllerScript : MonoBehaviour
         PlayerSkinChangeMode = true;
         Player = GameObject.FindWithTag("Player");
         Vector3 PlayerNewPositionSet;
-        Debug.Log(Player.transform.position);
         player_status = Player.GetComponent<PlayerStatus>();
         player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
 

@@ -150,7 +150,7 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
             similar_boss_move_script.MoveMode = true;
 
             AttackGoMode = false;
-            ResetAttacks();
+            // ResetAttacks();
         }
         if (AttackGoMode && Attack1 == false && Attack2 == false && Attack3 == false && AttackEnd == true && !BlockMode) {
             //anim.SetBool("Attack1", true);

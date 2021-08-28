@@ -41,6 +41,8 @@ public class GunBossControllerScript : MonoBehaviour
 
     public GameObject GunHoldSound;
     AudioSource gun_hold_audio;
+
+    Rigidbody2D rigid;
     // Start is called before the first frame update
     void Start()
     {
@@ -53,6 +55,7 @@ public class GunBossControllerScript : MonoBehaviour
         gun_hold_audio = GunHoldSound.GetComponent<AudioSource>();
         StrikeToggle.gameObject.SetActive(false);
         KickToggle.gameObject.SetActive(false);
+        rigid = this.gameObject.GetComponent<Rigidbody2D>();
     }
 
     // Update is called once per frame
@@ -76,6 +79,7 @@ public class GunBossControllerScript : MonoBehaviour
         }
         if (Dead)
         {
+            Destroy(this.gameObject);
             return;
         }
         if(PlayerFromBossDistance > AttackFireRange && !gun_boss_move.EscapeMode)
@@ -96,6 +100,7 @@ public class GunBossControllerScript : MonoBehaviour
         if (KickAttack)
         {
             KickToggle.isOn = true;
+            rigid.WakeUp();
             anim.SetBool("KickAttack", true);
             if (EscapeAndAttack)
             {
@@ -126,6 +131,7 @@ public class GunBossControllerScript : MonoBehaviour
         if (StrikeAttack)
         {
             StrikeToggle.isOn = true;
+            rigid.WakeUp();
             anim.SetBool("StrikeAttack", true);
             if (EscapeAndAttack)
             {
@@ -182,7 +188,7 @@ public class GunBossControllerScript : MonoBehaviour
     {
         this.transform.localScale = new Vector2(PlayerToEnemy, this.transform.localScale.y);
         GameObject b = Instantiate(Bullet, GunCreatePlace.transform.position, Quaternion.identity);
-        b.GetComponent<BulletScript>().DirectionAndSpeedSet(this.transform.localScale.x, AttackFireGoSpeed, MineNameOfBullet.Boss);
+        b.GetComponent<BulletScript>().StatusSet(this.transform.localScale.x, AttackFireGoSpeed,gun_boss_status.Attack_fire, gun_boss_status.BulletKnockPower, MineNameOfBullet.Boss);
     }
 
     public void GunHoldAudioPlay()

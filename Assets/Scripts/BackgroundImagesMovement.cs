@@ -4,12 +4,14 @@ using UnityEngine;
 
 public class BackgroundImagesMovement : MonoBehaviour
 {
+    public static BackgroundImagesMovement background_image;
     // Start is called before the first frame update
     void Start()
     {
-        
     }
-
+    private void Awake() {
+        background_image = this;
+    }
     public void BackGroundImagesMovement()
     {
 
