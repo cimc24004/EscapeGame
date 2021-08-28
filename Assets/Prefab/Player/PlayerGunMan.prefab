@@ -243,6 +243,7 @@ MonoBehaviour:
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  CollisionStayMode: 0
 --- !u!114 &7990815706537151479
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -674,7 +675,7 @@ MonoBehaviour:
   speedSpecialInit: 0
   speedRunUp: 4
   speedRunUp_SpecialMode: 6
-  JumpFlap: 450
+  JumpFlap: 9
   JumpNow: 0
   RollSpeed: 300
   RollUpSpeed: 400
@@ -850,6 +851,7 @@ MonoBehaviour:
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  CollisionStayMode: 0
 --- !u!114 &7630379710640661866
 MonoBehaviour:
   m_ObjectHideFlags: 0

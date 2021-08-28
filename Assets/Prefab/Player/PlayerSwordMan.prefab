@@ -1003,7 +1003,7 @@ MonoBehaviour:
   speedSpecialInit: 0
   speedRunUp: 4
   speedRunUp_SpecialMode: 6
-  JumpFlap: 500
+  JumpFlap: 9
   JumpNow: 0
   RollSpeed: 300
   RollUpSpeed: 400

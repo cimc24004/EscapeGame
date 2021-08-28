@@ -96,7 +96,7 @@ public class PlayerGunManMoveScript : MonoBehaviour
             if (Input.GetKeyDown(JumpKey))
             {
                 //Jump
-                rigid.AddForce(Vector2.up * JumpFlap);
+                rigid.velocity = (Vector2.up * JumpFlap);
                 Ypower = 1;
 
             }

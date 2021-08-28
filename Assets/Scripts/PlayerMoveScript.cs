@@ -110,7 +110,7 @@ public class PlayerMoveScript : MonoBehaviour
         !JumpNow)
         {
                 //Jump
-            rigid.AddForce(new Vector2(0, y * JumpFlap));
+            rigid.velocity = (new Vector2(0, y * JumpFlap));
             Ypower = 1;
             player_controller_script.StoreReset();
         }
