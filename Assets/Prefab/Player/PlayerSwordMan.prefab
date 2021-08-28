@@ -87,6 +87,7 @@ MonoBehaviour:
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  CollisionStayMode: 0
 --- !u!114 &3177354496786121142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -259,6 +260,7 @@ MonoBehaviour:
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  CollisionStayMode: 0
 --- !u!114 &9057103864746777646
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -494,6 +496,7 @@ MonoBehaviour:
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  CollisionStayMode: 0
 --- !u!114 &3019814711976296981
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -833,7 +836,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.8039424, y: 0.020187527}
+  m_Offset: {x: -3.9262824, y: 0.020187497}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -844,7 +847,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1.4605523, y: 1.172513}
+  m_Size: {x: 7.7052326, y: 1.172513}
   m_EdgeRadius: 0
 --- !u!1 &7189178524166390491
 GameObject:
