@@ -28,7 +28,6 @@ public class PlayerMoveScript : MonoBehaviour
     GroundCheckScript ground_check_script;
     Animator anim;
     GameControllerScript game_controller_script;
-    BackgroundCameraMovement background_camera_move_script;
     PlayerSwordManControllerScript player_controller_script;
     PlayerStatus player_status;
 
@@ -51,9 +50,7 @@ public class PlayerMoveScript : MonoBehaviour
         anim = this.gameObject.GetComponent<Animator>();
         ground_check_script = GroudCheck.GetComponent<GroundCheckScript>();
         game_controller_script = GameObject.FindWithTag("GameController").GetComponent<GameControllerScript>();
-        if(game_controller_script.BackGroundCamera != null){
-            background_camera_move_script = game_controller_script.BackGroundCamera.GetComponent<BackgroundCameraMovement>();
-        }
+
         speedInit = speed;
         player_controller_script = this.gameObject.GetComponent<PlayerSwordManControllerScript>();
         player_status = this.gameObject.GetComponent<PlayerStatus>();
@@ -193,15 +190,6 @@ public class PlayerMoveScript : MonoBehaviour
             x = 0;
             y = 0;
         }
-        if (rigid.velocity.x != 0 || rigid.velocity.y != 0)
-        {
-            if(background_camera_move_script != null){
-                background_camera_move_script.x = VectorX;
-                background_camera_move_script.speed = speed;
-            }
-
-        }
-
     }
 
     IEnumerator DiscibeChangeWaiting()

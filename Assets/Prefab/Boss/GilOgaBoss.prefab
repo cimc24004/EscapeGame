@@ -51,7 +51,6 @@ MonoBehaviour:
   parent_null_or: 0
   PermitParentMode: 1
   DefaultParentGame: {fileID: 3217848891670583592}
-  MoveFloorParentDestroy: 0
 --- !u!68 &1855756164374649930
 EdgeCollider2D:
   m_ObjectHideFlags: 0
@@ -168,6 +167,7 @@ GameObject:
   - component: {fileID: 245224150359364908}
   - component: {fileID: 2719042531818621538}
   - component: {fileID: 7709727181163444412}
+  - component: {fileID: 444420877810762736}
   m_Layer: 3
   m_Name: GilOgaBoss
   m_TagString: Boss
@@ -193,6 +193,7 @@ Transform:
   - {fileID: 1059981436497308505}
   - {fileID: 1196532838901779510}
   - {fileID: 8179693641331431422}
+  - {fileID: 6680267859703847084}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -359,6 +360,7 @@ MonoBehaviour:
   Defense: 37
   DefenseBlock: 38.5
   Attack: 5
+  AttackColiders: []
 --- !u!114 &245224150359364908
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -408,6 +410,19 @@ CapsuleCollider2D:
   m_Offset: {x: -0.050709616, y: 0.69743186}
   m_Size: {x: 0.7580709, y: 1.2428354}
   m_Direction: 0
+--- !u!114 &444420877810762736
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3217848891670583592}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0f3aa6c0e037a94483b53c0d365bdbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  HitEffectObject: {fileID: 6680267859703847083}
 --- !u!1 &3769867874952181700
 GameObject:
   m_ObjectHideFlags: 0
@@ -1144,9 +1159,12 @@ MonoBehaviour:
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
   parent_tag: 
+  KnockPower: {x: 0, y: 0}
+  Attack: 0
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  CollisionStayMode: 0
 --- !u!114 &6665969535183894357
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1543,9 +1561,12 @@ MonoBehaviour:
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
   parent_tag: 
+  KnockPower: {x: 0, y: 0}
+  Attack: 0
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  CollisionStayMode: 0
 --- !u!114 &2990365826629854189
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1732,9 +1753,12 @@ MonoBehaviour:
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
   parent_tag: 
+  KnockPower: {x: 0, y: 0}
+  Attack: 0
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  CollisionStayMode: 0
 --- !u!114 &6542038818837183911
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1807,6 +1831,73 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_IsOn: 0
+--- !u!1001 &2023471731178855411
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 2489415671840561795}
+    m_Modifications:
+    - target: {fileID: 4657219990857876312, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
+      propertyPath: m_Name
+      value: HitEffect
+      objectReference: {fileID: 0}
+    - target: {fileID: 4657219990857876319, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
+      propertyPath: m_RootOrder
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4657219990857876319, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -7.628
+      objectReference: {fileID: 0}
+    - target: {fileID: 4657219990857876319, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -5.295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4657219990857876319, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4657219990857876319, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4657219990857876319, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4657219990857876319, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4657219990857876319, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4657219990857876319, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4657219990857876319, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4657219990857876319, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
+--- !u!1 &6680267859703847083 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4657219990857876312, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
+  m_PrefabInstance: {fileID: 2023471731178855411}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6680267859703847084 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4657219990857876319, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
+  m_PrefabInstance: {fileID: 2023471731178855411}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7111747026888037258
 PrefabInstance:
   m_ObjectHideFlags: 0

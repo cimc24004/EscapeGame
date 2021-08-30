@@ -78,16 +78,7 @@ public class EnemyStatus : MonoBehaviour
             }
             Invoke("Deaded", 1f);
         }
-        if(enemy_animation_change == null)
-        {
-            anim.SetBool("Damage", Damage);
-        }else{
-            if(Damage){
-                enemy_animation_change.anim_status = EnemyAnimationChange.AnimationStatus.Damage;
-                StartCoroutine(MoveTrue());
-            
-            }
-        }
+        anim.SetBool("Damage", Damage);
         if (this.transform.position.y <= -30)
         {
             HP--;

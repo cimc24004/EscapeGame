@@ -6,13 +6,15 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
 {
     EnemyAnimationChange enemy_animation_change;
     public float OnColliderRange;
-    public float OnMoveRange;
-    public float LessStop;
     GameObject Target;
 
     EnemyStatus enemy_status;
 
     ChaseToPlayer chase_to_player;
+
+    public bool AttackOn;
+
+    Animator anim;
     // Start is called before the first frame update
     void Start()
     {
@@ -24,6 +26,7 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
             Debug.Log(g);
             g.SetActive(false);
         }
+        anim = this.gameObject.GetComponent<Animator>();
     }
 
     // Update is called once per frame
@@ -37,11 +40,9 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
             enemy_animation_change.anim_status = EnemyAnimationChange.AnimationStatus.Death;
             return;
         }
-        if (Vector2.Distance(Target.transform.position, this.transform.position) <= OnColliderRange)
-        {
-            enemy_animation_change.anim_status = EnemyAnimationChange.AnimationStatus.Attack;
-        }else{
-            enemy_animation_change.anim_status = EnemyAnimationChange.AnimationStatus.Walk;
+        if(AttackOn){
+            anim.SetTrigger("Attack");
+            AttackOn = false;
         }
     }
 

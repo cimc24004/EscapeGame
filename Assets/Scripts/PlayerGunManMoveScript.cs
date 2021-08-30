@@ -51,7 +51,6 @@ public class PlayerGunManMoveScript : MonoBehaviour
         anim = this.gameObject.GetComponent<Animator>();
         ground_check_script = GroudCheck.GetComponent<GroundCheckScript>();
         game_controller_script = GameObject.FindWithTag("GameController").GetComponent<GameControllerScript>();
-        background_camera_move_script = game_controller_script.BackGroundCamera.GetComponent<BackgroundCameraMovement>();
         speedInit = speed;
         player_controller_script = this.gameObject.GetComponent<PlayerGunManControllerScript>();
         player_status = this.gameObject.GetComponent<PlayerStatusGunMan>();

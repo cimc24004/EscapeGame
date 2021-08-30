@@ -24,6 +24,7 @@ public class ChaseToPlayer : MonoBehaviour
     GroundCheckScript ground_check_script;
 
     EnemyAnimationChange enemy_animation_change;
+    EnemyAttackColliderOnScript enemy_attack_colider_on_script;
 
     public bool Fly;
     public bool StopExist;
@@ -47,6 +48,8 @@ public class ChaseToPlayer : MonoBehaviour
         DefaultLocalScale = this.transform.localScale;
         enemy_animation_change = this.gameObject.GetComponent<EnemyAnimationChange>();
         InitSpeed = speed;
+        enemy_attack_colider_on_script = this.gameObject.GetComponent<EnemyAttackColliderOnScript>();
+
     }
     // Update is called once per frame
     void Update()
@@ -63,8 +66,15 @@ public class ChaseToPlayer : MonoBehaviour
             StartCoroutine(WalkModeTrue());
             // 
         }
-        if(Vector2.Distance(Player.transform.position, this.transform.position) <= MoveRange && Vector2.Distance(Player.transform.position, this.transform.position) >= 1 && WalkMode)
-        {
+        if(enemy_attack_colider_on_script != null){
+            if(enemy_attack_colider_on_script.OnColliderRange >= Mathf.Abs(this.transform.position.x - Player.transform.position.x)){
+                enemy_attack_colider_on_script.AttackOn = true;
+                // return;
+            }else{
+            }
+        }
+        if(Mathf.Abs(this.transform.position.x - Player.transform.position.x) <= MoveRange && Mathf.Abs(this.transform.position.x - Player.transform.position.x) >= 1f && WalkMode)
+        {        
             PermitAnimationMove = true;
             // if (Mathf.Abs(Player.transform.position.y - this.transform.position.y) >= 0.1 && Mathf.Abs(Player.transform.position.y - this.transform.position.y) <= 1)
             // {
@@ -78,6 +88,7 @@ public class ChaseToPlayer : MonoBehaviour
                     Forwards = new Vector2(1 * speed, 0);
                     this.transform.localScale = new Vector3(DefaultLocalScale.x * -1, this.transform.localScale.y, 1);
                 }
+                anim.SetBool("Walk", true);
             // }
 
             // if(Mathf.Abs(Player.transform.position.y - this.transform.position.y) <= 0.6f){
@@ -92,7 +103,11 @@ public class ChaseToPlayer : MonoBehaviour
         else
         {
             // PermitAnimationMove = false;
+            anim.SetBool("Walk", false);
+            anim.SetBool("Stop", true);
+            Forwards = Vector2.zero;
         }
+
         if (WalkMode && GroundMode || Fly && PermitAnimationMove)
         {
             rigid.velocity = Forwards;
@@ -104,8 +119,6 @@ public class ChaseToPlayer : MonoBehaviour
             rigid.velocity = Vector2.zero;
             WalkMode = false;
         }
-        anim.SetBool("Stop", PermitAnimationMove);
-        anim.SetBool("Walk", WalkMode);
     }
     private IEnumerator WalkModeTrue()
     {

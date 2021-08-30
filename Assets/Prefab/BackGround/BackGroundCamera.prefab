@@ -88,8 +88,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MovingPermit: 1
-  speed: 3
-  LateSpeed: 0.1
+  speed: 0.3
   x: 0
   y: 0
   MoveMaxPermit: {x: -376.23, y: -380.18, z: -10}

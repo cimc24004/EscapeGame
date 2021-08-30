@@ -5,9 +5,9 @@ using UnityEngine;
 public class EnemyAnimationChange : MonoBehaviour
 {
     public enum AnimationStatus {
+        Stop,
         Walk,
         Attack,
-        Stop,
         Death,
         Damage
     }
@@ -30,39 +30,39 @@ public class EnemyAnimationChange : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(anim_status != AnimationStatus.Attack)
-        {
-            AttackCollider.SetActive(false);
-        }
-        if (anim_status == AnimationStatus.Attack)
-        {
-            anim.SetTrigger("Attack");
+        // if(anim_status != AnimationStatus.Attack)
+        // {
+        //     AttackCollider.SetActive(false);
+        // }
+        // if (anim_status == AnimationStatus.Attack)
+        // {
+        //     anim.SetTrigger("Attack");
             
-            if(!AttackColiderFromAnimation){
-                AttackCollider.SetActive(true);
-            }
-            chase_to_player.WalkMode = false;
-            chase_to_player.PermitAnimationMove = false;
-        }
-        else if(anim_status == AnimationStatus.Walk)
-        {
-            anim.SetTrigger("Walk");
-            chase_to_player.WalkMode = true;
-            chase_to_player.PermitAnimationMove = true;
-        }
-        else if(anim_status == AnimationStatus.Stop && chase_to_player.StopExist)
-        {
-             anim.SetTrigger("Stop");
-            chase_to_player.WalkMode = false;
-            chase_to_player.PermitAnimationMove = false;
-        }else if(anim_status == AnimationStatus.Death){
-            anim.SetTrigger("Death");
-            chase_to_player.WalkMode = false;
-            chase_to_player.PermitAnimationMove = false;
-        }else if(anim_status == AnimationStatus.Damage){
-            anim.SetTrigger("Damage");
-            chase_to_player.WalkMode = true;
-            chase_to_player.PermitAnimationMove = true;
-        }
+        //     if(!AttackColiderFromAnimation){
+        //         AttackCollider.SetActive(true);
+        //     }
+        //     chase_to_player.WalkMode = false;
+        //     chase_to_player.PermitAnimationMove = false;
+        // }
+        // else if(anim_status == AnimationStatus.Walk)
+        // {
+        //     anim.SetTrigger("Walk");
+        //     chase_to_player.WalkMode = true;
+        //     chase_to_player.PermitAnimationMove = true;
+        // }
+        // else if(anim_status == AnimationStatus.Stop && chase_to_player.StopExist)
+        // {
+        //      anim.SetTrigger("Stop");
+        //     chase_to_player.WalkMode = false;
+        //     chase_to_player.PermitAnimationMove = false;
+        // }else if(anim_status == AnimationStatus.Death){
+        //     anim.SetTrigger("Death");
+        //     chase_to_player.WalkMode = false;
+        //     chase_to_player.PermitAnimationMove = false;
+        // }else if(anim_status == AnimationStatus.Damage){
+        //     anim.SetTrigger("Damage");
+        //     chase_to_player.WalkMode = true;
+        //     chase_to_player.PermitAnimationMove = true;
+        // }
     }
 }

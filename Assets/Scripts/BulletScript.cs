@@ -58,7 +58,7 @@ public class BulletScript : MonoBehaviour
         {
             boss_get_script = BossController.GetComponent<BossControllerOfBossGet>();
         }
-
+        gun_boss_status = GameObject.FindWithTag("Boss").GetComponent<GunBossStatusScript>();
     }
 
     // Update is called once per frame
@@ -122,8 +122,11 @@ public class BulletScript : MonoBehaviour
         }
         if(mine_name == MineNameOfBullet.Boss || mine_name == MineNameOfBullet.Enemy)
         {
+
             if (collision.gameObject.tag == "Player")
             {
+                player_status = collision.gameObject.GetComponent<PlayerStatus>();
+                player_status_gun_man = collision.gameObject.GetComponent<PlayerStatusGunMan>();
                 //player_status.BlockDefenseHere = false;
                 if (gun_boss_status != null)
                 {

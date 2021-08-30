@@ -42,6 +42,8 @@ public class AttackColliderEvent : MonoBehaviour
     PlayerStatusGunMan player_status_gun_man;
 
     EnemyStatus enemy_status;
+
+    FriendStatus friend_status;
     BossStatusSimilarPlayer boss_status_player_similar;
     GunBossStatusScript gun_boss_status;
 
@@ -145,6 +147,12 @@ public class AttackColliderEvent : MonoBehaviour
             boss_status_player_similar = collision.gameObject.GetComponent<BossStatusSimilarPlayer>();
             gun_boss_status = collision.gameObject.GetComponent<GunBossStatusScript>();
             king_boss_status = collision.gameObject.GetComponent<KingBossStatusScript>();
+            HitEffectActiveScript hit_effect_active_script = collision.gameObject.GetComponent<HitEffectActiveScript>();
+            if(hit_effect_active_script != null){
+                Debug.Log("ActiveOné–¢æ•°é€šã‚‹ã¯ãšã ã‚ˆãŠãŠ");
+                hit_effect_active_script.ActiveOn();
+            }
+
             if (collision.CompareTag("Enemy"))
             {
                 enemy_status = collision.gameObject.GetComponent<EnemyStatus>();
@@ -166,7 +174,7 @@ public class AttackColliderEvent : MonoBehaviour
             }
             if (collision.CompareTag("Boss"))
             {
-                //ƒ{ƒX‚ªƒ_ƒ[ƒW‚ğó‚¯‚½‚Æ‚«B
+                //Âƒ{ÂƒXÂ‚ÅÂƒ_ÂƒÂÂ[ÂƒWÂ‚Ä‘ÂÃ³Â‚Å»Â‚ËÂ‚Ä†Â‚Å¤ÂB
                 KingBossController = collision.gameObject.GetComponent<KingBossControllerScript>();
                 EnemyBossSimilarPlayerControllerScript = collision.gameObject.GetComponent<EnemyBossSimilarPlayerControllerScript>();
                 boss_status_player_similar = collision.gameObject.GetComponent<BossStatusSimilarPlayer>();
@@ -175,7 +183,7 @@ public class AttackColliderEvent : MonoBehaviour
                 //GunMan
                 if (gun_boss_status != null)
                 {
-                    //BOSSGUN‚ÌƒXƒNƒŠƒvƒgÀs
+                    //BOSSGUNÂ‚ÄšÂƒXÂƒNÂƒÂŠÂƒvÂƒgÂÅ”Âs
                     gun_boss_status.Damage = true;
 
                     gun_boss_status.Attacked(Attack);
@@ -221,10 +229,10 @@ public class AttackColliderEvent : MonoBehaviour
             boss_status_player_similar = this.gameObject.transform.parent.transform.parent.GetComponent<BossStatusSimilarPlayer>();
             gun_boss_status = this.gameObject.transform.parent.transform.parent.GetComponent<GunBossStatusScript>();
             king_boss_status = this.gameObject.transform.parent.transform.parent.GetComponent<KingBossStatusScript>();
-            // Boss‚ÌUŒ‚II
+            // BossÂ‚ÄšÂUÂŒÂ‚ÂIÂI
             if (collision.CompareTag("Player"))
             {
-                // SimilarBossPlayer‚ÌUŒ‚
+                // SimilarBossPlayerÂ‚ÄšÂUÂŒÂ‚
                 PlayerStatus player_status = collision.gameObject.GetComponent<PlayerStatus>();
                 
                 PlayerStatusGunMan player_status_gun_man = collision.gameObject.GetComponent<PlayerStatusGunMan>();
@@ -270,6 +278,20 @@ public class AttackColliderEvent : MonoBehaviour
                     player_status_gun_man.Attacked(Attack, KnockPower);
                 }
 
+            }else if(collision.CompareTag("Friend")){
+                FriendStatus friend_status = collision.gameObject.GetComponent<FriendStatus>();
+                if(friend_status != null){
+                    friend_status.Attacked(Attack, KnockPower);
+                }
+
+                if(EnemyBossSimilarPlayerControllerScript != null){
+                    EnemyBossSimilarPlayerControllerScript.AttackColliderMode = true;
+                }
+
+                if(KingBossController != null){
+                    KingBossController.AttackColiderMode = true;
+                }
+
             }
         }
         if (mine_status == MineStatus.Enemy)
@@ -280,7 +302,7 @@ public class AttackColliderEvent : MonoBehaviour
                 {
                     enemy_status = EnemyObject.GetComponent<EnemyStatus>();
 
-                    //Enemy‚ÌUŒ‚
+                    //EnemyÂ‚ÄšÂUÂŒÂ‚
                     PlayerStatus player_status = collision.gameObject.GetComponent<PlayerStatus>();
                     player_status_gun_man = collision.gameObject.GetComponent<PlayerStatusGunMan>();
                     if(player_status != null)
@@ -294,6 +316,11 @@ public class AttackColliderEvent : MonoBehaviour
                         player_status_gun_man.Attacked(Attack, KnockPower);
                     }
 
+                }else if(collision.CompareTag("Friend")){
+                    FriendStatus friend_status = collision.gameObject.GetComponent<FriendStatus>();
+                    if(friend_status != null){
+                        friend_status.Attacked(Attack, KnockPower);
+                    }
                 }
             }
         }
@@ -310,7 +337,7 @@ public class AttackColliderEvent : MonoBehaviour
                 {
                     enemy_status = EnemyObject.GetComponent<EnemyStatus>();
 
-                    //Enemy‚ÌUŒ‚
+                    //EnemyÂ‚ÄšÂUÂŒÂ‚
                     PlayerStatus player_status = collision.gameObject.GetComponent<PlayerStatus>();
                     player_status_gun_man = collision.gameObject.GetComponent<PlayerStatusGunMan>();
                     if(player_status != null)
@@ -324,6 +351,11 @@ public class AttackColliderEvent : MonoBehaviour
                         player_status_gun_man.Attacked(Attack, KnockPower);
                     }
 
+                }else if(collision.CompareTag("Friend")){
+                    FriendStatus friend_status = collision.gameObject.GetComponent<FriendStatus>();
+                    if(friend_status != null){
+                        friend_status.Attacked(Attack, KnockPower);
+                    }
                 }
             }
         }
@@ -334,10 +366,10 @@ public class AttackColliderEvent : MonoBehaviour
             boss_status_player_similar = this.gameObject.transform.parent.transform.parent.GetComponent<BossStatusSimilarPlayer>();
             gun_boss_status = this.gameObject.transform.parent.transform.parent.GetComponent<GunBossStatusScript>();
             king_boss_status = this.gameObject.transform.parent.transform.parent.GetComponent<KingBossStatusScript>();
-            // Boss‚ÌUŒ‚II
+            // BossÂ‚ÄšÂUÂŒÂ‚ÂIÂI
             if (collision.CompareTag("Player"))
             {
-                // SimilarBossPlayer‚ÌUŒ‚
+                // SimilarBossPlayerÂ‚ÄšÂUÂŒÂ‚
                 PlayerStatus player_status = collision.gameObject.GetComponent<PlayerStatus>();
                 
                 PlayerStatusGunMan player_status_gun_man = collision.gameObject.GetComponent<PlayerStatusGunMan>();
@@ -383,6 +415,11 @@ public class AttackColliderEvent : MonoBehaviour
                     player_status_gun_man.Attacked(Attack, KnockPower);
                 }
 
+            }else if(collision.CompareTag("Friend")){
+                FriendStatus friend_status = collision.gameObject.GetComponent<FriendStatus>();
+                if(friend_status != null){
+                    friend_status.Attacked(Attack, KnockPower);
+                }
             }
         }
 

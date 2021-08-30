@@ -25,6 +25,7 @@ TagManager:
   - SelectorManager
   - StageController
   - BackgroundCamera
+  - Friend
   layers:
   - Default
   - TransparentFX
