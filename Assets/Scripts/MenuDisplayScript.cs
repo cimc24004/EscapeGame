@@ -15,6 +15,7 @@ public class MenuDisplayScript : MonoBehaviour
     bool once_select = false;
     public ButtonSelectMine button_select_mine;
     
+    public bool DisplayPermit = true;
 
     SelectorManagerScript selector_manager;
     // Start is called before the first frame update
@@ -49,7 +50,9 @@ public class MenuDisplayScript : MonoBehaviour
 
     public void MenuDisplay()
     {
-        
+        if(!DisplayPermit){
+            return;
+        }
         if (!Display)
         {
             // button_select_mine.SelectGO();

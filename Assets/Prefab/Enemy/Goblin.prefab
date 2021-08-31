@@ -247,9 +247,9 @@ GameObject:
   - component: {fileID: 4921024530337133798}
   - component: {fileID: -1486710398996394577}
   - component: {fileID: -8991957866775050854}
-  - component: {fileID: 2783435865638466814}
   - component: {fileID: 7400334576801086183}
   - component: {fileID: 4855744567928973532}
+  - component: {fileID: 2141571440567592742}
   m_Layer: 3
   m_Name: Goblin
   m_TagString: Enemy
@@ -416,32 +416,6 @@ MonoBehaviour:
   anim_status: 0
   AttackCollider: {fileID: 4223964551078727883}
   AttackColiderFromAnimation: 0
---- !u!61 &2783435865638466814
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8952340591477719684}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: -0.02800709, y: -0.068758294}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5, y: 1.5}
-    newSize: {x: 1.5, y: 1.5}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.2596858, y: 0.37023225}
-  m_EdgeRadius: 0
 --- !u!50 &7400334576801086183
 Rigidbody2D:
   serializedVersion: 4
@@ -476,6 +450,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HitEffectObject: {fileID: 8621689177330423146}
+--- !u!70 &2141571440567592742
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8952340591477719684}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.023865843, y: -0.07861673}
+  m_Size: {x: 0.26178247, y: 0.36005446}
+  m_Direction: 0
 --- !u!1001 &3965314230461306418
 PrefabInstance:
   m_ObjectHideFlags: 0

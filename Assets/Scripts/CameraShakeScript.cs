@@ -5,6 +5,16 @@ using UnityEngine;
 public class CameraShakeScript : MonoBehaviour
 {
     public bool ShakingNow;
+
+    public bool ShakingStart;
+
+    public float magnitude;
+    public float duration;
+    private void Start() {
+        if(ShakingStart){
+            StartCoroutine(Shake(duration, magnitude));
+        }
+    }
     public IEnumerator Shake(float duration, float magnitude)
     {
         Vector3 originalPos = this.transform.position;

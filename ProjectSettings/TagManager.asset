@@ -26,6 +26,7 @@ TagManager:
   - StageController
   - BackgroundCamera
   - Friend
+  - EnvironmentsBGM
   layers:
   - Default
   - TransparentFX

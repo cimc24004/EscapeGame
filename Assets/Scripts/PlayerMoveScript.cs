@@ -43,6 +43,8 @@ public class PlayerMoveScript : MonoBehaviour
     VectorFloatScript vector_float;
 
     public bool PermitMove = true;
+
+    public bool RollPermit = true;
     // Start is called before the first frame update
     void Start()
     {
@@ -77,7 +79,7 @@ public class PlayerMoveScript : MonoBehaviour
         {
             anim.SetInteger("AnimState", 0);
         }
-        if(x != 0 && y <= -1 && !RollMode)
+        if(x != 0 && y <= -1 && !RollMode && RollPermit)
         {
             player_controller_script.big_attack_or_store_audio_play_script.AudioReset();
 

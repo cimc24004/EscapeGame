@@ -2,8 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using DG.Tweening;
 public class SceneMoveScript : MonoBehaviour
 {
+    public bool FadeOut;
     public enum SceneMoveMode
     {
         Start,
@@ -21,9 +24,17 @@ public class SceneMoveScript : MonoBehaviour
 
     bool collision_mode;
 
+    bool SceneMoveGo;
+
     public GameObject PlayerPrefab;
 
     public bool GameOverMode;
+
+    public Image Panel;
+
+    float fade_out_after_time;
+
+    public float FadeOutTime;
     // Start is called before the first frame update
     void Start()
     {
@@ -54,7 +65,11 @@ public class SceneMoveScript : MonoBehaviour
                 collision_mode = false;
             }
         }
-        
+        if(SceneMoveGo){
+            Debug.Log("SceneMoveGOがTrueになりましたーーーーーー");
+
+
+        }
     }
     public void OnClick()
     {
@@ -78,12 +93,31 @@ public class SceneMoveScript : MonoBehaviour
             GroundCheckScript ground_check_script = GroundCheck.GetComponent<GroundCheckScript>();
             ground_check_script.PermitParentMode = false;
         }
-        SceneManager.LoadScene(SceneName);
+        if(!FadeOut){
+            SceneManager.LoadScene(SceneName);
+        }else{
+            Panel.DOFade(endValue: 1, duration: 2f).SetEase(Ease.Linear).OnComplete(() => {
+                OpeningController opening_controller = this.gameObject.GetComponent<OpeningController>();
+                if(opening_controller != null){
+                    opening_controller.FadeOutSound();
+                    opening_controller.LightingCreateMode = false;
+                }
+                StartCoroutine(WaitSceneMove(1f));
+            });
+        }
     }
+
+    public void FadeOutEvent(){
+    } 
 
     void ResetPlayer()
     {
 
+    }
+
+    public IEnumerator WaitSceneMove(float time){
+        yield return new WaitForSeconds(time);
+        SceneManager.LoadScene(SceneName);
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -98,7 +132,6 @@ public class SceneMoveScript : MonoBehaviour
             if (scene_move_mode == SceneMoveMode.Collision)
             {
                 SceneMove();
-
             }
         }   
     }

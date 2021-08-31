@@ -25,7 +25,9 @@ public class GardObjectColliderScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if(player_status == null){
+            player_status = GameObject.FindWithTag("Player").GetComponent<PlayerStatus>();
+        }
     }
 
     void SceneLoaded(Scene scene, LoadSceneMode mode)
@@ -81,7 +83,7 @@ public class GardObjectColliderScript : MonoBehaviour
         if (collision.gameObject.tag == "AttackColliderObject")
         {
             attack_colider_event = collision.gameObject.GetComponent<AttackColliderEvent>();
-
+            Debug.Log("Gardしているーーーーーーーーー");
             if(attack_colider_event.parent_tag == "Boss" || attack_colider_event.parent_tag == "Enemy")
             {
                 //敵類の攻撃だった場合

@@ -50,6 +50,8 @@ public class EnemyBossSimilarPlayerMoveScript : MonoBehaviour
 
     bool JumpGet = false;
 
+    public bool KeyMove = true;
+
     Vector2 MyLocalScale;
     private void Awake()
     {

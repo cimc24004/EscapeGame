@@ -31,14 +31,18 @@ public class ChaseCameraToPlayer : MonoBehaviour
     // Update is called once per frame
 
     private void Update() {
+        if(Player == null){
+            Player = GameObject.FindWithTag("Player");
+        }
         MyPosition = new Vector2(this.transform.position.x, this.transform.position.y);
     }
     void LateUpdate()
     {
         Vector3 TargetTransform = new Vector3(Player.transform.position.x, Player.transform.position.y + 2.3f, transform.position.z);
-        TargetTransform.x = Mathf.Clamp(TargetTransform.x, MinPosition.x, MaxPosition.x);
         // TargetTransform.y = Mathf.Clamp(TargetTransform.x, MinPosition.x, MinPosition.y);
-
+        if(MaxPosition.x != 0 && MaxPosition.y != 0 && MinPosition.x != 0 && MinPosition.y != 0){
+            TargetTransform.x = Mathf.Clamp(TargetTransform.x, MinPosition.x, MaxPosition.x);
+        }
         if(Player == null)
         {
             Player = GameObject.FindWithTag("Player");
@@ -46,9 +50,7 @@ public class ChaseCameraToPlayer : MonoBehaviour
         if (ChaseMode && Player != null)
         {
             this.gameObject.transform.position = Vector3.Lerp(transform.position, TargetTransform, smoothing);
-            if(MaxPosition.x == 0 && MaxPosition.y == 0 && MinPosition.x == 0 && MinPosition.y == 0){
-                this.gameObject.transform.position = Vector3.Lerp(transform.position, TargetTransform, smoothing);
-            }
+
         }
     }
 

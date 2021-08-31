@@ -18,6 +18,9 @@ public class GameControllerScript : MonoBehaviour
     public GameObject DeadSoundObject;
     public GameObject BigAttackOrStoreChangeAudioObject;
 
+    public GameObject HPbars, SpecialBars;
+    
+
     public Image ImageHPInto;
     public Image ImageSpecialInto;
 
@@ -79,7 +82,31 @@ public class GameControllerScript : MonoBehaviour
     void Update()
     {
     }
+    public void ReloadPlayerChange(PlayerNowSkin player_now_skin){
+        GameObject Player = GameObject.FindWithTag("Player");
+       
+        HPbars.SetActive(true);
+        SpecialBars.SetActive(true);
 
+        Vector2 SetPosition = Player.transform.position;
+
+        Destroy(Player);
+        if(player_now_skin == PlayerNowSkin.GunMan){
+            GameObject PlayerNow = Instantiate(PlayerGunMan, SetPosition, Quaternion.identity, DontDestroyOnLoadObject.transform);
+            PlayerStatusGunMan player_status_gun_man = PlayerNow.GetComponent<PlayerStatusGunMan>();
+            
+            ImageSpecialInto.fillAmount = player_status_gun_man.SpecialAttackRange / 100.0f;
+            ImageHPInto.fillAmount = player_status_gun_man.HP / 100.0f;
+        
+        }else if(player_now_skin == PlayerNowSkin.SwordMan){
+            GameObject PlayerNow = Instantiate(PlayerSwordMan, SetPosition, Quaternion.identity, DontDestroyOnLoadObject.transform);
+            PlayerStatus player_status = PlayerNow.GetComponent<PlayerStatus>();
+            Debug.Log(player_status);
+            Debug.Log("PlayerStatusSwprdManChange!!!!!!!!!!!!!!!!!!!!!!!!!!!FillAmount");
+            ImageSpecialInto.fillAmount = player_status.SpecialAttackRange / 100.0f;
+            ImageHPInto.fillAmount = player_status.HP/ 100.0f;
+        }
+    }
     public void PlayerSkinChange(GameObject ChangePlayer)
     {
         PlayerSkinChangeMode = true;

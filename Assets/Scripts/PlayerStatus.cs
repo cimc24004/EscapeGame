@@ -41,6 +41,7 @@ public class PlayerStatus : MonoBehaviour
     public float InitAttack;
     private Vector2 KnockPower_hi = Vector2.zero;
 
+    public bool DeadEvent = true;
     public float Defense;
     public bool BlockDefenseHere;
     public float DeadTransformPositionY;
@@ -146,6 +147,15 @@ public class PlayerStatus : MonoBehaviour
         BlockDefenseHere = false;
     }
 
+    public void Revival(){
+        HPSet(100);
+
+        player_controller_script.Dead = false;
+
+        rigid.bodyType = RigidbodyType2D.Dynamic;
+        player_controller_script.AttackPermit = true;
+    }
+
     public IEnumerator TimeWaitAttacked(float down, Vector2 KnockPower){
         yield return null;
         if (player_controller_script.Dead || player_move_script.RollMode)
@@ -181,7 +191,9 @@ public class PlayerStatus : MonoBehaviour
                     rigid.bodyType = RigidbodyType2D.Static;
                     audio_play_script.AudioPlay(0f);
                     player_controller_script.ResetAttacks();
-                    StartCoroutine(SceneMoveTimeWait(1.5f));
+                    if(DeadEvent){
+                        StartCoroutine(SceneMoveTimeWait(1.5f));
+                    }
                     once = false;
                 }
             }
@@ -213,7 +225,9 @@ public class PlayerStatus : MonoBehaviour
                 rigid.bodyType = RigidbodyType2D.Static;
                 audio_play_script.AudioPlay(0f);
                 player_controller_script.ResetAttacks();
-                StartCoroutine(SceneMoveTimeWait(1.5f));
+                if(DeadEvent){
+                    StartCoroutine(SceneMoveTimeWait(1.5f));
+                }
                 once = false;
             }
         }
