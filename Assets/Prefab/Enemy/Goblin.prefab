@@ -250,6 +250,7 @@ GameObject:
   - component: {fileID: 7400334576801086183}
   - component: {fileID: 4855744567928973532}
   - component: {fileID: 2141571440567592742}
+  - component: {fileID: 372464634256317873}
   m_Layer: 3
   m_Name: Goblin
   m_TagString: Enemy
@@ -466,6 +467,21 @@ CapsuleCollider2D:
   m_Offset: {x: 0.023865843, y: -0.07861673}
   m_Size: {x: 0.26178247, y: 0.36005446}
   m_Direction: 0
+--- !u!114 &372464634256317873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8952340591477719684}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd033e6e40712764dac027884da8235f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  audioSource: {fileID: 0}
+  audio_play_wait_time: 0
+  DistancePlayAudio: 0
 --- !u!1001 &3965314230461306418
 PrefabInstance:
   m_ObjectHideFlags: 0

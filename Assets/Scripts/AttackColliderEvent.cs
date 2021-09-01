@@ -329,6 +329,7 @@ public class AttackColliderEvent : MonoBehaviour
     }
     private void OnTriggerStay2D(Collider2D collision)
     {
+        Debug.Log("OnTriggerStay2D---------------------------------");
         if (mine_status == MineStatus.Enemy)
         {
             if (EnemyObject != null && Attackto_or == AttackToOr.Player && CollisionStayMode)

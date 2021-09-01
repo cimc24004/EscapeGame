@@ -67,7 +67,7 @@ public class EnemyStatus : MonoBehaviour
             player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
 
         }
-
+        rigid.WakeUp();
         if (HP <= 0)
         {
             rigid.velocity = Vector2.zero;
