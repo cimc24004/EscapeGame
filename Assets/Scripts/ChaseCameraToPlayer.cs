@@ -42,6 +42,7 @@ public class ChaseCameraToPlayer : MonoBehaviour
         // TargetTransform.y = Mathf.Clamp(TargetTransform.x, MinPosition.x, MinPosition.y);
         if(MaxPosition.x != 0 && MaxPosition.y != 0 && MinPosition.x != 0 && MinPosition.y != 0){
             TargetTransform.x = Mathf.Clamp(TargetTransform.x, MinPosition.x, MaxPosition.x);
+            TargetTransform.y = Mathf.Clamp(TargetTransform.y, MinPosition.y, MaxPosition.y);
         }
         if(Player == null)
         {

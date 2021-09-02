@@ -238,6 +238,7 @@ MonoBehaviour:
   RunX: 0
   RollUpSpeed: 400
   RollSpeed: 300
+  KeyMove: 1
 --- !u!114 &7746051476083300528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -299,8 +300,8 @@ MonoBehaviour:
   isGardCollision: 0
   KnockedPower: 0
   KnockPower: {x: 4, y: 0}
-  Defense: 1
-  DefenseBlock: 3
+  Defense: 15
+  DefenseBlock: 15
   Attack: 2
   AttackColiders:
   - {fileID: 8345306428560335210}

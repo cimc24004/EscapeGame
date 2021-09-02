@@ -19,6 +19,7 @@ public class DescTextScript : MonoBehaviour
     {
         Player = GameObject.FindWithTag("Player");
         Mytext = this.gameObject.GetComponent<Text>();
+        Mytext.color = new Color(Mytext.color.r, Mytext.color.g, Mytext.color.b, 0);
     }
 
     // Update is called once per frame
