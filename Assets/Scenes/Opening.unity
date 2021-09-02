@@ -7269,7 +7269,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5207575931544298737, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
       propertyPath: PermitMove
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5207575931544298737, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
       propertyPath: RollPermit
@@ -7277,6 +7277,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5207575931544298737, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
       propertyPath: RollUpSpeed
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5207575931544298737, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: PermitStartMove
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5493618159767974532, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}

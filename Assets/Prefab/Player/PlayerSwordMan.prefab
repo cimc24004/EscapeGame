@@ -970,6 +970,7 @@ MonoBehaviour:
   GroudCheck: {fileID: 5579946920438435574}
   JumpKey: 119
   PermitMove: 1
+  RollPermit: 1
 --- !u!114 &6858472904458107101
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1053,6 +1054,7 @@ MonoBehaviour:
   SpecialAttackMode: 0
   SpecialAttackPermit: 1
   InitAttack: 0
+  DeadEvent: 1
   Defense: 1
   BlockDefenseHere: 0
   DeadTransformPositionY: -50

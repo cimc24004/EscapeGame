@@ -44,6 +44,8 @@ public class PlayerMoveScript : MonoBehaviour
 
     public bool PermitMove = true;
 
+    public bool PermitStartMove = true;
+
     public bool RollPermit = true;
     // Start is called before the first frame update
     void Start()
@@ -152,7 +154,7 @@ public class PlayerMoveScript : MonoBehaviour
             return;
         }
 
-        if(x != 0)
+        if(x != 0 && PermitStartMove)
         {
             this.transform.localScale = new Vector2(x, this.transform.localScale.y);
             anim.SetInteger("AnimState", 1);
@@ -182,7 +184,7 @@ public class PlayerMoveScript : MonoBehaviour
             //rigid.velocity = Vector2.zero;
             return;
         }
-        if (PermitMove)
+        if (PermitMove && PermitStartMove)
         {
             rigid.velocity = new Vector2(Xpower, rigid.velocity.y);
         }

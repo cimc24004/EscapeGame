@@ -74,6 +74,10 @@ public class OpeningController : MonoBehaviour
     GameObject MainBGM;
 
     CanvasGroup canvas_group;
+
+    Rigidbody2D player_rigid;
+
+    int x = 0;
     // Start is called before the first frame update
     void Start()
     {
@@ -87,7 +91,7 @@ public class OpeningController : MonoBehaviour
         cameraShakeScript = EventCamera.GetComponent<CameraShakeScript>();
         StartCoroutine(cameraShakeScript.Shake(cameraShakeScript.duration,cameraShakeScript.magnitude));
         StartCoroutine(MoveChange(PermitMoveTime, true));
-        
+        player_rigid = Player.GetComponent<Rigidbody2D>();   
     }
 
     // Update is called once per frame
@@ -96,11 +100,9 @@ public class OpeningController : MonoBehaviour
         int r = Random.Range(1,3);
         time += Time.deltaTime;
         time_2 += Time.deltaTime;
-        player_move.y = 0;
-        if(Move){
-            player_move.x = 1;
-            player_move.speed = 1f;
 
+        if(Move){
+            
             time_3 += Time.deltaTime;
             Player_anim.SetBool("Run", true);
             if(StartAttackTime < time_3)
@@ -129,9 +131,7 @@ public class OpeningController : MonoBehaviour
                 Move = false;
             }
         }else{
-            player_move.x = 0;
-            player_move.speed = 0f;
-            time_2 = 0;
+
         }
         if(stop_camera){
             time_5 += Time.deltaTime;
@@ -156,7 +156,15 @@ public class OpeningController : MonoBehaviour
         }
 
     }
-
+    private void FixedUpdate() {
+        if(Move){
+            player_rigid.velocity = new Vector2(Player.transform.localScale.x, player_rigid.velocity.y);
+            x = 1;
+        }else{
+            x = 0;
+        }
+        Player_anim.SetInteger("AnimState", this.x);
+    }
     public void FadeOutSound(){
         EnvironmentsBGM.GetComponent<AudioSource>().DOFade(0, 1);
         MainBGM.GetComponent<AudioSource>().DOFade(0, 1);
