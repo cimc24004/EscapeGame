@@ -72,13 +72,15 @@ public class OpeningController : MonoBehaviour
     GameObject EnvironmentsBGM;
 
     GameObject MainBGM;
+
+    CanvasGroup canvas_group;
     // Start is called before the first frame update
     void Start()
     {
         EnvironmentsBGM = GameObject.FindWithTag("EnvironmentsBGM");
         MainBGM = GameObject.FindWithTag("MainBGM");
         player_move = Player.GetComponent<PlayerMoveScript>();
-         player_sword_man_controller = Player.GetComponent<PlayerSwordManControllerScript>();
+        player_sword_man_controller = Player.GetComponent<PlayerSwordManControllerScript>();
         king_anim = King.GetComponent<Animator>();
         Player_anim = Player.GetComponent<Animator>();
         camera_move_opening = EventCamera.GetComponent<CameraMoveOpening>();

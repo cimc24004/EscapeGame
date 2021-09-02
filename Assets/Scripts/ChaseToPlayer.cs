@@ -31,6 +31,7 @@ public class ChaseToPlayer : MonoBehaviour
 
     public float MoveRange = 5;
 
+    public float StopRange = 1;
     // Start is called before the first frame update
     void Start()
     {
@@ -73,7 +74,7 @@ public class ChaseToPlayer : MonoBehaviour
             }else{
             }
         }
-        if(Mathf.Abs(this.transform.position.x - Player.transform.position.x) <= MoveRange && Mathf.Abs(this.transform.position.x - Player.transform.position.x) >= 1f && WalkMode)
+        if(Mathf.Abs(this.transform.position.x - Player.transform.position.x) <= MoveRange && Mathf.Abs(this.transform.position.x - Player.transform.position.x) >= StopRange && WalkMode)
         {        
             PermitAnimationMove = true;
             // if (Mathf.Abs(Player.transform.position.y - this.transform.position.y) >= 0.1 && Mathf.Abs(Player.transform.position.y - this.transform.position.y) <= 1)

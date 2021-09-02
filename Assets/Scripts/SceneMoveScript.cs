@@ -30,11 +30,13 @@ public class SceneMoveScript : MonoBehaviour
 
     public bool GameOverMode;
 
-    public Image Panel;
+    public CanvasGroup TargetCanvasGroup;
 
     float fade_out_after_time;
 
     public float FadeOutTime;
+
+    public float SceneMoveTimeAfterFadeOut;
     // Start is called before the first frame update
     void Start()
     {
@@ -96,13 +98,14 @@ public class SceneMoveScript : MonoBehaviour
         if(!FadeOut){
             SceneManager.LoadScene(SceneName);
         }else{
-            Panel.DOFade(endValue: 1, duration: 2f).SetEase(Ease.Linear).OnComplete(() => {
+            TargetCanvasGroup.DOFade(endValue: 1, duration: 2f).SetEase(Ease.Linear).OnComplete(() => {
+            Debug.Log("OnComplete!!!!!!!!!!!!!!!!!!!!!!1");
                 OpeningController opening_controller = this.gameObject.GetComponent<OpeningController>();
                 if(opening_controller != null){
                     opening_controller.FadeOutSound();
                     opening_controller.LightingCreateMode = false;
                 }
-                StartCoroutine(WaitSceneMove(1f));
+                StartCoroutine(WaitSceneMove(SceneMoveTimeAfterFadeOut));
             });
         }
     }

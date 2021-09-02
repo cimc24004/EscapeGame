@@ -157,6 +157,7 @@ MonoBehaviour:
   Fly: 0
   StopExist: 0
   MoveRange: 5
+  StopRange: 0.5
 --- !u!95 &7193423520800936064
 Animator:
   serializedVersion: 3
@@ -232,7 +233,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: fda058479247b3d44946ca10f03b795b, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0

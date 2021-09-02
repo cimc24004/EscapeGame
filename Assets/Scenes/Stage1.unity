@@ -2979,6 +2979,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 109434947295299328, guid: 47bfbd7cab7d8c44b971a4559cf9fc34, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4467731644589653525, guid: 47bfbd7cab7d8c44b971a4559cf9fc34, type: 3}
       propertyPath: m_RootOrder
       value: 3
