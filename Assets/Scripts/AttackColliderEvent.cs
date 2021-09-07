@@ -168,7 +168,10 @@ public class AttackColliderEvent : MonoBehaviour
                     }
                     enemy_status.Damage = true;
                     // collision.gameObject.GetComponent<AudioSource>().Play();
-                    collision.gameObject.GetComponent<ChaseToPlayer>().WalkMode = false;
+                    ChaseToPlayer chase_to_player = collision.gameObject.GetComponent<ChaseToPlayer>();
+                    if(chase_to_player != null){
+                        chase_to_player.WalkMode = false;
+                    }
                     enemy_status.Attacked(Attack, KnockPower);
                 }
             }

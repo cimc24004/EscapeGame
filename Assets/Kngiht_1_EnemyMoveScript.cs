@@ -82,6 +82,7 @@ public class Kngiht_1_EnemyMoveScript : MonoBehaviour
             }
         }
         if(Jump == true){
+            enemy_1_controller.ResetAttacks();
             MovePermit = false;
         }else{
             MovePermit = true;

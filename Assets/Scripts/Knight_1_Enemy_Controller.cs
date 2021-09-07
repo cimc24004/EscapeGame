@@ -60,15 +60,19 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
             if(AttackDownGo && !ground_check_script.Ground){
                 rigid.AddForce(new Vector2(0, -10));
                 anim.SetTrigger("AttackDown");
+                
                 AttackDownNow = true;
             }
             if(!AttackDownGo && !knight_1_enemy_move.Jump){
                 Attack(attack_mode);
             }
         }
+        if(AttackDownNow){
+            ResetAttacks();
+        }
         if(ground_check_script.Ground && AttackDownNow){
-            StartCoroutine(SpeedChange(3, 1));
-            AttackDownNow = false;
+            StartCoroutine(SpeedChange(0.5f));
+            
         }
     }
 
@@ -86,10 +90,11 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
         }
         AttackGO = false;
     }
-    IEnumerator SpeedChange(float speed, float time){
+    IEnumerator SpeedChange(float time){
         rigid.velocity = Vector2.zero;
-        anim.SetBool("Move", false);
         knight_1_enemy_move.JumpPermit = false;
+        AttackDownNow = false;
+        anim.SetBool("Walk", false);
         yield return new WaitForSeconds(time);
         knight_1_enemy_move.speed = knight_1_enemy_move.InitSpeed;
         knight_1_enemy_move.JumpPermit = true;
@@ -107,6 +112,10 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
         Attack3Object.isOn = true;
     }
 
+    public void AttackDownStart(){
+        AttackDownObject.isOn = true;
+    }
+
     public void Attack1End(){
         attack_mode = AttackMode.Attack2;
     }
@@ -116,6 +125,8 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
     public void Attack3End(){
         attack_mode = AttackMode.Attack1;
     }
+
+
     public void AttacksStart(){
         AttackNow = true;
     }

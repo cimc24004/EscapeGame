@@ -74,6 +74,8 @@ public class EnemyStatus : MonoBehaviour
             if(DeadAnimationExist){
                 if(enemy_animation_change != null){
                     enemy_animation_change.anim_status = EnemyAnimationChange.AnimationStatus.Death;
+                }else{
+                    anim.SetTrigger("Death");
                 }
             }
             Invoke("Deaded", 1f);
