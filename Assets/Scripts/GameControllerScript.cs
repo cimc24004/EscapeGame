@@ -84,11 +84,12 @@ public class GameControllerScript : MonoBehaviour
     }
     public void ReloadPlayerChange(PlayerNowSkin player_now_skin){
         GameObject Player = GameObject.FindWithTag("Player");
-       
+        GroundCheckScript ground_check_script = Player.transform.Find("GroundCheck").GetComponent<GroundCheckScript>();
         HPbars.SetActive(true);
         SpecialBars.SetActive(true);
 
         Vector2 SetPosition = Player.transform.position;
+        status_save.DefaultObject = ground_check_script.DefaultParentGame;
 
         Destroy(Player);
         if(player_now_skin == PlayerNowSkin.GunMan){
@@ -101,6 +102,8 @@ public class GameControllerScript : MonoBehaviour
         }else if(player_now_skin == PlayerNowSkin.SwordMan){
             GameObject PlayerNow = Instantiate(PlayerSwordMan, SetPosition, Quaternion.identity, DontDestroyOnLoadObject.transform);
             PlayerStatus player_status = PlayerNow.GetComponent<PlayerStatus>();
+            PlayerNow.transform.Find("GroundCheck").GetComponent<GroundCheckScript>().DefaultParentGame = status_save.DefaultObject;
+            
             Debug.Log(player_status);
             Debug.Log("PlayerStatusSwprdManChange!!!!!!!!!!!!!!!!!!!!!!!!!!!FillAmount");
             ImageSpecialInto.fillAmount = player_status.SpecialAttackRange / 100.0f;

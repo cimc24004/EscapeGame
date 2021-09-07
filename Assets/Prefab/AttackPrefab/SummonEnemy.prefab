@@ -117,7 +117,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e1e8f1ccf5f9964b95b7ef714243b57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SummonObject: {fileID: 2812863728033416325, guid: bccb6da39aa0d8d4fb1c65e3f28aaf13, type: 3}
+  SummonObject: {fileID: 2812863728033416325, guid: 70057c153747cb844b5b2f58f431370e, type: 3}
   UppingY: -6.5
   UppingSpeed: 0.02
   WaitingTime: 2

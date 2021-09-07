@@ -98,7 +98,7 @@ public class SceneMoveScript : MonoBehaviour
         if(!FadeOut){
             SceneManager.LoadScene(SceneName);
         }else{
-            TargetCanvasGroup.DOFade(endValue: 1, duration: 2f).SetEase(Ease.Linear).OnComplete(() => {
+            TargetCanvasGroup.DOFade(endValue: 1, duration: FadeOutTime).SetEase(Ease.Linear).OnComplete(() => {
             Debug.Log("OnComplete!!!!!!!!!!!!!!!!!!!!!!1");
                 OpeningController opening_controller = this.gameObject.GetComponent<OpeningController>();
                 if(opening_controller != null){
@@ -106,6 +106,7 @@ public class SceneMoveScript : MonoBehaviour
                     opening_controller.LightingCreateMode = false;
                 }
                 StartCoroutine(WaitSceneMove(SceneMoveTimeAfterFadeOut));
+                // TargetCanvasGroup.DOKill();
             });
         }
     }
@@ -125,6 +126,8 @@ public class SceneMoveScript : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        Debug.Log(collision.gameObject.name);
+        Debug.Log(collision.gameObject.tag);
      if(collision.gameObject.tag == "Player" && scene_move_mode == SceneMoveMode.Collision || scene_move_mode == SceneMoveMode.CollisionAndKey)
         {
 
@@ -134,6 +137,7 @@ public class SceneMoveScript : MonoBehaviour
             }
             if (scene_move_mode == SceneMoveMode.Collision)
             {
+                Debug.Log("SceneMove");
                 SceneMove();
             }
         }   

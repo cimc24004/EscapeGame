@@ -40,8 +40,6 @@ public class BackgroundCameraMovement : MonoBehaviour
             Player = GameObject.FindWithTag("Player");
         }
         Vector3 TargetPosition = new Vector3(Player.transform.position.x, Player.transform.position.y, this.transform.position.z);
-        Debug.Log("TargetPosition: " + TargetPosition);
-        Debug.Log("MyPosition: " + this.transform.position);
             transform.position = new Vector3(this.transform.position.x + Player.GetComponent<Rigidbody2D>().velocity.x * speed * Time.deltaTime, this.transform.position.y, this.transform.position.z);
         if (MoveMaxPermit.x <= this.transform.position.x)
         {

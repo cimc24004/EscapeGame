@@ -65,6 +65,7 @@ public class GroundCheckScript : MonoBehaviour
     }*/
     private void OnTriggerStay2D(Collider2D collision)
     {
+        Debug.Log(collision.gameObject.tag);
         if (collision.gameObject.tag == "Ground")
         {
             Ground = true;

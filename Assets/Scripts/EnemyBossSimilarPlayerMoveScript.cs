@@ -53,6 +53,10 @@ public class EnemyBossSimilarPlayerMoveScript : MonoBehaviour
     public bool KeyMove = true;
 
     Vector2 MyLocalScale;
+
+    ChaseToPlayer chase_to_player;
+
+    public bool PermitMove = true;
     private void Awake()
     {
         enemy_boss_similar_player = this;
@@ -70,6 +74,7 @@ public class EnemyBossSimilarPlayerMoveScript : MonoBehaviour
         InitSpeed = speed;
         player_move = Player.GetComponent<PlayerMoveScript>();
         gun_man_player_move = Player.GetComponent<PlayerGunManMoveScript>();
+        chase_to_player = this.gameObject.GetComponent<ChaseToPlayer>();
    }
 
     // Update is called once per frame
@@ -86,6 +91,7 @@ public class EnemyBossSimilarPlayerMoveScript : MonoBehaviour
         PlayerToEnemy = Player.transform.position.x - this.transform.position.x;
         MeForTarget_distance = Vector2.Distance(this.transform.position, Player.transform.position);
         TimeGet += Time.deltaTime;
+
 
 
         if (enemy_boss_controller.BlockMode)
@@ -180,10 +186,11 @@ public class EnemyBossSimilarPlayerMoveScript : MonoBehaviour
         }
         else
         {
+            
             TimeGet2 += Time.deltaTime;
             if (TimeGet2 > 1 && !RollGoMode && !RollMode)
             {
-                int r = Random.Range(1, 3);
+                int r = Random.Range(1, 2);
                 if (r == 1)
                 {
                     RollGoMode = true;
@@ -193,7 +200,17 @@ public class EnemyBossSimilarPlayerMoveScript : MonoBehaviour
             RunMode = false;
             WalkMode = true;
         }
-
+        if(chase_to_player != null){    
+            Debug.Log("ChaseToPlayerScriptはあります！！！");
+            if(Mathf.Abs(PlayerToEnemy) > chase_to_player.MoveRange){
+                Debug.Log("PlayerToEnemy > chase_to_player.MoveRange");
+                RunMode = false;
+                WalkMode = false;
+                PermitMove = false;
+            }else{
+                PermitMove = true;
+            }
+        }
         if (MeForTarget_distance < 3 && MoveMode)
         {
                 JumpMode = true;
@@ -214,11 +231,22 @@ public class EnemyBossSimilarPlayerMoveScript : MonoBehaviour
         {
             speed = 0;
         }
-        anim.SetInteger("AnimState", (int)RunX);
-        anim.SetBool("Grounded", GroundCheckScript.Ground);
-        anim.SetFloat("AirSpeedY", Ypower);
-        rigid.velocity = new Vector2(x * speed, 0);
 
+        anim.SetBool("Grounded", GroundCheckScript.Ground);
+        if(PermitMove){
+            anim.SetFloat("AirSpeedY", Ypower);
+        }else{
+            RunX = 0;
+        }
+            anim.SetInteger("AnimState", (int)RunX);
+    }
+
+    private void FixedUpdate() {
+        if(PermitMove){
+            rigid.velocity = new Vector2(x * speed, rigid.velocity.y);
+        }else{
+            rigid.velocity = new Vector2(0, rigid.velocity.y);
+        }
     }
 
     public void RollEvent()

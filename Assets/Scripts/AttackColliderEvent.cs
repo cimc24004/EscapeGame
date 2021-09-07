@@ -298,6 +298,7 @@ public class AttackColliderEvent : MonoBehaviour
         {
             if (EnemyObject != null && Attackto_or == AttackToOr.Player && !CollisionStayMode)
             {
+                Debug.Log("EnemyObject------------------------");
                 if (collision.gameObject.CompareTag("Player"))
                 {
                     enemy_status = EnemyObject.GetComponent<EnemyStatus>();

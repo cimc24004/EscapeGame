@@ -32,6 +32,7 @@ public class ChaseToPlayer : MonoBehaviour
     public float MoveRange = 5;
 
     public float StopRange = 1;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -81,15 +82,16 @@ public class ChaseToPlayer : MonoBehaviour
             // {
                 if (Player.transform.position.x - this.transform.position.x < -0.01f)
                 {
-                    Forwards = new Vector2(-1 * speed, 0);
+                    Forwards = new Vector2(-1 * speed, rigid.velocity.y);
                     this.transform.localScale = new Vector3(DefaultLocalScale.x * 1, this.transform.localScale.y, 1);
                 }
                 else if (Player.transform.position.x - this.transform.position.x > 0.01f)
                 {
-                    Forwards = new Vector2(1 * speed, 0);
+                    Forwards = new Vector2(1 * speed, rigid.velocity.y);
                     this.transform.localScale = new Vector3(DefaultLocalScale.x * -1, this.transform.localScale.y, 1);
                 }
                 anim.SetBool("Walk", true);
+                anim.SetBool("Stop", false);
             // }
 
             // if(Mathf.Abs(Player.transform.position.y - this.transform.position.y) <= 0.6f){
@@ -101,7 +103,7 @@ public class ChaseToPlayer : MonoBehaviour
 
 
         }
-        else
+        else if( Mathf.Abs(this.transform.position.x - Player.transform.position.x) < StopRange)
         {
             // PermitAnimationMove = false;
             anim.SetBool("Walk", false);
