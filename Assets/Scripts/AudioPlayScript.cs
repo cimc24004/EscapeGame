@@ -40,9 +40,15 @@ public class AudioPlayScript : MonoBehaviour
 
     
 
-    public void AudioChangeAndPlay(AudioClip audio_clip, float time){
-        audio_source.clip = audio_clip;
-        AudioPlay(time);
+    public void AudioChangeAndPlay(AudioClip audio_clip, float time, AudioSource target_source = null){
+        if(target_source == null){
+            audio_source.clip = audio_clip;
+            AudioPlay(time);
+        }else{
+            target_source.clip = audio_clip;
+            AudioPlay(time);    
+        }
+
     }
     public void AudioPlayLoopBGM()
     {

@@ -139,7 +139,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: f82945bf94a7e4448a72f36a4ff15370, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -240,6 +240,7 @@ MonoBehaviour:
   RollUpSpeed: 400
   RollSpeed: 300
   KeyMove: 1
+  PermitMove: 1
 --- !u!114 &7746051476083300528
 MonoBehaviour:
   m_ObjectHideFlags: 0

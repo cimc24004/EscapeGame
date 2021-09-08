@@ -138,7 +138,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: f82945bf94a7e4448a72f36a4ff15370, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -160,7 +160,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: ae297123f091bbf4e8f1835eb98fb293, type: 3}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -238,6 +238,8 @@ MonoBehaviour:
   RunX: 0
   RollUpSpeed: 400
   RollSpeed: 300
+  KeyMove: 1
+  PermitMove: 1
 --- !u!114 &7746051476083300528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -299,9 +301,9 @@ MonoBehaviour:
   isGardCollision: 0
   KnockedPower: 0
   KnockPower: {x: 5, y: 2}
-  Defense: 37
-  DefenseBlock: 38.5
-  Attack: 5
+  Defense: 18
+  DefenseBlock: 18.5
+  Attack: 2
   AttackColiders:
   - {fileID: 8345306428560335210}
   - {fileID: 8163797807057285316}
@@ -797,7 +799,7 @@ MonoBehaviour:
   parent_tag: 
   KnockPower: {x: 0, y: 0}
   Attack: 0
-  StartHideMe: 0
+  StartHideMe: 1
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
   CollisionStayMode: 0
@@ -956,7 +958,7 @@ MonoBehaviour:
   parent_tag: 
   KnockPower: {x: 0, y: 0}
   Attack: 0
-  StartHideMe: 0
+  StartHideMe: 1
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
   CollisionStayMode: 0
@@ -1148,7 +1150,7 @@ MonoBehaviour:
   parent_tag: 
   KnockPower: {x: 0, y: 0}
   Attack: 0
-  StartHideMe: 0
+  StartHideMe: 1
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
   CollisionStayMode: 0

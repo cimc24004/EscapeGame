@@ -54,10 +54,13 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
     public Color32 SpecialAttackMyColor;
     public bool AttackPermit = false;
     float time_2;
+    float time_3;
+
     float time;
     public bool PermitAll = true;
     public bool BlockPermit = true;
     public bool BlockGo = false;
+
 
     GameObject Player;
     PlayerSwordManControllerScript player_controller;
@@ -92,7 +95,13 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        if(Attack1ColliderObject.gameObject.activeSelf || Attack2ColliderObject.activeSelf || Attack3ColliderObject.activeSelf){
+            time_3 += Time.deltaTime;
+            if(time_3 > 1){
+                ResetAttacks();
+                time_3 = 0;
+            }
+        }
         if(Player == null)
         {
             Player = GameObject.FindWithTag("Player");
