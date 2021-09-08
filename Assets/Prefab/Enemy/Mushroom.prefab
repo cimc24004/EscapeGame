@@ -60,7 +60,9 @@ MonoBehaviour:
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 4152467511451692404}
+  attack_collider_get_script: {fileID: 0}
   CollisionStayMode: 0
+  MyParent: {fileID: 4152467511451692404}
 --- !u!61 &4444436087589197617
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -287,6 +289,7 @@ MonoBehaviour:
   Damage: 0
   HP: 100
   Attack: 2
+  Defense: 0
   Dead: 0
   DeadAnimationExist: 1
   PlayerControllerScript: {fileID: 0}
@@ -314,6 +317,7 @@ MonoBehaviour:
   Fly: 0
   StopExist: 1
   MoveRange: 5
+  StopRange: 1
 --- !u!114 &-4048956661967988684
 MonoBehaviour:
   m_ObjectHideFlags: 0

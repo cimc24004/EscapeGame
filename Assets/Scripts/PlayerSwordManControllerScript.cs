@@ -92,6 +92,8 @@ public class PlayerSwordManControllerScript : MonoBehaviour
     Rigidbody2D rigid;
 
     GroundCheckScript ground_check_script;
+
+    AttackColliderGetScript attack_collider_get;
     // Start is called before the first frame update
     void Start()
     {
@@ -110,7 +112,7 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         Myinitcolor = this.gameObject.GetComponent<SpriteRenderer>().color;
         player_move_script = this.gameObject.GetComponent<PlayerMoveScript>();
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
-
+        attack_collider_get = this.gameObject.GetComponent<AttackColliderGetScript>();
         big_attack_or_store_audio = game_controller_script.BigAttackOrStoreChangeAudioObject.GetComponent<BigAttackOrStoreChangeAudioPlay>();
         big_attack_or_store_audio_play_script = big_attack_or_store_audio.GetComponent<AudioPlayScript>();
 
@@ -228,12 +230,12 @@ public class PlayerSwordManControllerScript : MonoBehaviour
     }
     public void AttacksMiddle()
     {
-        if (AttackColliderMode)
+        if (attack_collider_get.AttackColliderMode)
         {
             //当たった場合
             SoundChangeAttack.AudioPlay(AttackMode.AttackHit);
-            AttackColliderMode = false;
-        }else if (!AttackColliderMode)
+            attack_collider_get.AttackColliderMode = false;
+        }else if (!attack_collider_get.AttackColliderMode)
         {
             //空振りの場合
             SoundChangeAttack.AudioPlay(AttackMode.AttackNone);

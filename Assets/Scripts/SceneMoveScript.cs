@@ -4,9 +4,14 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using DG.Tweening;
-public class SceneMoveScript : MonoBehaviour
+using Sirenix.OdinInspector;
+using UnityEngine.Events;
+using UnityEngine.EventSystems;
+public class SceneMoveScript : SerializedMonoBehaviour
 {
     public bool FadeOut;
+
+    public UnityEvent action;
     public enum SceneMoveMode
     {
         Start,
@@ -37,6 +42,8 @@ public class SceneMoveScript : MonoBehaviour
     public float FadeOutTime;
 
     public float SceneMoveTimeAfterFadeOut;
+
+    bool once;
     // Start is called before the first frame update
     void Start()
     {
@@ -101,9 +108,10 @@ public class SceneMoveScript : MonoBehaviour
             TargetCanvasGroup.DOFade(endValue: 1, duration: FadeOutTime).SetEase(Ease.Linear).OnComplete(() => {
             Debug.Log("OnComplete!!!!!!!!!!!!!!!!!!!!!!1");
                 OpeningController opening_controller = this.gameObject.GetComponent<OpeningController>();
-                if(opening_controller != null){
+                if(opening_controller != null && !once){
                     opening_controller.FadeOutSound();
                     opening_controller.LightingCreateMode = false;
+                    once = true;
                 }
                 StartCoroutine(WaitSceneMove(SceneMoveTimeAfterFadeOut));
                 // TargetCanvasGroup.DOKill();

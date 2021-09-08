@@ -13,10 +13,6 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
     public bool Attack2 = false;
     public bool Attack3 = false;
     public bool Attack3End = false;
-
-
-
-    public bool AttackColliderMode = false;
     public bool AttackSoundMode = false;
     public bool SpecialAttackPermit = false;
 
@@ -66,6 +62,8 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
     PlayerSwordManControllerScript player_controller;
     PlayerGunManControllerScript player_gun_man_controller;
 
+    AttackColliderGetScript attack_collider_get;
+
     EnemyBossSimilarPlayerMoveScript similar_boss_move_script;
     // Start is called before the first frame update
     void Start()
@@ -82,9 +80,12 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
         Attack3_collider_toggle.isOn = false;
 
         Player = GameObject.FindWithTag("Player");
+        
         player_controller = Player.GetComponent<PlayerSwordManControllerScript>();
         player_gun_man_controller = Player.GetComponent<PlayerGunManControllerScript>();
         similar_boss_move_script = GetComponent<EnemyBossSimilarPlayerMoveScript>();
+        attack_collider_get = this.gameObject.GetComponent<AttackColliderGetScript>();
+
         GardObject.SetActive(false);
     }
 
@@ -248,14 +249,14 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
     public void AttacksMiddle()
     {
 
-        if (AttackColliderMode)
+        if (attack_collider_get.AttackColliderMode)
         {
             //ìñÇΩÇ¡ÇΩèÍçá
             
             SoundChangeAttack.AudioPlay(AttackMode.AttackHit);
-            AttackColliderMode = false;
+            attack_collider_get.AttackColliderMode = false;
         }
-        else if (!AttackColliderMode)
+        else if (!attack_collider_get.AttackColliderMode)
         {
             //ãÛêUÇËÇÃèÍçá
             SoundChangeAttack.AudioPlay(AttackMode.AttackNone);

@@ -83,10 +83,12 @@ MonoBehaviour:
   parent_tag: 
   KnockPower: {x: 0, y: 0}
   Attack: 0
-  StartHideMe: 0
+  StartHideMe: 1
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  attack_collider_get_script: {fileID: 0}
   CollisionStayMode: 0
+  MyParent: {fileID: 7189178524166390491}
 --- !u!114 &3177354496786121142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242,10 +244,12 @@ MonoBehaviour:
   parent_tag: 
   KnockPower: {x: 0, y: 0}
   Attack: 0
-  StartHideMe: 0
+  StartHideMe: 1
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  attack_collider_get_script: {fileID: 0}
   CollisionStayMode: 0
+  MyParent: {fileID: 7189178524166390491}
 --- !u!114 &9057103864746777646
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -464,10 +468,12 @@ MonoBehaviour:
   parent_tag: 
   KnockPower: {x: 0, y: 0}
   Attack: 0
-  StartHideMe: 0
+  StartHideMe: 1
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  attack_collider_get_script: {fileID: 0}
   CollisionStayMode: 0
+  MyParent: {fileID: 7189178524166390491}
 --- !u!114 &3019814711976296981
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -688,7 +694,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6672170649621690257
 RectTransform:
   m_ObjectHideFlags: 0
@@ -824,6 +830,7 @@ GameObject:
   - component: {fileID: 6792175198665520830}
   - component: {fileID: 3506468309857396549}
   - component: {fileID: 2980652441789225678}
+  - component: {fileID: 671111824886891986}
   m_Layer: 7
   m_Name: PlayerSwordMan
   m_TagString: Player
@@ -1095,3 +1102,16 @@ CapsuleCollider2D:
   m_Offset: {x: -0.012259066, y: 0.6989988}
   m_Size: {x: 0.7045182, y: 1.2318232}
   m_Direction: 0
+--- !u!114 &671111824886891986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7189178524166390491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0857799b295467c4ea16be49ac6e2fd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AttackColliderMode: 0

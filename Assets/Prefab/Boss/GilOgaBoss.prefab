@@ -296,6 +296,8 @@ MonoBehaviour:
   RunX: 0
   RollUpSpeed: 400
   RollSpeed: 300
+  KeyMove: 1
+  PermitMove: 1
 --- !u!114 &6980250574432126237
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -312,7 +314,6 @@ MonoBehaviour:
   Attack2: 0
   Attack3: 0
   Attack3End: 0
-  AttackColliderMode: 0
   AttackSoundMode: 0
   SpecialAttackPermit: 0
   AttackEnd: 1
@@ -1164,7 +1165,9 @@ MonoBehaviour:
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  attack_collider_get_script: {fileID: 0}
   CollisionStayMode: 0
+  MyParent: {fileID: 3217848891670583592}
 --- !u!114 &6665969535183894357
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1566,7 +1569,9 @@ MonoBehaviour:
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  attack_collider_get_script: {fileID: 0}
   CollisionStayMode: 0
+  MyParent: {fileID: 3217848891670583592}
 --- !u!114 &2990365826629854189
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1758,7 +1763,9 @@ MonoBehaviour:
   StartHideMe: 0
   ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
   EnemyObject: {fileID: 0}
+  attack_collider_get_script: {fileID: 0}
   CollisionStayMode: 0
+  MyParent: {fileID: 3217848891670583592}
 --- !u!114 &6542038818837183911
 MonoBehaviour:
   m_ObjectHideFlags: 0

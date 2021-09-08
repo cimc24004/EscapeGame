@@ -358,7 +358,9 @@ MonoBehaviour:
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 6693458682701996782}
+  attack_collider_get_script: {fileID: 0}
   CollisionStayMode: 0
+  MyParent: {fileID: 6693458682701996782}
 --- !u!61 &6693458681195147269
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -593,7 +595,9 @@ MonoBehaviour:
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 6693458682701996782}
+  attack_collider_get_script: {fileID: 0}
   CollisionStayMode: 0
+  MyParent: {fileID: 6693458682701996782}
 --- !u!61 &6693458681873429450
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -752,7 +756,9 @@ MonoBehaviour:
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 6693458682701996782}
+  attack_collider_get_script: {fileID: 0}
   CollisionStayMode: 0
+  MyParent: {fileID: 6693458682701996782}
 --- !u!61 &6693458682118817021
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -869,6 +875,7 @@ GameObject:
   - component: {fileID: 6693458682701996566}
   - component: {fileID: 4723381951942296885}
   - component: {fileID: 5328611196047282732}
+  - component: {fileID: 4979338713358943117}
   m_Layer: 13
   m_Name: KingBoss
   m_TagString: Boss
@@ -1121,6 +1128,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HitEffectObject: {fileID: 819484474640488457}
+--- !u!114 &4979338713358943117
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6693458682701996782}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0857799b295467c4ea16be49ac6e2fd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AttackColliderMode: 0
 --- !u!1 &6693458682828034290
 GameObject:
   m_ObjectHideFlags: 0

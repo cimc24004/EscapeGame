@@ -802,7 +802,9 @@ MonoBehaviour:
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 5914341488909902565}
+  attack_collider_get_script: {fileID: 0}
   CollisionStayMode: 1
+  MyParent: {fileID: 5914341488909902565}
 --- !u!1 &7067348080528131470
 GameObject:
   m_ObjectHideFlags: 0
@@ -1076,7 +1078,9 @@ MonoBehaviour:
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 5914341488909902565}
+  attack_collider_get_script: {fileID: 0}
   CollisionStayMode: 1
+  MyParent: {fileID: 5914341488909902565}
 --- !u!1 &7432351119816280042
 GameObject:
   m_ObjectHideFlags: 0

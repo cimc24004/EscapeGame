@@ -250,6 +250,7 @@ MonoBehaviour:
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 856482847}
+  attack_collider_get_script: {fileID: 0}
   CollisionStayMode: 1
 --- !u!224 &270095659
 RectTransform:
@@ -424,6 +425,7 @@ MonoBehaviour:
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 856482847}
+  attack_collider_get_script: {fileID: 0}
   CollisionStayMode: 1
 --- !u!224 &272339517
 RectTransform:
@@ -572,6 +574,7 @@ MonoBehaviour:
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 856482847}
+  attack_collider_get_script: {fileID: 0}
   CollisionStayMode: 0
 --- !u!224 &307717712
 RectTransform:
@@ -1517,6 +1520,10 @@ GameObject:
   - component: {fileID: 856482854}
   - component: {fileID: 856482856}
   - component: {fileID: 856482855}
+  - component: {fileID: 856482857}
+  - component: {fileID: 856482858}
+  - component: {fileID: 856482859}
+  - component: {fileID: 856482860}
   m_Layer: 3
   m_Name: Knight_1_Enemy
   m_TagString: Enemy
@@ -1685,6 +1692,7 @@ MonoBehaviour:
   PlayerToEnemyDistance: 0
   AttackDownPower: 4
   RandomGOTime: 1
+  AttackSoundObject: {fileID: 1052592864}
 --- !u!70 &856482854
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -1818,6 +1826,135 @@ MonoBehaviour:
   JumpNow: 0
   JumpPermit: 1
   MovePermit: 1
+--- !u!114 &856482857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 856482847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0f3aa6c0e037a94483b53c0d365bdbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  HitEffectObject: {fileID: 1035221883}
+--- !u!114 &856482858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 856482847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97bba0b172535d34cb800bd67bee2068, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects:
+    - {fileID: 8300000, guid: 863a4aefa06f6354394638fe929c64fb, type: 3}
+    - {fileID: 8300000, guid: bffd04c63c968ad4fb0e13f0e411bace, type: 3}
+    - {fileID: 8300000, guid: 9a34ae941b8212e4d8a3e91ab6d7adc8, type: 3}
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: audios
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.AudioClip,
+        UnityEngine.AudioModule]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 1|System.Collections.Generic.GenericEqualityComparer`1[[System.String,
+        mscorlib]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 3
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: AttackDownNow
+    - Name: $v
+      Entry: 10
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: AttackDownLift
+    - Name: $v
+      Entry: 10
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: AttackDownLift_2
+    - Name: $v
+      Entry: 10
+      Data: 2
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+--- !u!114 &856482859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 856482847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c966ff4ca828fd4ba21a1bc60236195, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AttackNone: {fileID: 8300000, guid: f3517e51e5b41c14f89b40c1a9de5280, type: 3}
+  AttackHit: {fileID: 8300000, guid: 6022edcf64746ae428115e6d87139951, type: 3}
+--- !u!114 &856482860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 856482847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0857799b295467c4ea16be49ac6e2fd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  AttackColliderMode: 0
 --- !u!1 &860247542
 GameObject:
   m_ObjectHideFlags: 0
@@ -1926,6 +2063,11 @@ EdgeCollider2D:
   m_AdjacentEndPoint: {x: 0, y: 0}
   m_UseAdjacentStartPoint: 0
   m_UseAdjacentEndPoint: 0
+--- !u!1 &1035221883 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4657219990857876312, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
+  m_PrefabInstance: {fileID: 1951356000}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1052592864
 GameObject:
   m_ObjectHideFlags: 0
@@ -1981,9 +2123,9 @@ AudioSource:
   m_GameObject: {fileID: 1052592864}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 4074806907573469952, guid: 440d9ea2ec7e9cb4b9e1e741d234b2ed, type: 2}
   m_audioClip: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -3009,7 +3151,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4657219990857876312, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4657219990857876317, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
       propertyPath: m_Size.x
@@ -3209,6 +3351,7 @@ MonoBehaviour:
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 856482847}
+  attack_collider_get_script: {fileID: 0}
   CollisionStayMode: 1
 --- !u!224 &2114278750
 RectTransform:
@@ -3236,6 +3379,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1633731317194891709, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 1633731317194891709, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
     - target: {fileID: 2134561565054039818, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
       propertyPath: m_Name
       value: DontDestroyOnLoadObject

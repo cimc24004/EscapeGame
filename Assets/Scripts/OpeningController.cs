@@ -62,6 +62,7 @@ public class OpeningController : MonoBehaviour
     CameraShakeScript cameraShakeScript;
     CameraMoveOpening camera_move_opening;
 
+
     public GameObject EventCamera;
     bool once = false;
 
@@ -76,6 +77,8 @@ public class OpeningController : MonoBehaviour
     CanvasGroup canvas_group;
 
     Rigidbody2D player_rigid;
+
+    public AudioSource op_audio;
 
     int x = 0;
     // Start is called before the first frame update
@@ -152,9 +155,8 @@ public class OpeningController : MonoBehaviour
                  
                 }
             }
-
         }
-
+        Debug.Log("IS" + op_audio.isPlaying);
     }
     private void FixedUpdate() {
         if(Move){
@@ -168,6 +170,7 @@ public class OpeningController : MonoBehaviour
     public void FadeOutSound(){
         EnvironmentsBGM.GetComponent<AudioSource>().DOFade(0, 1);
         MainBGM.GetComponent<AudioSource>().DOFade(0, 1);
+        op_audio.Play();
     }
 
     IEnumerator MoveChange(float time, bool move_mode){

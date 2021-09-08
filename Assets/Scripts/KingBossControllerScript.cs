@@ -40,6 +40,8 @@ public class KingBossControllerScript : MonoBehaviour
     SoundChnageAttack sound_change_attack_script;
 
     KingBossMagicScript king_boss_magic;
+
+    AttackColliderGetScript attack_collider_get;
     bool once = false;
 
     bool once_2 = false;
@@ -99,8 +101,8 @@ public class KingBossControllerScript : MonoBehaviour
         sound_change_attack_script = AttackSoundObject.GetComponent<SoundChnageAttack>();
         king_boss_magic = this.gameObject.GetComponent<KingBossMagicScript>();
         StartCoroutine(SummonStart(StartSummonTime));
-
         
+        attack_collider_get = this.gameObject.GetComponent<AttackColliderGetScript>();
     }
 
     // Update is called once per frame
@@ -256,9 +258,9 @@ public class KingBossControllerScript : MonoBehaviour
     }
 
     public void AttacksMiddle(){
-        if(AttackColiderMode){
+        if(attack_collider_get.AttackColliderMode){
             sound_change_attack_script.AudioPlay(AttackMode.AttackHit);
-            AttackColiderMode = false;
+            attack_collider_get.AttackColliderMode = false;
         }else{
             sound_change_attack_script.AudioPlay(AttackMode.AttackNone);
         }

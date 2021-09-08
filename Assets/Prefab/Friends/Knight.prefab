@@ -70,6 +70,7 @@ GameObject:
   - component: {fileID: 1131059716654962604}
   - component: {fileID: 7071872717911495650}
   - component: {fileID: 3504691521695185758}
+  - component: {fileID: 1648871901631877662}
   m_Layer: 7
   m_Name: Knight
   m_TagString: Friend
@@ -331,6 +332,19 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_IsOn: 0
+--- !u!114 &1648871901631877662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1131059716654962597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0857799b295467c4ea16be49ac6e2fd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AttackColliderMode: 0
 --- !u!1 &1827406909338468249
 GameObject:
   m_ObjectHideFlags: 0
@@ -456,7 +470,9 @@ MonoBehaviour:
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 0}
+  attack_collider_get_script: {fileID: 0}
   CollisionStayMode: 0
+  MyParent: {fileID: 1131059716654962597}
 --- !u!61 &1947648446218343218
 BoxCollider2D:
   m_ObjectHideFlags: 0

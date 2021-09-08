@@ -49,8 +49,10 @@ public class BossStatusSimilarPlayer : MonoBehaviour
         Player = GameObject.FindWithTag("Player");
         PlayerSwordManControllerScript = Player.GetComponent<PlayerSwordManControllerScript>();
         PlayerGunManControllerScript = Player.GetComponent<PlayerGunManControllerScript>();
+        
         enemy_boss_move = this.gameObject.GetComponent<EnemyBossSimilarPlayerMoveScript>();
         enemy_boss_controller = this.gameObject.GetComponent<EnemyBossSimilarPlayerControllerScript>();
+        
         GameController = GameObject.FindWithTag("GameController");
         game_controller_script = GameController.GetComponent<GameControllerScript>();
 
@@ -108,6 +110,8 @@ public class BossStatusSimilarPlayer : MonoBehaviour
 
     public void Attacked(float Attacked)
     {
+        Debug.Log(enemy_boss_controller);
+        Debug.Log(enemy_boss_move);
         if (enemy_boss_controller.Dead || enemy_boss_move.RollMode)
         {
             return;

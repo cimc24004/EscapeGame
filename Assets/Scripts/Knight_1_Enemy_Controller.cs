@@ -49,6 +49,22 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
     int AttackDownGoRandom;
 
     float random_time_now;
+
+    bool sound_on_once;
+    bool sound_on_once_2;
+
+
+    public GameObject AttackSoundObject;
+
+    AudioSource attack_sound_source;
+
+    AudioPlayScript audio_play_script_attack_sound;
+
+    AttackColliderGetScript attack_collider_get_script;
+
+    SoundChnageAttack sound_change_attack;
+
+    SoundsController sounds_controller;
     // Start is called before the first frame update
     void Start()
     {
@@ -58,7 +74,13 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
         Player = GameObject.FindWithTag("Player");
         attack_collider_event_AttackDown = AttackDownObject.GetComponent<AttackColliderEvent>();
         knight_1_enemy_move = this.gameObject.GetComponent<Kngiht_1_EnemyMoveScript>();
+        sound_change_attack = this.gameObject.GetComponent<SoundChnageAttack>();
+
         attack_collider_event_AttackDown.Attack = AttackDownPower;
+        attack_sound_source = AttackSoundObject.GetComponent<AudioSource>();
+        audio_play_script_attack_sound = AttackSoundObject.GetComponent<AudioPlayScript>();
+        sounds_controller = this.gameObject.GetComponent<SoundsController>();
+        attack_collider_get_script = this.gameObject.GetComponent<AttackColliderGetScript>();
     }
 
     // Update is called once per frame
@@ -83,10 +105,13 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
 
         }
         if(AttackGO){
-            if(AttackDownGo && !ground_check_script.Ground){
+            if(AttackDownGo && !ground_check_script.Ground && !AttackDownNow){
                 rigid.AddForce(new Vector2(0, -1));
                 anim.SetTrigger("AttackDown");
-                
+                if(!sound_on_once){
+                    attack_sound_source.PlayOneShot(sounds_controller.audios["AttackDownNow"]);
+                    sound_on_once = true;
+                }
                 AttackDownNow = true;
             }
             if(!AttackDownGo && !knight_1_enemy_move.Jump){
@@ -94,11 +119,22 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
             }
             AttackGO = false;
         }
+
         if(AttackDownNow){
             ResetAttacks();
         }
+
+        if(!AttackDownGo){
+            sound_on_once = false;
+            sound_on_once_2 = false;
+        }
+
         if(ground_check_script.Ground && AttackDownNow){
-            Debug.Log("Ground && AttackDownNow-------------------");
+            if(!sound_on_once_2){
+                attack_sound_source.PlayOneShot(sounds_controller.audios["AttackDownLift"]);
+                attack_sound_source.PlayOneShot(sounds_controller.audios["AttackDownLift_2"]);
+            }
+            sound_on_once_2 = true;
             StartCoroutine(SpeedChange(0.5f));
         }
 
@@ -137,6 +173,7 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
         Attack2Object.isOn = true;
     }
 
+
     public void Attack3Start(){
         Attack3Object.isOn = true;
     }
@@ -158,6 +195,12 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
 
     public void AttacksStart(){
         AttackNow = true;
+        if(attack_collider_get_script.AttackColliderMode){
+            audio_play_script_attack_sound.AudioChangeAndPlay(sound_change_attack.AttackHit, 0);
+            attack_collider_get_script.AttackColliderMode = false;
+        }else{
+            audio_play_script_attack_sound.AudioChangeAndPlay(sound_change_attack.AttackNone, 0);
+        }
     }
 
 
