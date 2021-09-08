@@ -10,6 +10,7 @@ public class EnemyStatus : MonoBehaviour
     public float HP;
     public float Attack;
 
+    public float Defense;
     public bool Dead;
 
     public bool DeadAnimationExist;
@@ -92,7 +93,7 @@ public class EnemyStatus : MonoBehaviour
     {
         Damage = true;
         StartCoroutine(DamageFalse());
-        HP -= Attacked;
+        HP -= Attacked - Defense;
         rigid.velocity = (new Vector2(this.transform.localScale.x * -1 * KnockedPower.x, KnockedPower.y));
     }
 

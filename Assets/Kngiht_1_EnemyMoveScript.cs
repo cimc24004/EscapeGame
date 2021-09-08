@@ -15,6 +15,7 @@ public class Kngiht_1_EnemyMoveScript : MonoBehaviour
     public float InitSpeed;
     public float JumpFlap;
 
+
     GameObject Player;
 
     Rigidbody2D rigid;
@@ -27,11 +28,13 @@ public class Kngiht_1_EnemyMoveScript : MonoBehaviour
 
     float Vector;
 
+
     public bool JumpNow;
 
     public bool JumpPermit = true;
 
     public bool MovePermit = true;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -44,7 +47,7 @@ public class Kngiht_1_EnemyMoveScript : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         EnemyToPlayer = Player.transform.position.x - this.transform.position.x;
         if(EnemyToPlayer > 0){
@@ -66,18 +69,16 @@ public class Kngiht_1_EnemyMoveScript : MonoBehaviour
 
         if(JumpPermit){
             if(Jump && ground_check_script.Ground){
-                Debug.Log("とんでーとんでとんでーとんでとんで！！");
                 anim.SetTrigger("Jump");
-                if(Mathf.Abs(enemy_1_controller.PlayerToEnemyDistance) > 1){
-                    speedNow = SpeedUpJump;
-                }else{
-                    speedNow = 0;
-                }
+                speedNow = SpeedUpJump;
                 rigid.velocity = (new Vector2(speedNow * this.transform.localScale.x, JumpFlap));
                 JumpNow = true;
                 enemy_1_controller.AttackDownGo = true;
+                Debug.Log("Jump && ground_check_script.Ground");
+                Jump  = false;
             }else if(Jump && !ground_check_script.Ground){
                 JumpNow = false;
+                speedNow = InitSpeed;
                 enemy_1_controller.AttackDownGo = false;
             }
         }

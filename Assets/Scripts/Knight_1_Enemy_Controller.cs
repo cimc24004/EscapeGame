@@ -34,9 +34,21 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
 
     public float AttackGODistance;
 
+    public float JumpGODisntace;
+
     public float PlayerToEnemyDistance;
 
+    public float AttackDownPower;
+
+    public float RandomGOTime;
+
     GameObject Player;
+
+    AttackColliderEvent attack_collider_event_AttackDown;
+
+    int AttackDownGoRandom;
+
+    float random_time_now;
     // Start is called before the first frame update
     void Start()
     {
@@ -44,7 +56,9 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
         ground_check_script = GroundCheck.GetComponent<GroundCheckScript>();
         Player = GameObject.FindWithTag("Player");
+        attack_collider_event_AttackDown = AttackDownObject.GetComponent<AttackColliderEvent>();
         knight_1_enemy_move = this.gameObject.GetComponent<Kngiht_1_EnemyMoveScript>();
+        attack_collider_event_AttackDown.Attack = AttackDownPower;
     }
 
     // Update is called once per frame
@@ -56,9 +70,21 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
         if(Mathf.Abs(PlayerToEnemyDistance) < AttackGODistance){
             AttackGO = true;
         }
+        if(Mathf.Abs(PlayerToEnemyDistance) < JumpGODisntace){
+            random_time_now += Time.deltaTime;
+            if(random_time_now > RandomGOTime){
+                Debug.Log("aaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+                AttackDownGoRandom = Random.Range(0, 3);
+                if(AttackDownGoRandom == 0){
+                    knight_1_enemy_move.Jump = true;
+                }
+                random_time_now = 0;
+            }
+
+        }
         if(AttackGO){
             if(AttackDownGo && !ground_check_script.Ground){
-                rigid.AddForce(new Vector2(0, -10));
+                rigid.AddForce(new Vector2(0, -1));
                 anim.SetTrigger("AttackDown");
                 
                 AttackDownNow = true;
@@ -66,14 +92,17 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
             if(!AttackDownGo && !knight_1_enemy_move.Jump){
                 Attack(attack_mode);
             }
+            AttackGO = false;
         }
         if(AttackDownNow){
             ResetAttacks();
         }
         if(ground_check_script.Ground && AttackDownNow){
+            Debug.Log("Ground && AttackDownNow-------------------");
             StartCoroutine(SpeedChange(0.5f));
-            
         }
+
+        AttackDownObject.isOn = AttackDownNow;
     }
 
     public void Attack(AttackMode attackMode){
@@ -93,12 +122,12 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
     IEnumerator SpeedChange(float time){
         rigid.velocity = Vector2.zero;
         knight_1_enemy_move.JumpPermit = false;
+        AttackDownGo = false;
         AttackDownNow = false;
         anim.SetBool("Walk", false);
         yield return new WaitForSeconds(time);
         knight_1_enemy_move.speed = knight_1_enemy_move.InitSpeed;
         knight_1_enemy_move.JumpPermit = true;
-
     }
     public void Attack1Start(){
         Attack1Object.isOn = true;
