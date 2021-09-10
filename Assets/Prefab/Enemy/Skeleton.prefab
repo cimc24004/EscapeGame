@@ -240,6 +240,7 @@ GameObject:
   - component: {fileID: 8416917506259924426}
   - component: {fileID: 6362892969229755582}
   - component: {fileID: 3942392141631994027}
+  - component: {fileID: -5525569241215057374}
   m_Layer: 3
   m_Name: Skeleton
   m_TagString: Enemy
@@ -463,6 +464,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HitEffectObject: {fileID: 2871348757460797276}
+--- !u!114 &-5525569241215057374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8014789978156598218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0857799b295467c4ea16be49ac6e2fd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AttackColliderMode: 0
 --- !u!1001 &7455938513987126276
 PrefabInstance:
   m_ObjectHideFlags: 0

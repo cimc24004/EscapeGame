@@ -253,6 +253,7 @@ GameObject:
   - component: {fileID: 4855744567928973532}
   - component: {fileID: 2141571440567592742}
   - component: {fileID: 372464634256317873}
+  - component: {fileID: -8631717559485286234}
   m_Layer: 3
   m_Name: Goblin
   m_TagString: Enemy
@@ -486,6 +487,19 @@ MonoBehaviour:
   audioSource: {fileID: 0}
   audio_play_wait_time: 0
   DistancePlayAudio: 0
+--- !u!114 &-8631717559485286234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8952340591477719684}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0857799b295467c4ea16be49ac6e2fd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AttackColliderMode: 0
 --- !u!1001 &3965314230461306418
 PrefabInstance:
   m_ObjectHideFlags: 0

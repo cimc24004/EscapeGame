@@ -118,7 +118,9 @@ public class AttackColliderEvent : MonoBehaviour
         if(StartHideMe){
             this.gameObject.SetActive(false);
         }
-        Debug.Log("ParentGameObject---------------------: " + ParentGameObject);
+        if(attack_collider_get_script == null){
+            Debug.Log("AttackColliderGetNone: " + this.gameObject.name);
+        }
     }
 
     // Update is called once per frame

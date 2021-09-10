@@ -90,6 +90,7 @@ GameObject:
   - component: {fileID: 6363945653240313635}
   - component: {fileID: -8591071228596336511}
   - component: {fileID: 8286173342369504392}
+  - component: {fileID: 4971772031450849877}
   m_Layer: 3
   m_Name: EnemyBossSimilarPlayer
   m_TagString: Boss
@@ -335,6 +336,19 @@ CapsuleCollider2D:
   m_Offset: {x: -0.053678513, y: 0.71785855}
   m_Size: {x: 0.8509731, y: 1.241364}
   m_Direction: 0
+--- !u!114 &4971772031450849877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2812863728033416325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0857799b295467c4ea16be49ac6e2fd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AttackColliderMode: 0
 --- !u!1 &5424248540166590368
 GameObject:
   m_ObjectHideFlags: 0

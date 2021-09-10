@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 1248757303285315630}
   - component: {fileID: 109434947295299328}
   - component: {fileID: 5894778678946066766}
+  - component: {fileID: 6921548027037412890}
   m_Layer: 3
   m_Name: EnemyDog
   m_TagString: Enemy
@@ -334,6 +335,19 @@ MonoBehaviour:
   audioSource: {fileID: 0}
   audio_play_wait_time: 0.6
   DistancePlayAudio: 4
+--- !u!114 &6921548027037412890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4467731644589653533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0857799b295467c4ea16be49ac6e2fd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AttackColliderMode: 0
 --- !u!1 &5644139266032277010
 GameObject:
   m_ObjectHideFlags: 0

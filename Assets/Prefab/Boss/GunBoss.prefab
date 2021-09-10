@@ -262,6 +262,7 @@ GameObject:
   - component: {fileID: 5196915641752791021}
   - component: {fileID: 3546662213644943087}
   - component: {fileID: 6257515031229999678}
+  - component: {fileID: 3951535438048600356}
   m_Layer: 3
   m_Name: GunBoss
   m_TagString: Boss
@@ -507,6 +508,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HitEffectObject: {fileID: 1032394034319596600}
+--- !u!114 &3951535438048600356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5914341488909902565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0857799b295467c4ea16be49ac6e2fd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AttackColliderMode: 0
 --- !u!1 &5953502822486493495
 GameObject:
   m_ObjectHideFlags: 0

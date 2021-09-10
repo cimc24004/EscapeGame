@@ -168,6 +168,7 @@ GameObject:
   - component: {fileID: 2719042531818621538}
   - component: {fileID: 7709727181163444412}
   - component: {fileID: 444420877810762736}
+  - component: {fileID: 5115147971871576675}
   m_Layer: 3
   m_Name: GilOgaBoss
   m_TagString: Boss
@@ -424,6 +425,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HitEffectObject: {fileID: 6680267859703847083}
+--- !u!114 &5115147971871576675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3217848891670583592}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0857799b295467c4ea16be49ac6e2fd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AttackColliderMode: 0
 --- !u!1 &3769867874952181700
 GameObject:
   m_ObjectHideFlags: 0

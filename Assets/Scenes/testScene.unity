@@ -215,7 +215,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0.017089605}
+  m_Offset: {x: -0.066608906, y: 0.017089605}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -226,7 +226,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1, y: 1.3623004}
+  m_Size: {x: 1.1332178, y: 1.3623004}
   m_EdgeRadius: 0
 --- !u!114 &270095658
 MonoBehaviour:
@@ -252,6 +252,7 @@ MonoBehaviour:
   EnemyObject: {fileID: 856482847}
   attack_collider_get_script: {fileID: 0}
   CollisionStayMode: 1
+  MyParent: {fileID: 856482847}
 --- !u!224 &270095659
 RectTransform:
   m_ObjectHideFlags: 0
@@ -364,7 +365,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.28329468, y: -0.03999448}
+  m_Offset: {x: -0.5252409, y: -0.03999448}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -375,7 +376,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.43341064, y: 1.079989}
+  m_Size: {x: 0.9173031, y: 1.079989}
   m_EdgeRadius: 0
 --- !u!61 &272339515
 BoxCollider2D:
@@ -390,7 +391,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.7735925, y: -0.63474226}
+  m_Offset: {x: -0.7735925, y: -0.55409384}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -401,7 +402,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1.2459612, y: 0.20657253}
+  m_Size: {x: 1.2459612, y: 0.36786938}
   m_EdgeRadius: 0
 --- !u!114 &272339516
 MonoBehaviour:
@@ -427,6 +428,7 @@ MonoBehaviour:
   EnemyObject: {fileID: 856482847}
   attack_collider_get_script: {fileID: 0}
   CollisionStayMode: 1
+  MyParent: {fileID: 856482847}
 --- !u!224 &272339517
 RectTransform:
   m_ObjectHideFlags: 0
@@ -576,6 +578,7 @@ MonoBehaviour:
   EnemyObject: {fileID: 856482847}
   attack_collider_get_script: {fileID: 0}
   CollisionStayMode: 0
+  MyParent: {fileID: 856482847}
 --- !u!224 &307717712
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1945,15 +1948,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0857799b295467c4ea16be49ac6e2fd6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects: []
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes: []
   AttackColliderMode: 0
 --- !u!1 &860247542
 GameObject:
@@ -3316,7 +3310,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.0725956, y: 0.016499043}
+  m_Offset: {x: 0.21691465, y: 0.016499043}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -3327,7 +3321,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.8548088, y: 0.39943218}
+  m_Size: {x: 1.1434469, y: 0.39943218}
   m_EdgeRadius: 0
 --- !u!114 &2114278749
 MonoBehaviour:
@@ -3353,6 +3347,7 @@ MonoBehaviour:
   EnemyObject: {fileID: 856482847}
   attack_collider_get_script: {fileID: 0}
   CollisionStayMode: 1
+  MyParent: {fileID: 856482847}
 --- !u!224 &2114278750
 RectTransform:
   m_ObjectHideFlags: 0

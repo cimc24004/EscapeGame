@@ -91,6 +91,7 @@ GameObject:
   - component: {fileID: -8591071228596336511}
   - component: {fileID: 8286173342369504392}
   - component: {fileID: 994997342498782702}
+  - component: {fileID: -2986865726452257270}
   m_Layer: 3
   m_Name: EnemySimilarPlayer2
   m_TagString: Boss
@@ -348,6 +349,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HitEffectObject: {fileID: 5004158526204375062}
+--- !u!114 &-2986865726452257270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2812863728033416325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0857799b295467c4ea16be49ac6e2fd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AttackColliderMode: 0
 --- !u!1 &6153069497846160837
 GameObject:
   m_ObjectHideFlags: 0

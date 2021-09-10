@@ -129,7 +129,7 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
             sound_on_once_2 = false;
         }
 
-        if(ground_check_script.Ground && AttackDownNow){
+        if(ground_check_script.Ground){
             if(!sound_on_once_2){
                 attack_sound_source.PlayOneShot(sounds_controller.audios["AttackDownLift"]);
                 attack_sound_source.PlayOneShot(sounds_controller.audios["AttackDownLift_2"]);
