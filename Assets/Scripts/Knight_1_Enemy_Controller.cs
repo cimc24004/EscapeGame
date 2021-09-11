@@ -90,6 +90,9 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
     void Update()
     {
         rigid.WakeUp();
+        if(Player == null){
+            Player = GameObject.FindWithTag("Player");
+        }
         PlayerToEnemyDistance = this.transform.position.x - Player.transform.position.x;
         
         if(Mathf.Abs(PlayerToEnemyDistance) < AttackGODistance){

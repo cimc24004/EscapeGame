@@ -371,6 +371,7 @@ public class AttackColliderEvent : MonoBehaviour
 
     public void ColliderChange(bool mode)
     {
+        Debug.Log("ColliderChange^^^^^^^^^^^^^^^^^^^^^^^^^^^");
         if (!mode)
         {
             Destroy(boxCollider);
@@ -385,6 +386,7 @@ public class AttackColliderEvent : MonoBehaviour
     }
 
     public void OneColliderChange(){
+        Debug.Log("OneColliderChange------------------");
         Destroy(boxCollider);
         boxCollider = this.gameObject.AddComponent<BoxCollider2D>();
         boxCollider.size = ColliderSize;

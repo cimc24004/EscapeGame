@@ -15,6 +15,8 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
     public bool AttackOn;
 
     Animator anim;
+
+    Rigidbody2D rigid;
     // Start is called before the first frame update
     void Start()
     {
@@ -26,6 +28,7 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
             Debug.Log(g);
             g.SetActive(false);
         }
+        rigid = this.gameObject.GetComponent<Rigidbody2D>();
         anim = this.gameObject.GetComponent<Animator>();
     }
 
@@ -36,6 +39,7 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
         {
             Target = GameObject.FindWithTag("Player");
         }
+        rigid.WakeUp();
         if(enemy_status.Dead){
             enemy_animation_change.anim_status = EnemyAnimationChange.AnimationStatus.Death;
             return;
@@ -55,7 +59,7 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
     public void AttackReset(){
         Debug.Log("リセット Collider");
         foreach(GameObject g in enemy_status.AttackColliders){
-            g.GetComponent<AttackColliderEvent>().OneColliderChange();
+            // g.GetComponent<AttackColliderEvent>().OneColliderChange();
             g.GetComponent<Toggle>().isOn = false;
         }
     }
