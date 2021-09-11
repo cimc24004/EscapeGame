@@ -371,7 +371,6 @@ public class AttackColliderEvent : MonoBehaviour
 
     public void ColliderChange(bool mode)
     {
-        Debug.Log("ColliderChange^^^^^^^^^^^^^^^^^^^^^^^^^^^");
         if (!mode)
         {
             Destroy(boxCollider);

@@ -17,6 +17,8 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
     Animator anim;
 
     Rigidbody2D rigid;
+
+    AttackColliderGetScript attack_collider_get;
     // Start is called before the first frame update
     void Start()
     {
@@ -30,6 +32,7 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
         }
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
         anim = this.gameObject.GetComponent<Animator>();
+        attack_collider_get = this.gameObject.GetComponent<AttackColliderGetScript>();
     }
 
     // Update is called once per frame
@@ -53,6 +56,15 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
     public void AttackGo(){
         foreach(GameObject g in enemy_status.AttackColliders){
             g.GetComponent<Toggle>().isOn = true;
+        }
+        AttackMiddle();
+    }
+
+    public void AttackMiddle(){
+        if(attack_collider_get.AttackColliderMode){
+            
+        }else{
+
         }
     }
 
