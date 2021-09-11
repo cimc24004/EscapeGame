@@ -760,7 +760,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7559906222072313665, guid: c35f4fa3d2e3bd048a8892271048585e, type: 3}
       propertyPath: m_Volume
-      value: 0.185
+      value: 0.109
       objectReference: {fileID: 0}
     - target: {fileID: 7559906222072313665, guid: c35f4fa3d2e3bd048a8892271048585e, type: 3}
       propertyPath: m_audioClip
@@ -1104,6 +1104,10 @@ PrefabInstance:
     - target: {fileID: 330489993262544643, guid: 84634e08abf62054a904ff8b0e6e8f27, type: 3}
       propertyPath: Loop
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 330489993262544643, guid: 84634e08abf62054a904ff8b0e6e8f27, type: 3}
+      propertyPath: m_Volume
+      value: 0.873
       objectReference: {fileID: 0}
     - target: {fileID: 330489993262544643, guid: 84634e08abf62054a904ff8b0e6e8f27, type: 3}
       propertyPath: m_audioClip

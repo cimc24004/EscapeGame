@@ -30,7 +30,7 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
 
     public bool AttackNow;
 
-    bool AttackDownNow;
+    public bool AttackDownNow;
 
     public float AttackGODistance;
 
@@ -41,6 +41,8 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
     public float AttackDownPower;
 
     public float RandomGOTime;
+
+    public bool AttackPermit = true;
 
     GameObject Player;
 
@@ -65,6 +67,7 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
     SoundChnageAttack sound_change_attack;
 
     SoundsController sounds_controller;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -92,6 +95,7 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
         if(Mathf.Abs(PlayerToEnemyDistance) < AttackGODistance){
             AttackGO = true;
         }
+
         if(Mathf.Abs(PlayerToEnemyDistance) < JumpGODisntace){
             random_time_now += Time.deltaTime;
             if(random_time_now > RandomGOTime){
@@ -104,13 +108,16 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
             }
 
         }
-        if(AttackGO){
-            if(AttackDownGo && !ground_check_script.Ground && !AttackDownNow){
+        if(AttackGO && AttackPermit){
+            if(AttackDownGo && !ground_check_script.Ground){
                 rigid.AddForce(new Vector2(0, -1));
                 anim.SetTrigger("AttackDown");
+                anim.SetBool("Walk", false);
+                knight_1_enemy_move.VectorEnemyToPlayer = 0.5f;
                 if(!sound_on_once){
                     attack_sound_source.PlayOneShot(sounds_controller.audios["AttackDownNow"]);
                     sound_on_once = true;
+
                 }
                 AttackDownNow = true;
             }
@@ -129,12 +136,13 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
             sound_on_once_2 = false;
         }
 
-        if(ground_check_script.Ground){
+        if(ground_check_script.Ground && AttackDownNow){
             if(!sound_on_once_2){
                 attack_sound_source.PlayOneShot(sounds_controller.audios["AttackDownLift"]);
                 attack_sound_source.PlayOneShot(sounds_controller.audios["AttackDownLift_2"]);
             }
             sound_on_once_2 = true;
+            knight_1_enemy_move.VectorEnemyToPlayer = knight_1_enemy_move.InitVectorEnemyToPlayer;
             StartCoroutine(SpeedChange(0.5f));
         }
 
@@ -160,10 +168,12 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
         knight_1_enemy_move.JumpPermit = false;
         AttackDownGo = false;
         AttackDownNow = false;
+        AttackPermit = false;
         anim.SetBool("Walk", false);
         yield return new WaitForSeconds(time);
         knight_1_enemy_move.speed = knight_1_enemy_move.InitSpeed;
         knight_1_enemy_move.JumpPermit = true;
+        AttackPermit = true;
     }
     public void Attack1Start(){
         Attack1Object.isOn = true;

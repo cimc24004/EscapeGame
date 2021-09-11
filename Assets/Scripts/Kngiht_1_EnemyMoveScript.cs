@@ -35,6 +35,10 @@ public class Kngiht_1_EnemyMoveScript : MonoBehaviour
 
     public bool MovePermit = true;
 
+    public float VectorEnemyToPlayer = 0;
+
+    public float InitVectorEnemyToPlayer = 0;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -44,16 +48,17 @@ public class Kngiht_1_EnemyMoveScript : MonoBehaviour
         ground_check_script = enemy_1_controller.GroundCheck.GetComponent<GroundCheckScript>();
         Player = GameObject.FindWithTag("Player");
         InitSpeed = speed;
+        InitVectorEnemyToPlayer = VectorEnemyToPlayer;
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
         EnemyToPlayer = Player.transform.position.x - this.transform.position.x;
-        if(EnemyToPlayer > 0){
+        if(EnemyToPlayer > VectorEnemyToPlayer){
             Vector = 1;
             this.transform.localScale = new Vector2(1, this.transform.localScale.y);
-        }else if(EnemyToPlayer < 0){
+        }else if(EnemyToPlayer < -VectorEnemyToPlayer){
             Vector = -1;
             this.transform.localScale = new Vector2(-1, this.transform.localScale.y);
         }

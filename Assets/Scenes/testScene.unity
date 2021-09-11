@@ -1695,6 +1695,7 @@ MonoBehaviour:
   PlayerToEnemyDistance: 0
   AttackDownPower: 4
   RandomGOTime: 1
+  AttackPermit: 1
   AttackSoundObject: {fileID: 1052592864}
 --- !u!70 &856482854
 CapsuleCollider2D:
@@ -1723,8 +1724,8 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 1
+  m_PlayOnAwake: 0
+  m_Volume: 0.818
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -2117,10 +2118,10 @@ AudioSource:
   m_GameObject: {fileID: 1052592864}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 4074806907573469952, guid: 440d9ea2ec7e9cb4b9e1e741d234b2ed, type: 2}
+  OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.64
   m_Pitch: 1
   Loop: 0
   Mute: 0
