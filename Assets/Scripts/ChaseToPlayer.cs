@@ -9,7 +9,7 @@ public class ChaseToPlayer : MonoBehaviour
     public float speed;
     public float InitSpeed;
 
-    
+
     private float rad;
     private Vector2 Position;
     Rigidbody2D rigid;
@@ -41,14 +41,14 @@ public class ChaseToPlayer : MonoBehaviour
         rigid = GetComponent<Rigidbody2D>();
         if(!Fly){
             GroundCheck = this.gameObject.transform.Find("GroundCheck").gameObject;
-            
+
             if(GroundCheck == null)
             {
             }
             ground_check_script = GroundCheck.GetComponent<GroundCheckScript>();
-        } 
+        }
         DefaultLocalScale = new Vector2(Mathf.Abs(this.transform.localScale.x), Mathf.Abs(this.transform.localScale.y));
-        
+
         enemy_animation_change = this.gameObject.GetComponent<EnemyAnimationChange>();
         InitSpeed = speed;
         enemy_attack_colider_on_script = this.gameObject.GetComponent<EnemyAttackColliderOnScript>();
@@ -67,7 +67,7 @@ public class ChaseToPlayer : MonoBehaviour
         if (!WalkMode)
         {
             StartCoroutine(WalkModeTrue());
-            // 
+            //
         }
         if(enemy_attack_colider_on_script != null){
             if(enemy_attack_colider_on_script.OnColliderRange >= Mathf.Abs(this.transform.position.x - Player.transform.position.x)){
@@ -77,7 +77,7 @@ public class ChaseToPlayer : MonoBehaviour
             }
         }
         if(Mathf.Abs(this.transform.position.x - Player.transform.position.x) <= MoveRange && Mathf.Abs(this.transform.position.x - Player.transform.position.x) >= StopRange && WalkMode)
-        {        
+        {
             PermitAnimationMove = true;
             // if (Mathf.Abs(Player.transform.position.y - this.transform.position.y) >= 0.1 && Mathf.Abs(Player.transform.position.y - this.transform.position.y) <= 1)
             // {
@@ -132,7 +132,7 @@ public class ChaseToPlayer : MonoBehaviour
     {
         yield return new WaitForSeconds(1f);
         WalkMode = true;
-        
+
     }
 
 }
