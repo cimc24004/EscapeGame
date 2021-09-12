@@ -14,11 +14,11 @@ GameObject:
   - component: {fileID: 6111559787501447703}
   - component: {fileID: -6722747646515767836}
   - component: {fileID: 7038866783318998718}
-  - component: {fileID: -3509374756966457438}
   - component: {fileID: 7965707576318513770}
   - component: {fileID: -5496959993705984509}
   - component: {fileID: 131006549874494985}
   - component: {fileID: -8752941426110066954}
+  - component: {fileID: 5875722670954023010}
   m_Layer: 3
   m_Name: Flying eye
   m_TagString: Enemy
@@ -39,6 +39,7 @@ Transform:
   m_Children:
   - {fileID: 3857972573122030587}
   - {fileID: 7244344348798557242}
+  - {fileID: 6680406619458317190}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -178,21 +179,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &-3509374756966457438
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1669243969198914837}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c66d3703618ec6449affa44f569bcc7b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anim_status: 0
-  AttackCollider: {fileID: 6312029492316702034}
-  AttackColiderFromAnimation: 0
 --- !u!114 &7965707576318513770
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -207,6 +193,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   OnColliderRange: 2
   AttackOn: 0
+  AttackSoundObject: {fileID: 759172079500945472}
 --- !u!61 &-5496959993705984509
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -259,6 +246,71 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AttackColliderMode: 0
+--- !u!114 &5875722670954023010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1669243969198914837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97bba0b172535d34cb800bd67bee2068, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: audios
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.AudioClip,
+        UnityEngine.AudioModule]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 1|System.Collections.Generic.GenericEqualityComparer`1[[System.String,
+        mscorlib]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: AttackHit
+    - Name: $v
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: AttackNone
+    - Name: $v
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
 --- !u!1 &6312029492316702034
 GameObject:
   m_ObjectHideFlags: 0
@@ -272,7 +324,7 @@ GameObject:
   - component: {fileID: 4509287856215650251}
   - component: {fileID: 3792083579628452197}
   m_Layer: 16
-  m_Name: AttackClider
+  m_Name: AttackCollider
   m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -506,4 +558,87 @@ GameObject:
 Transform:
   m_CorrespondingSourceObject: {fileID: 4657219990857876319, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
   m_PrefabInstance: {fileID: 2605561244170690405}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8679663633649164874
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1669243969198914832}
+    m_Modifications:
+    - target: {fileID: 2648625086071032268, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
+      propertyPath: m_RootOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2648625086071032268, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.639
+      objectReference: {fileID: 0}
+    - target: {fileID: 2648625086071032268, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.006
+      objectReference: {fileID: 0}
+    - target: {fileID: 2648625086071032268, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2648625086071032268, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2648625086071032268, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2648625086071032268, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2648625086071032268, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2648625086071032268, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2648625086071032268, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2648625086071032268, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8285852476977220106, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
+      propertyPath: m_Name
+      value: AttackColliderSound
+      objectReference: {fileID: 0}
+    - target: {fileID: 9095650062962202090, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
+      propertyPath: m_Size.x
+      value: 0.51378167
+      objectReference: {fileID: 0}
+    - target: {fileID: 9095650062962202090, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
+      propertyPath: m_Size.y
+      value: 0.36042178
+      objectReference: {fileID: 0}
+    - target: {fileID: 9095650062962202090, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.597574
+      objectReference: {fileID: 0}
+    - target: {fileID: 9095650062962202090, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.011558652
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
+--- !u!1 &759172079500945472 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8285852476977220106, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
+  m_PrefabInstance: {fileID: 8679663633649164874}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6680406619458317190 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2648625086071032268, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
+  m_PrefabInstance: {fileID: 8679663633649164874}
   m_PrefabAsset: {fileID: 0}

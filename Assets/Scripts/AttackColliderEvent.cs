@@ -149,6 +149,11 @@ public class AttackColliderEvent : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if(!CollisionStayMode){
+            if(collision.gameObject.tag == "Enemy" || collision.gameObject.tag == "Boss" || collision.gameObject.tag == "Player" || collision.gameObject.tag == "Friend"){
+                if(attack_collider_get_script != null){
+                    attack_collider_get_script.AttackColliderMode = true;
+                }
+            }
             if (mine_status == MineStatus.Player)
             {
                 KingBossController = collision.gameObject.GetComponent<KingBossControllerScript>();
@@ -157,11 +162,6 @@ public class AttackColliderEvent : MonoBehaviour
                 gun_boss_status = collision.gameObject.GetComponent<GunBossStatusScript>();
                 king_boss_status = collision.gameObject.GetComponent<KingBossStatusScript>();
                 HitEffectActiveScript hit_effect_active_script = collision.gameObject.GetComponent<HitEffectActiveScript>();
-                if(collision.gameObject.tag == "Enemy" || collision.gameObject.tag == "Boss" || collision.gameObject.tag == "Player" || collision.gameObject.tag == "Friend"){
-                    if(attack_collider_get_script != null){
-                        attack_collider_get_script.AttackColliderMode = true;
-                    }
-                }
                 if(hit_effect_active_script != null){
                     Debug.Log("ActiveOn関数通るはずだよおお");
                     hit_effect_active_script.ActiveOn();

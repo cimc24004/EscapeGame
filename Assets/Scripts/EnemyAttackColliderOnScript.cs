@@ -19,6 +19,14 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
     Rigidbody2D rigid;
 
     AttackColliderGetScript attack_collider_get;
+
+    public GameObject AttackSoundObject;
+
+    AudioSource audio_attack;
+
+    SoundsController sounds_controller;
+
+    AttackColliderSound attack_collider_sound_script;
     // Start is called before the first frame update
     void Start()
     {
@@ -32,7 +40,11 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
         }
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
         anim = this.gameObject.GetComponent<Animator>();
+        audio_attack = AttackSoundObject.GetComponent<AudioSource>();
+        sounds_controller = this.gameObject.GetComponent<SoundsController>();
         attack_collider_get = this.gameObject.GetComponent<AttackColliderGetScript>();
+        attack_collider_sound_script = AttackSoundObject.GetComponent<AttackColliderSound>();
+
     }
 
     // Update is called once per frame
@@ -61,10 +73,14 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
     }
 
     public void AttackMiddle(){
+        Debug.Log("AttackColliderMode: " + attack_collider_get.AttackColliderMode);
         if(attack_collider_get.AttackColliderMode){
-            
+            attack_collider_get.AttackColliderMode = false;
+        }
+        if(attack_collider_sound_script.ColliderMode){
+            audio_attack.PlayOneShot(sounds_controller.audios["AttackHit"]);
         }else{
-
+            audio_attack.PlayOneShot(sounds_controller.audios["AttackNone"]);
         }
     }
 
