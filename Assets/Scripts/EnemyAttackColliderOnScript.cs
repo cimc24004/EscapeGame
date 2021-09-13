@@ -64,7 +64,6 @@ public class EnemyAttackColliderOnScript : SerializedMonoBehaviour
         {
             Target = GameObject.FindWithTag("Player");
         }
-        rigid.WakeUp();
         if(enemy_status.Dead){
             enemy_animation_change.anim_status = EnemyAnimationChange.AnimationStatus.Death;
             return;

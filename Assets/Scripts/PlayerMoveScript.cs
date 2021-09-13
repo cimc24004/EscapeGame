@@ -47,6 +47,8 @@ public class PlayerMoveScript : MonoBehaviour
     public bool PermitStartMove = true;
 
     public bool RollPermit = true;
+
+    Vector2 MyLocalScale;
     // Start is called before the first frame update
     void Start()
     {
@@ -58,6 +60,7 @@ public class PlayerMoveScript : MonoBehaviour
         speedInit = speed;
         player_controller_script = this.gameObject.GetComponent<PlayerSwordManControllerScript>();
         player_status = this.gameObject.GetComponent<PlayerStatus>();
+        MyLocalScale = this.transform.localScale;
     }
     private void Update()
     {
@@ -156,7 +159,7 @@ public class PlayerMoveScript : MonoBehaviour
 
         if(x != 0 && PermitStartMove)
         {
-            this.transform.localScale = new Vector2(x, this.transform.localScale.y);
+            this.transform.localScale = new Vector2(x * MyLocalScale.x, this.transform.localScale.y);
             anim.SetInteger("AnimState", 1);
             Xpower = x * speed;
             lastX = x;

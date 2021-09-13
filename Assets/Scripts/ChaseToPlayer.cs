@@ -57,6 +57,7 @@ public class ChaseToPlayer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        
         if(!Fly){
             GroundMode = ground_check_script.Ground;
         }
@@ -64,7 +65,7 @@ public class ChaseToPlayer : MonoBehaviour
         {
             Player = GameObject.FindWithTag("Player");
         }
-
+        Debug.Log("EnemyToPlayer: " + (Player.transform.position.x - this.transform.position.x));
         if (Player.transform.position.x - this.transform.position.x < 0)
         {
             this.transform.localScale = new Vector3(DefaultLocalScale.x * -1, this.transform.localScale.y, 1);
@@ -78,6 +79,7 @@ public class ChaseToPlayer : MonoBehaviour
             StartCoroutine(WalkModeTrue());
             //
         }
+        rigid.WakeUp();
         if(enemy_attack_colider_on_script != null){
             if(enemy_attack_colider_on_script.OnColliderRange >= Mathf.Abs(this.transform.position.x - Player.transform.position.x)){
                 enemy_attack_colider_on_script.AttackOn = true;
