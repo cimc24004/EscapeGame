@@ -236,7 +236,6 @@ GameObject:
   - component: {fileID: -1009893966526808138}
   - component: {fileID: 4921024530337133798}
   - component: {fileID: -1486710398996394577}
-  - component: {fileID: -8991957866775050854}
   - component: {fileID: 7400334576801086183}
   - component: {fileID: 4855744567928973532}
   - component: {fileID: 2141571440567592742}
@@ -395,24 +394,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 869f69fb80caf1349b66db624ef764fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
   OnColliderRange: 2
   AttackOn: 0
   AttackSoundObject: {fileID: 837222785196110507}
---- !u!114 &-8991957866775050854
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8952340591477719684}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c66d3703618ec6449affa44f569bcc7b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anim_status: 0
-  AttackCollider: {fileID: 4223964551078727883}
-  AttackColiderFromAnimation: 0
+  RandomAttackMode: 1
+  AttackAnimationParametersName:
+  - Attack
+  - Attack2
 --- !u!50 &7400334576801086183
 Rigidbody2D:
   serializedVersion: 4

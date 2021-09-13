@@ -399,9 +399,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 869f69fb80caf1349b66db624ef764fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
   OnColliderRange: 3
   AttackOn: 0
   AttackSoundObject: {fileID: 7829956473393957969}
+  RandomAttackMode: 1
+  AttackAnimationParametersName:
+  - Attack
+  - Attack2
 --- !u!114 &-8607078872630120558
 MonoBehaviour:
   m_ObjectHideFlags: 0

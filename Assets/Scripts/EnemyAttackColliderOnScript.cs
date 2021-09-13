@@ -2,7 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-public class EnemyAttackColliderOnScript : MonoBehaviour
+using Sirenix.OdinInspector;
+public class EnemyAttackColliderOnScript : SerializedMonoBehaviour
 {
     EnemyAnimationChange enemy_animation_change;
     public float OnColliderRange;
@@ -13,6 +14,8 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
     ChaseToPlayer chase_to_player;
 
     public bool AttackOn;
+
+
 
     Animator anim;
 
@@ -27,6 +30,12 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
     SoundsController sounds_controller;
 
     AttackColliderSound attack_collider_sound_script;
+
+    public bool RandomAttackMode;
+    [ShowIf("RandomAttackMode")] public string[] AttackAnimationParametersName;
+
+    int AttackAnimationParametersLength;
+    int RandomAttack;
     // Start is called before the first frame update
     void Start()
     {
@@ -44,7 +53,8 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
         sounds_controller = this.gameObject.GetComponent<SoundsController>();
         attack_collider_get = this.gameObject.GetComponent<AttackColliderGetScript>();
         attack_collider_sound_script = AttackSoundObject.GetComponent<AttackColliderSound>();
-
+        AttackAnimationParametersLength = AttackAnimationParametersName.Length;
+        RandomAttack = Random.Range(0, AttackAnimationParametersLength);
     }
 
     // Update is called once per frame
@@ -60,9 +70,16 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
             return;
         }
         if(AttackOn){
-            anim.SetTrigger("Attack");
+            if(RandomAttackMode){
+                Debug.Log("RandomAttack: " + RandomAttack);
+                anim.SetTrigger(AttackAnimationParametersName[RandomAttack]);
+            }else{
+                anim.SetTrigger("Attack");
+            }
             AttackOn = false;
         }
+        
+
     }
 
     public void AttackGo(){
@@ -90,5 +107,6 @@ public class EnemyAttackColliderOnScript : MonoBehaviour
             // g.GetComponent<AttackColliderEvent>().OneColliderChange();
             g.GetComponent<Toggle>().isOn = false;
         }
+        RandomAttack = Random.Range(0, AttackAnimationParametersLength);
     }
 }
