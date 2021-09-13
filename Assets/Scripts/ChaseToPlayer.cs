@@ -64,6 +64,15 @@ public class ChaseToPlayer : MonoBehaviour
         {
             Player = GameObject.FindWithTag("Player");
         }
+
+        if (Player.transform.position.x - this.transform.position.x < 0)
+        {
+            this.transform.localScale = new Vector3(DefaultLocalScale.x * -1, this.transform.localScale.y, 1);
+        }
+        else if (Player.transform.position.x - this.transform.position.x > 0)
+        {
+            this.transform.localScale = new Vector3(DefaultLocalScale.x * 1, this.transform.localScale.y, 1);
+        }
         if (!WalkMode)
         {
             StartCoroutine(WalkModeTrue());
@@ -84,12 +93,10 @@ public class ChaseToPlayer : MonoBehaviour
                 if (Player.transform.position.x - this.transform.position.x < 0)
                 {
                     Forwards = new Vector2(-1 * speed, rigid.velocity.y);
-                    this.transform.localScale = new Vector3(DefaultLocalScale.x * -1, this.transform.localScale.y, 1);
                 }
                 else if (Player.transform.position.x - this.transform.position.x > 0)
                 {
                     Forwards = new Vector2(1 * speed, rigid.velocity.y);
-                    this.transform.localScale = new Vector3(DefaultLocalScale.x * 1, this.transform.localScale.y, 1);
                 }
                 anim.SetBool("Walk", true);
                 if(StopExist){

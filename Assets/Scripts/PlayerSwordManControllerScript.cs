@@ -117,8 +117,6 @@ public class PlayerSwordManControllerScript : MonoBehaviour
         big_attack_or_store_audio_play_script = big_attack_or_store_audio.GetComponent<AudioPlayScript>();
 
         ground_check_script = this.gameObject.transform.Find("GroundCheck").GetComponent<GroundCheckScript>();
-        GardOn();
-        GardUp();
     }
 
     // Update is called once per frame

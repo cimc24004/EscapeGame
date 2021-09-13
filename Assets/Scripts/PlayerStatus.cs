@@ -103,6 +103,7 @@ public class PlayerStatus : MonoBehaviour
         {
             if(this.transform.position.y < DeadTransformPositionY)
             {
+                Debug.Log("DeathTransformPositionYNowHere");
                 Attacked(2f, new Vector2(0,0));
             }
         }
