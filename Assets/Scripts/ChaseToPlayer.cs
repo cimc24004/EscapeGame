@@ -9,7 +9,7 @@ public class ChaseToPlayer : MonoBehaviour
     public float speed;
     public float InitSpeed;
 
-
+    public bool TurnSprite;
     private float rad;
     private Vector2 Position;
     Rigidbody2D rigid;
@@ -68,11 +68,19 @@ public class ChaseToPlayer : MonoBehaviour
         Debug.Log("EnemyToPlayer: " + (Player.transform.position.x - this.transform.position.x));
         if (Player.transform.position.x - this.transform.position.x < 0)
         {
-            this.transform.localScale = new Vector3(DefaultLocalScale.x * -1, this.transform.localScale.y, 1);
+            if(!TurnSprite){
+                this.transform.localScale = new Vector3(DefaultLocalScale.x * -1, this.transform.localScale.y, 1);
+            }else{
+                this.transform.localScale = new Vector3(DefaultLocalScale.x * 1, this.transform.localScale.y, 1);
+            }
         }
         else if (Player.transform.position.x - this.transform.position.x > 0)
         {
-            this.transform.localScale = new Vector3(DefaultLocalScale.x * 1, this.transform.localScale.y, 1);
+            if(!TurnSprite){
+                this.transform.localScale = new Vector3(DefaultLocalScale.x * 1, this.transform.localScale.y, 1);
+            }else{
+                this.transform.localScale = new Vector3(DefaultLocalScale.x * -1, this.transform.localScale.y, 1);
+            }
         }
         if (!WalkMode)
         {
