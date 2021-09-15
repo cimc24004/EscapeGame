@@ -175,7 +175,6 @@ GameObject:
   - component: {fileID: -8636127862610263613}
   - component: {fileID: -6764422875300924268}
   - component: {fileID: -4048956661967988684}
-  - component: {fileID: -2332246646138074163}
   - component: {fileID: 7859848224473234787}
   - component: {fileID: 8932353822772681870}
   - component: {fileID: 1724131464392425907}
@@ -297,7 +296,7 @@ MonoBehaviour:
   DeadAnimationExist: 1
   PlayerControllerScript: {fileID: 0}
   PlayerGunManControllerScript: {fileID: 0}
-  KnockPower: {x: 0, y: 0}
+  KnockPower: {x: 2, y: 1}
   AttackColliders:
   - {fileID: 3605408535307241122}
 --- !u!114 &-6764422875300924268
@@ -314,6 +313,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 2
   InitSpeed: 0
+  TurnSprite: 0
   WalkMode: 0
   GroundMode: 0
   PermitAnimationMove: 1
@@ -333,24 +333,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 869f69fb80caf1349b66db624ef764fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  OnColliderRange: 2
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  OnColliderRange: 1
   AttackOn: 0
   AttackSoundObject: {fileID: 167010923818785891}
---- !u!114 &-2332246646138074163
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4152467511451692404}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c66d3703618ec6449affa44f569bcc7b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  anim_status: 0
-  AttackCollider: {fileID: 3605408535307241122}
-  AttackColiderFromAnimation: 1
+  RandomAttackMode: 0
+  AttackAnimationParametersName: []
 --- !u!50 &7859848224473234787
 Rigidbody2D:
   serializedVersion: 4
@@ -429,7 +425,9 @@ MonoBehaviour:
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
-    ReferencedUnityObjects: []
+    ReferencedUnityObjects:
+    - {fileID: 8300000, guid: a58984a64cc819d4ca12a48f364f1106, type: 3}
+    - {fileID: 8300000, guid: f49c41ae7681f334d836a79ed26f6dfe, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -456,8 +454,8 @@ MonoBehaviour:
       Entry: 1
       Data: AttackHit
     - Name: $v
-      Entry: 6
-      Data: 
+      Entry: 10
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -468,8 +466,8 @@ MonoBehaviour:
       Entry: 1
       Data: AttackNone
     - Name: $v
-      Entry: 6
-      Data: 
+      Entry: 10
+      Data: 1
     - Name: 
       Entry: 8
       Data: 

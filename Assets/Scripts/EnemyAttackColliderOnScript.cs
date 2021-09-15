@@ -49,10 +49,13 @@ public class EnemyAttackColliderOnScript : SerializedMonoBehaviour
         }
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
         anim = this.gameObject.GetComponent<Animator>();
-        audio_attack = AttackSoundObject.GetComponent<AudioSource>();
-        sounds_controller = this.gameObject.GetComponent<SoundsController>();
+        if(AttackSoundObject != null){
+            audio_attack = AttackSoundObject.GetComponent<AudioSource>();
+            sounds_controller = this.gameObject.GetComponent<SoundsController>();
+            attack_collider_sound_script = AttackSoundObject.GetComponent<AttackColliderSound>();
+        }
+        
         attack_collider_get = this.gameObject.GetComponent<AttackColliderGetScript>();
-        attack_collider_sound_script = AttackSoundObject.GetComponent<AttackColliderSound>();
         AttackAnimationParametersLength = AttackAnimationParametersName.Length;
         RandomAttack = Random.Range(0, AttackAnimationParametersLength);
     }
@@ -93,11 +96,14 @@ public class EnemyAttackColliderOnScript : SerializedMonoBehaviour
         if(attack_collider_get.AttackColliderMode){
             attack_collider_get.AttackColliderMode = false;
         }
-        if(attack_collider_sound_script.ColliderMode){
-            audio_attack.PlayOneShot(sounds_controller.audios["AttackHit"]);
-        }else{
-            audio_attack.PlayOneShot(sounds_controller.audios["AttackNone"]);
+        if(attack_collider_get != null && audio_attack != null){
+            if(attack_collider_sound_script.ColliderMode){
+                audio_attack.PlayOneShot(sounds_controller.audios["AttackHit"]);
+            }else{
+                audio_attack.PlayOneShot(sounds_controller.audios["AttackNone"]);
+            }
         }
+
     }
 
     public void AttackReset(){
