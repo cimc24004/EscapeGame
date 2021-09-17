@@ -28,6 +28,9 @@ public class GardObjectColliderScript : MonoBehaviour
         if(player_status == null){
             player_status = GameObject.FindWithTag("Player").GetComponent<PlayerStatus>();
         }
+        if(GardCollider){
+            player_status.GardAttacked(player_status.transform.localScale.x * -1, attack_colider_event.KnockPower);
+        }
     }
 
     void SceneLoaded(Scene scene, LoadSceneMode mode)
@@ -89,10 +92,9 @@ public class GardObjectColliderScript : MonoBehaviour
                 //敵類の攻撃だった場合
                 if (player_status != null)
                 {
-                    player_status.BlockDefenseHere = true;
+                    // player_status.BlockDefenseHere = true;
                     GardCollider = true;
                     Debug.Log("ガードをしているかつ、攻撃を受けました From GardObjectColliderScript　始まりはここから-------STARTTTTTTTTTTTTTTTTTT");
-                    player_status.GardAttacked(player_status.transform.localScale.x * -1, attack_colider_event.KnockPower);
                 }
 
 

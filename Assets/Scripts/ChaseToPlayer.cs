@@ -65,7 +65,6 @@ public class ChaseToPlayer : MonoBehaviour
         {
             Player = GameObject.FindWithTag("Player");
         }
-        Debug.Log("EnemyToPlayer: " + (Player.transform.position.x - this.transform.position.x));
         if (Player.transform.position.x - this.transform.position.x < 0)
         {
             if(!TurnSprite){

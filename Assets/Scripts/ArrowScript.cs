@@ -22,8 +22,7 @@ public class ArrowScript : MonoBehaviour
     void Start()
     {
 
-
-
+        rigid = this.gameObject.GetComponent<Rigidbody2D>();
     }
 
     // Update is called once per frame
@@ -45,7 +44,9 @@ public class ArrowScript : MonoBehaviour
     }
 
     public void SpeedSetAndGO(float speed, float Attack, Vector2 KnockPower){
-        attack_collider_event.MyParent = MyParent.gameObject;
+        attack_collider_event.MyParent = this.MyParent.gameObject;
+        Debug.Log("AttackColliderEvent: " + this.MyParent);
+        Debug.Log("MyParent: " + attack_collider_event);
         if(attack_collider_event.mine_status == AttackColliderEvent.MineStatus.Enemy){
             attack_collider_event.EnemyObject = MyParent.gameObject;
         }
@@ -58,6 +59,9 @@ public class ArrowScript : MonoBehaviour
         rigid.velocity = Vector2.zero;
         // rigid.isKinematic = true;
         HasHit = true;
+        if(attack_collider_event != null){
+            Destroy(attack_collider_event.gameObject);
+        }
         Destroy(this.gameObject, 1f);
     }
 

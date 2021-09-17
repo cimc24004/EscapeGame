@@ -16,6 +16,7 @@ public class AttackColliderEvent : MonoBehaviour
     {
         Player,
         Enemy,
+        Object,
         Boss
     }
     public AttackToOr Attackto_or;
@@ -74,9 +75,11 @@ public class AttackColliderEvent : MonoBehaviour
 
         game_controller_script = GameController.GetComponent<GameControllerScript>();
         Player = GameObject.FindWithTag("Player");
+        if(MyParent != null){
+            parent_tag = MyParent.tag;
+            ParentGameObject = MyParent.gameObject;
+        }
 
-        parent_tag = MyParent.tag;
-        ParentGameObject = MyParent.gameObject;
 
         if(ParentGameObject != null){
             attack_collider_get_script = ParentGameObject.GetComponent<AttackColliderGetScript>();
@@ -118,6 +121,9 @@ public class AttackColliderEvent : MonoBehaviour
         if(StartHideMe){
             this.gameObject.SetActive(false);
         }
+        if(MineStatus.Object == mine_status){
+
+        }
         if(attack_collider_get_script == null){
             Debug.Log("AttackColliderGetNone: " + this.gameObject.name);
         }
@@ -154,6 +160,7 @@ public class AttackColliderEvent : MonoBehaviour
                     attack_collider_get_script.AttackColliderMode = true;
                 }
             }
+            
             if (mine_status == MineStatus.Player)
             {
                 KingBossController = collision.gameObject.GetComponent<KingBossControllerScript>();
@@ -289,6 +296,10 @@ public class AttackColliderEvent : MonoBehaviour
     private void OnTriggerStay2D(Collider2D collision)
     {
         Debug.Log("OnTriggerStay2D---------------------------------");
+        if(mine_status == MineStatus.Object && CollisionStayMode){
+            PlayerStatus player_status = collision.gameObject.GetComponent<PlayerStatus>();
+            player_status.Attacked(Attack, Vector2.zero);
+        }
         if (mine_status == MineStatus.Enemy)
         {
             if (EnemyObject != null && Attackto_or == AttackToOr.Player && CollisionStayMode)

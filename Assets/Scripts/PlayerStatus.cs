@@ -120,17 +120,16 @@ public class PlayerStatus : MonoBehaviour
         }
         audio_play_script = GardSoundObject.GetComponent<AudioPlayScript>();
         Debug.Log("PlayerStatus‚ÌGardAttacked’Ê‚Á‚Ä‚Ü‚·B@BlockDefenseHere‚Í:" + BlockDefenseHere);
-        if (BlockDefenseHere)
-        {
-            // NextAttackedNone = true;
-            Debug.Log("GardAttacked Vector: " + Vector + "," + "KnockedPowerX: " + KnockedPower.x);
-            Debug.Log("AddForceX: " + Vector * KnockedPower.x);
-            rigid.velocity = (new Vector2(Vector * KnockedPower.x, KnockedPower.y));
-            StartCoroutine(ResetVelocity());
-            audio_play_script.AudioPlay(0.5f);
-            //BlockDefenseHere = false;
-            //UŒ‚Žó‚¯‚Ä‚é‚Æ‚«AƒK[ƒh‚µ‚Ä‚¢‚½‚ç
-        }
+
+        // NextAttackedNone = true;
+        Debug.Log("GardAttacked Vector: " + Vector + "," + "KnockedPowerX: " + KnockedPower.x);
+        Debug.Log("AddForceX: " + Vector * KnockedPower.x);
+        rigid.velocity = (new Vector2(Vector * KnockedPower.x, KnockedPower.y));
+        StartCoroutine(ResetVelocity());
+        audio_play_script.AudioPlay(0.5f);
+        NextAttackedNone = true;
+        //BlockDefenseHere = false;
+        //UŒ‚Žó‚¯‚Ä‚é‚Æ‚«AƒK[ƒh‚µ‚Ä‚¢‚½‚ç
     }
 
     public void HPSet(float HP)
@@ -143,9 +142,14 @@ public class PlayerStatus : MonoBehaviour
     }
     public void Attacked(float down, Vector2 KnockPower)
     {
-        //player_controller_script.StorePermit = false;
-        StartCoroutine(TimeWaitAttacked(down, KnockPower));
-        BlockDefenseHere = false;
+        Debug.Log("Attacked-------------------------------");
+        if(!NextAttackedNone){
+            Debug.Log("NextAttackedNone-----------------------");
+            StartCoroutine(TimeWaitAttacked(down, KnockPower));
+        }
+        if(NextAttackedNone){
+            NextAttackedNone = false;
+        }
     }
 
     public void Revival(){
@@ -159,23 +163,16 @@ public class PlayerStatus : MonoBehaviour
 
     public IEnumerator TimeWaitAttacked(float down, Vector2 KnockPower){
         yield return null;
+        if(NextAttackedNone){
+            yield break;
+        }
         if (player_controller_script.Dead || player_move_script.RollMode)
         {
             yield break;
         }
         Attacked_mode = true;
-        if (!BlockDefenseHere)
-        {
-            HP -= (down);
-        }
-        else
-        {
-            HP -= 0;
-            //GardAttacked(this.transform.localScale.x * -1);
-            //GardAttacked(this.transform.localScale.x);
-            //BlockDefenseHere = false;
-            yield break;
-        }
+        HP -= (down);
+
         // player_move_script.RollMode = false;
         if (HP > 0)
         {

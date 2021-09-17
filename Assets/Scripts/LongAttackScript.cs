@@ -2,7 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
-public class LongAttackScript : MonoBehaviour
+using Sirenix.OdinInspector;
+public class LongAttackScript : SerializedMonoBehaviour
 {
     public GameObject LongAttackObject;
 
@@ -24,10 +25,20 @@ public class LongAttackScript : MonoBehaviour
 
     GameObject Player;
 
+    AudioSource audio_source;
+
+    SoundsController sounds_controller;
+
+    public bool SoundAttckExists;
+
+    [ShowIf("SoundAttckExists")] public string SoundName;
+
     // Start is called before the first frame update
     void Start()
     {
         Player = GameObject.FindWithTag("Player");
+        audio_source = this.gameObject.GetComponent<AudioSource>();
+        sounds_controller = this.gameObject.GetComponent<SoundsController>();
     }
 
     // Update is called once per frame
@@ -45,10 +56,14 @@ public class LongAttackScript : MonoBehaviour
     }
 
     public void LongAttackObjectCreate(){
-        GameObject LongAttackPrefab = Instantiate(LongAttackObject, LongAttackCreatePositionObject.transform.position, Quaternion.identity);
+        GameObject LongAttackPrefab = Instantiate(LongAttackObject, LongAttackCreatePositionObject.transform.position, this.transform.rotation);
         ArrowScript arrow_script = LongAttackPrefab.GetComponent<ArrowScript>();
         arrow_script.MyParent = this.gameObject;
         arrow_script.DurationThrow = MinusOrPlusPlayer;
-        arrow_script.SpeedSetAndGO(LongAttackSpeed, LongAttackSpeed, KnockPower);
+        if(SoundAttckExists && !string.IsNullOrWhiteSpace(SoundName)){
+            Debug.Log("-----------------------------------------");
+            audio_source.PlayOneShot(sounds_controller.audios[SoundName]);
+        }
+        arrow_script.SpeedSetAndGO(LongAttackSpeed, LongAttack, KnockPower);
     }
 }

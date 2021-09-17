@@ -18,7 +18,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7773472111023999624
 RectTransform:
   m_ObjectHideFlags: 0
@@ -387,7 +387,7 @@ MonoBehaviour:
   DeadAnimationExist: 0
   PlayerControllerScript: {fileID: 0}
   PlayerGunManControllerScript: {fileID: 0}
-  KnockPower: {x: 3, y: 3}
+  KnockPower: {x: 4, y: 2}
   AttackColliders:
   - {fileID: 7773472111023999628}
 --- !u!114 &7773472112680393031
@@ -417,6 +417,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 2
   InitSpeed: 0
+  TurnSprite: 0
   WalkMode: 1
   GroundMode: 0
   PermitAnimationMove: 1
@@ -473,9 +474,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 869f69fb80caf1349b66db624ef764fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
   OnColliderRange: 1
   AttackOn: 0
   AttackSoundObject: {fileID: 2945521765825669771}
+  RandomAttackMode: 0
+  AttackAnimationParametersName: []
 --- !u!114 &7354642147364126461
 MonoBehaviour:
   m_ObjectHideFlags: 0
