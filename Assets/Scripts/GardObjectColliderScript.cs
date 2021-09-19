@@ -85,8 +85,10 @@ public class GardObjectColliderScript : MonoBehaviour
 
         if (collision.gameObject.tag == "AttackColliderObject")
         {
+
             attack_colider_event = collision.gameObject.GetComponent<AttackColliderEvent>();
-            Debug.Log("Gardしているーーーーーーーーー");
+            Debug.Log(collision.gameObject.name);
+            Debug.Log(attack_colider_event);
             if(attack_colider_event.parent_tag == "Boss" || attack_colider_event.parent_tag == "Enemy")
             {
                 //敵類の攻撃だった場合

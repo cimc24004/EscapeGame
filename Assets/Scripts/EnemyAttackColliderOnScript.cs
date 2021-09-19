@@ -78,6 +78,7 @@ public class EnemyAttackColliderOnScript : SerializedMonoBehaviour
             }else{
                 anim.SetTrigger("Attack");
             }
+            
             AttackOn = false;
         }
         
