@@ -37,6 +37,8 @@ public class KingBossControllerScript : MonoBehaviour
     KingBossMoveScript king_boss_move;
     KingBossControllerScript king_boss_controller;
     KingBossStatusScript king_boss_status;
+
+    BossStatus boss_status;
     SoundChnageAttack sound_change_attack_script;
 
     KingBossMagicScript king_boss_magic;
@@ -100,6 +102,7 @@ public class KingBossControllerScript : MonoBehaviour
         king_boss_status = this.gameObject.GetComponent<KingBossStatusScript>();
         sound_change_attack_script = AttackSoundObject.GetComponent<SoundChnageAttack>();
         king_boss_magic = this.gameObject.GetComponent<KingBossMagicScript>();
+        boss_status = this.gameObject.GetComponent<BossStatus>();
         StartCoroutine(SummonStart(StartSummonTime));
         
         attack_collider_get = this.gameObject.GetComponent<AttackColliderGetScript>();
@@ -153,7 +156,7 @@ public class KingBossControllerScript : MonoBehaviour
         }
 
         if(SummonGO){
-
+            boss_status.AttackedPermit = true;
             if(SummonTimeNow > WaitSummonTime){
                 king_boss_magic.SummonEnemy();
                 SummonTimeNow = 0;

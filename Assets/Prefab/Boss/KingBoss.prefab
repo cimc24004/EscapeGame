@@ -199,7 +199,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 0e5c5659b2a768a4083ca310a97e84c4, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 0.58
   m_Pitch: 1
   Loop: 0
@@ -349,7 +349,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Attackto_or: 1
-  mine_status: 2
+  mine_status: 3
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
   parent_tag: 
@@ -586,7 +586,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Attackto_or: 1
-  mine_status: 2
+  mine_status: 3
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
   parent_tag: 
@@ -747,7 +747,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Attackto_or: 1
-  mine_status: 2
+  mine_status: 3
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
   parent_tag: 
@@ -872,10 +872,11 @@ GameObject:
   - component: {fileID: 6693458682701996779}
   - component: {fileID: 6693458682701996564}
   - component: {fileID: 6693458682701996565}
-  - component: {fileID: 6693458682701996566}
   - component: {fileID: 4723381951942296885}
   - component: {fileID: 5328611196047282732}
   - component: {fileID: 4979338713358943117}
+  - component: {fileID: 6422061044012436430}
+  - component: {fileID: 5509394831869069451}
   m_Layer: 13
   m_Name: KingBoss
   m_TagString: Boss
@@ -1045,7 +1046,7 @@ MonoBehaviour:
   WaitSummonTime: 3
   StartLightingTime: 10
   LightingWhileTime: 10
-  WhileSummonTime: 6
+  WhileSummonTime: 4
   StartSummonTime: 1
   AwaikingWhileTime: 1
   SummonGO: 0
@@ -1071,32 +1072,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &6693458682701996566
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6693458682701996782}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c87fc462376a6874498ede353003146f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Damage: 0
-  HP: 100
-  HpIntoImage: {fileID: 7795093487035139476}
-  isGardCollision: 0
-  KnockedPower: 0
-  KnockPower: {x: 7, y: 2}
-  Defense: 19
-  DefenseBlock: 0
-  Attack: 5
-  AttackedPermit: 0
-  AttackColiders:
-  - {fileID: 6693458682118817011}
-  - {fileID: 6693458681873429448}
-  - {fileID: 6693458681195147290}
 --- !u!114 &4723381951942296885
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1141,6 +1116,46 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AttackColliderMode: 0
+--- !u!114 &6422061044012436430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6693458682701996782}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72c95f775ad3132499ba8d0fad5577ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  HP: 100
+  Attack: 4
+  KnockPower: {x: 15, y: 4}
+  AttackColliders:
+  - {fileID: 6693458682118817011}
+  - {fileID: 6693458681873429448}
+  - {fileID: 6693458681195147290}
+  HpImageInto: {fileID: 7795093487035139476}
+  Defense: 18.7
+  Damage: 0
+  DestroyWaitTime: 1
+  HurtAnimationName: Hurt
+  DeadAnimationName: Death
+  AttackedPermit: 1
+  AttackedMode: 0
+  ChangeAttackedModeTime: 0.8
+--- !u!114 &5509394831869069451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6693458682701996782}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c87fc462376a6874498ede353003146f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6693458682828034290
 GameObject:
   m_ObjectHideFlags: 0
@@ -1470,7 +1485,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 0.8
   m_Pitch: 1
   Loop: 0
@@ -1750,6 +1765,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 90dafcd322f8353468ce3fb11d91c3df, type: 3}
+--- !u!4 &3412539056570410942 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3385899819782152161, guid: 90dafcd322f8353468ce3fb11d91c3df, type: 3}
+  m_PrefabInstance: {fileID: 119037266657687647}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &7795093487035139476 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7893503903471959499, guid: 90dafcd322f8353468ce3fb11d91c3df, type: 3}
@@ -1761,11 +1781,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!4 &3412539056570410942 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3385899819782152161, guid: 90dafcd322f8353468ce3fb11d91c3df, type: 3}
-  m_PrefabInstance: {fileID: 119037266657687647}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5475990263376272209
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -22,7 +22,7 @@ public class SamuraiBossMoveScript : SerializedMonoBehaviour
 
     float initSpeed;
 
-    bool WalkNow = false;
+    public bool WalkNow = false;
 
     public GroundCheckScript ground_check;
 
@@ -51,6 +51,8 @@ public class SamuraiBossMoveScript : SerializedMonoBehaviour
             WalkNow = true;
             rigid.velocity = new Vector2(speed * PlusOrMinusPlayer, rigid.velocity.y);
 
+        }else{
+            WalkNow = false;
         }
         if(Jump && ground_check.Ground){
             rigid.velocity = new Vector2(rigid.velocity.x, JumpFlap);

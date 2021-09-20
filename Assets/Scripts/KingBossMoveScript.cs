@@ -17,7 +17,7 @@ public class KingBossMoveScript : MonoBehaviour
     GroundCheckScript ground_check_script;
     KingBossControllerScript king_boss_controller;
 
-    KingBossStatusScript king_boss_status;
+    BossStatus king_boss_status;
 
     //variable
     public bool MoveMode;
@@ -53,7 +53,7 @@ public class KingBossMoveScript : MonoBehaviour
         ground_check_script = GroundCheck.GetComponent<GroundCheckScript>();
         Player = GameObject.FindWithTag("Player");
         X = -1;
-        king_boss_status = this.gameObject.GetComponent<KingBossStatusScript>();
+        king_boss_status = this.gameObject.GetComponent<BossStatus>();
         MyLocalScale = new Vector2(Mathf.Abs(this.transform.localScale.x), Mathf.Abs(this.transform.localScale.y));
     }
 

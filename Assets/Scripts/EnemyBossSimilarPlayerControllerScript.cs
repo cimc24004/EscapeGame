@@ -65,6 +65,12 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
     AttackColliderGetScript attack_collider_get;
 
     EnemyBossSimilarPlayerMoveScript similar_boss_move_script;
+
+    public float DefenseBlock;
+
+    BossStatus boss_status;
+
+    float initDefense;
     // Start is called before the first frame update
     void Start()
     {
@@ -78,7 +84,8 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
         Attack1_collider_toggle.isOn = false;
         Attack2_collider_toggle.isOn = false;
         Attack3_collider_toggle.isOn = false;
-
+        boss_status = this.gameObject.GetComponent<BossStatus>();
+        initDefense = boss_status.Defense;
         Player = GameObject.FindWithTag("Player");
         
         player_controller = Player.GetComponent<PlayerSwordManControllerScript>();
@@ -102,6 +109,11 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
                 ResetAttacks();
                 time_3 = 0;
             }
+        }
+        if(BlockMode){
+            boss_status.Defense = DefenseBlock;
+        }else{
+            boss_status.Defense = initDefense;
         }
         if(Player == null)
         {

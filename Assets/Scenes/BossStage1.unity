@@ -1538,7 +1538,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a393bb774725b5a4eadb51ca821e0dea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
   FadeOut: 0
+  action:
+    m_PersistentCalls:
+      m_Calls: []
   scene_move_mode: 4
   MoveKey: 0
   SceneName: BossStage2

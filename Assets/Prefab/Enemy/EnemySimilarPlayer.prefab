@@ -87,12 +87,12 @@ GameObject:
   - component: {fileID: 4702685967237772394}
   - component: {fileID: 2215723160146812432}
   - component: {fileID: 7746051476083300528}
-  - component: {fileID: 6363945653240313635}
   - component: {fileID: -8591071228596336511}
   - component: {fileID: 8286173342369504392}
   - component: {fileID: 994997342498782702}
   - component: {fileID: 7098531204999108395}
   - component: {fileID: 475921542573259175}
+  - component: {fileID: -1710450970476105066}
   m_Layer: 3
   m_Name: EnemySimilarPlayer
   m_TagString: Boss
@@ -283,32 +283,7 @@ MonoBehaviour:
   PermitAll: 1
   BlockPermit: 1
   BlockGo: 0
---- !u!114 &6363945653240313635
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2812863728033416325}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2ce0fa6241b86814e8eb0f3507652500, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Damage: 0
-  HP: 100
-  HpImageInto: {fileID: 0}
-  GardSoundObject: {fileID: 9133165135486369489}
-  isGardCollision: 0
-  KnockedPower: 0
-  KnockPower: {x: 4, y: 0}
-  Defense: 15
   DefenseBlock: 15
-  Attack: 2
-  AttackColiders:
-  - {fileID: 8345306428560335210}
-  - {fileID: 8163797807057285316}
-  - {fileID: 7784622094571040250}
 --- !u!114 &-8591071228596336511
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -364,6 +339,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 2
   InitSpeed: 0
+  TurnSprite: 0
   WalkMode: 0
   GroundMode: 0
   PermitAnimationMove: 1
@@ -384,6 +360,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AttackColliderMode: 0
+--- !u!114 &-1710450970476105066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2812863728033416325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72c95f775ad3132499ba8d0fad5577ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  HP: 100
+  Attack: 2
+  KnockPower: {x: 3, y: 0}
+  AttackColliders:
+  - {fileID: 8345306428560335210}
+  - {fileID: 8163797807057285316}
+  - {fileID: 7784622094571040250}
+  HpImageInto: {fileID: 0}
+  Defense: 15
+  Damage: 0
+  DestroyWaitTime: 1
+  HurtAnimationName: Hurt
+  DeadAnimationName: Death
 --- !u!1 &6153069497846160837
 GameObject:
   m_ObjectHideFlags: 0

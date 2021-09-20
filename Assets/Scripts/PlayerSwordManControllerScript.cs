@@ -133,6 +133,8 @@ public class PlayerSwordManControllerScript : MonoBehaviour
             }
         }
 
+
+
         if (player_status.SpecialAttackMode && !player_status.SpecialAttackPermit)
         {
             //覚醒モードの時に発生させる。
@@ -165,6 +167,10 @@ public class PlayerSwordManControllerScript : MonoBehaviour
             anim.SetBool("Store", StoreNow);
             anim.SetInteger("AnimState", 0);
             return;
+        }
+
+        if(!AttackEnd){
+            
         }
         if (Input.GetKey(AttackKey) && Input.GetKey(GardKey))
         {

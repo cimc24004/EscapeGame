@@ -32,9 +32,9 @@ public class BulletScript : MonoBehaviour
     GunBossStatusScript gun_boss_status;
     BossStatusSimilarPlayer boss_status_similar_player;
 
-    KingBossStatusScript king_boss_status;
-
     MineNameOfBullet mine_name;
+
+    BossStatus boss_status;
     
     // Start is called before the first frame update
     void Start()
@@ -48,7 +48,6 @@ public class BulletScript : MonoBehaviour
 
         GameController = GameObject.FindWithTag("GameController");
         game_controller_script = GameController.GetComponent<GameControllerScript>();
-
 
 
         BossController = GameObject.FindWithTag("BossController");
@@ -90,29 +89,13 @@ public class BulletScript : MonoBehaviour
         {
             if (collision.gameObject.tag == "Boss")
             {
-                gun_boss_status = collision.gameObject.GetComponent<GunBossStatusScript>();
-                boss_status_similar_player = collision.gameObject.GetComponent<BossStatusSimilarPlayer>();
-                king_boss_status = collision.gameObject.GetComponent<KingBossStatusScript>();
-                if (gun_boss_status != null)
-                {
-                    gun_boss_status.Attacked(Attack);
-                }
-                if (boss_status_similar_player != null)
-                {
-                    boss_status_similar_player.Attacked(Attack);
-                }
-                if(king_boss_status != null){
-                    king_boss_status.Attacked(Attack);
-                }
+                boss_status = collision.gameObject.GetComponent<BossStatus>();
+                boss_status.Attacked(Attack);
                 Destroy(this.gameObject);
             }
             if (collision.gameObject.tag == "Enemy")
             {
                 EnemyStatus enemy_status = collision.gameObject.GetComponent<EnemyStatus>();
-                if(enemy_status == null)
-                {
-                    enemy_status = collision.gameObject.GetComponent<EnemyStatus>();
-                }
                 if(enemy_status != null)
                 {
                     enemy_status.Attacked(Attack, this.KnockPower);

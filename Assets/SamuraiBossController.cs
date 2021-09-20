@@ -69,9 +69,11 @@ public class SamuraiBossController : SerializedMonoBehaviour
 
     AudioSource collider_sound_source;
 
-    SamuraiBossStatus samurai_boss_status;
+    BossStatus samurai_boss_status;
 
     AudioSource SlashStoreAudioSource;
+
+    public bool TeleportGO;
     // Start is called before the first frame update
     void Start()
     {
@@ -85,7 +87,7 @@ public class SamuraiBossController : SerializedMonoBehaviour
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
         SlashStoreToggle = SlashStore.GetComponent<Toggle>();
         SlashStoreAudioSource = SlashStore.GetComponent<AudioSource>();
-        samurai_boss_status = this.gameObject.GetComponent<SamuraiBossStatus>();
+        samurai_boss_status = this.gameObject.GetComponent<BossStatus>();
         // enemy_attack_collider_on = this.gameObject.GetComponent<EnemyAttackColliderOnScript>();
     }
 
@@ -93,22 +95,28 @@ public class SamuraiBossController : SerializedMonoBehaviour
     void Update()
     {
         rigid.WakeUp();
-        int RandomSlashAttack = Random.Range(0, 300);
+        int RandomSlashAttack = Random.Range(0, 800);
         if(RandomSlashAttack == 5){
-            SlashAttack = true;
+            // SlashAttack = true;
         }
         EnemyFromPlayerDistance = this.transform.position.x - Player.transform.position.x;
         if(AttackColliderRange >= Mathf.Abs(EnemyFromPlayerDistance)){
             samurai_boss_move.MoveMode = false;
             Debug.Log("------------------Range--------------");
             Attack = true;
+            Debug.Log("Attack: " + Attack);
+            Debug.Log("AttackEnd: " + AttackEnd);
             // enemy_attack_collider_on.AttackOn = true;
         }else{
+            Debug.Log("-------------Range Out----------");
             Attack = false;
             samurai_boss_move.MoveMode = true;
             ResetAttacks();
             // enemy_attack_collider_on.AttackOn = false;
         }
+        // if(samurai_boss_status.AttackedMode){
+        //     ResetAttacks();
+        // }
         if(SlashAttack){
             samurai_boss_move.MoveMode = false;
             SlashStoreToggle.isOn = true;
@@ -138,8 +146,14 @@ public class SamuraiBossController : SerializedMonoBehaviour
             AttackSlashCreateStartTimeNow = 0;
             // samurai_boss_move.MoveMode = true;
         }
+        if(TeleportGO){
+            
+        }
         anim.SetBool("AttackStore", SlashAttack);
-        if(Attack && AttackPermit){
+        // if(samurai_boss_status.AttackedMode){
+        //     ResetAttacks();
+        // }
+        if(Attack && AttackPermit && !samurai_boss_status.AttackedMode){
             if(AttackEnd && !SlashAttack){
                 if(!Attack1 && !Attack2){
                     Debug.Log("--------------------1111");
@@ -148,20 +162,21 @@ public class SamuraiBossController : SerializedMonoBehaviour
                     anim.SetTrigger("Attack2");
                 }
             }
-            Attack = false;
+            // Attack = false;
+        }else{
+            // ResetAttacks();
         }
-        if(!Attack){
-        }
+            Debug.Log("Attack---2------: " + Attack);
     }
 
     public void AttackStart(){
         attack_toggle.isOn = false;
         attack_toggle_2.isOn = false;
         AttackEnd = false;
+        Debug.Log("AttacksStartssssss---------------------");
     }
 
     public void Attack1Start(){
-        Debug.Log("--------------------Attack1Start---------------");
         attack_toggle.isOn = true;
         attack_toggle_2.isOn = false;
         Attack1 = true;

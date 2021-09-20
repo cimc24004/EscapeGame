@@ -430,12 +430,12 @@ AnimatorStateMachine:
     m_Position: {x: 930, y: 10, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions:
+  - {fileID: 110149578}
   - {fileID: 110121702}
   - {fileID: 1101104543455603364}
   - {fileID: 1101878451663843368}
   - {fileID: 1101705720267047012}
   - {fileID: 1101353534097536780}
-  - {fileID: 110149578}
   - {fileID: 1101351363864322732}
   - {fileID: 1101151330442495434}
   - {fileID: 1101662526981504914}

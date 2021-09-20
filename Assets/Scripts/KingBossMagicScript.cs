@@ -15,13 +15,13 @@ public class KingBossMagicScript : MonoBehaviour
 
     GameObject Player;
     
-    KingBossStatusScript king_boss_status;
+    BossStatus king_boss_status;
 
     // Start is called before the first frame update
     void Start()
     {
         Player = GameObject.FindWithTag("Player");
-        king_boss_status = this.gameObject.GetComponent<KingBossStatusScript>();
+        king_boss_status = this.gameObject.GetComponent<BossStatus>();
     }
 
     // Update is called once per frame
