@@ -385,6 +385,24 @@ MonoBehaviour:
   DestroyWaitTime: 1
   HurtAnimationName: Hurt
   DeadAnimationName: Death
+  AttackedPermit: 1
+  AttackedMode: 0
+  ChangeAttackedModeTime: 0.8
+  unity_events_attacked:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7746051476083300528}
+        m_TargetAssemblyTypeName: EnemyBossSimilarPlayerControllerScript, Assembly-CSharp
+        m_MethodName: ResetAttacks
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &6153069497846160837
 GameObject:
   m_ObjectHideFlags: 0
@@ -741,7 +759,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Attackto_or: 1
-  mine_status: 2
+  mine_status: 3
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
   parent_tag: 
@@ -902,7 +920,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Attackto_or: 1
-  mine_status: 2
+  mine_status: 3
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
   parent_tag: 
@@ -1096,7 +1114,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Attackto_or: 1
-  mine_status: 2
+  mine_status: 3
   ColliderOffSet: {x: 0, y: 0}
   ColliderSize: {x: 0, y: 0}
   parent_tag: 

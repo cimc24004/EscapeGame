@@ -33,7 +33,7 @@ public class BossStatus : MonoBehaviour
 
     public UnityEvent unity_events_attacked;
 
-    public float AttackedPermitTime = 0.5f;
+    public static float AttackedPermitTime = 0.5f;
 
 
     // Start is called before the first frame update

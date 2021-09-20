@@ -117,11 +117,11 @@ public class EnemyBossSimilarPlayerMoveScript : MonoBehaviour
         {
             if (RollSpeedUpMode)
             {
-                rigid.AddForce(Vector2.right * RollUpSpeed * x);
+                rigid.velocity = (Vector2.right * RollUpSpeed * this.transform.localScale.x);
             }
             else
             {
-                rigid.AddForce(Vector2.right * RollSpeed * x);
+                rigid.velocity = (Vector2.right * RollSpeed * this.transform.localScale.x);
             }
             anim.SetBool("Roll", true);
             RollEvent();
@@ -245,7 +245,6 @@ public class EnemyBossSimilarPlayerMoveScript : MonoBehaviour
         if(PermitMove){
             rigid.velocity = new Vector2(x * speed, rigid.velocity.y);
         }else{
-            rigid.velocity = new Vector2(0, rigid.velocity.y);
         }
     }
 

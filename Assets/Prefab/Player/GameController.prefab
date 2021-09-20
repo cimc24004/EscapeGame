@@ -117,7 +117,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 131071
 --- !u!1 &1328852416988025469
 GameObject:
   m_ObjectHideFlags: 0
@@ -567,6 +567,7 @@ GameObject:
   - component: {fileID: 1328852418463527397}
   - component: {fileID: 1328852418463527396}
   - component: {fileID: 1328852418463527395}
+  - component: {fileID: 4005191489070165631}
   m_Layer: 0
   m_Name: GardSoundObject
   m_TagString: Untagged
@@ -600,7 +601,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 7e1b307156779254690a9333c49e3773, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.72
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -698,6 +699,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AudioMode: 1
   once: 1
+--- !u!320 &4005191489070165631
+PlayableDirector:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1328852418463527394}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_PlayableAsset: {fileID: 11400000, guid: f9cdf543c8fd95d4dae2e525f5a2180b, type: 2}
+  m_InitialState: 1
+  m_WrapMode: 2
+  m_DirectorUpdateMode: 1
+  m_InitialTime: 0
+  m_SceneBindings:
+  - key: {fileID: 964621114444555739, guid: f9cdf543c8fd95d4dae2e525f5a2180b, type: 2}
+    value: {fileID: 1328852418463527396}
+  m_ExposedReferences:
+    m_References: []
 --- !u!1 &1328852418514173688
 GameObject:
   m_ObjectHideFlags: 0
@@ -1638,6 +1658,11 @@ PrefabInstance:
     - {fileID: 2565467789315151108, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
     - {fileID: 8700922665722874686, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
+--- !u!224 &6228384349525092546 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5780357622421096320, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
+  m_PrefabInstance: {fileID: 457218925670313794}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &4765459262065332974 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4934275873300151724, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
@@ -1649,11 +1674,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!224 &6228384349525092546 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 5780357622421096320, guid: 27a79e1c28fbd3c4db6c80ce37f3baac, type: 3}
-  m_PrefabInstance: {fileID: 457218925670313794}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5790673741458903059
 PrefabInstance:
   m_ObjectHideFlags: 0
