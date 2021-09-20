@@ -43,7 +43,7 @@ public class SamuraiSlashScript : MonoBehaviour
 
         rigid.velocity = new Vector2(PlayerToEnemyone * speed, rigid.velocity.y);
         if(sprite_renderer !=  null){
-            sprite_renderer.DOFade(0, FadeOutTime).SetEase(Ease.Linear).OnComplete(() => {
+            sprite_renderer.DOFade(0, FadeOutTime).SetLink(this.gameObject).SetEase(Ease.Linear).OnComplete(() => {
                 player_move.RollPermit = true;
                 Destroy(this.gameObject);
                 sprite_renderer.DOKill();

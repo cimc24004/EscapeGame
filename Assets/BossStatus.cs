@@ -33,6 +33,8 @@ public class BossStatus : MonoBehaviour
 
     public UnityEvent unity_events_attacked;
 
+    public float AttackedPermitTime = 0.5f;
+
 
     // Start is called before the first frame update
     void Start()
@@ -63,7 +65,6 @@ public class BossStatus : MonoBehaviour
         Destroy(this.gameObject, DestroyWaitTime);
         // this.gameObject.GetComponent<BoxCollider2D>().isTrigger = true;
         this.gameObject.tag = "Untagged";
-
     }
     public void Attacked(float Attacked){
         if(!AttackedPermit){
@@ -75,13 +76,22 @@ public class BossStatus : MonoBehaviour
         if(HpImageInto != null){
             HpImageInto.fillAmount = HP / 100.0f;
         }
+
+        
         anim.SetTrigger(HurtAnimationName);
         StartCoroutine(AttackedModeChange(false, ChangeAttackedModeTime));
         unity_events_attacked.Invoke();
+        AttackedPermit = false;
+        StartCoroutine(AttackedPermitModeChange(true, AttackedPermitTime));
     }
 
     private IEnumerator AttackedModeChange(bool change, float time){
         yield return new WaitForSeconds(time);
         AttackedMode = change;
+    }
+
+    private IEnumerator AttackedPermitModeChange(bool change, float time){
+        yield return new WaitForSeconds(time);
+        AttackedPermit = change;
     }
 }

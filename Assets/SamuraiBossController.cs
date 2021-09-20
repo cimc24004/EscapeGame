@@ -97,7 +97,7 @@ public class SamuraiBossController : SerializedMonoBehaviour
         rigid.WakeUp();
         int RandomSlashAttack = Random.Range(0, 800);
         if(RandomSlashAttack == 5){
-            // SlashAttack = true;
+            SlashAttack = true;
         }
         EnemyFromPlayerDistance = this.transform.position.x - Player.transform.position.x;
         if(AttackColliderRange >= Mathf.Abs(EnemyFromPlayerDistance)){

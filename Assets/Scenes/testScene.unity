@@ -1607,6 +1607,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MaterialEnemy (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 2920131668696232455, guid: 8f56064f702234c49a84263d1728a9a9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8f56064f702234c49a84263d1728a9a9, type: 3}
 --- !u!1 &1074311121
@@ -2386,7 +2390,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1185558015
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2570,7 +2574,7 @@ MonoBehaviour:
   - {fileID: 1827255868}
   - {fileID: 1324483016}
   HpImageInto: {fileID: 384007281}
-  Defense: 19
+  Defense: 17.8
   Damage: 0
   DestroyWaitTime: 2
   HurtAnimationName: Damage
@@ -2593,6 +2597,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  AttackedPermitTime: 0.4
 --- !u!70 &1185558021
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
