@@ -90,7 +90,7 @@ public class BulletScript : MonoBehaviour
             if (collision.gameObject.tag == "Boss")
             {
                 boss_status = collision.gameObject.GetComponent<BossStatus>();
-                boss_status.Attacked(Attack);
+                boss_status.Attacked(Attack, KnockPower);
                 Destroy(this.gameObject);
             }
             if (collision.gameObject.tag == "Enemy")

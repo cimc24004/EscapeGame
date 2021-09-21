@@ -12,6 +12,8 @@ public class BossStatus : MonoBehaviour
 
     public Vector2 KnockPower;
 
+    public Vector2 KnockPowerDefense = new Vector2(0.5f, 0.5f);
+
     public GameObject[] AttackColliders;
     public Image HpImageInto;
     public float Defense;
@@ -66,17 +68,20 @@ public class BossStatus : MonoBehaviour
         // this.gameObject.GetComponent<BoxCollider2D>().isTrigger = true;
         this.gameObject.tag = "Untagged";
     }
-    public void Attacked(float Attacked){
+    public void Attacked(float Attacked, Vector2 KnockPower){
         if(!AttackedPermit){
             return;
         }
+        Vector2 KnockedPower = new Vector2(this.transform.localScale.x * -1 * KnockPower.x - (KnockPower.x * KnockPowerDefense.x), KnockPower.y - (KnockPower.y * KnockPowerDefense.y));
+
+        rigid.velocity = (KnockedPower);
         AttackedMode = true;
         float Damage = Attacked - Defense;
         HP -= Damage;
         if(HpImageInto != null){
             HpImageInto.fillAmount = HP / 100.0f;
         }
-
+        
         
         anim.SetTrigger(HurtAnimationName);
         StartCoroutine(AttackedModeChange(false, ChangeAttackedModeTime));

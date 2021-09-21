@@ -148,7 +148,6 @@ public class AttackColliderEvent : MonoBehaviour
                     enemy_status = collision.gameObject.GetComponent<EnemyStatus>();
                     if (enemy_status != null)
                     {
-                        enemy_status.Damage = true;
                         // collision.gameObject.GetComponent<AudioSource>().Play();
                         ChaseToPlayer chase_to_player = collision.gameObject.GetComponent<ChaseToPlayer>();
                         if(chase_to_player != null){
@@ -162,7 +161,7 @@ public class AttackColliderEvent : MonoBehaviour
                     //{XŞ_[WđóŻ˝ĆŤB
                     EnemyBossSimilarPlayerControllerScript = collision.gameObject.GetComponent<EnemyBossSimilarPlayerControllerScript>();
                     boss_status = collision.gameObject.GetComponent<BossStatus>();
-                    boss_status.Attacked(Attack);
+                    boss_status.Attacked(Attack, KnockPower);
                     //GunMan
                     // if (gun_boss_status != null)
                     // {

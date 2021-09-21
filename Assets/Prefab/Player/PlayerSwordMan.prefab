@@ -1056,7 +1056,7 @@ MonoBehaviour:
   SpecialAttackDecreaseTime: 0.03
   SpecialAttackDecreaseTimeForDecreaseGeji: 0.04
   SpecialAttackRange: 0
-  KnockPower: {x: 0, y: 0}
+  KnockPower: {x: 5, y: 1}
   animation_mode: 0
   Attacked_mode: 0
   SpecialAttackMode: 0

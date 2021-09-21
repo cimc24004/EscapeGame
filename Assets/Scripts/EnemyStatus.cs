@@ -18,7 +18,9 @@ public class EnemyStatus : MonoBehaviour
     public PlayerSwordManControllerScript PlayerControllerScript;
     public PlayerGunManControllerScript PlayerGunManControllerScript;
     ChaseToPlayer chase_to_player;
-    public Vector2 KnockPower;
+    public Vector2 KnockPower = new Vector2(0.9f, 0.9f);
+
+    public Vector2 KnockedPowerDefense;
 
     public GameObject[] AttackColliders;
     PlayerStatus player_status;
@@ -94,7 +96,10 @@ public class EnemyStatus : MonoBehaviour
         Damage = true;
         StartCoroutine(DamageFalse());
         HP -= Attacked - Defense;
-        rigid.velocity = (new Vector2(this.transform.localScale.x * -1 * KnockedPower.x, KnockedPower.y));
+        Vector2 KnockedPowerGet = new Vector2(this.transform.localScale.x * -1 * KnockedPower.x - (KnockedPower.x * KnockedPowerDefense.x), KnockedPower.y - (KnockedPower.y * KnockedPowerDefense.y));
+        // 5 - (5 * 0.1f);
+
+        rigid.velocity = KnockedPowerGet;
     }
 
     void Deaded()

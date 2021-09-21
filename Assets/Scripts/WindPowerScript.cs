@@ -91,7 +91,7 @@ public class WindPowerScript : MonoBehaviour
             BossStatus boss_status = collision.gameObject.GetComponent<BossStatus>();
             //Debug.Log("HElloBOSSSSSSSSSSSSSS");
             //Debug.Log(collision.gameObject.name);
-            boss_status.Attacked(AttackPower);
+            boss_status.Attacked(AttackPower, Vector2.zero);
             StartCoroutine(DestroyMineWaitTime());
 
         }

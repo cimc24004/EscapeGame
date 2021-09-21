@@ -237,6 +237,7 @@ MonoBehaviour:
   PlayerControllerScript: {fileID: 0}
   PlayerGunManControllerScript: {fileID: 0}
   KnockPower: {x: 0, y: 0}
+  KnockedPowerDefense: {x: 0.9, y: 0.9}
   AttackColliders: []
 --- !u!70 &4955836017440501303
 CapsuleCollider2D:

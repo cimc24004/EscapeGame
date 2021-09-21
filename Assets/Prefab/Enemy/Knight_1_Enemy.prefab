@@ -245,6 +245,7 @@ MonoBehaviour:
   PlayerControllerScript: {fileID: 0}
   PlayerGunManControllerScript: {fileID: 0}
   KnockPower: {x: 5, y: 3}
+  KnockedPowerDefense: {x: 0.5, y: 0.5}
   AttackColliders:
   - {fileID: 5905283590593618783}
   - {fileID: 5905283589959345213}

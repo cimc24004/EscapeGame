@@ -358,7 +358,8 @@ MonoBehaviour:
   DeadAnimationExist: 0
   PlayerControllerScript: {fileID: 0}
   PlayerGunManControllerScript: {fileID: 0}
-  KnockPower: {x: 0, y: 0}
+  KnockPower: {x: 2, y: 1}
+  KnockedPowerDefense: {x: 0.9, y: 0.9}
   AttackColliders:
   - {fileID: 4223964551078727883}
 --- !u!114 &4921024530337133798
@@ -375,6 +376,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 2
   InitSpeed: 0
+  TurnSprite: 0
   WalkMode: 0
   GroundMode: 0
   PermitAnimationMove: 1

@@ -339,6 +339,7 @@ MonoBehaviour:
   HP: 100
   Attack: 1
   KnockPower: {x: 5, y: 2}
+  KnockPowerDefense: {x: 0.5, y: 0.5}
   AttackColliders:
   - {fileID: 8345306428560335210}
   - {fileID: 8163797807057285316}
