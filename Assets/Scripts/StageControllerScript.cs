@@ -24,10 +24,10 @@ public class StageControllerScript : MonoBehaviour
     public void MenuDisplayPermitSend(bool permit){
         Debug.Log("Permit-------------------------------------------");
         GameController = GameObject.FindWithTag("GameController");
-        menu_display = GameController.GetComponent<MenuDisplayScript>();
+        //menu_display = GameController.GetComponent<MenuDisplayScript>();
         if(GameController != null){
             Debug.Log("MenuDisplayはDisplayPermitPermitにいれるよおおおおおおおおおおおおおおおおおおお");
-            menu_display.DisplayPermit = permit;
+            //menu_display.DisplayPermit = permit;
         }
     }
 }

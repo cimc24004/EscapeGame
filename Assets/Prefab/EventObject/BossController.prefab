@@ -142,7 +142,7 @@ MonoBehaviour:
   action:
     m_PersistentCalls:
       m_Calls: []
-  scene_move_mode: 0
+  scene_move_mode: 4
   MoveKey: 0
   SceneName: 
   SceneMoveToPosition: {x: 0, y: 0}

@@ -1403,6 +1403,34 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 48442327249953945, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: DeathEvent.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 48442327249953945, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: DeathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 48442327249953945, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: DeathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1902898620}
+    - target: {fileID: 48442327249953945, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: DeathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 48442327249953945, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: DeathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SceneMove
+      objectReference: {fileID: 0}
+    - target: {fileID: 48442327249953945, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: DeathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SceneMoveScript, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 48442327249953945, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: DeathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 1210912468754331469, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
       propertyPath: BossGet
       value: 
@@ -1454,6 +1482,14 @@ PrefabInstance:
     - target: {fileID: 1443484013293089117, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1550357994766515934, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: SceneName
+      value: BossStageChoose
+      objectReference: {fileID: 0}
+    - target: {fileID: 1550357994766515934, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1563482649948745620, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
       propertyPath: MainBGM
@@ -1526,11 +1562,10 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1443484013293089114, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
   m_PrefabInstance: {fileID: 1902898618}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1902898620
+--- !u!114 &1902898620 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 1550357994766515934, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+  m_PrefabInstance: {fileID: 1902898618}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1902898619}
   m_Enabled: 1
@@ -1538,28 +1573,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a393bb774725b5a4eadb51ca821e0dea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects: []
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes: []
-  FadeOut: 0
-  action:
-    m_PersistentCalls:
-      m_Calls: []
-  scene_move_mode: 4
-  MoveKey: 0
-  SceneName: BossStage2
-  SceneMoveToPosition: {x: 0, y: 0}
-  PlayerPrefab: {fileID: 0}
-  GameOverMode: 0
-  TargetCanvasGroup: {fileID: 0}
-  FadeOutTime: 0
-  SceneMoveTimeAfterFadeOut: 0
 --- !u!114 &1902898621
 MonoBehaviour:
   m_ObjectHideFlags: 0

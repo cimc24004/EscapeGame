@@ -243,7 +243,7 @@ RectTransform:
   - {fileID: 1136925754}
   - {fileID: 429071812}
   m_Father: {fileID: 0}
-  m_RootOrder: 1
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -261,6 +261,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FadeCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 8630740119791543960, guid: bc97b670f1786bd40babe752341f9ef9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8630740119791543967, guid: bc97b670f1786bd40babe752341f9ef9, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -271,7 +275,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8630740119791543967, guid: bc97b670f1786bd40babe752341f9ef9, type: 3}
       propertyPath: m_RootOrder
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8630740119791543967, guid: bc97b670f1786bd40babe752341f9ef9, type: 3}
       propertyPath: m_AnchorMax.x
@@ -347,11 +351,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bc97b670f1786bd40babe752341f9ef9, type: 3}
---- !u!225 &414303288 stripped
-CanvasGroup:
-  m_CorrespondingSourceObject: {fileID: 8630740119791543963, guid: bc97b670f1786bd40babe752341f9ef9, type: 3}
-  m_PrefabInstance: {fileID: 414303287}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &429071811
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -360,13 +359,17 @@ PrefabInstance:
     m_TransformParent: {fileID: 130472759}
     m_Modifications:
     - target: {fileID: 6536513768391033080, guid: dba3a93a4d632e14fa2e91881e0a2bbc, type: 3}
+      propertyPath: FadeOut
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6536513768391033080, guid: dba3a93a4d632e14fa2e91881e0a2bbc, type: 3}
       propertyPath: SceneName
       value: BossStage4
       objectReference: {fileID: 0}
     - target: {fileID: 6536513768391033080, guid: dba3a93a4d632e14fa2e91881e0a2bbc, type: 3}
       propertyPath: TargetCanvasGroup
       value: 
-      objectReference: {fileID: 414303288}
+      objectReference: {fileID: 0}
     - target: {fileID: 6536513768391033080, guid: dba3a93a4d632e14fa2e91881e0a2bbc, type: 3}
       propertyPath: serializationData.Prefab
       value: 
@@ -385,7 +388,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6536513768391033084, guid: dba3a93a4d632e14fa2e91881e0a2bbc, type: 3}
       propertyPath: m_RootOrder
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6536513768391033084, guid: dba3a93a4d632e14fa2e91881e0a2bbc, type: 3}
       propertyPath: m_AnchorMax.x
@@ -514,13 +517,17 @@ PrefabInstance:
     m_TransformParent: {fileID: 130472759}
     m_Modifications:
     - target: {fileID: 6536513768391033080, guid: dba3a93a4d632e14fa2e91881e0a2bbc, type: 3}
+      propertyPath: FadeOut
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6536513768391033080, guid: dba3a93a4d632e14fa2e91881e0a2bbc, type: 3}
       propertyPath: SceneName
       value: BossStage5
       objectReference: {fileID: 0}
     - target: {fileID: 6536513768391033080, guid: dba3a93a4d632e14fa2e91881e0a2bbc, type: 3}
       propertyPath: TargetCanvasGroup
       value: 
-      objectReference: {fileID: 414303288}
+      objectReference: {fileID: 0}
     - target: {fileID: 6536513768391033080, guid: dba3a93a4d632e14fa2e91881e0a2bbc, type: 3}
       propertyPath: serializationData.Prefab
       value: 
@@ -657,7 +664,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1347517973838006884, guid: 45610965ff606f9438615a2b21c65b07, type: 3}
       propertyPath: m_RootOrder
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1347517973838006884, guid: 45610965ff606f9438615a2b21c65b07, type: 3}
       propertyPath: m_LocalPosition.x
@@ -788,6 +795,80 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1830779087
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5601215000985401721, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5601215000985401721, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1568.2654
+      objectReference: {fileID: 0}
+    - target: {fileID: 5601215000985401721, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -446.3764
+      objectReference: {fileID: 0}
+    - target: {fileID: 5601215000985401721, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5601215000985401721, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5601215000985401721, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5601215000985401721, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5601215000985401721, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5601215000985401721, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5601215000985401721, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5601215000985401721, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5601215000985401723, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+      propertyPath: m_Name
+      value: StageController
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+--- !u!1 &1830779088 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5601215000985401723, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+  m_PrefabInstance: {fileID: 1830779087}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1830779089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1830779088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66c85d1662139a34fb0439dcdd0029b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2117149447
 GameObject:
   m_ObjectHideFlags: 0
@@ -852,7 +933,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &6536513768387380917
 PrefabInstance:
@@ -862,13 +943,17 @@ PrefabInstance:
     m_TransformParent: {fileID: 130472759}
     m_Modifications:
     - target: {fileID: 6536513768391033080, guid: dba3a93a4d632e14fa2e91881e0a2bbc, type: 3}
+      propertyPath: FadeOut
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6536513768391033080, guid: dba3a93a4d632e14fa2e91881e0a2bbc, type: 3}
       propertyPath: SceneName
       value: BossStage1
       objectReference: {fileID: 0}
     - target: {fileID: 6536513768391033080, guid: dba3a93a4d632e14fa2e91881e0a2bbc, type: 3}
       propertyPath: TargetCanvasGroup
       value: 
-      objectReference: {fileID: 414303288}
+      objectReference: {fileID: 0}
     - target: {fileID: 6536513768391033080, guid: dba3a93a4d632e14fa2e91881e0a2bbc, type: 3}
       propertyPath: serializationData.Prefab
       value: 
