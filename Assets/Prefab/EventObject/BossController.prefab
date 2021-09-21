@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 5247448699175493926}
   - component: {fileID: -3730092262604547559}
   - component: {fileID: 1563482649948745620}
+  - component: {fileID: 48442327249953945}
+  - component: {fileID: 7766505962256107646}
   m_Layer: 0
   m_Name: BossController
   m_TagString: BossController
@@ -68,7 +70,9 @@ MonoBehaviour:
   BackGroundChangeColor32:
     serializedVersion: 2
     rgba: 0
-  BackGroundImages: {fileID: 0}
+  EventCameraBackgroundChangeColor32:
+    serializedVersion: 2
+    rgba: 0
   Permit: 1
 --- !u!114 &-3730092262604547559
 MonoBehaviour:
@@ -97,3 +101,34 @@ MonoBehaviour:
   MainBGM: {fileID: 0}
   audio_init: {fileID: 0}
   audio_twice: {fileID: 0}
+--- !u!114 &48442327249953945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1443484013293089114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8068a7d3bc4787f4c9b0b834436a7884, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DeathEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  OnceEventRun: 0
+--- !u!114 &7766505962256107646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1443484013293089114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f26d8607810d164683be55849a5b554, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SceneHistroyName: []
+  SceneBeforeHistroyName: 
+  SceneNowName: 
