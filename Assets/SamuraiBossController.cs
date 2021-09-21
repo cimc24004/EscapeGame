@@ -38,6 +38,8 @@ public class SamuraiBossController : SerializedMonoBehaviour
 
     float AttackStoreTimeNow;
 
+    public bool Teleprt;
+
     float AttackSlashCreateTimeNow;
     
     float AttackSlashCreateStartTimeNow;
@@ -74,6 +76,24 @@ public class SamuraiBossController : SerializedMonoBehaviour
     AudioSource SlashStoreAudioSource;
 
     public bool TeleportGO;
+
+    public float TeleporingSpriteCreateTime;
+
+    public float TeleportingSpeed;
+
+    public float TeleportingWhileTime;
+
+    public GameObject TeleportPrefabObject;
+
+    float TeleporingSpriteCreateTimeNow;
+    float TeleportingWhileTimeNow;
+
+    bool once;
+    public bool PlayerThrough = false;
+
+    bool once_2;
+
+    float TeleportDirection;
     // Start is called before the first frame update
     void Start()
     {
@@ -138,7 +158,9 @@ public class SamuraiBossController : SerializedMonoBehaviour
                 SlashAttack = false;
             }
             samurai_boss_move.MoveMode = false;
-        }else{
+        }
+        else{
+
             SlashStoreToggle.isOn = false;
             AttackStoreTimeNow = 0;
             AttackSlashCreateWhileTimeNow = 0;
@@ -147,8 +169,47 @@ public class SamuraiBossController : SerializedMonoBehaviour
             // samurai_boss_move.MoveMode = true;
         }
         if(TeleportGO){
-            
+            if (!once_2)
+            {
+                TeleportDirection = this.transform.localScale.x;
+                once_2 = true;
+                ResetAttacks();
+            }
+            TeleporingSpriteCreateTimeNow += Time.deltaTime;
+            TeleportingWhileTimeNow += Time.deltaTime;
+            if (TeleporingSpriteCreateTime < TeleporingSpriteCreateTimeNow)
+            {
+                TeleporingSpriteCreate();
+                TeleporingSpriteCreateTimeNow = 0;
+            }
+            rigid.velocity = new Vector2(TeleportingSpeed * TeleportDirection, rigid.velocity.y);
+            once = false;
+            if(Mathf.Abs(this.transform.position.x - Player.transform.position.x) <= 1)
+            {
+                PlayerThrough = true;
+ 
+            }
+            if (PlayerThrough)
+            {
+                if (TeleportingWhileTimeNow > TeleportingWhileTime)
+                {
+                    TeleportGO = false;
+                }
+            }
         }
+        else
+        {
+            if (!once)
+            {
+                samurai_boss_move.speed = samurai_boss_move.InitSpeed;
+                once = true;
+            }
+            TeleporingSpriteCreateTimeNow = 0;
+            TeleportingWhileTimeNow = 0;
+            PlayerThrough = false;
+            once_2 = false;
+        }
+        anim.SetBool("Teleport", TeleportGO);
         anim.SetBool("AttackStore", SlashAttack);
         // if(samurai_boss_status.AttackedMode){
         //     ResetAttacks();
@@ -202,6 +263,16 @@ public class SamuraiBossController : SerializedMonoBehaviour
         }
     }
 
+    public void TeleportGOTrue(int random_percent)
+    {
+        var r = Random.Range(0, random_percent);
+
+        if(r == 1)
+        {
+            TeleportGO = true;
+        }
+    }
+
     public void ResetAttacks()
     {
         Debug.Log("ResetAttacks---------------------");
@@ -220,7 +291,13 @@ public class SamuraiBossController : SerializedMonoBehaviour
         slash_attack_collider_event.EnemyObject = this.gameObject;
         slash_attack_collider_event.MyParent = this.gameObject;
     }
+    public void TeleporingSpriteCreate()
+    {
+        GameObject TeleportObject = Instantiate(TeleportPrefabObject, this.transform.position, Quaternion.identity);
+        SamuraiTeleportingScript samurai_teleport_script = TeleportObject.GetComponent<SamuraiTeleportingScript>();
+        samurai_teleport_script.Direction = this.transform.localScale;
 
+    }
     public void IsOnAudioPlay(bool ison){
         if(ison == true){
             SlashStoreAudioSource.Play();

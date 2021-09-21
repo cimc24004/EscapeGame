@@ -14,6 +14,7 @@ public class SamuraiBossMoveScript : SerializedMonoBehaviour
     [HideInInspector]
     public int PlusOrMinusPlayer;
 
+    public float InitSpeed;
     public float speed;
 
     public bool Jump;
@@ -27,6 +28,8 @@ public class SamuraiBossMoveScript : SerializedMonoBehaviour
     public GroundCheckScript ground_check;
 
     Vector2 DefaultLocalScale;
+
+
     SamuraiBossController samurai_boss_controller;
     // Start is called before the first frame update
     void Start()
@@ -36,6 +39,7 @@ public class SamuraiBossMoveScript : SerializedMonoBehaviour
         Player = GameObject.FindWithTag("Player");
         DefaultLocalScale = this.transform.localScale;
         samurai_boss_controller = this.gameObject.GetComponent<SamuraiBossController>();
+        InitSpeed = speed;
     }
 
     // Update is called once per frame

@@ -1775,7 +1775,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2920131668696232455, guid: 8f56064f702234c49a84263d1728a9a9, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8f56064f702234c49a84263d1728a9a9, type: 3}
@@ -2557,7 +2557,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1185558015
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2679,6 +2679,7 @@ MonoBehaviour:
     SerializationNodes: []
   MoveMode: 1
   PlusOrMinusPlayer: 0
+  InitSpeed: 0
   speed: 5
   Jump: 0
   JumpFlap: 15
@@ -2713,6 +2714,7 @@ MonoBehaviour:
   AttackPermit: 1
   attack_collider_event: {fileID: 1324483018}
   attack_collider_event_2: {fileID: 1827255872}
+  Teleprt: 0
   AttackStoreWaitTime: 3
   AttackSlashCreateTime: 0.1
   AttackSlashCreateWhileTime: 2
@@ -2723,6 +2725,11 @@ MonoBehaviour:
   collider_sound: {fileID: 770427292}
   SlashStore: {fileID: 1407633333}
   TeleportGO: 0
+  TeleporingSpriteCreateTime: 0.1
+  TeleportingSpeed: 8
+  TeleportingWhileTime: 0.3
+  TeleportPrefabObject: {fileID: 2429047995011618142, guid: 20ac1a48066d4084798af0732e34452b, type: 3}
+  PlayerThrough: 0
 --- !u!114 &1185558020
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2761,6 +2768,18 @@ MonoBehaviour:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1185558019}
+        m_TargetAssemblyTypeName: SamuraiBossController, Assembly-CSharp
+        m_MethodName: TeleportGOTrue
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 3
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
