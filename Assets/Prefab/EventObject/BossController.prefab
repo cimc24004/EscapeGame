@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: -3730092262604547559}
   - component: {fileID: 1563482649948745620}
   - component: {fileID: 48442327249953945}
-  - component: {fileID: 7766505962256107646}
+  - component: {fileID: 1550357994766515934}
   m_Layer: 0
   m_Name: BossController
   m_TagString: BossController
@@ -117,7 +117,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   OnceEventRun: 0
---- !u!114 &7766505962256107646
+--- !u!114 &1550357994766515934
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -126,9 +126,28 @@ MonoBehaviour:
   m_GameObject: {fileID: 1443484013293089114}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2f26d8607810d164683be55849a5b554, type: 3}
+  m_Script: {fileID: 11500000, guid: a393bb774725b5a4eadb51ca821e0dea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SceneHistroyName: []
-  SceneBeforeHistroyName: 
-  SceneNowName: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  FadeOut: 0
+  action:
+    m_PersistentCalls:
+      m_Calls: []
+  scene_move_mode: 0
+  MoveKey: 0
+  SceneName: 
+  SceneMoveToPosition: {x: 0, y: 0}
+  PlayerPrefab: {fileID: 0}
+  GameOverMode: 0
+  TargetCanvasGroup: {fileID: 0}
+  FadeOutTime: 0
+  SceneMoveTimeAfterFadeOut: 0
