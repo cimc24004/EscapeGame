@@ -304,17 +304,33 @@ PrefabInstance:
       propertyPath: Player
       value: 
       objectReference: {fileID: 1140524073}
+    - target: {fileID: 3088754500409239350, guid: d682a6a05f4ddd149b7c2cfffde23231, type: 3}
+      propertyPath: MaxPosition.x
+      value: 21.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3088754500409239350, guid: d682a6a05f4ddd149b7c2cfffde23231, type: 3}
+      propertyPath: MaxPosition.y
+      value: 10.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3088754500409239350, guid: d682a6a05f4ddd149b7c2cfffde23231, type: 3}
+      propertyPath: MinPosition.x
+      value: -13
+      objectReference: {fileID: 0}
+    - target: {fileID: 3088754500409239350, guid: d682a6a05f4ddd149b7c2cfffde23231, type: 3}
+      propertyPath: MinPosition.y
+      value: -1.292995
+      objectReference: {fileID: 0}
     - target: {fileID: 4725253031378934422, guid: d682a6a05f4ddd149b7c2cfffde23231, type: 3}
       propertyPath: m_RootOrder
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4725253031378934422, guid: d682a6a05f4ddd149b7c2cfffde23231, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -13.838526
+      value: -13
       objectReference: {fileID: 0}
     - target: {fileID: 4725253031378934422, guid: d682a6a05f4ddd149b7c2cfffde23231, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.2929955
+      value: -0.8
       objectReference: {fileID: 0}
     - target: {fileID: 4725253031378934422, guid: d682a6a05f4ddd149b7c2cfffde23231, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1758,5 +1774,7 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5247448699175493926, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+    - {fileID: -3730092262604547559, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
