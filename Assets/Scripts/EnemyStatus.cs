@@ -31,6 +31,9 @@ public class EnemyStatus : MonoBehaviour
     GameObject Player;
 
 
+    public bool AttackedPermit = true;
+    public float AttackedPermitTime = 0.5f;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -91,15 +94,21 @@ public class EnemyStatus : MonoBehaviour
     }
 
 
-    public void Attacked(float Attacked, Vector2 KnockedPower)
+    public void Attacked(float Attacked, Vector2 KnockPower)
     {
+        if(!AttackedPermit){
+            return;
+        }
+        Debug.Log("Attacked-------------");
+        Debug.Log("KnockPower: Of Attacked"  + KnockPower);
         Damage = true;
         StartCoroutine(DamageFalse());
         HP -= Attacked - Defense;
-        Vector2 KnockedPowerGet = new Vector2(this.transform.localScale.x * -1 * KnockedPower.x - (KnockedPower.x * KnockedPowerDefense.x), KnockedPower.y - (KnockedPower.y * KnockedPowerDefense.y));
+        Vector2 KnockedPower = new Vector2(this.transform.localScale.x * -1 * KnockPower.x - (KnockPower.x * KnockedPowerDefense.x), KnockPower.y - (KnockPower.y * KnockedPowerDefense.y));
         // 5 - (5 * 0.1f);
-
-        rigid.velocity = KnockedPowerGet;
+        rigid.velocity = KnockedPower;
+        AttackedPermit = false;
+        StartCoroutine(AttackedPermitModeChange(true, AttackedPermitTime));
     }
 
     void Deaded()
@@ -117,5 +126,9 @@ public class EnemyStatus : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         chase_to_player.WalkMode = true;
     }
-
+    private IEnumerator AttackedPermitModeChange(bool change, float time){
+        yield return new WaitForSeconds(time);
+        AttackedPermit = change;
+        rigid.velocity = Vector2.zero;
+    }
 }

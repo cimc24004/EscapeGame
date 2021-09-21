@@ -1557,7 +1557,7 @@ PrefabInstance:
       objectReference: {fileID: 7773472112680393027, guid: e6574c284f2cdb04da8ec439b8e1e617, type: 3}
     - target: {fileID: 7773472112680393028, guid: e6574c284f2cdb04da8ec439b8e1e617, type: 3}
       propertyPath: Attack
-      value: 1
+      value: 0.0001
       objectReference: {fileID: 0}
     - target: {fileID: 7773472112680393028, guid: e6574c284f2cdb04da8ec439b8e1e617, type: 3}
       propertyPath: Defense
@@ -1574,6 +1574,10 @@ PrefabInstance:
     - target: {fileID: 7773472112680393048, guid: e6574c284f2cdb04da8ec439b8e1e617, type: 3}
       propertyPath: m_Name
       value: Knight_2_Enemy (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7773472112680393048, guid: e6574c284f2cdb04da8ec439b8e1e617, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7773472112680393051, guid: e6574c284f2cdb04da8ec439b8e1e617, type: 3}
       propertyPath: m_RootOrder
@@ -1771,7 +1775,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2920131668696232455, guid: 8f56064f702234c49a84263d1728a9a9, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8f56064f702234c49a84263d1728a9a9, type: 3}
@@ -2746,7 +2750,6 @@ MonoBehaviour:
   DeadAnimationName: Death
   AttackedPermit: 1
   AttackedMode: 0
-  ChangeAttackedModeTime: 0.8
   unity_events_attacked:
     m_PersistentCalls:
       m_Calls:
@@ -2762,6 +2765,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  AttackedPermitTime: 0.5
+  ChangeAttackedModeTime: 0.8
 --- !u!70 &1185558021
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

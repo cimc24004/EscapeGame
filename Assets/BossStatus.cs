@@ -31,13 +31,12 @@ public class BossStatus : MonoBehaviour
 
     public bool AttackedMode;
 
-    public float ChangeAttackedModeTime = 0.8f;
 
     public UnityEvent unity_events_attacked;
 
-    public static float AttackedPermitTime = 0.5f;
+    public  float AttackedPermitTime = 0.5f;
 
-
+    public float ChangeAttackedModeTime = 0.8f;
     // Start is called before the first frame update
     void Start()
     {
