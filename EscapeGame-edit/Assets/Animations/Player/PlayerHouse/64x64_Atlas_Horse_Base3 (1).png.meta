@@ -1,0 +1,1109 @@
+fileFormatVersion: 2
+guid: 165ef1df4c4a42447aa384c396911455
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1461758012909929715
+    second: 64x64_Atlas_Horse_Base3 (1)_0
+  - first:
+      213: 6113187537772797444
+    second: 64x64_Atlas_Horse_Base3 (1)_1
+  - first:
+      213: 186306753539792459
+    second: 64x64_Atlas_Horse_Base3 (1)_2
+  - first:
+      213: 8930284449331377968
+    second: 64x64_Atlas_Horse_Base3 (1)_3
+  - first:
+      213: 7822511319467679954
+    second: 64x64_Atlas_Horse_Base3 (1)_4
+  - first:
+      213: -4144132915136935267
+    second: 64x64_Atlas_Horse_Base3 (1)_5
+  - first:
+      213: 3620931128061989335
+    second: 64x64_Atlas_Horse_Base3 (1)_6
+  - first:
+      213: -6267196521680063524
+    second: 64x64_Atlas_Horse_Base3 (1)_7
+  - first:
+      213: 7542114439926315593
+    second: 64x64_Atlas_Horse_Base3 (1)_8
+  - first:
+      213: -2729350073292356858
+    second: 64x64_Atlas_Horse_Base3 (1)_9
+  - first:
+      213: -1327263497828091217
+    second: 64x64_Atlas_Horse_Base3 (1)_10
+  - first:
+      213: -310308389374981097
+    second: 64x64_Atlas_Horse_Base3 (1)_11
+  - first:
+      213: 6629703261860102754
+    second: 64x64_Atlas_Horse_Base3 (1)_12
+  - first:
+      213: 1839178316591848284
+    second: 64x64_Atlas_Horse_Base3 (1)_13
+  - first:
+      213: -1713950949453400372
+    second: 64x64_Atlas_Horse_Base3 (1)_14
+  - first:
+      213: -3620916733985268453
+    second: 64x64_Atlas_Horse_Base3 (1)_15
+  - first:
+      213: -7325218392990490751
+    second: 64x64_Atlas_Horse_Base3 (1)_16
+  - first:
+      213: -3603357731659618150
+    second: 64x64_Atlas_Horse_Base3 (1)_17
+  - first:
+      213: 7817778432435941497
+    second: 64x64_Atlas_Horse_Base3 (1)_18
+  - first:
+      213: 8916215077236234331
+    second: 64x64_Atlas_Horse_Base3 (1)_19
+  - first:
+      213: -3229272140773397327
+    second: 64x64_Atlas_Horse_Base3 (1)_20
+  - first:
+      213: 2738333711593834468
+    second: 64x64_Atlas_Horse_Base3 (1)_21
+  - first:
+      213: -6850705581575712801
+    second: 64x64_Atlas_Horse_Base3 (1)_22
+  - first:
+      213: 9139170429455224625
+    second: 64x64_Atlas_Horse_Base3 (1)_23
+  - first:
+      213: 3548352597509914001
+    second: 64x64_Atlas_Horse_Base3 (1)_24
+  - first:
+      213: 7285634970227919559
+    second: 64x64_Atlas_Horse_Base3 (1)_25
+  - first:
+      213: 391950043815569189
+    second: 64x64_Atlas_Horse_Base3 (1)_26
+  - first:
+      213: -7506663204962815983
+    second: 64x64_Atlas_Horse_Base3 (1)_27
+  - first:
+      213: 1086709544158404547
+    second: 64x64_Atlas_Horse_Base3 (1)_28
+  - first:
+      213: -8306094052654012210
+    second: 64x64_Atlas_Horse_Base3 (1)_29
+  - first:
+      213: 5171347171877357742
+    second: 64x64_Atlas_Horse_Base3 (1)_30
+  - first:
+      213: 3952987911731166668
+    second: 64x64_Atlas_Horse_Base3 (1)_31
+  - first:
+      213: -6426911075982315531
+    second: 64x64_Atlas_Horse_Base3 (1)_32
+  - first:
+      213: -3688915734252421801
+    second: 64x64_Atlas_Horse_Base3 (1)_33
+  - first:
+      213: -8863653384016890203
+    second: 64x64_Atlas_Horse_Base3 (1)_34
+  - first:
+      213: -3805199069993332792
+    second: 64x64_Atlas_Horse_Base3 (1)_35
+  - first:
+      213: 53266823472173897
+    second: 64x64_Atlas_Horse_Base3 (1)_36
+  - first:
+      213: -7399568996218244895
+    second: 64x64_Atlas_Horse_Base3 (1)_37
+  - first:
+      213: -4649607775492682733
+    second: 64x64_Atlas_Horse_Base3 (1)_38
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_0
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 647
+        width: 80
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f4c3130b25394410800000000000000
+      internalID: 1461758012909929715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_1
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 647
+        width: 80
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40eda423da766d450800000000000000
+      internalID: 6113187537772797444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_2
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 647
+        width: 80
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4edef75105e59200800000000000000
+      internalID: 186306753539792459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_3
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 647
+        width: 80
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0377799546ebeeb70800000000000000
+      internalID: 8930284449331377968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_4
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 647
+        width: 80
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d0e75089942f8c60800000000000000
+      internalID: 7822511319467679954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_5
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 647
+        width: 80
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9a424bf1151d76c0800000000000000
+      internalID: -4144132915136935267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_6
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 540
+        width: 80
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d11a4c2da1204230800000000000000
+      internalID: 3620931128061989335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_7
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 540
+        width: 80
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd332b3f7f17609a0800000000000000
+      internalID: -6267196521680063524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_8
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 540
+        width: 80
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94af62f8f19faa860800000000000000
+      internalID: 7542114439926315593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_9
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 540
+        width: 80
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60309bda1966f1ad0800000000000000
+      internalID: -2729350073292356858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_10
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 540
+        width: 80
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: faa3d9081ec949de0800000000000000
+      internalID: -1327263497828091217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_11
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 540
+        width: 100
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71c0b78f92091bbf0800000000000000
+      internalID: -310308389374981097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_12
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 433
+        width: 100
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2628b61bdff610c50800000000000000
+      internalID: 6629703261860102754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_13
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 433
+        width: 100
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5bde0f3fe2168910800000000000000
+      internalID: 1839178316591848284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_14
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 432
+        width: 100
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc6f26f31b2d638e0800000000000000
+      internalID: -1713950949453400372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_15
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 433
+        width: 100
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1d5a853a6befbdc0800000000000000
+      internalID: -3620916733985268453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_16
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 433
+        width: 100
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18fd4a7aea8975a90800000000000000
+      internalID: -7325218392990490751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_17
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 433
+        width: 84
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9865c50c3d4efdc0800000000000000
+      internalID: -3603357731659618150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_18
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 326
+        width: 86
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 970fd0e50145e7c60800000000000000
+      internalID: 7817778432435941497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_19
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 326
+        width: 82
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b58d5a36f52ccbb70800000000000000
+      internalID: 8916215077236234331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_20
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 326
+        width: 84
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bce22ee8125f23d0800000000000000
+      internalID: -3229272140773397327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_21
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 326
+        width: 85
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e7070c9004800620800000000000000
+      internalID: 2738333711593834468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_22
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 326
+        width: 86
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdfc465f1976de0a0800000000000000
+      internalID: -6850705581575712801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_23
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 326
+        width: 75
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13fce6d851bd4de70800000000000000
+      internalID: 9139170429455224625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_24
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 218
+        width: 74
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19db96033e74e3130800000000000000
+      internalID: 3548352597509914001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_25
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 218
+        width: 72
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ca499b8766cb1560800000000000000
+      internalID: 7285634970227919559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_26
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 218
+        width: 72
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 527635bfc7c707500800000000000000
+      internalID: 391950043815569189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_27
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 218
+        width: 65
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11032bb4699f2d790800000000000000
+      internalID: -7506663204962815983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_28
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 218
+        width: 64
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cf9691a294c41f00800000000000000
+      internalID: 1086709544158404547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_29
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 218
+        width: 74
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec8a2987773dabc80800000000000000
+      internalID: -8306094052654012210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_30
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 111
+        width: 81
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea888f59ad054c740800000000000000
+      internalID: 5171347171877357742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_31
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 111
+        width: 80
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccd3628df85dbd630800000000000000
+      internalID: 3952987911731166668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_32
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 111
+        width: 79
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ffec097d660fc6a0800000000000000
+      internalID: -6426911075982315531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_33
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 111
+        width: 77
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75df8853fa65eccc0800000000000000
+      internalID: -3688915734252421801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_34
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 111
+        width: 77
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a6fb79753afdf480800000000000000
+      internalID: -8863653384016890203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_35
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 111
+        width: 78
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cf866d4b97313bc0800000000000000
+      internalID: -3805199069993332792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_36
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 4
+        width: 79
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9435f5bc4ed3db000800000000000000
+      internalID: 53266823472173897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_37
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 4
+        width: 78
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e0fa69d3337f4990800000000000000
+      internalID: -7399568996218244895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 64x64_Atlas_Horse_Base3 (1)_38
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 4
+        width: 79
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31c4dd4ec56497fb0800000000000000
+      internalID: -4649607775492682733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      64x64_Atlas_Horse_Base3 (1)_36: 53266823472173897
+      64x64_Atlas_Horse_Base3 (1)_7: -6267196521680063524
+      64x64_Atlas_Horse_Base3 (1)_15: -3620916733985268453
+      64x64_Atlas_Horse_Base3 (1)_17: -3603357731659618150
+      64x64_Atlas_Horse_Base3 (1)_33: -3688915734252421801
+      64x64_Atlas_Horse_Base3 (1)_14: -1713950949453400372
+      64x64_Atlas_Horse_Base3 (1)_4: 7822511319467679954
+      64x64_Atlas_Horse_Base3 (1)_37: -7399568996218244895
+      64x64_Atlas_Horse_Base3 (1)_34: -8863653384016890203
+      64x64_Atlas_Horse_Base3 (1)_32: -6426911075982315531
+      64x64_Atlas_Horse_Base3 (1)_22: -6850705581575712801
+      64x64_Atlas_Horse_Base3 (1)_9: -2729350073292356858
+      64x64_Atlas_Horse_Base3 (1)_26: 391950043815569189
+      64x64_Atlas_Horse_Base3 (1)_27: -7506663204962815983
+      64x64_Atlas_Horse_Base3 (1)_16: -7325218392990490751
+      64x64_Atlas_Horse_Base3 (1)_2: 186306753539792459
+      64x64_Atlas_Horse_Base3 (1)_30: 5171347171877357742
+      64x64_Atlas_Horse_Base3 (1)_38: -4649607775492682733
+      64x64_Atlas_Horse_Base3 (1)_35: -3805199069993332792
+      64x64_Atlas_Horse_Base3 (1)_24: 3548352597509914001
+      64x64_Atlas_Horse_Base3 (1)_28: 1086709544158404547
+      64x64_Atlas_Horse_Base3 (1)_6: 3620931128061989335
+      64x64_Atlas_Horse_Base3 (1)_31: 3952987911731166668
+      64x64_Atlas_Horse_Base3 (1)_1: 6113187537772797444
+      64x64_Atlas_Horse_Base3 (1)_3: 8930284449331377968
+      64x64_Atlas_Horse_Base3 (1)_0: 1461758012909929715
+      64x64_Atlas_Horse_Base3 (1)_18: 7817778432435941497
+      64x64_Atlas_Horse_Base3 (1)_21: 2738333711593834468
+      64x64_Atlas_Horse_Base3 (1)_23: 9139170429455224625
+      64x64_Atlas_Horse_Base3 (1)_29: -8306094052654012210
+      64x64_Atlas_Horse_Base3 (1)_11: -310308389374981097
+      64x64_Atlas_Horse_Base3 (1)_8: 7542114439926315593
+      64x64_Atlas_Horse_Base3 (1)_25: 7285634970227919559
+      64x64_Atlas_Horse_Base3 (1)_20: -3229272140773397327
+      64x64_Atlas_Horse_Base3 (1)_19: 8916215077236234331
+      64x64_Atlas_Horse_Base3 (1)_13: 1839178316591848284
+      64x64_Atlas_Horse_Base3 (1)_12: 6629703261860102754
+      64x64_Atlas_Horse_Base3 (1)_10: -1327263497828091217
+      64x64_Atlas_Horse_Base3 (1)_5: -4144132915136935267
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

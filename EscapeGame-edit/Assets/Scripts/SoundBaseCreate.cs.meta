@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: 5078d4f6d6553e3468aee77a9cca5684
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - SoundBase: {fileID: 4521365102899403562, guid: d62180871c6534f46a81e74e9ab4a31c, type: 3}
+  - audio_clip: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,509 @@
+fileFormatVersion: 2
+guid: 27d31097e1c606645bf9fcad61a03c03
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 880977779891446149
+    second: PrototypeHero_DeathNoBlood_noSword_0
+  - first:
+      213: -5005013981479312111
+    second: PrototypeHero_DeathNoBlood_noSword_1
+  - first:
+      213: 675619514975663113
+    second: PrototypeHero_DeathNoBlood_noSword_2
+  - first:
+      213: -1812210632434068556
+    second: PrototypeHero_DeathNoBlood_noSword_3
+  - first:
+      213: 2434489778881960595
+    second: PrototypeHero_DeathNoBlood_noSword_4
+  - first:
+      213: -4665026459513386426
+    second: PrototypeHero_DeathNoBlood_noSword_5
+  - first:
+      213: 8907668062934567209
+    second: PrototypeHero_DeathNoBlood_noSword_6
+  - first:
+      213: 5970317766183129726
+    second: PrototypeHero_DeathNoBlood_noSword_7
+  - first:
+      213: -2443996000449630257
+    second: PrototypeHero_DeathNoBlood_noSword_8
+  - first:
+      213: -8756031968699522217
+    second: PrototypeHero_DeathNoBlood_noSword_9
+  - first:
+      213: -5307654136192139933
+    second: PrototypeHero_DeathNoBlood_noSword_10
+  - first:
+      213: -251661767877478247
+    second: PrototypeHero_DeathNoBlood_noSword_11
+  - first:
+      213: 6595940783458187166
+    second: PrototypeHero_DeathNoBlood_noSword_12
+  - first:
+      213: 7607507815877057731
+    second: PrototypeHero_DeathNoBlood_noSword_13
+  - first:
+      213: 2377438226844369814
+    second: PrototypeHero_DeathNoBlood_noSword_14
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PrototypeHero_DeathNoBlood_noSword_0
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 82
+        width: 19
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58121798f9cd93c00800000000000000
+      internalID: 880977779891446149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PrototypeHero_DeathNoBlood_noSword_1
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 82
+        width: 24
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 115ef023d4e9a8ab0800000000000000
+      internalID: -5005013981479312111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PrototypeHero_DeathNoBlood_noSword_2
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 82
+        width: 23
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90432798e58406900800000000000000
+      internalID: 675619514975663113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PrototypeHero_DeathNoBlood_noSword_3
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 82
+        width: 23
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b3d493080cb9d6e0800000000000000
+      internalID: -1812210632434068556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PrototypeHero_DeathNoBlood_noSword_4
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 82
+        width: 23
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39a149f2e8b09c120800000000000000
+      internalID: 2434489778881960595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PrototypeHero_DeathNoBlood_noSword_5
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 82
+        width: 23
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64a08e4c62f724fb0800000000000000
+      internalID: -4665026459513386426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PrototypeHero_DeathNoBlood_noSword_6
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 82
+        width: 21
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9298e4c88e46e9b70800000000000000
+      internalID: 8907668062934567209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PrototypeHero_DeathNoBlood_noSword_7
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 82
+        width: 29
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e729c815064dad250800000000000000
+      internalID: 5970317766183129726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PrototypeHero_DeathNoBlood_noSword_8
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 2
+        width: 29
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcf69b0269e251ed0800000000000000
+      internalID: -2443996000449630257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PrototypeHero_DeathNoBlood_noSword_9
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 2
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75363bfd0535c7680800000000000000
+      internalID: -8756031968699522217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PrototypeHero_DeathNoBlood_noSword_10
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 2
+        width: 52
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36d72ad2fac6756b0800000000000000
+      internalID: -5307654136192139933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PrototypeHero_DeathNoBlood_noSword_11
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 2
+        width: 53
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 998bd1a94fae18cf0800000000000000
+      internalID: -251661767877478247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PrototypeHero_DeathNoBlood_noSword_12
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 2
+        width: 53
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e97798d123d798b50800000000000000
+      internalID: 6595940783458187166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PrototypeHero_DeathNoBlood_noSword_13
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 2
+        width: 53
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cc1c5f5d0c439960800000000000000
+      internalID: 7607507815877057731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PrototypeHero_DeathNoBlood_noSword_14
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 2
+        width: 50
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6934e7a987b5ef020800000000000000
+      internalID: 2377438226844369814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      PrototypeHero_DeathNoBlood_noSword_7: 5970317766183129726
+      PrototypeHero_DeathNoBlood_noSword_10: -5307654136192139933
+      PrototypeHero_DeathNoBlood_noSword_2: 675619514975663113
+      PrototypeHero_DeathNoBlood_noSword_5: -4665026459513386426
+      PrototypeHero_DeathNoBlood_noSword_6: 8907668062934567209
+      PrototypeHero_DeathNoBlood_noSword_8: -2443996000449630257
+      PrototypeHero_DeathNoBlood_noSword_4: 2434489778881960595
+      PrototypeHero_DeathNoBlood_noSword_3: -1812210632434068556
+      PrototypeHero_DeathNoBlood_noSword_0: 880977779891446149
+      PrototypeHero_DeathNoBlood_noSword_9: -8756031968699522217
+      PrototypeHero_DeathNoBlood_noSword_1: -5005013981479312111
+      PrototypeHero_DeathNoBlood_noSword_12: 6595940783458187166
+      PrototypeHero_DeathNoBlood_noSword_11: -251661767877478247
+      PrototypeHero_DeathNoBlood_noSword_13: 7607507815877057731
+      PrototypeHero_DeathNoBlood_noSword_14: 2377438226844369814
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
