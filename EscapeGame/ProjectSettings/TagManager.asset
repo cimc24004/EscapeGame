@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 2
+  tags:
+  - GroundCheck
+  - Ground
+  - AttackColliderObject
+  - DamageColliderEnemy
+  - Enemy
+  - GardObject
+  - BossController
+  - PositionDecideObject
+  - DontDestroyOnLoad
+  - Bullet
+  - MainBGM
+  - Boss
+  - MoveFloor
+  - FloatFloor
+  - DontDestroySaveDuring
+  - WindPower
+  - Wall
+  - PlayerSelectPanel
+  - SelectorManager
+  - StageController
+  - BackgroundCamera
+  - Friend
+  - EnvironmentsBGM
+  - ItemController
+  - FxTemporaire
+  - ScenarioController
+  - Climb
+  - Turn
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - Enemy
+  - Water
+  - UI
+  - Gard
+  - Player
+  - GroundCheck
+  - Object
+  - Roll
+  - Floor
+  - Bullet
+  - Boss
+  - LeftAndRight
+  - Foot
+  - AttackColider
+  - WallCollider
+  - Ground
+  - MoveFloor
+  - NPC
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Magic
+    uniqueID: 2772802167
+    locked: 0
+  - name: Tile
+    uniqueID: 2406798681
+    locked: 0
+  - name: Object
+    uniqueID: 1541564973
+    locked: 0
+  - name: Hit
+    uniqueID: 2712035953
+    locked: 0
+  - name: Char2
+    uniqueID: 2226905501
+    locked: 0

@@ -1,0 +1,2147 @@
+fileFormatVersion: 2
+guid: b4d15b34096a5ba4c8dff9ea21c747a2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5020789215304445507
+    second: SMS_Adv_Agent_Free_SpriteSheet_0
+  - first:
+      213: -1637241384837745989
+    second: SMS_Adv_Agent_Free_SpriteSheet_1
+  - first:
+      213: 8510750215696786315
+    second: SMS_Adv_Agent_Free_SpriteSheet_2
+  - first:
+      213: -7512161071310907031
+    second: SMS_Adv_Agent_Free_SpriteSheet_3
+  - first:
+      213: 2867735658380638459
+    second: SMS_Adv_Agent_Free_SpriteSheet_4
+  - first:
+      213: 3451917938782219765
+    second: SMS_Adv_Agent_Free_SpriteSheet_5
+  - first:
+      213: 8435207490822480694
+    second: SMS_Adv_Agent_Free_SpriteSheet_6
+  - first:
+      213: 4813753398403223611
+    second: SMS_Adv_Agent_Free_SpriteSheet_7
+  - first:
+      213: -475137305156058665
+    second: SMS_Adv_Agent_Free_SpriteSheet_8
+  - first:
+      213: 3213746033740292780
+    second: SMS_Adv_Agent_Free_SpriteSheet_9
+  - first:
+      213: -2004895859800429906
+    second: SMS_Adv_Agent_Free_SpriteSheet_10
+  - first:
+      213: 1392990829913402641
+    second: SMS_Adv_Agent_Free_SpriteSheet_11
+  - first:
+      213: 3732275281684629263
+    second: SMS_Adv_Agent_Free_SpriteSheet_12
+  - first:
+      213: 724976769880771706
+    second: SMS_Adv_Agent_Free_SpriteSheet_13
+  - first:
+      213: -8628047079273615534
+    second: SMS_Adv_Agent_Free_SpriteSheet_14
+  - first:
+      213: 3497296029272325748
+    second: SMS_Adv_Agent_Free_SpriteSheet_15
+  - first:
+      213: -4828986184531651637
+    second: SMS_Adv_Agent_Free_SpriteSheet_16
+  - first:
+      213: -3828151461759690515
+    second: SMS_Adv_Agent_Free_SpriteSheet_17
+  - first:
+      213: -2062606567956521405
+    second: SMS_Adv_Agent_Free_SpriteSheet_18
+  - first:
+      213: -1916883407271452509
+    second: SMS_Adv_Agent_Free_SpriteSheet_19
+  - first:
+      213: 833128018579566060
+    second: SMS_Adv_Agent_Free_SpriteSheet_20
+  - first:
+      213: -2158593564992747448
+    second: SMS_Adv_Agent_Free_SpriteSheet_21
+  - first:
+      213: 7461984251247111855
+    second: SMS_Adv_Agent_Free_SpriteSheet_22
+  - first:
+      213: 845683950912491176
+    second: SMS_Adv_Agent_Free_SpriteSheet_23
+  - first:
+      213: -3933356027928355688
+    second: SMS_Adv_Agent_Free_SpriteSheet_24
+  - first:
+      213: 7498822795934207188
+    second: SMS_Adv_Agent_Free_SpriteSheet_25
+  - first:
+      213: 8426388437608082110
+    second: SMS_Adv_Agent_Free_SpriteSheet_26
+  - first:
+      213: -6244953241399237182
+    second: SMS_Adv_Agent_Free_SpriteSheet_27
+  - first:
+      213: -515474794994058498
+    second: SMS_Adv_Agent_Free_SpriteSheet_28
+  - first:
+      213: 7778024612892716349
+    second: SMS_Adv_Agent_Free_SpriteSheet_29
+  - first:
+      213: 8822335469920328873
+    second: SMS_Adv_Agent_Free_SpriteSheet_30
+  - first:
+      213: 4395659755464720380
+    second: SMS_Adv_Agent_Free_SpriteSheet_31
+  - first:
+      213: 3082641651156227226
+    second: SMS_Adv_Agent_Free_SpriteSheet_32
+  - first:
+      213: 767584839630335686
+    second: SMS_Adv_Agent_Free_SpriteSheet_33
+  - first:
+      213: 1817257647650275504
+    second: SMS_Adv_Agent_Free_SpriteSheet_34
+  - first:
+      213: -3445021872073091180
+    second: SMS_Adv_Agent_Free_SpriteSheet_35
+  - first:
+      213: 4827006107338424083
+    second: SMS_Adv_Agent_Free_SpriteSheet_36
+  - first:
+      213: 3125727882773171561
+    second: SMS_Adv_Agent_Free_SpriteSheet_37
+  - first:
+      213: -306679823078727332
+    second: SMS_Adv_Agent_Free_SpriteSheet_38
+  - first:
+      213: -7611068047664700642
+    second: SMS_Adv_Agent_Free_SpriteSheet_39
+  - first:
+      213: -7741719152429792813
+    second: SMS_Adv_Agent_Free_SpriteSheet_40
+  - first:
+      213: -7630998025154981726
+    second: SMS_Adv_Agent_Free_SpriteSheet_41
+  - first:
+      213: -5531620432716727149
+    second: SMS_Adv_Agent_Free_SpriteSheet_42
+  - first:
+      213: -8402732610736530641
+    second: SMS_Adv_Agent_Free_SpriteSheet_43
+  - first:
+      213: -7181890526643834980
+    second: SMS_Adv_Agent_Free_SpriteSheet_44
+  - first:
+      213: 8892970605803715052
+    second: SMS_Adv_Agent_Free_SpriteSheet_45
+  - first:
+      213: 1623485486189397761
+    second: SMS_Adv_Agent_Free_SpriteSheet_46
+  - first:
+      213: 4691038961663010585
+    second: SMS_Adv_Agent_Free_SpriteSheet_47
+  - first:
+      213: -8088143690379623577
+    second: SMS_Adv_Agent_Free_SpriteSheet_48
+  - first:
+      213: -5829428078232473521
+    second: SMS_Adv_Agent_Free_SpriteSheet_49
+  - first:
+      213: -3697180116719876650
+    second: SMS_Adv_Agent_Free_SpriteSheet_50
+  - first:
+      213: -5938993957798746237
+    second: SMS_Adv_Agent_Free_SpriteSheet_51
+  - first:
+      213: -2507294324700763107
+    second: SMS_Adv_Agent_Free_SpriteSheet_52
+  - first:
+      213: 3919273017365919875
+    second: SMS_Adv_Agent_Free_SpriteSheet_53
+  - first:
+      213: -1073173284248845221
+    second: SMS_Adv_Agent_Free_SpriteSheet_54
+  - first:
+      213: -765787716477869439
+    second: SMS_Adv_Agent_Free_SpriteSheet_55
+  - first:
+      213: -4000684946603986056
+    second: SMS_Adv_Agent_Free_SpriteSheet_56
+  - first:
+      213: 4155255890190151496
+    second: SMS_Adv_Agent_Free_SpriteSheet_57
+  - first:
+      213: -7838373064964165076
+    second: SMS_Adv_Agent_Free_SpriteSheet_58
+  - first:
+      213: -664495821894479443
+    second: SMS_Adv_Agent_Free_SpriteSheet_59
+  - first:
+      213: -7380941236618983074
+    second: SMS_Adv_Agent_Free_SpriteSheet_60
+  - first:
+      213: -5802057119013264106
+    second: SMS_Adv_Agent_Free_SpriteSheet_61
+  - first:
+      213: -6078329012397333567
+    second: SMS_Adv_Agent_Free_SpriteSheet_62
+  - first:
+      213: -3544981286464874059
+    second: SMS_Adv_Agent_Free_SpriteSheet_63
+  - first:
+      213: -8729990033489282356
+    second: SMS_Adv_Agent_Free_SpriteSheet_64
+  - first:
+      213: -4240830136898457148
+    second: SMS_Adv_Agent_Free_SpriteSheet_65
+  - first:
+      213: 1870046460733097679
+    second: SMS_Adv_Agent_Free_SpriteSheet_66
+  - first:
+      213: -9177557266504181534
+    second: SMS_Adv_Agent_Free_SpriteSheet_67
+  - first:
+      213: -779071069272340649
+    second: SMS_Adv_Agent_Free_SpriteSheet_68
+  - first:
+      213: -2039984614494471312
+    second: SMS_Adv_Agent_Free_SpriteSheet_69
+  - first:
+      213: -5338905324411271500
+    second: SMS_Adv_Agent_Free_SpriteSheet_70
+  - first:
+      213: -2507828045889121329
+    second: SMS_Adv_Agent_Free_SpriteSheet_71
+  - first:
+      213: -5268710005914315719
+    second: SMS_Adv_Agent_Free_SpriteSheet_72
+  - first:
+      213: 2366187906673062986
+    second: SMS_Adv_Agent_Free_SpriteSheet_73
+  - first:
+      213: -2055050391770440844
+    second: SMS_Adv_Agent_Free_SpriteSheet_74
+  - first:
+      213: 1215198042649098958
+    second: SMS_Adv_Agent_Free_SpriteSheet_75
+  - first:
+      213: -153151781689109178
+    second: SMS_Adv_Agent_Free_SpriteSheet_76
+  - first:
+      213: -4641961896203659093
+    second: SMS_Adv_Agent_Free_SpriteSheet_77
+  - first:
+      213: 3909745405941559508
+    second: SMS_Adv_Agent_Free_SpriteSheet_78
+  - first:
+      213: 7661712122457126247
+    second: SMS_Adv_Agent_Free_SpriteSheet_79
+  - first:
+      213: 3138466986539690092
+    second: SMS_Adv_Agent_Free_SpriteSheet_80
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 25
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_0
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 505
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db19aa95fc2925ab0800000000000000
+      internalID: -5020789215304445507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_1
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 505
+        width: 13
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb27d2d82a95749e0800000000000000
+      internalID: -1637241384837745989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_2
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 505
+        width: 13
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b83afa2ba324c1670800000000000000
+      internalID: 8510750215696786315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_3
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 505
+        width: 13
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 969def88e417fb790800000000000000
+      internalID: -7512161071310907031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_4
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 505
+        width: 15
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf8bf7b236e3cc720800000000000000
+      internalID: 2867735658380638459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_5
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 502
+        width: 10
+        height: 33
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fda9e6831da7ef20800000000000000
+      internalID: 3451917938782219765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_6
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 505
+        width: 14
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63320317580ef0570800000000000000
+      internalID: 8435207490822480694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_7
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 505
+        width: 10
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3057242633edc240800000000000000
+      internalID: 4813753398403223611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_8
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 505
+        width: 24
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d103aa6329f769f0800000000000000
+      internalID: -475137305156058665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_9
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 505
+        width: 16
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca229639df4899c20800000000000000
+      internalID: 3213746033740292780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_10
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 505
+        width: 12
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eaaa1f086dd2d24e0800000000000000
+      internalID: -2004895859800429906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_11
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 505
+        width: 15
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11d6d5887c5e45310800000000000000
+      internalID: 1392990829913402641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_12
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 361
+        width: 66
+        height: 174
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0788c02894bbc330800000000000000
+      internalID: 3732275281684629263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_13
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 473
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7c4727f782af0a00800000000000000
+      internalID: 724976769880771706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_14
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 473
+        width: 17
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25fac8e05e4034880800000000000000
+      internalID: -8628047079273615534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_15
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 473
+        width: 17
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47e392b8534e88030800000000000000
+      internalID: 3497296029272325748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_16
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 473
+        width: 28
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc3d8b576aefbfcb0800000000000000
+      internalID: -4828986184531651637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_17
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 473
+        width: 24
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de8db67278cafdac0800000000000000
+      internalID: -3828151461759690515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_18
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 473
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34e509d21462063e0800000000000000
+      internalID: -2062606567956521405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_19
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 473
+        width: 18
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a0aeb972bcd565e0800000000000000
+      internalID: -1916883407271452509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_20
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 473
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ced2cdfc48ddf8b00800000000000000
+      internalID: 833128018579566060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_21
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 441
+        width: 18
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 848c920e6922b02e0800000000000000
+      internalID: -2158593564992747448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_22
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 441
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: faea427242b4e8760800000000000000
+      internalID: 7461984251247111855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_23
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 441
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ae436e92197cbb00800000000000000
+      internalID: 845683950912491176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_24
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 441
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89c503c4889e969c0800000000000000
+      internalID: -3933356027928355688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_25
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 441
+        width: 18
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dc82493a9b211860800000000000000
+      internalID: 7498822795934207188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_26
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 441
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebaa61b93ab80f470800000000000000
+      internalID: 8426388437608082110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_27
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 441
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c569773d187559a0800000000000000
+      internalID: -6244953241399237182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_28
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 409
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efa36b1b76aa8d8f0800000000000000
+      internalID: -515474794994058498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_29
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 409
+        width: 14
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3d27b9fc2811fb60800000000000000
+      internalID: 7778024612892716349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_30
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 409
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ac1eedfd5b3f6a70800000000000000
+      internalID: 8822335469920328873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_31
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 377
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cff74f52245800d30800000000000000
+      internalID: 4395659755464720380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_32
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 377
+        width: 18
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a949dfacf3eb7ca20800000000000000
+      internalID: 3082641651156227226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_33
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 377
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ce2425485207aa00800000000000000
+      internalID: 767584839630335686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_34
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 384
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b08e89c332383910800000000000000
+      internalID: 1817257647650275504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_35
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 384
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 497d1af1cd2d030d0800000000000000
+      internalID: -3445021872073091180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_36
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 345
+        width: 22
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31f3c84ea78fcf240800000000000000
+      internalID: 4827006107338424083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_37
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 345
+        width: 22
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96d8a35d2f0d06b20800000000000000
+      internalID: 3125727882773171561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_38
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 344
+        width: 30
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c51ec9563547ebbf0800000000000000
+      internalID: -306679823078727332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_39
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 305
+        width: 14
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e13ae919fed006690800000000000000
+      internalID: -7611068047664700642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_40
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 309
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d18590c273ef8490800000000000000
+      internalID: -7741719152429792813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_41
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 314
+        width: 23
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a01ee41abf391690800000000000000
+      internalID: -7630998025154981726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_42
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 308
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39c70a3368cbb33b0800000000000000
+      internalID: -5531620432716727149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_43
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 313
+        width: 23
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2b557ac53f736b80800000000000000
+      internalID: -8402732610736530641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_44
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 305
+        width: 14
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9fa6a70e9cc45c90800000000000000
+      internalID: -7181890526643834980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_45
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 265
+        width: 9
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce9bbe426ad2a6b70800000000000000
+      internalID: 8892970605803715052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_46
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 265
+        width: 10
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1074256b277c78610800000000000000
+      internalID: 1623485486189397761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_47
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 265
+        width: 12
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 917e079d41be91140800000000000000
+      internalID: 4691038961663010585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_48
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 265
+        width: 10
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7630b9a9a2421cf80800000000000000
+      internalID: -8088143690379623577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_49
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 233
+        width: 12
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f40f3496c06b91fa0800000000000000
+      internalID: -5829428078232473521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_50
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 233
+        width: 12
+        height: 31
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d54648b54af0bcc0800000000000000
+      internalID: -3697180116719876650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_51
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 197
+        width: 12
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 387e6362674749da0800000000000000
+      internalID: -5938993957798746237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_52
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 194
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1cabdc881d443dd0800000000000000
+      internalID: -2507294324700763107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_53
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 197
+        width: 12
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3887ed94b0e046630800000000000000
+      internalID: 3919273017365919875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_54
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 194
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5488e975925b11f0800000000000000
+      internalID: -1073173284248845221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_55
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 201
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 182aaf111206f55f0800000000000000
+      internalID: -765787716477869439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_56
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 197
+        width: 12
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 873ba63dc36ba78c0800000000000000
+      internalID: -4000684946603986056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_57
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 201
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84f22a5773f6aa930800000000000000
+      internalID: 4155255890190151496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_58
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 197
+        width: 12
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2232d51a31883390800000000000000
+      internalID: -7838373064964165076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_59
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 139
+        width: 12
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da19f35129c37c6f0800000000000000
+      internalID: -664495821894479443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_60
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 145
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e590b4b1d01a19990800000000000000
+      internalID: -7380941236618983074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_61
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 160
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61520b67ac3fa7fa0800000000000000
+      internalID: -5802057119013264106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_62
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 161
+        width: 16
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c32b14b7ff65aba0800000000000000
+      internalID: -6078329012397333567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_63
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 161
+        width: 16
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b99ad45d42bdcec0800000000000000
+      internalID: -3544981286464874059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_64
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 160
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccabb296158d8d680800000000000000
+      internalID: -8729990033489282356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_65
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 145
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c17569957b8525c0800000000000000
+      internalID: -4240830136898457148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_66
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 139
+        width: 12
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc6097d195db3f910800000000000000
+      internalID: 1870046460733097679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_67
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 134
+        width: 12
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e896387a44c2a080800000000000000
+      internalID: -9177557266504181534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_68
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 134
+        width: 12
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7570d3d7dfe2035f0800000000000000
+      internalID: -779071069272340649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_69
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 72
+        width: 12
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07b7bc92dc480b3e0800000000000000
+      internalID: -2039984614494471312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_70
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 80
+        width: 14
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b64609e4e568e5b0800000000000000
+      internalID: -5338905324411271500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_71
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 80
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc35407eda7623dd0800000000000000
+      internalID: -2507828045889121329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_72
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 88
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9345ee81a28c1e6b0800000000000000
+      internalID: -5268710005914315719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_73
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 89
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a44b2115d5366d020800000000000000
+      internalID: 2366187906673062986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_74
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 89
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47bdefa8e8efa73e0800000000000000
+      internalID: -2055050391770440844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_75
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 41
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eca79df6e204dd010800000000000000
+      internalID: 1215198042649098958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_76
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 41
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 645d3b71445efddf0800000000000000
+      internalID: -153151781689109178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_77
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 40
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba8d1e3ef30749fb0800000000000000
+      internalID: -4641961896203659093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_78
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 32
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d0bc536bb4324630800000000000000
+      internalID: 3909745405941559508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_79
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 32
+        width: 14
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7657c56f49ed35a60800000000000000
+      internalID: 7661712122457126247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SMS_Adv_Agent_Free_SpriteSheet_80
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 24
+        width: 12
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c682dff88131e8b20800000000000000
+      internalID: 3138466986539690092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      SMS_Adv_Agent_Free_SpriteSheet_47: 4691038961663010585
+      SMS_Adv_Agent_Free_SpriteSheet_75: 1215198042649098958
+      SMS_Adv_Agent_Free_SpriteSheet_49: -5829428078232473521
+      SMS_Adv_Agent_Free_SpriteSheet_21: -2158593564992747448
+      SMS_Adv_Agent_Free_SpriteSheet_25: 7498822795934207188
+      SMS_Adv_Agent_Free_SpriteSheet_65: -4240830136898457148
+      SMS_Adv_Agent_Free_SpriteSheet_30: 8822335469920328873
+      SMS_Adv_Agent_Free_SpriteSheet_72: -5268710005914315719
+      SMS_Adv_Agent_Free_SpriteSheet_11: 1392990829913402641
+      SMS_Adv_Agent_Free_SpriteSheet_62: -6078329012397333567
+      SMS_Adv_Agent_Free_SpriteSheet_13: 724976769880771706
+      SMS_Adv_Agent_Free_SpriteSheet_6: 8435207490822480694
+      SMS_Adv_Agent_Free_SpriteSheet_16: -4828986184531651637
+      SMS_Adv_Agent_Free_SpriteSheet_3: -7512161071310907031
+      SMS_Adv_Agent_Free_SpriteSheet_78: 3909745405941559508
+      SMS_Adv_Agent_Free_SpriteSheet_69: -2039984614494471312
+      SMS_Adv_Agent_Free_SpriteSheet_15: 3497296029272325748
+      SMS_Adv_Agent_Free_SpriteSheet_79: 7661712122457126247
+      SMS_Adv_Agent_Free_SpriteSheet_71: -2507828045889121329
+      SMS_Adv_Agent_Free_SpriteSheet_34: 1817257647650275504
+      SMS_Adv_Agent_Free_SpriteSheet_39: -7611068047664700642
+      SMS_Adv_Agent_Free_SpriteSheet_20: 833128018579566060
+      SMS_Adv_Agent_Free_SpriteSheet_76: -153151781689109178
+      SMS_Adv_Agent_Free_SpriteSheet_77: -4641961896203659093
+      SMS_Adv_Agent_Free_SpriteSheet_57: 4155255890190151496
+      SMS_Adv_Agent_Free_SpriteSheet_67: -9177557266504181534
+      SMS_Adv_Agent_Free_SpriteSheet_12: 3732275281684629263
+      SMS_Adv_Agent_Free_SpriteSheet_66: 1870046460733097679
+      SMS_Adv_Agent_Free_SpriteSheet_24: -3933356027928355688
+      SMS_Adv_Agent_Free_SpriteSheet_44: -7181890526643834980
+      SMS_Adv_Agent_Free_SpriteSheet_35: -3445021872073091180
+      SMS_Adv_Agent_Free_SpriteSheet_58: -7838373064964165076
+      SMS_Adv_Agent_Free_SpriteSheet_45: 8892970605803715052
+      SMS_Adv_Agent_Free_SpriteSheet_48: -8088143690379623577
+      SMS_Adv_Agent_Free_SpriteSheet_4: 2867735658380638459
+      SMS_Adv_Agent_Free_SpriteSheet_18: -2062606567956521405
+      SMS_Adv_Agent_Free_SpriteSheet_52: -2507294324700763107
+      SMS_Adv_Agent_Free_SpriteSheet_60: -7380941236618983074
+      SMS_Adv_Agent_Free_SpriteSheet_27: -6244953241399237182
+      SMS_Adv_Agent_Free_SpriteSheet_46: 1623485486189397761
+      SMS_Adv_Agent_Free_SpriteSheet_56: -4000684946603986056
+      SMS_Adv_Agent_Free_SpriteSheet_19: -1916883407271452509
+      SMS_Adv_Agent_Free_SpriteSheet_31: 4395659755464720380
+      SMS_Adv_Agent_Free_SpriteSheet_61: -5802057119013264106
+      SMS_Adv_Agent_Free_SpriteSheet_10: -2004895859800429906
+      SMS_Adv_Agent_Free_SpriteSheet_50: -3697180116719876650
+      SMS_Adv_Agent_Free_SpriteSheet_68: -779071069272340649
+      SMS_Adv_Agent_Free_SpriteSheet_29: 7778024612892716349
+      SMS_Adv_Agent_Free_SpriteSheet_9: 3213746033740292780
+      SMS_Adv_Agent_Free_SpriteSheet_32: 3082641651156227226
+      SMS_Adv_Agent_Free_SpriteSheet_26: 8426388437608082110
+      SMS_Adv_Agent_Free_SpriteSheet_70: -5338905324411271500
+      SMS_Adv_Agent_Free_SpriteSheet_59: -664495821894479443
+      SMS_Adv_Agent_Free_SpriteSheet_14: -8628047079273615534
+      SMS_Adv_Agent_Free_SpriteSheet_53: 3919273017365919875
+      SMS_Adv_Agent_Free_SpriteSheet_1: -1637241384837745989
+      SMS_Adv_Agent_Free_SpriteSheet_23: 845683950912491176
+      SMS_Adv_Agent_Free_SpriteSheet_63: -3544981286464874059
+      SMS_Adv_Agent_Free_SpriteSheet_73: 2366187906673062986
+      SMS_Adv_Agent_Free_SpriteSheet_55: -765787716477869439
+      SMS_Adv_Agent_Free_SpriteSheet_41: -7630998025154981726
+      SMS_Adv_Agent_Free_SpriteSheet_8: -475137305156058665
+      SMS_Adv_Agent_Free_SpriteSheet_17: -3828151461759690515
+      SMS_Adv_Agent_Free_SpriteSheet_2: 8510750215696786315
+      SMS_Adv_Agent_Free_SpriteSheet_40: -7741719152429792813
+      SMS_Adv_Agent_Free_SpriteSheet_22: 7461984251247111855
+      SMS_Adv_Agent_Free_SpriteSheet_64: -8729990033489282356
+      SMS_Adv_Agent_Free_SpriteSheet_42: -5531620432716727149
+      SMS_Adv_Agent_Free_SpriteSheet_38: -306679823078727332
+      SMS_Adv_Agent_Free_SpriteSheet_74: -2055050391770440844
+      SMS_Adv_Agent_Free_SpriteSheet_43: -8402732610736530641
+      SMS_Adv_Agent_Free_SpriteSheet_80: 3138466986539690092
+      SMS_Adv_Agent_Free_SpriteSheet_0: -5020789215304445507
+      SMS_Adv_Agent_Free_SpriteSheet_51: -5938993957798746237
+      SMS_Adv_Agent_Free_SpriteSheet_54: -1073173284248845221
+      SMS_Adv_Agent_Free_SpriteSheet_37: 3125727882773171561
+      SMS_Adv_Agent_Free_SpriteSheet_7: 4813753398403223611
+      SMS_Adv_Agent_Free_SpriteSheet_5: 3451917938782219765
+      SMS_Adv_Agent_Free_SpriteSheet_33: 767584839630335686
+      SMS_Adv_Agent_Free_SpriteSheet_36: 4827006107338424083
+      SMS_Adv_Agent_Free_SpriteSheet_28: -515474794994058498
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
