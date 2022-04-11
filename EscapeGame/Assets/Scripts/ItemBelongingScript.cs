@@ -30,7 +30,6 @@ public class ItemBelongingScript : MonoBehaviour
     private PlayerInput player_input;
     private string KeyPushedName = "";
     GameControllerScript game_controller_script;
-    private Simple_UI_Items simple_ui_items;
     // Start is called before the first frame update
     void Start()
     {
@@ -40,7 +39,6 @@ public class ItemBelongingScript : MonoBehaviour
         ItemSource = this.gameObject.GetComponent<AudioSource>();
         game_controller_script = GameObject.FindWithTag("GameController").GetComponent<GameControllerScript>();
         player_input = game_controller_script.gameObject.GetComponent<PlayerInput>();
-        simple_ui_items = game_controller_script.SimpleMenuUIBelongings.GetComponent<Simple_UI_Items>();
     }
 
     // Update is called once per frame
@@ -99,7 +97,6 @@ public class ItemBelongingScript : MonoBehaviour
         if(KeyPushedName != "")
         {
             int number = int.Parse(KeyPushedName.Replace("SimpleItemUse_", ""));
-            simple_ui_items.ItemSetToSimpleMenu(my_item_list, ItemBelongingsCount, simple_ui_items.SimpleUIBelongings[number - 1].gameObject, number - 1);
             return;
         }
         bool result = player_status.StatusSet(new Dictionary<string, float>(){
@@ -120,11 +117,6 @@ public class ItemBelongingScript : MonoBehaviour
             //成功したかどうか 成功したらサブメニューからも数を減らしておく。
             if(player_belongings.items_and_count_save.ContainsKey(my_item_list)){
                 player_belongings.items_and_count_save[my_item_list] += -1;
-            }
-            if (simple_ui_items.simple_items_set[index].item_count <= 0)
-            {
-                Simple_UI_Item_Belonging item_belonging_script = simple_ui_items.simple_items_set[index].TargetObject.GetComponent<Simple_UI_Item_Belonging>();
-                item_belonging_script.SimpleBelongingUI.gameObject.SetActive(false);
             }
 
             ItemSource.clip = CanUsedClip;

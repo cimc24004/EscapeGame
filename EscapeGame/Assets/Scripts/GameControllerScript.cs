@@ -18,7 +18,6 @@ public class GameControllerScript : MonoBehaviour
     public GameObject AttackedSoundObject;
     public GameObject DeadSoundObject;
     public GameObject BigAttackOrStoreChangeAudioObject;
-    public Simple_UI_Items SimpleMenuUIBelongings;
 
     public bool PermitEvent = true;
     public bool PermitEscMenuOpen = true;
