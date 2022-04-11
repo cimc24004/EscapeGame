@@ -6,8 +6,8 @@ using Sirenix.OdinInspector;
 public class Belongings : SerializedMonoBehaviour
 {
     public Dictionary<ItemList, int> items_and_count_save = new Dictionary<ItemList, int>();
-    GameControllerScript game_controller_script;
-    ItemMenuScript item_menu_script;
+    private GameControllerScript game_controller_script;
+    private ItemMenuScript item_menu_script;
 
     SelectStint select_stint;
 

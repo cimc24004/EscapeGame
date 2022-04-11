@@ -65,7 +65,8 @@ public class GameControllerScript : MonoBehaviour
 
     public bool PlayerSkinChangeMode;
 
-    GameControllerSoundChange game_controller_sound_change; 
+    GameControllerSoundChange game_controller_sound_change;
+    public Simple_Item_script simple_item_script;
     // Start is called before the first frame update
     private void Awake() {
         BackGroundCamera = GameObject.FindWithTag("BackgroundCamera");

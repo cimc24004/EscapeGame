@@ -91,12 +91,13 @@ public class ItemBelongingScript : MonoBehaviour
             KeyPushedName = "";
         }
     }
-    public void ItemStatusSetToTarget(int index = 0){
+    public void ItemStatusSetToTarget(){
         //アイテムをクリックしたときにステータスセット
         Debug.Log("ItemStautsSetToTarget");
         if(KeyPushedName != "")
         {
             int number = int.Parse(KeyPushedName.Replace("SimpleItemUse_", ""));
+
             return;
         }
         bool result = player_status.StatusSet(new Dictionary<string, float>(){
@@ -126,7 +127,7 @@ public class ItemBelongingScript : MonoBehaviour
         ItemSource.Play();
     }
 
-    void OnDestroy()
+    private void OnDestroy()
     {
         //OnDestroyは削除されてから実行されるんじゃなくて削除される前に実行されるから、　削除したはずのオブジェクトがまだ残っている判定になってる。
         GameObject TargetSelectObject = null;
