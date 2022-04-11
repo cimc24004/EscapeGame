@@ -5,7 +5,7 @@ using System;
 using Sirenix.OdinInspector;
 [Serializable]
 [CreateAssetMenu(menuName = "MyScriptable/CreateItemData")]
-public class ItemList : ScriptableObject
+public class ItemList : SerializedScriptableObject
 {
     // public string ItemID;
     [PreviewField]
@@ -16,12 +16,15 @@ public class ItemList : ScriptableObject
     public float AttackPower;
     public float LifeUp;
     public float DefensePower;
-
+    
     public float SpeedUpPower;
-
+    public ItemType item_type;
+    [ShowIf("item_type", ItemType.Equipment)]
+    public bool Accessory;
     public enum ItemType{
-        consumption,
-        Quest
+        Consumption,
+        Quest,
+        Equipment
     }
 
     

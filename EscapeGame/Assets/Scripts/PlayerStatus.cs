@@ -43,7 +43,6 @@ public class PlayerStatus : SerializedMonoBehaviour
     public Vector2 KnockPower;
     Animator anim;
     Rigidbody2D rigid;
-    bool once = true;
     public bool animation_mode = false;
     public bool Attacked_mode;
 
@@ -78,6 +77,8 @@ public class PlayerStatus : SerializedMonoBehaviour
 
     public GameObject[] AttackColiders;
     public GameObject DownAttackCollider;
+    public Animator UseEffectAnim;
+    private bool UseEffectAnimOnce;
     public Vector2 DownAttackKnockPower;
     private HitEffectActiveScript hit_effect_active_script;
 
@@ -105,6 +106,9 @@ public class PlayerStatus : SerializedMonoBehaviour
     private CharactorMovePermit charactor_move_permit;
     private DoClimbScript DoClimbScript;
     private float WaitAnimationTimeHurt = 0;
+    private float ItemUsedEffectMeasureTimeNow = 0;
+    private bool ItemUsedEffectStart;
+    private string ItemUsedEffectName = "";
     [Button]
     void AttackedGOGO(float Attacked, Vector2 te){
         this.Attacked(Attacked, te);
@@ -256,11 +260,27 @@ public class PlayerStatus : SerializedMonoBehaviour
                     StartCoroutine(SceneMoveTimeWait(1.5f));
                 }
                 anim.SetTrigger("Death");
-                once = false;
             }
             my_move_permit.Stop.Invoke();
         }
-
+        if (ItemUsedEffectStart)
+        {
+            ItemUsedEffectMeasureTimeNow += Time.deltaTime;
+            charactor_move_permit.StopGO();
+            if (UseEffectAnimOnce == false)
+            {
+                UseEffectAnim.Play(ItemUsedEffectName);
+                UseEffectAnimOnce = true;
+            }
+            if (ItemUsedEffectMeasureTimeNow > AnimatorPlus.GetAnimationClipLength(UseEffectAnim, ItemUsedEffectName))
+            {
+                charactor_move_permit.MoveGO();
+                ItemUsedEffectMeasureTimeNow = 0;
+                UseEffectAnim.gameObject.SetActive(false);
+                UseEffectAnimOnce = false;
+                ItemUsedEffectStart = false;
+            }
+        }
         // if (player_controller_script.Dead || player_move_script.RollMode)
         // {
         //     return;
@@ -309,21 +329,30 @@ public class PlayerStatus : SerializedMonoBehaviour
     public bool StatusSet(Dictionary<string, float> status){
         foreach(KeyValuePair<string, float> stat in status){
             string paramName = stat.Key;
-            
             if(stat.Value > 0){
                 if(paramName == "Defense"){
                     this.Defense = stat.Value;
+                    UseEffectAnim.gameObject.SetActive(true);
+                    ItemUsedEffectStart = true;
+                    ItemUsedEffectName = "Defense";
                     return true;
                 }else if(paramName == "Attack"){
                     this.Attack = stat.Value;
+                    UseEffectAnim.gameObject.SetActive(true);
+
+                    ItemUsedEffectStart = true;
+                    ItemUsedEffectName = "Attack";
                     return true;
                 }else if(paramName == "HP"){
                     if(this.HP > 0){
-                        if(stat.Value > 100){
+                        if (stat.Value > 100){
                             this.HP = 100.0f;
                             return false;
                         }else{
                             this.HP = stat.Value;
+                            UseEffectAnim.gameObject.SetActive(true);
+                            ItemUsedEffectStart = true;
+                            ItemUsedEffectName = "HpUp_1";
                             return true;
                         }
                         

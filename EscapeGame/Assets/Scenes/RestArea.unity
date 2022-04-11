@@ -150,6 +150,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 310638012}
   m_RootOrder: 1
@@ -278,6 +279,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2098614193}
   m_RootOrder: 0
@@ -293,6 +295,7 @@ TilemapRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 0
@@ -1369,6 +1372,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -1419,6 +1423,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -7.61, y: -2.76, z: 0}
   m_LocalScale: {x: 0.83206, y: 0.83206, z: 0.83206}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 310638012}
   m_Father: {fileID: 0}
@@ -1749,6 +1754,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1070715258}
   - {fileID: 44516421}
@@ -1847,8 +1853,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fade: 1
   FadeSpeed: 1
+  FadeWaitTime: 0
   canvas_group: {fileID: 186301188}
   StartFade: 1
+  FadeInEndEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  FadeOutEndEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &747230361
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2177,6 +2190,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2098614193}
   m_RootOrder: 1
@@ -2192,6 +2206,7 @@ TilemapRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 0
@@ -3853,6 +3868,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 310638012}
   m_RootOrder: 0
@@ -4227,6 +4243,14 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1889473222874854331, guid: effcbe74282d11e4eb5a8d02dbb04158, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 1889473222874854331, guid: effcbe74282d11e4eb5a8d02dbb04158, type: 3}
+    - target: {fileID: 3551470584272795412, guid: effcbe74282d11e4eb5a8d02dbb04158, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3551470584272795412, guid: effcbe74282d11e4eb5a8d02dbb04158, type: 3}
     - target: {fileID: 4308866403807720653, guid: effcbe74282d11e4eb5a8d02dbb04158, type: 3}
       propertyPath: serializationData.Prefab
       value: 
@@ -4343,6 +4367,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2098614193}
   m_RootOrder: 2
@@ -4417,6 +4442,7 @@ TilemapRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 0
@@ -4993,6 +5019,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2098614193}
   m_RootOrder: 3
@@ -5008,6 +5035,7 @@ TilemapRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 0
@@ -6680,6 +6708,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 78430715}
   - {fileID: 806091533}
@@ -6697,11 +6726,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5139039912979976734, guid: 736f972f2c81fa644bd42c5910d1add3, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: -353.72247
       objectReference: {fileID: 0}
     - target: {fileID: 7187383629346788588, guid: 736f972f2c81fa644bd42c5910d1add3, type: 3}
       propertyPath: m_Name
       value: ShopCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 7187383629346788588, guid: 736f972f2c81fa644bd42c5910d1add3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7187383629346788592, guid: 736f972f2c81fa644bd42c5910d1add3, type: 3}
       propertyPath: m_Pivot.x
@@ -6789,11 +6822,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8660634235078636999, guid: 736f972f2c81fa644bd42c5910d1add3, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8660634235078636999, guid: 736f972f2c81fa644bd42c5910d1add3, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 736f972f2c81fa644bd42c5910d1add3, type: 3}
@@ -6817,6 +6850,10 @@ PrefabInstance:
     - target: {fileID: 13082308813727474, guid: bc1962eaf6cf3f345be603364468763d, type: 3}
       propertyPath: m_Name
       value: ScenarioCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 13082308813727474, guid: bc1962eaf6cf3f345be603364468763d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 13082308813727478, guid: bc1962eaf6cf3f345be603364468763d, type: 3}
       propertyPath: m_Pivot.x

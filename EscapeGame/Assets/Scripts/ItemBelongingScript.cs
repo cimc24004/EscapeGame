@@ -117,17 +117,13 @@ public class ItemBelongingScript : MonoBehaviour
             },
         });
         if(result){
-            Debug.Log("UseItemResultTrue");
-            //成功したかどうか
+            //成功したかどうか 成功したらサブメニューからも数を減らしておく。
             if(player_belongings.items_and_count_save.ContainsKey(my_item_list)){
                 player_belongings.items_and_count_save[my_item_list] += -1;
             }
-            Debug.Log(simple_ui_items.simple_items_set[index]);
             if (simple_ui_items.simple_items_set[index].item_count <= 0)
             {
                 Simple_UI_Item_Belonging item_belonging_script = simple_ui_items.simple_items_set[index].TargetObject.GetComponent<Simple_UI_Item_Belonging>();
-                Debug.Log("ItemBelongingUseSimpleBelongingUI?");
-                Debug.Log("ItemBelongingUseSimpleBelongingUI: " + item_belonging_script.SimpleBelongingUI);
                 item_belonging_script.SimpleBelongingUI.gameObject.SetActive(false);
             }
 

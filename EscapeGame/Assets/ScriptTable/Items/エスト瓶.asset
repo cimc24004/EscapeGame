@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94930ea3fd7327845b29add7501b5eba, type: 3}
+  m_Name: "\u30A8\u30B9\u30C8\u74F6"
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  ItemIcon: {fileID: 0}
+  MoneyValue: 0
+  ItemName: "\u30A8\u30B9\u30C8\u74F6(\u4EEE)"
+  ItemDescription: "\u56DE\u5FA9\u3059\u308B\u305F\u3081\u306B\u5FC5\u8981\u306A\u30A8\u30B9\u30C8\u74F6\u3002"
+  AttackPower: 0
+  LifeUp: 10
+  DefensePower: 0
+  SpeedUpPower: 0
+  item_type: 2
+  Accessory: 0

@@ -37,7 +37,6 @@ public class Belongings : SerializedMonoBehaviour
     }
 
     public void ItemAdd(ItemList item_list, int item_get_count){
-        Debug.Log("ItemAdd-----------" + this.gameObject.name);
         if(items_and_count_save.Count != 0){
             if(items_and_count_save.ContainsKey(item_list)){
                 //すでに同じアイテムがあったら個数を追加する

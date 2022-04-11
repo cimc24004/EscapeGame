@@ -22,10 +22,12 @@ public class Simple_UI_Items : SerializedMonoBehaviour
 
     //public SortedDictionary<ItemList, Item> simple_items_set = new SortedDictionary<ItemList, Item>();
     public Dictionary<int, Item> simple_items_set = new Dictionary<int, Item>();
+    private Belongings player_belongings;
     private ItemDatabaseController item_database_controller;
     private GameControllerScript game_controller_script;
     private ItemMenuScript item_menu_script;
     private PlayerInput player_input;
+    private GameObject Player;
     // Start is called before the first frame update
     void Start()
     {
@@ -33,18 +35,15 @@ public class Simple_UI_Items : SerializedMonoBehaviour
         game_controller_script = GameObject.FindWithTag("GameController").GetComponent<GameControllerScript>();
         item_menu_script = game_controller_script.item_menu_script;
         player_input = game_controller_script.gameObject.GetComponent<PlayerInput>();
-
-        //foreach (KeyValuePair<ItemList, Item> key_value in simple_items_set)
-        //{
-        //    ItemSetToSimpleMenu(key_value.Key, key_value.Value.item_count, key_value.Value.TargetObject, true);
-        //}
+        Player = GameObject.FindWithTag("Player");
+        player_belongings = Player.GetComponent<Belongings>();
+        
     }
 
     // Update is called once per frame
     void Update()
     {
-        Debug.Log("‚ ‚ ‚ ‚ ‚ ‚ ‚ ‚ ‚ ‚ ‚ ‚ ‚ ");
-        Debug.Log("1ƒ{ƒ^ƒ“: " + player_input.currentActionMap["SimpleItemUse_1"].triggered);
+        
         if (!item_menu_script.Open)
         {
             if (player_input.currentActionMap["SimpleItemUse_1"].triggered)
@@ -75,20 +74,7 @@ public class Simple_UI_Items : SerializedMonoBehaviour
 
     public void ItemSetToSimpleMenu(ItemList _item_list,int _itemCount, GameObject _TargetUIObject, int index)
     {
-        //Item item = new Item(_TargetUIObject, _itemCount);
-        //if (!start)
-        //{
-        //    if (simple_items_set.ContainsKey(_item_list))
-        //    {
-        //        simple_items_set[_item_list] = item;
-        //    }
-        //    else
-        //    {
-        //        simple_items_set.Add(_item_list, item);
-        //    }
-            
-        //}
-        Debug.Log("ItemSetToSimpleMenu");
+
         simple_items_set[index].item_list = _item_list;
         Simple_UI_Item_Belonging simple_ui_item_belonging = _TargetUIObject.GetComponent<Simple_UI_Item_Belonging>();
         simple_ui_item_belonging.SetItemList = _item_list;
