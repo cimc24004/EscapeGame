@@ -26,17 +26,24 @@ public class Simple_Item_script : SerializedMonoBehaviour
     }
     public void ItemSet(int _index, ItemList item_list)
     {
-        ItemList target_item = SimpleItemWithObjects[SimpleMenuUIObjects[_index]];
-        int having_count = player_belongings.items_and_count_save[target_item];
-        GameObject TargetSetObject = ObjectsFindByItemList(target_item);
+        //ItemList target_item = SimpleItemWithObjects[SimpleMenuUIObjects[_index]];
+        int having_count = player_belongings.items_and_count_save[item_list];
+        
+        GameObject TargetSetObject = SimpleMenuUIObjects[_index];
+        SimpleItemWithObjects[TargetSetObject] = item_list;
         Image TargetImage = TargetSetObject.GetComponent<Image>();
-        TargetImage.sprite = target_item.ItemIcon;
+        TargetImage.sprite = item_list.ItemIcon;
 
     }
     public void ItemUseFromSimpleItemMenu(int _index)
     {
+        Debug.Log("ItemUseFromSimpleItemMenu");
         ItemList target_item = SimpleItemWithObjects[SimpleMenuUIObjects[_index]];
         ItemBelongingScript item_belonging_script = null;
+        if(target_item == null)
+        {
+            return;
+        }
         if (item_menu_script.PuttingMenuItemsAndBelongingGameObjects.ContainsKey(target_item))
         {
             item_belonging_script = item_menu_script.PuttingMenuItemsAndBelongingGameObjects[target_item].gameObject.GetComponent<ItemBelongingScript>();
@@ -48,8 +55,9 @@ public class Simple_Item_script : SerializedMonoBehaviour
                 TargetImage.sprite = target_item.ItemIcon;
                 if (item_belonging_script.ItemBelongingsCount - 1 <= 0)
                 {
-                    TargetImage.sprite = null;
+                    ObjectsReplace(target_item);
                 }
+                Debug.Log("Use‚µ‚½‚Í‚¸‚¤‚¤‚¤‚¤");
                 item_belonging_script.ItemStatusSetToTarget();
 
                 
@@ -58,6 +66,24 @@ public class Simple_Item_script : SerializedMonoBehaviour
 
         }
 
+    }
+    private void ObjectsReplace(ItemList itemList)
+    {
+        List<GameObject> TargetItemGameObjectKey = new List<GameObject>();
+        int _index = 0;
+        foreach(KeyValuePair<GameObject, ItemList> item_with_object in SimpleItemWithObjects)
+        {
+            if(item_with_object.Value == itemList)
+            {
+                item_with_object.Key.gameObject.GetComponent<Image>().sprite = null;
+                TargetItemGameObjectKey.Add(item_with_object.Key);
+            }
+            _index += 1;
+        }
+        for (int i = 0; i < TargetItemGameObjectKey.Count; i++)
+        {
+            SimpleItemWithObjects[TargetItemGameObjectKey[i]] = null;
+        }
     }
     private GameObject ObjectsFindByItemList(ItemList item_list)
     {

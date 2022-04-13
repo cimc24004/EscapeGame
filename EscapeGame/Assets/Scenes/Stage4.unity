@@ -1153,6 +1153,10 @@ PrefabInstance:
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 7587081904319155175, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+    - target: {fileID: 8882502305680014206, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8882502305680014206, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
 --- !u!4 &168254827 stripped
@@ -34321,13 +34325,17 @@ PrefabInstance:
       value: -0.023221996
       objectReference: {fileID: 0}
     - target: {fileID: 7354343635161283192, guid: 6bb15d19ce378614e9c189c863305d7a, type: 3}
+      propertyPath: IntoEventMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7354343635161283192, guid: 6bb15d19ce378614e9c189c863305d7a, type: 3}
       propertyPath: into_direction
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7354343635161283192, guid: 6bb15d19ce378614e9c189c863305d7a, type: 3}
       propertyPath: serializationData.Prefab
       value: 
-      objectReference: {fileID: 7354343635161283192, guid: 6bb15d19ce378614e9c189c863305d7a, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 7354343635161283192, guid: 6bb15d19ce378614e9c189c863305d7a, type: 3}
       propertyPath: LeftIntoEvent.m_PersistentCalls.m_Calls.Array.size
       value: 2
@@ -43896,9 +43904,13 @@ PrefabInstance:
       value: -0.7617306
       objectReference: {fileID: 0}
     - target: {fileID: 7354343635161283192, guid: 6bb15d19ce378614e9c189c863305d7a, type: 3}
+      propertyPath: IntoEventMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7354343635161283192, guid: 6bb15d19ce378614e9c189c863305d7a, type: 3}
       propertyPath: serializationData.Prefab
       value: 
-      objectReference: {fileID: 7354343635161283192, guid: 6bb15d19ce378614e9c189c863305d7a, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 7354343635161283192, guid: 6bb15d19ce378614e9c189c863305d7a, type: 3}
       propertyPath: LeftIntoEvent.m_PersistentCalls.m_Calls.Array.size
       value: 2
@@ -85066,7 +85078,7 @@ PrefabInstance:
     - target: {fileID: 2863915405550873142, guid: 0a3c02da03bde274ca3f836d22c9f561, type: 3}
       propertyPath: serializationData.Prefab
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2863915405550873142, guid: 0a3c02da03bde274ca3f836d22c9f561, type: 3}
     - target: {fileID: 2863915405550873142, guid: 0a3c02da03bde274ca3f836d22c9f561, type: 3}
       propertyPath: TableScenarioList.Array.size
       value: 3
@@ -85113,7 +85125,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2863915405550873142, guid: 0a3c02da03bde274ca3f836d22c9f561, type: 3}
       propertyPath: TableScenarioList.Array.data[2].options_scenarios.events_end_after_key_push.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2863915405550873142, guid: 0a3c02da03bde274ca3f836d22c9f561, type: 3}
       propertyPath: TableScenarioList.Array.data[3].options_scenarios.events_end_after_key_push.m_PersistentCalls.m_Calls.Array.size
@@ -85121,6 +85133,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2863915405550873142, guid: 0a3c02da03bde274ca3f836d22c9f561, type: 3}
       propertyPath: TableScenarioList.Array.data[2].options_scenarios.events_end_after_key_push.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2863915405550873142, guid: 0a3c02da03bde274ca3f836d22c9f561, type: 3}
+      propertyPath: TableScenarioList.Array.data[2].options_scenarios.events_end_after_key_push.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2863915405550873142, guid: 0a3c02da03bde274ca3f836d22c9f561, type: 3}
@@ -85135,6 +85151,10 @@ PrefabInstance:
       propertyPath: TableScenarioList.Array.data[2].options_scenarios.events_end_after_key_push.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 955428543}
+    - target: {fileID: 2863915405550873142, guid: 0a3c02da03bde274ca3f836d22c9f561, type: 3}
+      propertyPath: TableScenarioList.Array.data[2].options_scenarios.events_end_after_key_push.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 2031626456}
     - target: {fileID: 2863915405550873142, guid: 0a3c02da03bde274ca3f836d22c9f561, type: 3}
       propertyPath: TableScenarioList.Array.data[3].options_scenarios.events_end_after_key_push.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -85156,6 +85176,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2863915405550873142, guid: 0a3c02da03bde274ca3f836d22c9f561, type: 3}
+      propertyPath: TableScenarioList.Array.data[2].options_scenarios.events_end_after_key_push.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2863915405550873142, guid: 0a3c02da03bde274ca3f836d22c9f561, type: 3}
       propertyPath: TableScenarioList.Array.data[3].options_scenarios.events_end_after_key_push.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
       value: 2
       objectReference: {fileID: 0}
@@ -85166,6 +85190,10 @@ PrefabInstance:
     - target: {fileID: 2863915405550873142, guid: 0a3c02da03bde274ca3f836d22c9f561, type: 3}
       propertyPath: TableScenarioList.Array.data[2].options_scenarios.events_end_after_key_push.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: SendToPlayerItem
+      objectReference: {fileID: 0}
+    - target: {fileID: 2863915405550873142, guid: 0a3c02da03bde274ca3f836d22c9f561, type: 3}
+      propertyPath: TableScenarioList.Array.data[2].options_scenarios.events_end_after_key_push.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: MoveGO
       objectReference: {fileID: 0}
     - target: {fileID: 2863915405550873142, guid: 0a3c02da03bde274ca3f836d22c9f561, type: 3}
       propertyPath: TableScenarioList.Array.data[3].options_scenarios.events_end_after_key_push.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
@@ -85180,6 +85208,10 @@ PrefabInstance:
       value: ItemSendToPlayer, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 2863915405550873142, guid: 0a3c02da03bde274ca3f836d22c9f561, type: 3}
+      propertyPath: TableScenarioList.Array.data[2].options_scenarios.events_end_after_key_push.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: CharactorMovePermit, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2863915405550873142, guid: 0a3c02da03bde274ca3f836d22c9f561, type: 3}
       propertyPath: TableScenarioList.Array.data[3].options_scenarios.events_end_after_key_push.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
       value: MaxOrMinEvent, Assembly-CSharp
       objectReference: {fileID: 0}
@@ -85189,6 +85221,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2863915405550873142, guid: 0a3c02da03bde274ca3f836d22c9f561, type: 3}
       propertyPath: TableScenarioList.Array.data[2].options_scenarios.events_end_after_key_push.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 2863915405550873142, guid: 0a3c02da03bde274ca3f836d22c9f561, type: 3}
+      propertyPath: TableScenarioList.Array.data[2].options_scenarios.events_end_after_key_push.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2863915405550873142, guid: 0a3c02da03bde274ca3f836d22c9f561, type: 3}

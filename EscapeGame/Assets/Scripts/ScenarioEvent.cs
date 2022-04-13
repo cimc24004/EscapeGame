@@ -159,14 +159,10 @@ public class ScenarioEvent : SerializedMonoBehaviour
     {
         if(this.gameObject.name == "VagrantNPC")
         {
-            Debug.Log("TableScenarioList:" + (TableScenarioList.Count - 1));
-            Debug.Log("ScenarioPermitTable:" + ScenarioPermit);
-            Debug.Log("ScenarioCurrentLineTable: " + CurrentLine);
         }
         if (CurrentLine > TableScenarioList.Count - 1 ){
             OnceThrough = true;
             ScenarioPermit = false;
-            Debug.Log("CurrentLine古怒田？");
         }else{
         }
         if(ScenarioPermit){

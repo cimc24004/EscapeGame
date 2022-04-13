@@ -221,15 +221,35 @@ PrefabInstance:
     - target: {fileID: 713774105640728298, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
       propertyPath: serializationData.PrefabModificationsReferencedUnityObjects.Array.data[0]
       value: 
-      objectReference: {fileID: 13864421646808730}
+      objectReference: {fileID: 0}
     - target: {fileID: 713774105640728298, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
       propertyPath: serializationData.PrefabModificationsReferencedUnityObjects.Array.data[1]
       value: 
-      objectReference: {fileID: 7588284749338279574}
+      objectReference: {fileID: 0}
     - target: {fileID: 713774105640728298, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
       propertyPath: serializationData.PrefabModificationsReferencedUnityObjects.Array.data[2]
       value: 
-      objectReference: {fileID: 2619279508648708562}
+      objectReference: {fileID: 0}
+    - target: {fileID: 872041717440697800, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 872041717440697800, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
+    - target: {fileID: 872041717440697800, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
+      propertyPath: SimpleMenuUIObjects.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 872041717440697800, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
+      propertyPath: SimpleMenuUIObjects.Array.data[0]
+      value: 
+      objectReference: {fileID: 51310461830296244}
+    - target: {fileID: 872041717440697800, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
+      propertyPath: SimpleMenuUIObjects.Array.data[1]
+      value: 
+      objectReference: {fileID: 108192329237367412}
+    - target: {fileID: 872041717440697800, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
+      propertyPath: SimpleMenuUIObjects.Array.data[2]
+      value: 
+      objectReference: {fileID: 96164985561881475}
     - target: {fileID: 1328852418397844558, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
       propertyPath: m_Name
       value: GameController
@@ -344,23 +364,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
---- !u!1 &13864421646808730 stripped
+--- !u!1 &51310461830296244 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 8606273358356338732, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
+  m_CorrespondingSourceObject: {fileID: 8640343955577052162, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
+  m_PrefabInstance: {fileID: 8601560395435142838}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &96164985561881475 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8505967157665199413, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
+  m_PrefabInstance: {fileID: 8601560395435142838}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &108192329237367412 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8565426215495099586, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
   m_PrefabInstance: {fileID: 8601560395435142838}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1020980479083653602 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8752079354073794388, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
-  m_PrefabInstance: {fileID: 8601560395435142838}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &2619279508648708562 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5982870814503839588, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
-  m_PrefabInstance: {fileID: 8601560395435142838}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &7588284749338279574 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2166760685846433824, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
   m_PrefabInstance: {fileID: 8601560395435142838}
   m_PrefabAsset: {fileID: 0}

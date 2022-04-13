@@ -30,6 +30,7 @@ public class ItemBelongingScript : MonoBehaviour
     private PlayerInput player_input;
     private string KeyPushedName = "";
     GameControllerScript game_controller_script;
+    private Simple_Item_script simple_item_script;
     // Start is called before the first frame update
     void Start()
     {
@@ -69,6 +70,10 @@ public class ItemBelongingScript : MonoBehaviour
         if (player_input.currentActionMap["SimpleItemUse_1"].WasPressedThisFrame())
         {
             KeyPushedName = "SimpleItemUse_1";
+            Debug.Log("Opended: " + item_menu_script.Open);
+            if (!item_menu_script.Open && simple_item_script != null) {
+                simple_item_script.ItemUseFromSimpleItemMenu(0);
+            }
         }
         else if(player_input.currentActionMap["SimpleItemUse_1"].WasReleasedThisFrame())
         {
@@ -77,6 +82,10 @@ public class ItemBelongingScript : MonoBehaviour
         if (player_input.currentActionMap["SimpleItemUse_2"].WasPressedThisFrame())
         {
             KeyPushedName = "SimpleItemUse_2";
+            if (!item_menu_script.Open)
+            {
+                simple_item_script.ItemUseFromSimpleItemMenu(1);
+            }
         }
         else if (player_input.currentActionMap["SimpleItemUse_2"].WasReleasedThisFrame())
         {
@@ -85,20 +94,36 @@ public class ItemBelongingScript : MonoBehaviour
         if (player_input.currentActionMap["SimpleItemUse_3"].WasPressedThisFrame())
         {
             KeyPushedName = "SimpleItemUse_3";
+            if (!item_menu_script.Open)
+            {
+                simple_item_script.ItemUseFromSimpleItemMenu(2);
+            }
         }
         else if (player_input.currentActionMap["SimpleItemUse_3"].WasReleasedThisFrame())
         {
             KeyPushedName = "";
         }
     }
+    public void ItemMenuSetOnClick()
+    {
+
+    }
     public void ItemStatusSetToTarget(){
         //アイテムをクリックしたときにステータスセット
         Debug.Log("ItemStautsSetToTarget");
-        if(KeyPushedName != "")
+        if (KeyPushedName != "")
         {
-            int number = int.Parse(KeyPushedName.Replace("SimpleItemUse_", ""));
-
-            return;
+            if (item_menu_script.Open)
+            {
+                if (simple_item_script == null)
+                {
+                    simple_item_script = game_controller_script.simple_item_script;
+                }
+                int number = int.Parse(KeyPushedName.Replace("SimpleItemUse_", "")) - 1;
+                //GameObject TargetObject = simple_item_script.SimpleMenuUIObjects[number];
+                simple_item_script.ItemSet(number, my_item_list);
+                return;
+            }
         }
         bool result = player_status.StatusSet(new Dictionary<string, float>(){
             {
@@ -115,6 +140,7 @@ public class ItemBelongingScript : MonoBehaviour
             },
         });
         if(result){
+            Debug.Log("Result成功しました？ アイテム使用に");
             //成功したかどうか 成功したらサブメニューからも数を減らしておく。
             if(player_belongings.items_and_count_save.ContainsKey(my_item_list)){
                 player_belongings.items_and_count_save[my_item_list] += -1;

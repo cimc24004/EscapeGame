@@ -1336,7 +1336,7 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-  SimoleMenuUIObjects:
+  SimpleMenuUIObjects:
   - {fileID: 8640343955577052162}
   - {fileID: 8565426215495099586}
   - {fileID: 8505967157665199413}
