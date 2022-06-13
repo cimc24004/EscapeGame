@@ -247,9 +247,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 108192329237367412}
     - target: {fileID: 872041717440697800, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
-      propertyPath: SimpleMenuUIObjects.Array.data[2]
+      propertyPath: serializationData.ReferencedUnityObjects.Array.data[0]
       value: 
-      objectReference: {fileID: 96164985561881475}
+      objectReference: {fileID: 0}
+    - target: {fileID: 872041717440697800, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
+      propertyPath: serializationData.ReferencedUnityObjects.Array.data[1]
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 872041717440697800, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
+      propertyPath: serializationData.ReferencedUnityObjects.Array.data[2]
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 1328852418397844558, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
       propertyPath: m_Name
       value: GameController
@@ -367,11 +375,6 @@ PrefabInstance:
 --- !u!1 &51310461830296244 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8640343955577052162, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
-  m_PrefabInstance: {fileID: 8601560395435142838}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &96164985561881475 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8505967157665199413, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
   m_PrefabInstance: {fileID: 8601560395435142838}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &108192329237367412 stripped

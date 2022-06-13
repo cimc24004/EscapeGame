@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 public class SavePlace : MonoBehaviour
 {
     public Vector2 PositionSave;
@@ -13,9 +14,10 @@ public class SavePlace : MonoBehaviour
     public bool CollisionModeKey = false;
     private bool SaveMode = false;
     public bool LeaveFromSaveMode = false;
+    public SavePlaceUiCanvas save_place_ui_canvas;
     private bool TriggerMode = false;
     private CharactorMovePermit player_move_permit;
-    public KeyCode SaveKey;
+    private PlayerInput player_input;
     // Start is called before the first frame update
     void Start()
     {
@@ -27,20 +29,26 @@ public class SavePlace : MonoBehaviour
         this.PositionSave = this.transform.position;
         status_save = GameController.GetComponent<StatusSave>();
         player_move_permit = Player.GetComponent<CharactorMovePermit>();
+        player_input = GameController.GetComponent<PlayerInput>();
     }
 
     // Update is called once per frame
     void Update()
     {
         if(TriggerMode){
-            if(Input.GetKeyDown(SaveKey)){
-                Save();
+            if (player_input.currentActionMap["DecideUIAction"].triggered)
+            {
+                save_place_ui_canvas.Active(true);
+                SaveMode = true;
             }
         }
-        if(SaveMode){
+        if (SaveMode){
+            Debug.Log("SaveMode-------------------------");
             player_move_permit.StopGO();
-            LeaveFromSaveMode = true;
-            if(LeaveFromSaveMode){
+            //LeaveFromSaveMode = true;
+            save_place_ui_canvas.Init(this);
+
+            if (LeaveFromSaveMode){
                 player_move_permit.MoveGO();
                 LeaveFromSaveMode = false;
                 SaveMode = false;

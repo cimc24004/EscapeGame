@@ -88,6 +88,7 @@ public class SamuraiBossController : SerializedMonoBehaviour
     float TeleporingSpriteCreateTimeNow;
     float TeleportingWhileTimeNow;
     public bool Summon;
+    public bool SummonPermit = false;
     public GameObject SummonPrefab;
 
     bool once;
@@ -138,18 +139,25 @@ public class SamuraiBossController : SerializedMonoBehaviour
             ResetAttacks();
             // enemy_attack_collider_on.AttackOn = false;
         }
-        SummonWaitTimeNow += Time.deltaTime;
-        if(SummonWaitTimeNow > SummonWaitTime){
-            int Random = UnityEngine.Random.Range(1, 10);
-            if(Random == 5){
-                Summon = true;
+        if (SummonPermit)
+        {
+            SummonWaitTimeNow += Time.deltaTime;
+            if (SummonWaitTimeNow > SummonWaitTime)
+            {
+                int Random = UnityEngine.Random.Range(1, 10);
+                if (Random == 5)
+                {
+                    Summon = true;
+                }
+                SummonWaitTimeNow = 0;
             }
-            SummonWaitTimeNow = 0;
+            if (Summon)
+            {
+                SummonRun();
+                Summon = false;
+            }
         }
-        if(Summon){
-            SummonRun();
-            Summon = false;
-        }
+
         // if(samurai_boss_status.AttackedMode){
         //     ResetAttacks();
         // }

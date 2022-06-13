@@ -28,6 +28,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.077, y: 0.061, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2967162358976431918}
   m_RootOrder: 2
@@ -48,9 +49,12 @@ MonoBehaviour:
   usually_ground: 0
   MoveFloorMode: 0
   FloatFloorMode: 0
+  MoveFloor: {fileID: 0}
   parent_null_or: 0
   PermitParentMode: 1
   DefaultParentGame: {fileID: 2812863728033416325}
+  UsingPhysics: 0
+  IsOnWall: 0
 --- !u!68 &5632277952134405049
 EdgeCollider2D:
   m_ObjectHideFlags: 0
@@ -87,7 +91,6 @@ GameObject:
   - component: {fileID: 4702685967237772394}
   - component: {fileID: 2215723160146812432}
   - component: {fileID: 7746051476083300528}
-  - component: {fileID: -8591071228596336511}
   - component: {fileID: 8286173342369504392}
   - component: {fileID: 7098531204999108395}
   - component: {fileID: 475921542573259175}
@@ -110,6 +113,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -14.719999, y: -5.029, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 0}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5004158526204375057}
   - {fileID: 1789146901308968030}
@@ -160,7 +164,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1541564973
-  m_SortingLayer: 4
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: ae297123f091bbf4e8f1835eb98fb293, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
@@ -175,7 +179,7 @@ SpriteRenderer:
   m_SpriteSortPoint: 0
 --- !u!95 &2881303173189978142
 Animator:
-  serializedVersion: 3
+  serializedVersion: 4
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -188,6 +192,7 @@ Animator:
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
@@ -287,18 +292,6 @@ MonoBehaviour:
   BlockGo: 0
   StopRange: 1.5
   DefenseBlock: 15
---- !u!114 &-8591071228596336511
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2812863728033416325}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8627d3731908a0141823e07b3544d759, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!70 &8286173342369504392
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -334,7 +327,6 @@ MonoBehaviour:
   GroundMode: 0
   PermitAnimationMove: 1
   Fly: 0
-  StopExist: 0
   MoveRange: 5
   StopRange: 1
   WalkAnimationName: 
@@ -364,16 +356,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72c95f775ad3132499ba8d0fad5577ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
   HP: 100
   Attack: 1
-  KnockPower: {x: 3, y: 0}
-  KnockPowerDefense: {x: 0.5, y: 0.5}
+  KnockPower: {x: 0, y: 0}
+  KnockPowerDefense: {x: 0, y: 0}
   AttackColliders:
   - {fileID: 8345306428560335210}
   - {fileID: 8163797807057285316}
   - {fileID: 7784622094571040250}
   HpImageInto: {fileID: 0}
-  Defense: 15
   Damage: 0
   DestroyWaitTime: 1
   HurtAnimationName: Hurt
@@ -439,6 +439,17 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  ParriedStartEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  ParriedEndEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  ParriedPermitTime: 4
+  ParriedPermitTimeNow: 0
+  ParriedAnimationString: Idle
+  MaxHP: 100
+  DeathClip: {fileID: 0}
 --- !u!114 &8927616561482681478
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -453,6 +464,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HitEffectObject: {fileID: 1099690070549711740}
   HitEffectGardObject: {fileID: 0}
+  GardParryEffectObject: {fileID: 0}
+  HitEffectName: HitEffect2
+  TakeHitName: TakeHit
+  GardParrryName: GardParry
 --- !u!1 &6153069497846160837
 GameObject:
   m_ObjectHideFlags: 0
@@ -482,6 +497,7 @@ RectTransform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2967162358976431918}
   m_RootOrder: 3
@@ -590,6 +606,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   GardCollider: 0
+  TargetColliderObject: {fileID: 0}
 --- !u!1 &7556092944581586159
 GameObject:
   m_ObjectHideFlags: 0
@@ -618,6 +635,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0.859375, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2967162358976431918}
   m_RootOrder: 4
@@ -761,6 +779,7 @@ RectTransform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0.48552155}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1789146901308968030}
   m_RootOrder: 2
@@ -813,10 +832,6 @@ MonoBehaviour:
       m_Calls: []
   Attackto_or: 1
   mine_status: 3
-  ColliderOffSet: {x: 0, y: 0}
-  ColliderSize: {x: 0, y: 0}
-  ParentLocalScale: {x: 0, y: 0, z: 0}
-  ParentQuicklyMode: 0
   parent_tag: 
   KnockPower: {x: 0, y: 0}
   Attack: 0
@@ -928,6 +943,7 @@ RectTransform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0.48552155}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1789146901308968030}
   m_RootOrder: 1
@@ -980,10 +996,6 @@ MonoBehaviour:
       m_Calls: []
   Attackto_or: 1
   mine_status: 3
-  ColliderOffSet: {x: 0, y: 0}
-  ColliderSize: {x: 0, y: 0}
-  ParentLocalScale: {x: 0, y: 0, z: 0}
-  ParentQuicklyMode: 0
   parent_tag: 
   KnockPower: {x: 0, y: 0}
   Attack: 0
@@ -1092,6 +1104,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.496, y: 0.326, z: -4.086955}
   m_LocalScale: {x: 1.325, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8821552879619432821}
   - {fileID: 4946324225694928263}
@@ -1128,6 +1141,7 @@ RectTransform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1789146901308968030}
   m_RootOrder: 0
@@ -1180,10 +1194,6 @@ MonoBehaviour:
       m_Calls: []
   Attackto_or: 1
   mine_status: 3
-  ColliderOffSet: {x: 0, y: 0}
-  ColliderSize: {x: 0, y: 0}
-  ParentLocalScale: {x: 0, y: 0, z: 0}
-  ParentQuicklyMode: 0
   parent_tag: 
   KnockPower: {x: 0, y: 0}
   Attack: 0
@@ -1294,6 +1304,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.3577795, y: -0.13568544, z: -0.7527417}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2967162358976431918}
   m_RootOrder: 5
@@ -1312,6 +1323,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AudioMode: 1
   once: 1
+  FadeSpeed: 0
+  FadeInMode: 0
+  FadeIN: 0
 --- !u!82 &8300164775092151525
 AudioSource:
   m_ObjectHideFlags: 0

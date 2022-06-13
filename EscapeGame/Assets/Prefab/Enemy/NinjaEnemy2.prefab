@@ -28,6 +28,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -0.91, z: 0}
   m_LocalScale: {x: 1.3375, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5649473587229610804}
   m_RootOrder: 0
@@ -53,6 +54,7 @@ MonoBehaviour:
   PermitParentMode: 1
   DefaultParentGame: {fileID: 0}
   UsingPhysics: 0
+  IsOnWall: 0
 --- !u!68 &5649473586716274088
 EdgeCollider2D:
   m_ObjectHideFlags: 0
@@ -112,6 +114,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 68.7, y: 6.41, z: -0.030220857}
   m_LocalScale: {x: 0.78041, y: 0.78041, z: 0}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5649473586716274090}
   - {fileID: 5649473588432559303}
@@ -122,7 +125,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &5649473587229610807
 Animator:
-  serializedVersion: 3
+  serializedVersion: 4
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -135,6 +138,7 @@ Animator:
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
@@ -150,6 +154,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -202,6 +207,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bd5767a97ffea54aaf14ddc26009e67, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
   ChaseToPlayer: 1
   LookAtPlayer: 1
   TurnDirection: 0
@@ -211,7 +225,10 @@ MonoBehaviour:
   MoveStartRange: 5
   Fly: 0
   RandomMoveMode: 0
+  ground_check_script: {fileID: 0}
   EnemyToPlayerAbs: 0
+  EnemyToPlayerX: 0
+  EnemyToPlayerDistance: 0
 --- !u!70 &5649473587229610805
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -311,16 +328,37 @@ MonoBehaviour:
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
-    SerializationNodes: []
+    SerializationNodes:
+    - Name: Attack_Parameter
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[EnemyStatus+AttackParameterKey,
+        Assembly-CSharp],[EnemyStatus+AttackParameterValue, Assembly-CSharp]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 1|System.Collections.Generic.ObjectEqualityComparer`1[[EnemyStatus+AttackParameterKey,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
   Damage: 0
   HP: 100
   MaxHP: 0
   Attack: 3
+  AttackParameterMode: 0
   Dead: 0
   DeadAnimationExist: 1
   PlayerControllerScript: {fileID: 0}
   PlayerGunManControllerScript: {fileID: 0}
-  KnockPower: {x: 2, y: 0.9}
+  KnockPower: {x: 0, y: 0}
   KnockedPowerDefense: {x: 0, y: 0}
   AttackColliders:
   - {fileID: 5649473588432559302}
@@ -414,11 +452,16 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  AttackedEvent:
+    m_PersistentCalls:
+      m_Calls: []
   ParriedPermitTime: 4
   ParriedPermitTimeNow: 0
   ParriedEventStart: 0
   ParriedAnimationString: Idle
   ArrowMan: 0
+  GroundedAnimationOn: 0
+  ground_check_script: {fileID: 0}
 --- !u!114 &5649473587229610799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -546,6 +589,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5649473587229610804}
   m_RootOrder: 2
@@ -713,6 +757,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 3.56, y: 0.95, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5649473587229610804}
   m_RootOrder: 1

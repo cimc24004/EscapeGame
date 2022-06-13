@@ -48,6 +48,7 @@ public class BossControllerEvent : MonoBehaviour
             Wall.SetActive(_Active);
         }
         if(_Active){
+            Debug.Log("BOSSUI_DOFADE");
             BossUI.DOFade(1, 1);
         }
     }

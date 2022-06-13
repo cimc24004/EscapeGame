@@ -47,6 +47,7 @@ public class Simple_Item_script : SerializedMonoBehaviour
         if (item_menu_script.PuttingMenuItemsAndBelongingGameObjects.ContainsKey(target_item))
         {
             item_belonging_script = item_menu_script.PuttingMenuItemsAndBelongingGameObjects[target_item].gameObject.GetComponent<ItemBelongingScript>();
+            Debug.Log(item_menu_script.PuttingMenuItemsAndBelongingGameObjects[target_item]);
             if(item_belonging_script != null)
             {
                 GameObject TargetSetObject = ObjectsFindByItemList(target_item);
@@ -69,6 +70,7 @@ public class Simple_Item_script : SerializedMonoBehaviour
     }
     private void ObjectsReplace(ItemList itemList)
     {
+        Debug.Log("ObjectReplace");
         List<GameObject> TargetItemGameObjectKey = new List<GameObject>();
         int _index = 0;
         foreach(KeyValuePair<GameObject, ItemList> item_with_object in SimpleItemWithObjects)

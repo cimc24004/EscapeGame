@@ -360,10 +360,6 @@ MonoBehaviour:
       m_Calls: []
   Attackto_or: 1
   mine_status: 3
-  ColliderOffSet: {x: 0, y: 0}
-  ColliderSize: {x: 0, y: 0}
-  ParentLocalScale: {x: 0, y: 0, z: 0}
-  ParentQuicklyMode: 0
   parent_tag: 
   KnockPower: {x: 0, y: 0}
   Attack: 0
@@ -605,10 +601,6 @@ MonoBehaviour:
       m_Calls: []
   Attackto_or: 1
   mine_status: 3
-  ColliderOffSet: {x: 0, y: 0}
-  ColliderSize: {x: 0, y: 0}
-  ParentLocalScale: {x: 0, y: 0, z: 0}
-  ParentQuicklyMode: 0
   parent_tag: 
   KnockPower: {x: 0, y: 0}
   Attack: 0
@@ -773,10 +765,6 @@ MonoBehaviour:
       m_Calls: []
   Attackto_or: 1
   mine_status: 3
-  ColliderOffSet: {x: 0, y: 0}
-  ColliderSize: {x: 0, y: 0}
-  ParentLocalScale: {x: 0, y: 0, z: 0}
-  ParentQuicklyMode: 0
   parent_tag: 
   KnockPower: {x: 0, y: 0}
   Attack: 0
@@ -1175,7 +1163,7 @@ MonoBehaviour:
     SerializationNodes: []
   HP: 1000
   Attack: 2
-  KnockPower: {x: 15, y: 4}
+  KnockPower: {x: 0, y: 0}
   KnockPowerDefense: {x: 0.5, y: 0.5}
   AttackColliders:
   - {fileID: 6693458682118817011}
@@ -1295,10 +1283,12 @@ MonoBehaviour:
   usually_ground: 0
   MoveFloorMode: 0
   FloatFloorMode: 0
+  MoveFloor: {fileID: 0}
   parent_null_or: 0
   PermitParentMode: 1
   DefaultParentGame: {fileID: 0}
   UsingPhysics: 0
+  IsOnWall: 0
 --- !u!68 &5547848731864440870
 EdgeCollider2D:
   m_ObjectHideFlags: 0

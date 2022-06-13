@@ -84,6 +84,7 @@ public class ItemBelongingScript : MonoBehaviour
             KeyPushedName = "SimpleItemUse_2";
             if (!item_menu_script.Open)
             {
+                Debug.Log("2ばんおすー？");
                 simple_item_script.ItemUseFromSimpleItemMenu(1);
             }
         }
@@ -104,10 +105,7 @@ public class ItemBelongingScript : MonoBehaviour
             KeyPushedName = "";
         }
     }
-    public void ItemMenuSetOnClick()
-    {
 
-    }
     public void ItemStatusSetToTarget(){
         //アイテムをクリックしたときにステータスセット
         Debug.Log("ItemStautsSetToTarget");

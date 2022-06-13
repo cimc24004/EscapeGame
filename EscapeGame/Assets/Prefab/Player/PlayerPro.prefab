@@ -2505,7 +2505,7 @@ MonoBehaviour:
   Death: 0
   BlockMode: 0
   AttackedPermit: 1
-  KnockPower: {x: 2, y: 1}
+  KnockPower: {x: 0, y: 0}
   animation_mode: 0
   Attacked_mode: 1
   AttackedThrough: 1

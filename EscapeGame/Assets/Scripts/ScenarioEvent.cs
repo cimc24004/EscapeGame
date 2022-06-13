@@ -107,9 +107,10 @@ public class ScenarioEvent : SerializedMonoBehaviour
     private bool OnceEventToOnce;
     private bool ScenarioAllEnd;
     public AudioClip audio_clip;
-    private AudioSource audioSource;
+    public AudioSource audioSource;
     private string scene_name;
     private InputAction DecideUIAction;
+    private InputAction AttackAction;
     // Start is called before the first frame update
     void Start()
     {
@@ -119,8 +120,11 @@ public class ScenarioEvent : SerializedMonoBehaviour
         menu_display_script = GameController.GetComponent<MenuDisplayScript>();
         game_controller_script = GameController.GetComponent<GameControllerScript>();
         item_menu_script = game_controller_script.item_menu_script;
-        audioSource = this.gameObject.GetComponent<AudioSource>();
-        if(audio_clip != null){
+        if(audioSource == null)
+        {
+            audioSource = this.gameObject.GetComponent<AudioSource>();
+        }
+        if (audio_clip != null){
             audioSource.clip = audio_clip;
         }
         choose_scenario_event = this.gameObject.GetComponent<ChooseScenarioEvent>();
@@ -153,6 +157,7 @@ public class ScenarioEvent : SerializedMonoBehaviour
             OnceThrough = true;
         }
         DecideUIAction = player_input.currentActionMap["DecideUIAction"];
+        AttackAction = player_input.currentActionMap["Attack"];
     }
 
     void Update()
@@ -214,7 +219,7 @@ public class ScenarioEvent : SerializedMonoBehaviour
                 CharaText.text = TableScenarioList[CurrentLine].CharaName;
                 //飛ばせるようにする。
                 if(!AlreadyScenario){
-                    if(DecideUIAction.triggered)
+                    if(DecideUIAction.triggered )
                     {
                         LengthScenario = TableScenarioList[CurrentLine].Scenario.Length;
                         ScenarioText.text = TableScenarioList[CurrentLine].Scenario;
@@ -223,7 +228,7 @@ public class ScenarioEvent : SerializedMonoBehaviour
                 }else{
                     //シナリオの文字がすでに表示完了だった場合でキーを押したら
                     //つぎのLineに飛ぶ。
-                    if(DecideUIAction.triggered)
+                    if(DecideUIAction.triggered )
                     {
                         if(TableScenarioList[CurrentLine].options_scenarios.events_end_after_key_push != null){
                             TableScenarioList[CurrentLine].options_scenarios.events_end_after_key_push.Invoke();

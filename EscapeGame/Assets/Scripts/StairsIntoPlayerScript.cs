@@ -8,7 +8,6 @@ public class StairsIntoPlayerScript : MonoBehaviour
         Into,
         Out
     }
-    private EdgeCollider2D edge_collider;
     private Collider2D my_collider;
     
     private float isTriggerTimeNow;
@@ -30,7 +29,6 @@ public class StairsIntoPlayerScript : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        edge_collider = this.gameObject.GetComponent<EdgeCollider2D>();
         Player = GameObject.FindWithTag("Player");
         player_collision = Player.GetComponent<CapsuleCollider2D>();
         player_move_script = Player.GetComponent<PlayerProMove>();
@@ -57,16 +55,13 @@ public class StairsIntoPlayerScript : MonoBehaviour
         if(TriggerTimeStart){
             isTriggerTimeNow += Time.deltaTime;
             if(isTriggerTimeNow > isTriggerTime){
-                Debug.Log("--------isTriggerTime-----------Reset");
                 IgnoreCollisionMode = true;
                 TriggerTimeStart = false;
                 isTriggerTimeNow = 0;
             }
         }
         if(IgnoreCollisionMode){
-            Debug.Log("PlayerTOMeDistanceX--------------------111111111111");
             if(GroundCheckToMine.y >= 0){
-                Debug.Log("GroundCheckToMine.y----------------------->=0");
                 Physics2D.IgnoreCollision(my_collider, player_collision, false);
                 IgnoreCollisionMode = false;
             }else{

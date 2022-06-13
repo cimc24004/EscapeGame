@@ -193,8 +193,8 @@ public class PlayerStatus : SerializedMonoBehaviour
             player_controller_script = this.gameObject.GetComponent<PlayerProController>();
         }
         if(time_scale_mode){
-            time_scale_now += Time.deltaTime;
-            if(time_scale_now > 0.3f){
+            time_scale_now += Time.unscaledDeltaTime;
+            if(time_scale_now > 0.2f){
                 Time.timeScale = 1;
                 time_scale_mode = false;
             }
@@ -209,13 +209,13 @@ public class PlayerStatus : SerializedMonoBehaviour
         float timeNow = Time.deltaTime;
         // ImageHPInto.fillAmount = HP / 100.0f;
         if(ImageSpecialInto != null){
-            ImageSpecialInto.DOFillAmount(SpecialAttackRange / 100.0f, 0.1f).SetEase(Ease.Linear).SetLink(this.gameObject);
+            ImageSpecialInto.DOFillAmount(SpecialAttackRange / 100.0f, 0.1f).SetEase(Ease.Linear).SetLink(this.gameObject).SetUpdate(true);
         }
         if(ImageHPInto != null){
-            ImageHPInto.DOFillAmount(HP / MaxHP, 0.1f).SetEase(Ease.Linear).SetLink(this.gameObject);
+            ImageHPInto.DOFillAmount(HP / MaxHP, 0.1f).SetEase(Ease.Linear).SetLink(this.gameObject).SetUpdate(true);
         }
         if(ImageSteminaInto != null){
-            ImageSteminaInto.DOFillAmount(SteminaRange / MaxStemina, 0.1f).SetEase(Ease.Linear).SetLink(this.gameObject);
+            ImageSteminaInto.DOFillAmount(SteminaRange / MaxStemina, 0.1f).SetEase(Ease.Linear).SetLink(this.gameObject).SetUpdate(true);
         }
         if(Attacked_mode){
             AttackedProgressTimeNow += Time.deltaTime;
@@ -313,7 +313,7 @@ public class PlayerStatus : SerializedMonoBehaviour
             if(Time.timeScale == 1){
                 time_scale_mode = true;
                 GardParryTargetControl();
-                Time.timeScale = 0.3f;
+                Time.timeScale = 0f;
             }
         }else if(!GardParryAnimationMode && !player_controller_script.GardParryAnimationEnd){
         }
