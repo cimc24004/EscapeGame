@@ -17,7 +17,6 @@ public class ItemDetail : MonoBehaviour
     public GameObject items;
 
     ScrollRect scroll_rect;
-    PanelInItems panel_in_items;
 
     SelectorManagerScript SelectorManagerScript;
 
@@ -39,7 +38,6 @@ public class ItemDetail : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        panel_in_items = items.GetComponent<PanelInItems>();
         scroll_rect = items.gameObject.GetComponent<ScrollRect>();
         MineImage = this.gameObject.GetComponent<Image>();
         rect_transform = this.gameObject.GetComponent<RectTransform>();
@@ -47,8 +45,6 @@ public class ItemDetail : MonoBehaviour
         ImageHeight = RectTransformExt.GetHeight(rect_transform);
         SelectorManagerScript = SelectorManagerScript.instance;
 
-        BuyCheck = panel_in_items.ItemBuyUI;
-        buy_check_script = BuyCheck.GetComponent<BuyCheckScript>();
         SelectorManagerScript = GameObject.FindWithTag("SelectorManager").GetComponent<SelectorManagerScript>();
         my_selectable = this.gameObject.GetComponent<Selectable>();
 

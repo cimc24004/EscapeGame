@@ -7,9 +7,7 @@ public class Belongings : SerializedMonoBehaviour
 {
     public Dictionary<ItemList, int> items_and_count_save = new Dictionary<ItemList, int>();
     private GameControllerScript game_controller_script;
-    private ItemMenuScript item_menu_script;
 
-    SelectStint select_stint;
 
     public bool ItemMenuUIExists = false;
 
@@ -17,15 +15,7 @@ public class Belongings : SerializedMonoBehaviour
     void Start()
     {
         game_controller_script = GameObject.FindWithTag("GameController").GetComponent<GameControllerScript>();
-        item_menu_script = game_controller_script.item_menu_script;
-        select_stint = item_menu_script.gameObject.GetComponent<SelectStint>();
-        if(this.gameObject.tag == "Player")
-        {
-            foreach (KeyValuePair<ItemList, int> item_and_count in items_and_count_save)
-            {
-                item_menu_script.ItemBelongingUIAdd(item_and_count.Key, item_and_count.Value);
-            }
-        }
+
 
     }
 
@@ -47,9 +37,6 @@ public class Belongings : SerializedMonoBehaviour
             }
         }else{
             items_and_count_save.Add(item_list, item_get_count);
-        }
-        if(ItemMenuUIExists && this.gameObject.tag == "Player"){
-            item_menu_script.ItemBelongingUIAdd(item_list, item_get_count);
         }
     }
     public void ItemAddFromInspector(ItemList item_list){

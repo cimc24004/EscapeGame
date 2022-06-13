@@ -92,7 +92,6 @@ public class ScenarioEvent : SerializedMonoBehaviour
     private MenuDisplayScript menu_display_script;
     private GameControllerScript game_controller_script;
     private PlayerInput player_input;
-    private ItemMenuScript item_menu_script;
     private ChooseScenarioEvent choose_scenario_event;
     private int LengthScenario;
 
@@ -119,7 +118,6 @@ public class ScenarioEvent : SerializedMonoBehaviour
         GameController = GameObject.FindWithTag("GameController");
         menu_display_script = GameController.GetComponent<MenuDisplayScript>();
         game_controller_script = GameController.GetComponent<GameControllerScript>();
-        item_menu_script = game_controller_script.item_menu_script;
         if(audioSource == null)
         {
             audioSource = this.gameObject.GetComponent<AudioSource>();
