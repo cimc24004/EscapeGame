@@ -159,7 +159,6 @@ public class BossStatus : SerializedMonoBehaviour
         hit_effect_active_script.ActiveOn();
         Vector2 KnockedPower = new Vector2(this.transform.localScale.x * -1 * KnockPower.x - (KnockPower.x * KnockPowerDefense.x), 
                                             KnockPower.y - (KnockPower.y * KnockPowerDefense.y));
-        Debug.Log("KnockedPower--ppwer-------" + KnockedPower);
         if(!ParriedEventStart){
             rigid.velocity = (KnockedPower);
         }

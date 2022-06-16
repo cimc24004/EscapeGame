@@ -56,7 +56,7 @@ public class GardObjectColliderScript : MonoBehaviour
             if(player_status != null)
             {
                 player_status.BlockDefenseHere = true;
-                player_status.GardAttacked(bullet_script.x, bullet_script.KnockPower);
+                player_status.GardAttacked(bullet_script.x, bullet_script.Attack);
                 Destroy(collision.gameObject);
                 GardCollider = true;
                 player_status.BlockDefenseHere = false;
@@ -76,7 +76,7 @@ public class GardObjectColliderScript : MonoBehaviour
                 {
                     // player_status.BlockDefenseHere = true;
                 }
-                player_status.GardAttacked(player_status.transform.localScale.x * -1, attack_colider_event.KnockPower);
+                player_status.GardAttacked(player_status.transform.localScale.x * -1, attack_colider_event.Attack);
                 GardCollider = true;
             }
             if (attack_colider_event.parent_tag == "Player")

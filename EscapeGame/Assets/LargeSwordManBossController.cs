@@ -9,16 +9,19 @@ public class LargeSwordManBossController : MonoBehaviour
     public GameObject AttackCollider_3_Air;
     public bool AttackingStart = false;
     public bool AttackEnd = true;
-    public float NextAttackWaitTime = 1;
-    private float NextAttackWaitTimeNow = 0;
+    public float AttackStartRange;
+    public float NextAttackWaitTime;
     private string AttackMode = null;
     private AttackColliderGetScript attack_collider_get_script;
     private SoundsController sounds_controller;
     private AudioSource audio_source;
     private Animator anim;
+    public float ToPlayerDistance;
     private float TimeWaitToAttackEnd;
     private bool TimeWaitToAttackEndMode;
     private float TimeWaitToAttackEndNow;
+    private GameObject Player;
+    private float NextAttackWaitTimeNow;
     // Start is called before the first frame update
     void Start()
     {
@@ -26,18 +29,31 @@ public class LargeSwordManBossController : MonoBehaviour
         sounds_controller = this.gameObject.GetComponent<SoundsController>();
         audio_source = this.gameObject.GetComponent<AudioSource>();
         anim = this.gameObject.GetComponent<Animator>();
+        Player = GameObject.FindWithTag("Player");
     }
 
     // Update is called once per frame
     void Update()
     {
+        ToPlayerDistance = (Player.transform.position - this.transform.position).magnitude;
+        if (ToPlayerDistance <= AttackStartRange && !AttackingStart && AttackEnd)
+        {
+            NextAttackWaitTimeNow += Time.deltaTime;
+            if (NextAttackWaitTimeNow > NextAttackWaitTime)
+            {
+                AttackingStart = true;
+                NextAttackWaitTimeNow = 0;
+            }
+        }else if(ToPlayerDistance > AttackStartRange)
+        {
+            AttackAnimationEnd();
+        }
+
         if (AttackingStart && AttackEnd)
         {
-            AttackMode = $"Attack_{Random.Range(1,3)}";
-            Debug.Log(AttackMode);
+            AttackMode = $"Attack_{Random.Range(1, 3)}";
             anim.SetTrigger(AttackMode);
             AttackingStart = false;
-            NextAttackWaitTimeNow = 0;
         }
         if (TimeWaitToAttackEndMode && !AttackEnd)
         {
@@ -48,6 +64,7 @@ public class LargeSwordManBossController : MonoBehaviour
                 AttackAnimationEnd();
             }
         }
+
     }
     public void AttackStart()
     {
@@ -55,7 +72,7 @@ public class LargeSwordManBossController : MonoBehaviour
         TimeWaitToAttackEnd = AnimatorPlus.GetAnimationClipLength(anim, AttackMode);
         TimeWaitToAttackEndMode = true;
     }
-    public void AttackMiddle()
+    public void AttackSetActive()
     {
         if (AttackMode == "Attack_1")
         {
@@ -69,6 +86,9 @@ public class LargeSwordManBossController : MonoBehaviour
         {
             AttackCollider_3_Air.gameObject.SetActive(true);
         }
+    }
+    public void AttackMiddle()
+    {
         if (attack_collider_get_script.AttackColliderMode)
         {
             audio_source.PlayOneShot(sounds_controller.audios["AttackHit"]);

@@ -291,7 +291,7 @@ public class PlayerStatus : SerializedMonoBehaviour
     {
 
     }
-    public void GardAttacked(float Vector, Vector2 KnockedPower)
+    public void GardAttacked(float Vector, float Power)
     {
         if (Death)
         {
@@ -301,7 +301,7 @@ public class PlayerStatus : SerializedMonoBehaviour
         StartCoroutine(camera_shake_script.Shake(0.1f, 0.3f));
         
         if(!GardParryAnimationMode){
-            SteminaRangeSet(stemina_value_set.stemina_value["GardAttacked"]);
+            SteminaRangeSet(stemina_value_set.stemina_value["GardAttacked"] - Power);
         }
         if(GardParryAnimationMode && !player_controller_script.GardParryAnimationEnd){
             //パリィしたら、
@@ -321,7 +321,6 @@ public class PlayerStatus : SerializedMonoBehaviour
         hit_effect_active_script.ActiveGardOn();
         audio_play_script = GardSoundObject.GetComponent<AudioPlayScript>();
         
-        rigid.velocity = (new Vector2(Vector * KnockedPower.x, KnockedPower.y));
         audio_play_script.AudioPlay(0.5f);
         NextAttackedNone = true;
     }

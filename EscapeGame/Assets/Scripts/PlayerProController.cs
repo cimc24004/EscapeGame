@@ -263,8 +263,7 @@ public class PlayerProController : MonoBehaviour
             }
         }
 
-
-        if(AttackEnd){
+        if (AttackEnd){
             if(!ground_check_script.Ground){
                 if(player_move_script.y < 0 && attack_action.WasPressedThisFrame() && !AttackDownNow){
                     //地面に接していない　かつ 落下攻撃キーをおしたら
@@ -381,6 +380,7 @@ public class PlayerProController : MonoBehaviour
         }
         if (player_status.BlockMode)
         {
+            GardObject.SetActive(true);
             if (attack_action.WasPressedThisFrame() && !ParryOnce)
             {
                 // パリィボタンを押したら
@@ -467,6 +467,10 @@ public class PlayerProController : MonoBehaviour
         if(!player_status.BlockMode && GardObject != null){
             GardObject.SetActive(false);
             BlockOnce = false;
+        }
+        else if(player_status.BlockMode)
+        {
+            GardObject.SetActive(true);
         }
 
     }
@@ -641,7 +645,6 @@ public class PlayerProController : MonoBehaviour
                 GardOnOnce = true;
             }
             anim.SetBool(animation_name_manager_player.IdleBlockName, true);
-            GardObject.SetActive(true);
             StoreReset();
  
         }
@@ -652,7 +655,7 @@ public class PlayerProController : MonoBehaviour
         player_status.BlockMode = false;
         // BlockOnce = false;
         // player_move_script.JumpNow = false;
-        GardObject.SetActive(false);
+        Debug.Log("GardUP-----------------------------------------------");
         player_status.BlockDefenseHere = false;
         AttackPermit = true;
         player_status.NextAttackedNone = false;
@@ -723,8 +726,6 @@ public class PlayerProController : MonoBehaviour
         }else{
             rigid.velocity = new Vector2(0, 0);
         }
-        Debug.Log("攻撃　話すーーーーーーーーーーー");
-        // string[] set_func = new[time_now_big_attack, 1f];
 
     }
     public void AttackUpAndBIgAttackStore()
@@ -778,6 +779,7 @@ public class PlayerProController : MonoBehaviour
     }
     public void AttackedEvent(){
         GardUp();
+        Debug.Log("AttackedEvent__?????");
         GardObject.SetActive(false);
     }
 
