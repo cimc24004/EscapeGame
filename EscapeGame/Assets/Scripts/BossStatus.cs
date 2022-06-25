@@ -151,17 +151,12 @@ public class BossStatus : SerializedMonoBehaviour
         Destroy(this.gameObject, destroy_time);
     }
 
-    public void Attacked(float Attacked, Vector2 KnockPower){
+    public void Attacked(float Attacked){
         if(!AttackedPermit){
             return;
         }
         unity_events_attacked.Invoke();
         hit_effect_active_script.ActiveOn();
-        Vector2 KnockedPower = new Vector2(this.transform.localScale.x * -1 * KnockPower.x - (KnockPower.x * KnockPowerDefense.x), 
-                                            KnockPower.y - (KnockPower.y * KnockPowerDefense.y));
-        if(!ParriedEventStart){
-            rigid.velocity = (KnockedPower);
-        }
         AttackedMode = true;
 
         float Damage = Attacked;

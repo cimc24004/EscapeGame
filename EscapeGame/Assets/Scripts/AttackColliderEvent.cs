@@ -135,6 +135,7 @@ public class AttackColliderEvent : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        Debug.Log($"AttackColliderさんが{collision.gameObject.name}に当たった");
         if(!CollisionStayMode){
             if(collision.gameObject.tag == "Enemy" || collision.gameObject.tag == "Boss" || collision.gameObject.tag == "Player" || collision.gameObject.tag == "Friend" || collision.gameObject.tag == "Boss"){
                 if(attack_collider_get_script != null){
@@ -164,9 +165,8 @@ public class AttackColliderEvent : MonoBehaviour
                     OnHittingFunction.Invoke();
                     boss_status = collision.gameObject.GetComponent<BossStatus>();
                     AttackedPermitTimeChange(0, ref boss_status.AttackedPermitTime, boss_status.AttackedPermitTimeInit);
-                    
-                    boss_status.Attacked(Attack, KnockPower);
-
+                    Debug.Log("BOSSにAttackCollider当たった。");
+                    boss_status.Attacked(Attack);
                 }
             }
             if (mine_status == MineStatus.Boss)
@@ -313,7 +313,7 @@ public class AttackColliderEvent : MonoBehaviour
                 boss_status = collision.gameObject.GetComponent<BossStatus>();
                 AttackedPermitTimeChange(0, ref boss_status.AttackedPermitTime, boss_status.AttackedPermitTimeInit);
                 
-                boss_status.Attacked(Attack, KnockPower);
+                boss_status.Attacked(Attack);
 
             }
         }

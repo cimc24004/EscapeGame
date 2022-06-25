@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using DG.Tweening;
 
 public class LargeSwordManBossController : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class LargeSwordManBossController : MonoBehaviour
     public GameObject AttackCollider_3_Air;
     public bool AttackingStart = false;
     public bool AttackEnd = true;
+    public bool JumpAttack;
     public float AttackStartRange;
     public float NextAttackWaitTime;
     private string AttackMode = null;
@@ -22,6 +24,9 @@ public class LargeSwordManBossController : MonoBehaviour
     private float TimeWaitToAttackEndNow;
     private GameObject Player;
     private float NextAttackWaitTimeNow;
+    private Rigidbody2D rigid;
+    private float DefaultGravityScale;
+    public GroundCheckScript ground_check_script;
     // Start is called before the first frame update
     void Start()
     {
@@ -29,13 +34,19 @@ public class LargeSwordManBossController : MonoBehaviour
         sounds_controller = this.gameObject.GetComponent<SoundsController>();
         audio_source = this.gameObject.GetComponent<AudioSource>();
         anim = this.gameObject.GetComponent<Animator>();
+        rigid = this.gameObject.GetComponent<Rigidbody2D>();
         Player = GameObject.FindWithTag("Player");
+        DefaultGravityScale = rigid.gravityScale;
     }
 
     // Update is called once per frame
     void Update()
     {
         ToPlayerDistance = (Player.transform.position - this.transform.position).magnitude;
+        if (ground_check_script.Ground)
+        {
+            anim.SetBool("Fall", false);
+        }
         if (ToPlayerDistance <= AttackStartRange && !AttackingStart && AttackEnd)
         {
             NextAttackWaitTimeNow += Time.deltaTime;
@@ -64,7 +75,20 @@ public class LargeSwordManBossController : MonoBehaviour
                 AttackAnimationEnd();
             }
         }
+        if (JumpAttack && ground_check_script.Ground)
+        {
+            Vector2 PlayerToMinePositionNoma = (this.transform.position - Player.transform.position).normalized;
+            //JumpAttack‚ÉŠÖ‚·‚éƒvƒƒOƒ‰ƒ€
+            rigid.DOJump(Player.transform.position, 4 * Mathf.Abs(PlayerToMinePositionNoma.x), 0, 1).SetLink(this.gameObject).SetEase(Ease.Linear).OnComplete(() => {
+                rigid.gravityScale = DefaultGravityScale;
+            });
+            anim.SetTrigger("Jump");
+            anim.SetBool("Fall", true);
+            rigid.gravityScale = 0;
+            JumpAttack = false;
+        }
 
+        anim.SetBool("Grounded", ground_check_script.Ground);
     }
     public void AttackStart()
     {
