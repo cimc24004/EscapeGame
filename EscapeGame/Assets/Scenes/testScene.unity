@@ -2499,6 +2499,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3513037535180856323, guid: 59e73785b8bbf5846be57650d23ad8fe, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3561842087308437153, guid: 59e73785b8bbf5846be57650d23ad8fe, type: 3}
       propertyPath: HP
       value: 1000

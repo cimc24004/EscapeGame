@@ -380,11 +380,14 @@ MonoBehaviour:
   AttackCollider_3_Air: {fileID: 762487159516982897}
   AttackingStart: 0
   AttackEnd: 1
-  JumpAttack: 0
+  JumpToPlayer: 0
   AttackStartRange: 2
   NextAttackWaitTime: 1
   ToPlayerDistance: 0
+  AirAttack: 0
   ground_check_script: {fileID: 7154097478670822133}
+  JumpNow: 0
+  JumpPower: 5
 --- !u!114 &2364243893426277424
 MonoBehaviour:
   m_ObjectHideFlags: 0
