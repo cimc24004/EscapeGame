@@ -2435,6 +2435,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1597936023601305342, guid: 59e73785b8bbf5846be57650d23ad8fe, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2364243893426277424, guid: 59e73785b8bbf5846be57650d23ad8fe, type: 3}
       propertyPath: serializationData.Prefab
       value: 
@@ -2515,6 +2519,10 @@ PrefabInstance:
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 3561842087308437153, guid: 59e73785b8bbf5846be57650d23ad8fe, type: 3}
+    - target: {fileID: 3814415425310697316, guid: 59e73785b8bbf5846be57650d23ad8fe, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6723464072666913243, guid: 59e73785b8bbf5846be57650d23ad8fe, type: 3}
       propertyPath: m_IsActive
       value: 0
