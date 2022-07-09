@@ -20,6 +20,8 @@ public class LargeSwordManBossController : MonoBehaviour
     private Animator anim;
     public float ToPlayerDistance;
     private float TimeWaitToAttackEnd;
+    private bool JumpAttackBeforeJumpNow;
+    private float JumpAttackBeforeJumpTimeNow;
     private bool TimeWaitToAttackEndMode;
     private float TimeWaitToAttackEndNow;
     private GameObject Player;
@@ -29,12 +31,18 @@ public class LargeSwordManBossController : MonoBehaviour
     private string JumpAttackMode;
     private float JumpPowerInit;
     private Tween jump_tween;
+    private Tween before_jump_tween;
     private float FallAttackTimeNowFromGrounded;
     private CameraShakeScript camera_shake_script;
     private LargeSwordManBossMove large_sword_man_move;
     private float JumpProblemTimeFromGroundedNow;
+    private float JumpAttackTimeNow = 0;
     public bool AirAttack;
     private bool FallGroundFromOnce;
+    private bool JumpAttackBeforeJump;
+    private bool JumpAttackBeforeJumpEnd;
+    private bool AttackPermit = true;
+    private int ToPlayerVectorX;
     public bool FallAttack;
     public GroundCheckScript ground_check_script;
     public bool JumpNow;
@@ -61,8 +69,17 @@ public class LargeSwordManBossController : MonoBehaviour
     void Update()
     {
         ToPlayerDistance = (Player.transform.position - this.transform.position).magnitude;
+        if(this.transform.position.x - Player.transform.position.x > 0)
+        {
+            ToPlayerVectorX = 1;
+        }
+        else if(this.transform.position.x - Player.transform.position.x < 0)
+        {
+            ToPlayerVectorX = -1;
+        }
         if (ground_check_script.Ground && FallAttack)
         {
+            anim.ResetTrigger("FallAttack");
             if (!FallGroundFromOnce)
             {
                 StartCoroutine(camera_shake_script.Shake(0.5f, 0.3f));
@@ -77,6 +94,7 @@ public class LargeSwordManBossController : MonoBehaviour
             {
                 FallAttack = false;
                 large_sword_man_move.enabled = true;
+                AttackPermit = true;
                 FallGroundFromOnce = false;
                 FallAttackTimeNowFromGrounded = 0;
             }
@@ -104,9 +122,26 @@ public class LargeSwordManBossController : MonoBehaviour
         {
             AirAttack = false;
             JumpPower = JumpPowerInit;
+            JumpAttackTimeNow += Time.deltaTime;
+            if (!JumpAttackBeforeJumpNow)
+            {
+                JumpAttackBeforeJumpTimeNow += Time.deltaTime;
+                if(JumpAttackBeforeJumpTimeNow > 3 && !JumpToPlayer)
+                {
+                    JumpAttackBeforeJump = true;
+                    JumpAttackBeforeJumpTimeNow = 0;
+                }
+                JumpAttackTimeNow = 0;
+            }
+
             JumpAttackMode = "";
         }
-
+        if (JumpAttackBeforeJumpEnd)
+        {
+            JumpToPlayer = true;
+            JumpAttackBeforeJumpNow = false;
+            JumpAttackBeforeJumpEnd = false;
+        }
         if (ToPlayerDistance <= AttackStartRange && !AttackingStart && AttackEnd)
         {
             NextAttackWaitTimeNow += Time.deltaTime;
@@ -120,11 +155,17 @@ public class LargeSwordManBossController : MonoBehaviour
             AttackAnimationEnd();
         }
 
-        if (AttackingStart && AttackEnd)
+        if (AttackingStart && AttackEnd && AttackPermit)
         {
             AttackMode = $"Attack_{Random.Range(1, 3)}";
             anim.SetTrigger(AttackMode);
             AttackingStart = false;
+        }
+        else if(!AttackPermit)
+        {
+            AttackCollider_1.SetActive(false);
+            AttackEnd = true;
+            AttackCollider_2.SetActive(false);
         }
         if (TimeWaitToAttackEndMode && !AttackEnd)
         {
@@ -139,7 +180,7 @@ public class LargeSwordManBossController : MonoBehaviour
         {
             Vector2 PlayerToMinePositionNoma = (this.transform.position - Player.transform.position).normalized;
             //JumpAttackに関するプログラム
-
+            anim.SetBool("Fall", false);
             Sequence sequence = DOTween.Sequence().OnStart(() =>
             {
                 jump_tween = rigid.DOJump(Player.transform.position, JumpPower * Mathf.Abs(PlayerToMinePositionNoma.x), 0, 1).SetLink(this.gameObject).SetEase(Ease.Linear).OnComplete(() => {
@@ -153,17 +194,43 @@ public class LargeSwordManBossController : MonoBehaviour
             rigid.gravityScale = 0;
             JumpToPlayer = false;
         }
-
+        if (JumpAttackBeforeJump && ground_check_script.Ground)
+        {
+            Vector2 PlayerToMinePositionNoma = (this.transform.position - Player.transform.position).normalized;
+            //JumpAttackに関するプログラム
+            JumpAttackBeforeJumpNow = true;
+            FallAttack = false;
+            Sequence sequence = DOTween.Sequence().OnStart(() =>
+            {
+                before_jump_tween = rigid.DOJump(new Vector2(this.transform.position.x - this.transform.localScale.x * 5, Player.transform.position.y), JumpPower * Mathf.Abs(PlayerToMinePositionNoma.x), 0, 1).SetLink(this.gameObject).SetEase(Ease.Linear).OnComplete(() => {
+                    rigid.gravityScale = DefaultGravityScale;
+                    JumpAttackBeforeJumpNow = false;
+                    anim.SetBool("Fall", false);
+                    JumpAttackBeforeJumpEnd = true;
+                });
+            }).InsertCallback(0.3f, () =>
+                anim.SetTrigger("Jump"));
+            sequence.Play();
+            JumpNow = true;
+            anim.SetBool("FallAttackNow", false);
+            anim.SetBool("Fall", true);
+            rigid.gravityScale = 0;
+            JumpAttackBeforeJump = false;
+        }
         if (JumpNow)
         {
-            if (Mathf.Abs(this.transform.position.x - Player.transform.position.x) < 1.5f)
+            if (!JumpAttackBeforeJumpNow)
             {
-                if(JumpAttackMode == "")
+                if (Mathf.Abs(this.transform.position.x - Player.transform.position.x) < 1.5f)
                 {
-                    FallAttack = true;
-                }
+                    if (JumpAttackMode == "")
+                    {
+                        FallAttack = true;
+                    }
 
+                }
             }
+
         }
 
         if (FallAttack)
@@ -172,7 +239,9 @@ public class LargeSwordManBossController : MonoBehaviour
             JumpAttackMode = "FallAttack";
             large_sword_man_move.enabled = false;
             AttackCollider_3_Air.gameObject.SetActive(true);
+            AttackPermit = false;
             jump_tween.Kill();
+            before_jump_tween.Kill();
             rigid.velocity = new Vector2(0, -10);
         }
         if (AirAttack)
