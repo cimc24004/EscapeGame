@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 using Sirenix.OdinInspector;
 public class GameControllerScript : MonoBehaviour
 {
@@ -33,11 +34,8 @@ public class GameControllerScript : MonoBehaviour
     public Text CharactorDetailText;
 
     public PlayerNowSkin player_now_skin;
-
     GameObject Player;
 
-
-    GameObject DontDestroySaveDuring;
     public bool Create;
 
     public GameObject PlayerSwordMan;
@@ -59,11 +57,13 @@ public class GameControllerScript : MonoBehaviour
     public Sprite PlayerGunManSprite;
     public Sprite PlayerSwordManSprite;
 
-    bool GroundMode;
-
+    private bool GroundMode;
+    private InputAction input_action;
+    private PlayerInput player_input;
     public bool PlayerSkinChangeMode;
-
-    GameControllerSoundChange game_controller_sound_change;
+    public SimpleItemMenuScript simple_item_menu;
+    private GameControllerSoundChange game_controller_sound_change;
+    //private 
     // Start is called before the first frame update
     private void Awake() {
         BackGroundCamera = GameObject.FindWithTag("BackgroundCamera");
@@ -74,6 +74,8 @@ public class GameControllerScript : MonoBehaviour
         status_save = this.gameObject.GetComponent<StatusSave>();
         Player = GameObject.FindWithTag("Player");
         game_controller_sound_change = this.gameObject.GetComponent<GameControllerSoundChange>();
+        player_input = this.gameObject.GetComponent<PlayerInput>();
+        player_status = Player.GetComponent<PlayerStatus>();
         if (Player.GetComponent<PlayerStatusGunMan>() != null)
         {
             player_now_skin = PlayerNowSkin.GunMan;
@@ -87,6 +89,19 @@ public class GameControllerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (player_input.currentActionMap["SimpleItemUse_1"].triggered)
+        {
+
+            Dictionary<string, float> item = new Dictionary<string, float>() {
+                {
+                    "HP", player_status.HP + 50
+                }
+            };
+            if(player_status.HP < 100)
+            {
+                simple_item_menu.ItemUse_1(item);
+            }
+        }
     }
     public void ReloadPlayerChange(PlayerNowSkin player_now_skin){
         GameObject Player = GameObject.FindWithTag("Player");
@@ -112,7 +127,6 @@ public class GameControllerScript : MonoBehaviour
             PlayerStatus player_status = PlayerNow.GetComponent<PlayerStatus>();
             PlayerNow.transform.Find("GroundCheck").GetComponent<GroundCheckScript>().DefaultParentGame = status_save.DefaultObject;
             
-            Debug.Log(player_status);
             ImageSpecialInto.fillAmount = player_status.SpecialAttackRange / 100.0f;
             ImageHPInto.fillAmount = player_status.HP/ 100.0f;
         }

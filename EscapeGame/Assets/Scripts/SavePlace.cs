@@ -18,10 +18,12 @@ public class SavePlace : MonoBehaviour
     private bool TriggerMode = false;
     private CharactorMovePermit player_move_permit;
     private PlayerInput player_input;
+    private SimpleItemMenuScript simple_item_menu;
     // Start is called before the first frame update
     void Start()
     {
         GameController = GameObject.FindWithTag("GameController");
+        simple_item_menu = GameController.GetComponent<GameControllerScript>().simple_item_menu;
         Player = GameObject.FindWithTag("Player");
         player_status = Player.GetComponent<PlayerStatus>();
         scene_manager_script = GameController.GetComponent<SceneManagerScript>();
@@ -47,7 +49,7 @@ public class SavePlace : MonoBehaviour
             player_move_permit.StopGO();
             //LeaveFromSaveMode = true;
             save_place_ui_canvas.Init(this);
-
+            simple_item_menu.ItemCount = 3;
             if (LeaveFromSaveMode){
                 player_move_permit.MoveGO();
                 LeaveFromSaveMode = false;

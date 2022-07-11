@@ -499,7 +499,7 @@ MonoBehaviour:
   FadeOut: 1
   scene_move_mode: 3
   MoveKey: 0
-  SceneName: BossStage1
+  SceneName: Stage1
   SceneMoveToPosition: {x: 0, y: 0}
   collision_mode: 0
   PlayerPrefab: {fileID: 0}
@@ -712,7 +712,7 @@ PrefabInstance:
     - target: {fileID: 7559906222072313665, guid: c35f4fa3d2e3bd048a8892271048585e, type: 3}
       propertyPath: m_audioClip
       value: 
-      objectReference: {fileID: 8300000, guid: 6187c834c2f234248926dc8cc242c04f, type: 3}
+      objectReference: {fileID: 8300000, guid: 7ae1749b4b55b114f8b32d60874bd159, type: 3}
     - target: {fileID: 7559906222072313667, guid: c35f4fa3d2e3bd048a8892271048585e, type: 3}
       propertyPath: m_Name
       value: MainBGM

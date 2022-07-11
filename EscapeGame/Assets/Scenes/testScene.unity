@@ -2431,8 +2431,16 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 661957593372268871, guid: 59e73785b8bbf5846be57650d23ad8fe, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 661957593372268871, guid: 59e73785b8bbf5846be57650d23ad8fe, type: 3}
     - target: {fileID: 762487159516982897, guid: 59e73785b8bbf5846be57650d23ad8fe, type: 3}
       propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1340466943715952908, guid: 59e73785b8bbf5846be57650d23ad8fe, type: 3}
+      propertyPath: CollisionStayMode
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1597936023601305342, guid: 59e73785b8bbf5846be57650d23ad8fe, type: 3}

@@ -1223,6 +1223,26 @@ PrefabInstance:
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 6737866361653633753, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+    - target: {fileID: 7291303198067743481, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: input_action_item.m_Id
+      value: 19351c78-e446-405b-a756-15baab98b6df
+      objectReference: {fileID: 0}
+    - target: {fileID: 7291303198067743481, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: input_action_item.m_Name
+      value: Input_action_item
+      objectReference: {fileID: 0}
+    - target: {fileID: 7291303198067743481, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: input_action_item.m_SingletonActionBindings.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7291303198067743481, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: input_action_item.m_SingletonActionBindings.Array.data[0].m_Id
+      value: 661ac011-eecc-4130-9480-2a78a2e355b1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7291303198067743481, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: input_action_item.m_SingletonActionBindings.Array.data[0].m_Action
+      value: Input_action_item
+      objectReference: {fileID: 0}
     - target: {fileID: 7446994732603604278, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1409,6 +1429,10 @@ PrefabInstance:
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 7137684288485928174, guid: e1eac13b2e409bc468ca20edcba598ba, type: 3}
+    - target: {fileID: 7723718593247472017, guid: e1eac13b2e409bc468ca20edcba598ba, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7723718593247472017, guid: e1eac13b2e409bc468ca20edcba598ba, type: 3}
     - target: {fileID: 8014789978156598218, guid: e1eac13b2e409bc468ca20edcba598ba, type: 3}
       propertyPath: m_Name
       value: Skeleton
@@ -34124,9 +34148,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c767de14402e4934281b0a1edefc1e25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  item_list: {fileID: 11400000, guid: 1ce2034ec3b733c419ebfaed637115ea, type: 2}
-  item_count: 1
-  TargetIndex: 0
 --- !u!1 &965533036 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8253283547370895874, guid: bc1962eaf6cf3f345be603364468763d, type: 3}

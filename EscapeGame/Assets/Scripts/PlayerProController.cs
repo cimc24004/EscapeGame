@@ -590,7 +590,6 @@ public class PlayerProController : MonoBehaviour
         Attack3End = false;
         // Attack1_collider_toggle.isOn = true;
         Attack1ColliderObject.SetActive(true);
-        Debug.Log("-------ONONON----------------Attack1PlayerStart---------------------");
     }
     public void Attack2PlayStart()
     {

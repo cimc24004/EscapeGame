@@ -135,7 +135,6 @@ public class AttackColliderEvent : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Debug.Log($"AttackColliderさんが{collision.gameObject.name}に当たった");
         if(!CollisionStayMode){
             if(collision.gameObject.tag == "Enemy" || collision.gameObject.tag == "Boss" || collision.gameObject.tag == "Player" || collision.gameObject.tag == "Friend" || collision.gameObject.tag == "Boss"){
                 if(attack_collider_get_script != null){
@@ -165,7 +164,6 @@ public class AttackColliderEvent : MonoBehaviour
                     OnHittingFunction.Invoke();
                     boss_status = collision.gameObject.GetComponent<BossStatus>();
                     AttackedPermitTimeChange(0, ref boss_status.AttackedPermitTime, boss_status.AttackedPermitTimeInit);
-                    Debug.Log("BOSSにAttackCollider当たった。");
                     boss_status.Attacked(Attack);
                 }
             }
@@ -238,6 +236,7 @@ public class AttackColliderEvent : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D collision)
     {
+        Debug.Log(this.gameObject.transform.parent.gameObject.name + "が" + collision.gameObject.name +  "に" + "あてた");
         if(mine_status == MineStatus.Object && CollisionStayMode){
             OnHittingFunction.Invoke();
             PlayerStatus player_status = collision.gameObject.GetComponent<PlayerStatus>();
@@ -266,6 +265,7 @@ public class AttackColliderEvent : MonoBehaviour
                     enemy_status = EnemyObject.GetComponent<EnemyStatus>();
                     attack_collider_get_script.AttackColliderMode = true;
                     //EnemyĚU
+                    Debug.Log("EnemyからみてPlayerをずっと攻撃していますー");
                     PlayerStatus player_status = collision.gameObject.GetComponent<PlayerStatus>();
                     player_status_gun_man = collision.gameObject.GetComponent<PlayerStatusGunMan>();
                     if(player_status != null)
@@ -325,9 +325,9 @@ public class AttackColliderEvent : MonoBehaviour
                 OnHittingFunction.Invoke();
                 PlayerStatus player_status = collision.gameObject.GetComponent<PlayerStatus>();
                 
-                PlayerStatusGunMan player_status_gun_man = collision.gameObject.GetComponent<PlayerStatusGunMan>();
                 if(player_status != null)
                 {
+                    Debug.Log("BossからみてPlayerをずっと攻撃していますー");
                     if (!player_status.BlockDefenseHere)
                     {
                         player_status.Attacked(Attack, KnockPower);

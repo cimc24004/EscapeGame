@@ -37,6 +37,8 @@ public class LargeSwordManBossController : MonoBehaviour
     private LargeSwordManBossMove large_sword_man_move;
     private float JumpProblemTimeFromGroundedNow;
     private float JumpAttackTimeNow = 0;
+    private bool FallAttackOnce = false;
+    private bool FallAttackGroundedOnce = false;
     public bool AirAttack;
     private bool FallGroundFromOnce;
     private bool JumpAttackBeforeJump;
@@ -79,12 +81,12 @@ public class LargeSwordManBossController : MonoBehaviour
         }
         if (ground_check_script.Ground && FallAttack)
         {
-            anim.ResetTrigger("FallAttack");
             if (!FallGroundFromOnce)
             {
                 StartCoroutine(camera_shake_script.Shake(0.5f, 0.3f));
                 WaveAnimation.gameObject.SetActive(true);
                 WaveAnimation.Play("WaveAttack");
+                audio_source.PlayOneShot(sounds_controller.audios["FallAttackWave"]);
                 AttackCollider_3_Air.gameObject.SetActive(false);
                 FallGroundFromOnce = true;
             }
@@ -123,12 +125,29 @@ public class LargeSwordManBossController : MonoBehaviour
             AirAttack = false;
             JumpPower = JumpPowerInit;
             JumpAttackTimeNow += Time.deltaTime;
+            anim.ResetTrigger("FallAttack");
+
             if (!JumpAttackBeforeJumpNow)
             {
                 JumpAttackBeforeJumpTimeNow += Time.deltaTime;
-                if(JumpAttackBeforeJumpTimeNow > 3 && !JumpToPlayer)
+                if(JumpAttackBeforeJumpTimeNow > 10)
                 {
-                    JumpAttackBeforeJump = true;
+                    int r = Random.Range(0, 3);
+                    if(r == 1)
+                    {
+                        if (!JumpAttackBeforeJump)
+                        {
+                            JumpToPlayer = true;
+                        }
+                    }
+                    else
+                    {
+                        if (!JumpToPlayer)
+                        {
+                            JumpAttackBeforeJump = true;
+                        }
+
+                    }
                     JumpAttackBeforeJumpTimeNow = 0;
                 }
                 JumpAttackTimeNow = 0;
@@ -221,7 +240,7 @@ public class LargeSwordManBossController : MonoBehaviour
         {
             if (!JumpAttackBeforeJumpNow)
             {
-                if (Mathf.Abs(this.transform.position.x - Player.transform.position.x) < 1.5f)
+                if (Mathf.Abs(this.transform.position.x - Player.transform.position.x) < 2f && Mathf.Abs(this.transform.position.y - Player.transform.position.y) > 1.5f)
                 {
                     if (JumpAttackMode == "")
                     {
@@ -238,11 +257,21 @@ public class LargeSwordManBossController : MonoBehaviour
             anim.SetTrigger("FallAttack");
             JumpAttackMode = "FallAttack";
             large_sword_man_move.enabled = false;
+            if (!FallAttackOnce)
+            {
+                audio_source.PlayOneShot(sounds_controller.audios["FallAttack"]);
+                FallAttackOnce = true;
+            }
             AttackCollider_3_Air.gameObject.SetActive(true);
             AttackPermit = false;
             jump_tween.Kill();
             before_jump_tween.Kill();
             rigid.velocity = new Vector2(0, -10);
+        }
+        else
+        {
+            AttackPermit = true;
+            FallAttackOnce = false;
         }
         if (AirAttack)
         {
@@ -298,6 +327,7 @@ public class LargeSwordManBossController : MonoBehaviour
         JumpNow = false;
         JumpToPlayer = false;
         FallAttack = false;
+        AttackPermit = true;
         AirAttack = false;
         JumpAttackMode = "";
         jump_tween.Kill();

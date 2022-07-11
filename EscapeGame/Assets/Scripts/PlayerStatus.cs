@@ -345,6 +345,9 @@ public class PlayerStatus : SerializedMonoBehaviour
                 }else if(paramName == "HP"){
                     if(this.HP > 0){
                         if (stat.Value > 100){
+                            UseEffectAnim.gameObject.SetActive(true);
+                            ItemUsedEffectStart = true;
+                            ItemUsedEffectName = "HpUp_1";
                             this.HP = 100.0f;
                             return false;
                         }else{
