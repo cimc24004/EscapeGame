@@ -236,7 +236,6 @@ public class AttackColliderEvent : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D collision)
     {
-        Debug.Log(this.gameObject.transform.parent.gameObject.name + "が" + collision.gameObject.name +  "に" + "あてた");
         if(mine_status == MineStatus.Object && CollisionStayMode){
             OnHittingFunction.Invoke();
             PlayerStatus player_status = collision.gameObject.GetComponent<PlayerStatus>();

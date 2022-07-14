@@ -548,6 +548,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1831202210}
   - {fileID: 903828778}
@@ -676,6 +677,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 697354820}
   m_RootOrder: 1
@@ -691,6 +693,7 @@ TilemapRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 0
@@ -2352,6 +2355,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+--- !u!225 &1347506386 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 8152823955086341434, guid: e01dc04b43e7b0c4381785a24601686b, type: 3}
+  m_PrefabInstance: {fileID: 347988337}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1428795036
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2443,6 +2451,14 @@ PrefabInstance:
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 1610319376496315904, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: Boss
+      value: 
+      objectReference: {fileID: 347988338}
+    - target: {fileID: 4994164296857463497, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
+      propertyPath: BossUI
+      value: 
+      objectReference: {fileID: 1347506386}
     - target: {fileID: 5247448699175493926, guid: 0ccea4b50a7efac4d84dba82b67c1122, type: 3}
       propertyPath: Boss
       value: 
@@ -2552,6 +2568,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 697354820}
   m_RootOrder: 0
@@ -2567,6 +2584,7 @@ TilemapRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 0
   m_ReflectionProbeUsage: 0
@@ -3831,7 +3849,6 @@ MonoBehaviour:
     serializedVersion: 2
     rgba: 0
   Permit: 1
-  BossDeath: 0
 --- !u!114 &2063849016
 MonoBehaviour:
   m_ObjectHideFlags: 0

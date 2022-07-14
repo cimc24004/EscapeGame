@@ -158,6 +158,8 @@ public class PlayerProController : MonoBehaviour
     private PlayerInput player_input;
     private InputAction attack_action;
     private InputAction gard_action;
+
+    private float GardAnimationEndTimeNow;
     // Start is called before the first frame update
 
     void Start()
@@ -262,7 +264,40 @@ public class PlayerProController : MonoBehaviour
                 return;
             }
         }
+        if (!ParryMomentPermit)
+        {
+            GardParryAfterWaitTimeNow += Time.deltaTime;
+            if (GardParryAfterWaitTime < GardParryAfterWaitTimeNow)
+            {
+                ParryMomentPermit = true;
+                GardParryAfterWaitTimeNow = 0;
+            }
+        }
+        if (player_input.currentActionMap["Parry"].triggered)
+        {
+            Debug.Log("Parry");
 
+            if (GardParryAnimationEnd && ParryPermit && ParryMomentPermit)
+            {
+                ResetAttacks();
+                GardObject.SetActive(true);
+                anim.SetTrigger(animation_name_manager_player.ParryName);
+                AttackPermit = false;
+                GardParryAnimationEnd = false;
+                GardParryMode = true;
+                rigid.velocity = Vector2.zero;
+                player_move_script.enabled = false;
+            }
+            //ブロックしてたら
+            //player_move_script.PermitMove = false;
+            //if (!BlockOnceEvent)
+            //{
+            //    rigid.velocity = Vector2.zero;
+            //    BlockOnceEvent = true;
+            //}
+
+
+        }
         if (AttackEnd){
             if(!ground_check_script.Ground){
                 if(player_move_script.y < 0 && attack_action.WasPressedThisFrame() && !AttackDownNow){
@@ -345,7 +380,6 @@ public class PlayerProController : MonoBehaviour
             TimeFromAttackLeftNow += Time.deltaTime;
             rigid.velocity = Vector2.zero;
             if(0.5f < TimeFromAttackLeftNow){
-                Debug.Log("PermitXMove-------------TRUEEEEEEEEE----------------");
                 TimeFromAttack = false;
                 player_move_script.PermitXMove = true;
                 rigid.gravityScale = DefaultGravityScale;
@@ -378,79 +412,59 @@ public class PlayerProController : MonoBehaviour
                 Time.timeScale = 1;
             }
         }
-        if (player_status.BlockMode)
+        if (!GardParryAnimationEnd)
         {
-            GardObject.SetActive(true);
-            if (attack_action.WasPressedThisFrame() && !ParryOnce)
+            GardAnimationEndTimeNow += Time.deltaTime;
+            if(GardAnimationEndTimeNow > AnimatorPlus.GetAnimationClipLength(anim, animation_name_manager_player.ParryName))
             {
-                // パリィボタンを押したら
-                if (GardParryAnimationEnd && ParryPermit && ParryMomentPermit)
-                {
-                    anim.SetTrigger(animation_name_manager_player.ParryName);
-                    GardParryAnimationEnd = false;
-                    ParryMomentPermit = false;
-                    GardParryMode = true;
-                }
+                Debug.Log("GardParryAnimationEnd");
+                AttackPermit = true;
+                GardObject.SetActive(false);
+                GardParryAnimationEnd = true;
+                player_move_script.enabled = true;
+                ParryMomentPermit = false;
+                GardAnimationEndTimeNow = 0;
             }
         }
-        if (gard_action.WasPressedThisFrame())
+        else
         {
-            if (player_status.SteminaCheck(stemina_value_set.stemina_value["GardAttacked"])){
-                if(BlockPermit){
-                    if(!BlockOnce){
-                        anim.SetTrigger(animation_name_manager_player.BlockName);
-                        BlockOnce = true;
-                    }
-                    GardOn();
-                }
-            }else{
-                GardUp();
-            }
-        }else if (gard_action.WasReleasedThisFrame())
-        {
-            GardUp();
+            GardParryMode = true;
+
+            GardAnimationEndTimeNow = 0;
         }
-        if(!ParryMomentPermit){
-            GardParryAfterWaitTimeNow += Time.deltaTime;
-            if(GardParryAfterWaitTime < GardParryAfterWaitTimeNow){
-                ParryMomentPermit = true;
-                GardParryAfterWaitTimeNow = 0;
-            }
-        }
+        //if (player_status.BlockMode)
+        //{
+        //    GardObject.SetActive(true);
+        //    if (attack_action.WasPressedThisFrame() && !ParryOnce)
+        //    {
+        //        // パリィボタンを押したら
+        //        if (GardParryAnimationEnd && ParryPermit && ParryMomentPermit)
+        //        {
+        //            anim.SetTrigger(animation_name_manager_player.ParryName);
+        //            GardParryAnimationEnd = false;
+        //            ParryMomentPermit = false;
+        //            GardParryMode = true;
+        //        }
+        //    }
+        //}
+        //if (gard_action.WasPressedThisFrame())
+        //{
+        //    if (player_status.SteminaCheck(stemina_value_set.stemina_value["GardAttacked"])){
+        //        if(BlockPermit){
+        //            if(!BlockOnce){
+        //                anim.SetTrigger(animation_name_manager_player.BlockName);
+        //                BlockOnce = true;
+        //            }
+        //            GardOn();
+        //        }
+        //    }else{
+        //        GardUp();
+        //    }
+        //}else if (gard_action.WasReleasedThisFrame())
+        //{
+        //    GardUp();
+        //}
 
-
-        if (player_status.BlockMode){
-            if (OnWindPower)
-            {
-                rigid.velocity = Vector2.zero;
-            }
-            if(player_status.SteminaCheck(stemina_value_set.stemina_value["GardAttacked"])){
-                //ブロックしてたら
-                //if(!player_status.GardAttackedMode){
-                //    rigid.velocity = Vector2.zero;
-                //}
-
-                player_move_script.PermitMove = false;
-
-                if(!BlockOnceEvent){
-                    rigid.velocity = Vector2.zero;
-                    BlockOnceEvent = true;
-                }
-            }else{
-                //スタミナが切れちゃったらガードを外す
-                GardUp();
-            }
-
-            block_up = false;
-        }else{
-            if(!block_up){
-                player_move_script.PermitMove = true;
-                player_status.GardAttackedMode = false;
-                block_up = true;
-            }
-            BlockOnceEvent = false;
-        }
-        
         player_status.GardParryAnimationMode = this.GardParryMode;
 
         if(AttackMovePermit){
@@ -464,14 +478,14 @@ public class PlayerProController : MonoBehaviour
             AttackPermitMoveNow = 0;
         }
 
-        if(!player_status.BlockMode && GardObject != null){
-            GardObject.SetActive(false);
-            BlockOnce = false;
-        }
-        else if(player_status.BlockMode)
-        {
-            GardObject.SetActive(true);
-        }
+        //if(!player_status.BlockMode && GardObject != null){
+        //    GardObject.SetActive(false);
+        //    BlockOnce = false;
+        //}
+        //else if(player_status.BlockMode)
+        //{
+        //    GardObject.SetActive(true);
+        //}
 
     }
 
@@ -498,15 +512,10 @@ public class PlayerProController : MonoBehaviour
         }
     }
     public void GardParryStart(){
-        StartCoroutine(GardParryCoroutine());
-
+        Debug.Log("GardParryStart---");
     }
     public void GardParryPermitEndAnimation(){
         GardParryMode = false;
-    }
-    private IEnumerator GardParryCoroutine(){
-        yield return new WaitForSeconds(AnimatorPlus.GetAnimationClipLength(anim, animation_name_manager_player.ParryName));
-        GardParryAnimationEnd = true;
     }
     public void ResetAttacks()
     {

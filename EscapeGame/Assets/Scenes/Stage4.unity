@@ -18489,12 +18489,12 @@ PrefabInstance:
       objectReference: {fileID: 4471309676095080566, guid: e01dc04b43e7b0c4381785a24601686b, type: 3}
     - target: {fileID: 4471309676095080568, guid: e01dc04b43e7b0c4381785a24601686b, type: 3}
       propertyPath: HP
-      value: 1
+      value: 1000
       objectReference: {fileID: 0}
     - target: {fileID: 4471309676095080568, guid: e01dc04b43e7b0c4381785a24601686b, type: 3}
       propertyPath: serializationData.Prefab
       value: 
-      objectReference: {fileID: 4471309676095080568, guid: e01dc04b43e7b0c4381785a24601686b, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 4471309676095080574, guid: e01dc04b43e7b0c4381785a24601686b, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -35007,6 +35007,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5798361326245126853, guid: 89b392cc988bcb6459158aa9a8cfd18f, type: 3}
+      propertyPath: SceneName
+      value: GameClear
+      objectReference: {fileID: 0}
     - target: {fileID: 5798361326245126853, guid: 89b392cc988bcb6459158aa9a8cfd18f, type: 3}
       propertyPath: FadeOutTime
       value: 1

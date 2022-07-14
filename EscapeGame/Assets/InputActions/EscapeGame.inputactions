@@ -467,6 +467,17 @@
                 },
                 {
                     "name": "",
+                    "id": "75afcb0c-fd74-41af-9d0f-1a1aa1bf30ec",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Parry",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "4d05b522-dedd-4c59-9221-e00ac5b01a2b",
                     "path": "<Keyboard>/1",
                     "interactions": "",

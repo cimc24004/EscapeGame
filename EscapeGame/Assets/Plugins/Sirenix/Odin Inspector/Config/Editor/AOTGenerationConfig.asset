@@ -16,25 +16,16 @@ MonoBehaviour:
   deleteDllAfterBuilds: 1
   AutomateForAllAOTPlatforms: 1
   automateForPlatforms: 0900000014000000
-  lastScan: 637780537560994169
+  lastScan: 637933544614114190
   supportSerializedTypes:
   - TypeName: System.Collections.Generic.Dictionary`2[[ItemList, Assembly-CSharp],[System.Int32,
       mscorlib]], mscorlib
     IsCustom: 1
     Emit: 1
-  - TypeName: UnityEngine.CanvasGroup, UnityEngine.UIModule
-    IsCustom: 0
-    Emit: 1
-  - TypeName: EnvironmentController+EnvironmentStatus, Assembly-CSharp
-    IsCustom: 0
-    Emit: 1
-  - TypeName: MaxOrMinCameraColliderScript+Left, Assembly-CSharp
-    IsCustom: 0
-    Emit: 1
-  - TypeName: MaxOrMinCameraColliderScript+Right, Assembly-CSharp
-    IsCustom: 0
-    Emit: 1
   - TypeName: UnityEngine.Events.ArgumentCache, UnityEngine.CoreModule
+    IsCustom: 0
+    Emit: 1
+  - TypeName: AttackColliderEvent, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: UnityEngine.AudioClip, UnityEngine.AudioModule
@@ -43,13 +34,49 @@ MonoBehaviour:
   - TypeName: System.Boolean, mscorlib
     IsCustom: 0
     Emit: 1
+  - TypeName: UnityEngine.CanvasGroup, UnityEngine.UIModule
+    IsCustom: 0
+    Emit: 1
+  - TypeName: ChooseScenarioEvent+Choose, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
+  - TypeName: ChooseScenarioEvent+No, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
+  - TypeName: ChooseScenarioEvent+Yes, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
+  - TypeName: System.Collections.Generic.Dictionary`2[[EnemyStatus+AttackParameterKey,
+      Assembly-CSharp],[EnemyStatus+AttackParameterValue, Assembly-CSharp]], mscorlib
+    IsCustom: 0
+    Emit: 1
   - TypeName: System.Collections.Generic.Dictionary`2[[System.Single, mscorlib],[System.Collections.Generic.Dictionary`2[[RightOrLeftOrBoth,
       Assembly-CSharp],[UnityEngine.Events.UnityEvent, UnityEngine.CoreModule]],
       mscorlib]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.Collections.Generic.Dictionary`2[[ItemList, Assembly-CSharp],[UnityEngine.GameObject,
+  - TypeName: System.Collections.Generic.Dictionary`2[[UnityEngine.GameObject, UnityEngine.CoreModule],[UnityEngine.Transform,
       UnityEngine.CoreModule]], mscorlib
+    IsCustom: 0
+    Emit: 1
+  - TypeName: System.Collections.Generic.Dictionary`2[[UnityEngine.GameObject, UnityEngine.CoreModule],[UnityEngine.Vector2,
+      UnityEngine.CoreModule]], mscorlib
+    IsCustom: 0
+    Emit: 1
+  - TypeName: System.Collections.Generic.Dictionary`2[[System.Int32, mscorlib],[ChooseScenarioEvent+Choose,
+      Assembly-CSharp]], mscorlib
+    IsCustom: 0
+    Emit: 1
+  - TypeName: System.Collections.Generic.Dictionary`2[[System.Int32, mscorlib],[ItemList,
+      Assembly-CSharp]], mscorlib
+    IsCustom: 0
+    Emit: 1
+  - TypeName: System.Collections.Generic.Dictionary`2[[System.Int32, mscorlib],[TableScenarioLists,
+      Assembly-CSharp]], mscorlib
+    IsCustom: 0
+    Emit: 1
+  - TypeName: System.Collections.Generic.Dictionary`2[[ItemList, Assembly-CSharp],[System.Int32,
+      mscorlib]], mscorlib
     IsCustom: 0
     Emit: 1
   - TypeName: System.Collections.Generic.Dictionary`2[[RightOrLeftOrBoth, Assembly-CSharp],[UnityEngine.Events.UnityEvent,
@@ -68,12 +95,33 @@ MonoBehaviour:
       mscorlib]], mscorlib
     IsCustom: 0
     Emit: 1
+  - TypeName: System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[System.Int32,
+      mscorlib]], mscorlib
+    IsCustom: 0
+    Emit: 1
+  - TypeName: System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[System.Collections.Generic.List`1[[System.String,
+      mscorlib]], mscorlib]], mscorlib
+    IsCustom: 0
+    Emit: 1
+  - TypeName: System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[System.String,
+      mscorlib]], mscorlib
+    IsCustom: 0
+    Emit: 1
   - TypeName: System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.Vector2,
       UnityEngine.CoreModule]], mscorlib
     IsCustom: 0
     Emit: 1
+  - TypeName: EnemyStatus+AttackParameterKey, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
+  - TypeName: EnemyStatus+AttackParameterValue, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
   - TypeName: System.Collections.Generic.EnumEqualityComparer`1[[RightOrLeftOrBoth,
       Assembly-CSharp]], mscorlib
+    IsCustom: 0
+    Emit: 1
+  - TypeName: EnvironmentController+EnvironmentStatus, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: System.Single, mscorlib
@@ -94,11 +142,23 @@ MonoBehaviour:
       mscorlib]], mscorlib
     IsCustom: 0
     Emit: 1
+  - TypeName: System.Collections.Generic.IEqualityComparer`1[[EnemyStatus+AttackParameterKey,
+      Assembly-CSharp]], mscorlib
+    IsCustom: 0
+    Emit: 1
   - TypeName: System.Collections.Generic.IEqualityComparer`1[[System.Single, mscorlib]],
       mscorlib
     IsCustom: 0
     Emit: 1
+  - TypeName: System.Collections.Generic.IEqualityComparer`1[[UnityEngine.GameObject,
+      UnityEngine.CoreModule]], mscorlib
+    IsCustom: 0
+    Emit: 1
   - TypeName: System.Collections.Generic.IEqualityComparer`1[[System.Int32, mscorlib]],
+      mscorlib
+    IsCustom: 0
+    Emit: 1
+  - TypeName: System.Collections.Generic.IEqualityComparer`1[[ItemList, Assembly-CSharp]],
       mscorlib
     IsCustom: 0
     Emit: 1
@@ -124,14 +184,43 @@ MonoBehaviour:
       UnityEngine.CoreModule]], mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: UnityEngine.Object, UnityEngine.CoreModule
+  - TypeName: System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    IsCustom: 0
+    Emit: 1
+  - TypeName: MaxOrMinCameraColliderScript+Bottom, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
+  - TypeName: MaxOrMinCameraColliderScript+Left, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
+  - TypeName: MaxOrMinCameraColliderScript+Right, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
+  - TypeName: MaxOrMinCameraColliderScript+Top, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: System.Object, mscorlib
     IsCustom: 0
     Emit: 1
+  - TypeName: UnityEngine.Object, UnityEngine.CoreModule
+    IsCustom: 0
+    Emit: 1
+  - TypeName: System.Object[], mscorlib
+    IsCustom: 0
+    Emit: 1
+  - TypeName: System.Collections.Generic.ObjectEqualityComparer`1[[EnemyStatus+AttackParameterKey,
+      Assembly-CSharp]], mscorlib
+    IsCustom: 0
+    Emit: 1
+  - TypeName: System.Collections.Generic.ObjectEqualityComparer`1[[UnityEngine.GameObject,
+      UnityEngine.CoreModule]], mscorlib
+    IsCustom: 0
+    Emit: 1
   - TypeName: System.Collections.Generic.ObjectEqualityComparer`1[[ItemList, Assembly-CSharp]],
       mscorlib
+    IsCustom: 0
+    Emit: 1
+  - TypeName: OptionsScenario, Assembly-CSharp
     IsCustom: 0
     Emit: 1
   - TypeName: UnityEngine.Events.PersistentCall, UnityEngine.CoreModule
@@ -146,10 +235,13 @@ MonoBehaviour:
   - TypeName: RightOrLeftOrBoth, Assembly-CSharp
     IsCustom: 0
     Emit: 1
-  - TypeName: ShopSettings, Assembly-CSharp
+  - TypeName: System.String, mscorlib
     IsCustom: 0
     Emit: 1
-  - TypeName: System.String, mscorlib
+  - TypeName: TableScenarioLists, Assembly-CSharp
+    IsCustom: 0
+    Emit: 1
+  - TypeName: UnityEngine.Transform, UnityEngine.CoreModule
     IsCustom: 0
     Emit: 1
   - TypeName: UnityEngine.Events.UnityEvent, UnityEngine.CoreModule
