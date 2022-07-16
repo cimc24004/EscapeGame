@@ -16,7 +16,7 @@ MonoBehaviour:
   deleteDllAfterBuilds: 1
   AutomateForAllAOTPlatforms: 1
   automateForPlatforms: 0900000014000000
-  lastScan: 637933544614114190
+  lastScan: 637934097684926251
   supportSerializedTypes:
   - TypeName: System.Collections.Generic.Dictionary`2[[ItemList, Assembly-CSharp],[System.Int32,
       mscorlib]], mscorlib

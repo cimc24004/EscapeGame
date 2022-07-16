@@ -358,6 +358,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: chest1 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 2815911041969527631, guid: 7c4eef4888fc1d54f81b10b296512eb7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6876209977053008946, guid: 7c4eef4888fc1d54f81b10b296512eb7, type: 3}
       propertyPath: serializationData.Prefab
       value: 
@@ -1513,6 +1517,10 @@ PrefabInstance:
     - target: {fileID: 2815911041969527631, guid: 7c4eef4888fc1d54f81b10b296512eb7, type: 3}
       propertyPath: m_Name
       value: chest1 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2815911041969527631, guid: 7c4eef4888fc1d54f81b10b296512eb7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6876209977053008946, guid: 7c4eef4888fc1d54f81b10b296512eb7, type: 3}
       propertyPath: serializationData.Prefab
@@ -33266,6 +33274,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: chest1 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 2815911041969527631, guid: 7c4eef4888fc1d54f81b10b296512eb7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6876209977053008946, guid: 7c4eef4888fc1d54f81b10b296512eb7, type: 3}
       propertyPath: serializationData.Prefab
       value: 
@@ -44975,6 +44987,10 @@ PrefabInstance:
     - target: {fileID: 2815911041969527631, guid: 7c4eef4888fc1d54f81b10b296512eb7, type: 3}
       propertyPath: m_Name
       value: chest1 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2815911041969527631, guid: 7c4eef4888fc1d54f81b10b296512eb7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6876209977053008946, guid: 7c4eef4888fc1d54f81b10b296512eb7, type: 3}
       propertyPath: serializationData.Prefab
@@ -84276,6 +84292,10 @@ PrefabInstance:
     - target: {fileID: 2815911041969527631, guid: 7c4eef4888fc1d54f81b10b296512eb7, type: 3}
       propertyPath: m_Name
       value: chest1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2815911041969527631, guid: 7c4eef4888fc1d54f81b10b296512eb7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6876209977053008946, guid: 7c4eef4888fc1d54f81b10b296512eb7, type: 3}
       propertyPath: serializationData.Prefab

@@ -15,10 +15,12 @@ public class SavePlace : MonoBehaviour
     private bool SaveMode = false;
     public bool LeaveFromSaveMode = false;
     public SavePlaceUiCanvas save_place_ui_canvas;
+    private AudioSource audio_source;
     private bool TriggerMode = false;
     private CharactorMovePermit player_move_permit;
     private PlayerInput player_input;
     private SimpleItemMenuScript simple_item_menu;
+    private bool audio_play_once = false;
     // Start is called before the first frame update
     void Start()
     {
@@ -32,6 +34,7 @@ public class SavePlace : MonoBehaviour
         status_save = GameController.GetComponent<StatusSave>();
         player_move_permit = Player.GetComponent<CharactorMovePermit>();
         player_input = GameController.GetComponent<PlayerInput>();
+        audio_source = this.gameObject.GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -40,6 +43,10 @@ public class SavePlace : MonoBehaviour
         if(TriggerMode){
             if (player_input.currentActionMap["DecideUIAction"].triggered)
             {
+                if (!audio_play_once)
+                {
+                    audio_source.Play();
+                }
                 save_place_ui_canvas.Active(true);
                 SaveMode = true;
             }
@@ -47,9 +54,9 @@ public class SavePlace : MonoBehaviour
         if (SaveMode){
             Debug.Log("SaveMode-------------------------");
             player_move_permit.StopGO();
-            //LeaveFromSaveMode = true;
             save_place_ui_canvas.Init(this);
             simple_item_menu.ItemCount = 3;
+            audio_play_once = true;
             if (LeaveFromSaveMode){
                 player_move_permit.MoveGO();
                 LeaveFromSaveMode = false;
