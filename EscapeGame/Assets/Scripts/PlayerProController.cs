@@ -29,8 +29,7 @@ public class PlayerProController : MonoBehaviour
     private bool block_up;
     private Animator anim;
     public float AttackStartCanTime;
-    private GameObject AttackSoundObject;
-    private GameObject GardSoundObject;
+
     public GameObject GardObject;
     public GameObject PlayerTeleporrtingObject;
     private GameObject GameController;
@@ -189,10 +188,7 @@ public class PlayerProController : MonoBehaviour
         
         game_controller_script = GameController.GetComponent<GameControllerScript>();
         
-        AttackSoundObject = game_controller_script.AttackSoundObject;
-        GardSoundObject = game_controller_script.GardSoundObject;
 
-        SoundChangeAttack = AttackSoundObject.GetComponent<SoundChnageAttack>();
         AttackDownSoundsController = AttackDownColliderObject.GetComponent<SoundsController>();
 
 
@@ -202,7 +198,6 @@ public class PlayerProController : MonoBehaviour
 
         attack_collider_get = this.gameObject.GetComponent<AttackColliderGetScript>();
 
-        big_attack_or_store_audio = game_controller_script.BigAttackOrStoreChangeAudioObject.GetComponent<BigAttackOrStoreChangeAudioPlay>();
         big_attack_or_store_audio_play_script = big_attack_or_store_audio.GetComponent<AudioPlayScript>();
         
         if(Camera.main != null){

@@ -407,11 +407,9 @@ GameObject:
   - component: {fileID: 8752079354073794388}
   - component: {fileID: 1328852418397844559}
   - component: {fileID: 5114169527263250230}
+  - component: {fileID: 3089280617566817391}
   - component: {fileID: 9020367045153601333}
   - component: {fileID: 4433423198861912083}
-  - component: {fileID: 2888275963565232601}
-  - component: {fileID: 6658764052370171221}
-  - component: {fileID: 3089280617566817391}
   - component: {fileID: 5387804485256439}
   - component: {fileID: 7246654468456941238}
   m_Layer: 0
@@ -498,6 +496,49 @@ MonoBehaviour:
   SceneHistroyName: []
   SceneBeforeHistroyName: 
   SceneNowName: 
+--- !u!114 &3089280617566817391
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1328852418397844558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33ff41eb208e65040a863125eb047a6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: AlreadySpokeWithStageName
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[System.Collections.Generic.List`1[[System.String,
+        mscorlib]], mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 1|System.Collections.Generic.GenericEqualityComparer`1[[System.String,
+        mscorlib]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+  PositionSave: 1
+  AlreadyKilledBossStageName: []
 --- !u!114 &9020367045153601333
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -593,178 +634,6 @@ MonoBehaviour:
   item_belongings_list: []
   item_count: 
   Player: {fileID: 0}
---- !u!114 &2888275963565232601
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1328852418397844558}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 13a15c9a35e215949b6933345bfe0ce9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  PlayerSwordManHurt: {fileID: 8300000, guid: 74f1470e01db6e14e874d240eb0bc7e4, type: 3}
-  PlayerSwordManAttackHit: {fileID: 8300000, guid: ef7dbb3d39f5ad44f854eb193f2875b6, type: 3}
-  PlayerSwordManAttackNone: {fileID: 8300000, guid: f3517e51e5b41c14f89b40c1a9de5280, type: 3}
-  PlayerSwordManGard: {fileID: 8300000, guid: 95bfc2da164830b41a65d4187441d8e0, type: 3}
-  PlayerSwordManDead: {fileID: 8300000, guid: 5776b9c9dcb3bf148abece5f4104d323, type: 3}
-  PlayerGunManHurt: {fileID: 8300000, guid: 74f1470e01db6e14e874d240eb0bc7e4, type: 3}
-  PlayerGunManAttackHit: {fileID: 8300000, guid: a14e0a811d7f3a546ab28b29fea4b2c7, type: 3}
-  PlayerGunManAttackNone: {fileID: 8300000, guid: f3517e51e5b41c14f89b40c1a9de5280, type: 3}
-  PlayerGunManDead: {fileID: 8300000, guid: 5776b9c9dcb3bf148abece5f4104d323, type: 3}
---- !u!114 &6658764052370171221
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1328852418397844558}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56219e4a7ef6de54c971ee82aa69f232, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects: []
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes:
-    - Name: PositionSet
-      Entry: 7
-      Data: 0|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.Vector2,
-        UnityEngine.CoreModule]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 1|System.Collections.Generic.GenericEqualityComparer`1[[System.String,
-        mscorlib]], mscorlib
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: MaxPositionCamera
-      Entry: 7
-      Data: 2|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.Vector2,
-        UnityEngine.CoreModule]], mscorlib
-    - Name: comparer
-      Entry: 9
-      Data: 1
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: MinPositionCamera
-      Entry: 7
-      Data: 3|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.Vector2,
-        UnityEngine.CoreModule]], mscorlib
-    - Name: comparer
-      Entry: 9
-      Data: 1
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-  PlayerPosition: {x: 0, y: 0}
-  MaxPositionCameraNow: {x: 0, y: 0}
-  MinPositionCameraNow: {x: 0, y: 0}
---- !u!114 &3089280617566817391
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1328852418397844558}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 33ff41eb208e65040a863125eb047a6c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects: []
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes:
-    - Name: AlreadyPassedStage
-      Entry: 7
-      Data: 0|System.Collections.Generic.List`1[[System.Collections.Generic.Dictionary`2[[System.String,
-        mscorlib],[System.Boolean, mscorlib]], mscorlib]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: AlreadyOpendedGameObjectNameWithStageName
-      Entry: 7
-      Data: 1|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[System.Collections.Generic.List`1[[System.String,
-        mscorlib]], mscorlib]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 2|System.Collections.Generic.GenericEqualityComparer`1[[System.String,
-        mscorlib]], mscorlib
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: AlreadySpokeWithStageName
-      Entry: 7
-      Data: 3|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[System.Collections.Generic.List`1[[System.String,
-        mscorlib]], mscorlib]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 4|System.Collections.Generic.GenericEqualityComparer`1[[System.String,
-        mscorlib]], mscorlib
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-  PositionSave: 1
 --- !u!114 &5387804485256439
 MonoBehaviour:
   m_ObjectHideFlags: 0

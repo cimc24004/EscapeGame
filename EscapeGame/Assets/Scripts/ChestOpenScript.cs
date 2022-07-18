@@ -59,11 +59,11 @@ public class ChestOpenScript : SerializedMonoBehaviour
             scenario_event.TableScenarioList[scenario_event.TableScenarioList.Count - 1].options_scenarios.events_end_after_key_push.AddListener(player_move_permit.MoveGO);
         }
         scene_name = SceneManager.GetActiveScene().name;
-        if(stage_control_script.AlreadyOpendedGameObjectNameWithStageName.ContainsKey(SceneManager.GetActiveScene().name)){
-            if(stage_control_script.AlreadyOpendedGameObjectNameWithStageName[SceneManager.GetActiveScene().name].Contains(this.gameObject.name)){
-                Opened();
-            }
-        }
+        //if(stage_control_script.AlreadyOpendedGameObjectNameWithStageName.ContainsKey(SceneManager.GetActiveScene().name)){
+        //    if(stage_control_script.AlreadyOpendedGameObjectNameWithStageName[SceneManager.GetActiveScene().name].Contains(this.gameObject.name)){
+        //        Opened();
+        //    }
+        //}
     }
 
     // Update is called once per frame
@@ -76,7 +76,7 @@ public class ChestOpenScript : SerializedMonoBehaviour
                 OpenEvent.Invoke();
                 my_audio_source.Play();
                 AlreadyOpended = true;
-                stage_control_script.AlreadyOpendedGameObjectNameWithStageName[scene_name].Add(this.gameObject.name);
+                //stage_control_script.AlreadyOpendedGameObjectNameWithStageName[scene_name].Add(this.gameObject.name);
                 // stage_control_script.AlreadyOpendedGameObjectNameWithStageName.Add(SceneManager.GetActiveScene().name, this.gameObject.name);
                 anim.SetTrigger(OpenAnimName);
                 once = true;

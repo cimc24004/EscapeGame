@@ -1021,9 +1021,17 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 5601215000985401720, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+      propertyPath: Bosses.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5601215000985401720, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
       propertyPath: PlayerEndPosition.x
       value: 174.43
       objectReference: {fileID: 0}
+    - target: {fileID: 5601215000985401720, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+      propertyPath: Bosses.Array.data[0]
+      value: 
+      objectReference: {fileID: 260002088}
     - target: {fileID: 5601215000985401720, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
       propertyPath: PlayerStartPosition.x
       value: -5.44
@@ -51988,7 +51996,7 @@ Transform:
   - {fileID: 2000121144}
   - {fileID: 49925744}
   m_Father: {fileID: 0}
-  m_RootOrder: 36
+  m_RootOrder: 37
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1899357644
 GameObject:

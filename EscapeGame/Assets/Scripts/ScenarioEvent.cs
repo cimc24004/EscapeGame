@@ -150,10 +150,14 @@ public class ScenarioEvent : SerializedMonoBehaviour
         if(ChooseCanvas == null){
             ChooseCanvas = scenario_controller.ChooseBox.gameObject;
         }
-        if (stage_control_script.AlreadySpokeWithStageName[scene_name].Contains(this.gameObject.name))
+        if (stage_control_script.AlreadySpokeWithStageName.ContainsKey(scene_name))
         {
-            OnceThrough = true;
+            if (stage_control_script.AlreadySpokeWithStageName[scene_name].Contains(this.gameObject.name))
+            {
+                OnceThrough = true;
+            }
         }
+
         DecideUIAction = player_input.currentActionMap["DecideUIAction"];
         AttackAction = player_input.currentActionMap["Attack"];
     }
@@ -239,7 +243,13 @@ public class ScenarioEvent : SerializedMonoBehaviour
                         }
 
                         if(TableScenarioList[CurrentLine].options_scenarios.HideScenarioUI){
-                            stage_control_script.AlreadySpokeWithStageName[scene_name].Add(this.gameObject.name);
+                            if (stage_control_script.AlreadySpokeWithStageName.ContainsKey(scene_name))
+                            {
+                                if (!stage_control_script.AlreadySpokeWithStageName[scene_name].Contains(this.gameObject.name))
+                                {
+                                    stage_control_script.AlreadySpokeWithStageName[scene_name].Add(this.gameObject.name);
+                                }
+                            }
                             HideScenario();
                         }else if(!TableScenarioList[CurrentLine].options_scenarios.HideScenarioUI){
                             ScenarioCanvas.SetActive(true);

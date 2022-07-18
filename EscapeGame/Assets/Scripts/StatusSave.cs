@@ -35,9 +35,6 @@ public class StatusSave : SerializedMonoBehaviour
 
     PlayerStatus player_status;
 
-    PlayerMoveScript player_move;
-
-    PlayerSwordManControllerScript player_controller;
 
     Belongings player_belongings;
 

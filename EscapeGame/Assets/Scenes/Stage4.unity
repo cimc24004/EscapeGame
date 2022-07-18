@@ -854,6 +854,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1932259268}
     - target: {fileID: 5601215000985401720, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+      propertyPath: Bosses.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5601215000985401720, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
       propertyPath: PlayerEndPosition.x
       value: 400
       objectReference: {fileID: 0}
@@ -861,6 +865,10 @@ PrefabInstance:
       propertyPath: PlayerEndPosition.y
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 5601215000985401720, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+      propertyPath: Bosses.Array.data[0]
+      value: 
+      objectReference: {fileID: 1890171082}
     - target: {fileID: 5601215000985401720, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
       propertyPath: PlayerStartPosition.x
       value: -0.78
@@ -1279,7 +1287,9 @@ PrefabInstance:
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 8882502305680014206, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3113763307384785891, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+    - {fileID: 6866817579682381679, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
 --- !u!4 &168254827 stripped
 Transform:

@@ -31817,10 +31817,22 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4069192648546318565, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 4069192648546318565, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+    - target: {fileID: 5601215000985401720, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+      propertyPath: Bosses.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5601215000985401720, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
       propertyPath: PlayerEndPosition.x
       value: 123.19
       objectReference: {fileID: 0}
+    - target: {fileID: 5601215000985401720, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
+      propertyPath: Bosses.Array.data[0]
+      value: 
+      objectReference: {fileID: 1976144850}
     - target: {fileID: 5601215000985401720, guid: 35468fd74415eb54d8ee2692a37e9d1d, type: 3}
       propertyPath: PlayerStartPosition.x
       value: -20

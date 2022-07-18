@@ -22,19 +22,18 @@ public class StageControllerScript : SerializedMonoBehaviour
 
     public List<GameObject> WannaDestroyGameObjects;
     public List<GameObject> AlreadyOpenedChests;
-
+    public List<GameObject> Bosses;
     public bool AlreadyPassed;
 
     GameObject Player;
     
     Vector2 PlayerPositionGet;
 
-    bool RightNear;
-    bool LeftNear;
+    private bool RightNear;
+    private bool LeftNear;
 
-    float PlayerToRightPositionDistance;
-    float PlayerToLeftPositionDistance;
-
+    private float PlayerToRightPositionDistance;
+    private float PlayerToLeftPositionDistance;
     public List<string> stage_lists;
 
     [Header("ステージどこから入ってきたかRight or Left or Both and  Keyには実行する時間を指定 Valueにはその時間の時に実行する関数")]
@@ -54,7 +53,13 @@ public class StageControllerScript : SerializedMonoBehaviour
     {
 
     }
-
+    public void BossDestroy()
+    {
+        foreach(GameObject boss in Bosses)
+        {
+            boss.SetActive(false);
+        }
+    }
     public IEnumerator InvokeTime(float time){
         yield return new WaitForSeconds(time);
         foreach(KeyValuePair<RightOrLeftOrBoth, UnityEvent> key_value_pair in SceneLoadEventWithAlreadyPassed[time]){
@@ -90,6 +95,7 @@ public class StageControllerScript : SerializedMonoBehaviour
             }
         }
     }
+
     public void AlreadyOpenedChestsCheck(){
         foreach(GameObject AlreadyOpenedChest in AlreadyOpenedChests){
             ChestOpenScript already_chest_script = AlreadyOpenedChest.GetComponent<ChestOpenScript>();

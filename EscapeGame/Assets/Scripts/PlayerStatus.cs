@@ -126,9 +126,6 @@ public class PlayerStatus : SerializedMonoBehaviour
         charactor_move_permit = this.gameObject.GetComponent<CharactorMovePermit>();
         GameController = GameObject.FindWithTag("GameController");
         game_controller_script = GameController.GetComponent<GameControllerScript>();
-        GardSoundObject = game_controller_script.GardSoundObject;
-        AttackedSoundObject = game_controller_script.AttackedSoundObject;
-        DeadSoundObject = game_controller_script.DeadSoundObject;
         my_move_permit = this.gameObject.GetComponent<CharactorMovePermit>();
         stemina_value_set = this.gameObject.GetComponent<SteminaValueSet>();
         stage_controller_script = GameObject.FindWithTag("StageController").GetComponent<StageControllerScript>();
@@ -166,22 +163,7 @@ public class PlayerStatus : SerializedMonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(GardSoundObject == null)
-        {
-            GardSoundObject = game_controller_script.GardSoundObject;
-        }
-        if(AttackedSoundObject == null)
-        {
-            AttackedSoundObject = game_controller_script.AttackedSoundObject;
-        }
-        if(DeadSoundObject == null)
-        {
-            DeadSoundObject = game_controller_script.DeadSoundObject;
-        }
-        if(ImageHPInto == null)
-        {
-            ImageHPInto = game_controller_script.ImageHPInto;
-        }
+
         //if (Camera.main.gameObject.activeSelf)
         //{
         //    if (Camera.main == null){

@@ -91,11 +91,6 @@ public class SceneMoveScript : SerializedMonoBehaviour
                 collision_mode = false;
             }
         }
-        if(SceneMoveGo){
-            Debug.Log("SceneMoveGOがTrueになりましたーーーーーー");
-
-
-        }
     }
     public void OnClick()
     {
@@ -134,14 +129,7 @@ public class SceneMoveScript : SerializedMonoBehaviour
             }
         }
         if(stage_control != null){
-            stage_control.AlreadyPassedStage.Add(new Dictionary<string, bool>(){
-                {
-                    SceneManager.GetActiveScene().name, true
-                },
-                {
-                    SceneName, true
-                }
-            });
+
         }
         
         if(!FadeOut){
@@ -224,7 +212,6 @@ public class SceneMoveScript : SerializedMonoBehaviour
     {
         if(scene_move_mode == SceneMoveMode.CollisionAndKey && other.gameObject.tag == "Player")
         {
-            Debug.Log("Playerさんふれてるってー Scenemoveにーーー Stayyyy");
             collision_mode = true;
         }
     }
@@ -233,7 +220,6 @@ public class SceneMoveScript : SerializedMonoBehaviour
     {
         if(collision.gameObject.tag == "Player")
         {
-            Debug.Log("離れた―――――――――――――");
             KeyCollisionOnce = false;
             collision_mode = false;
         }  
