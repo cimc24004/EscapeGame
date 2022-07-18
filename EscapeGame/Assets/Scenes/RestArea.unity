@@ -1450,14 +1450,14 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes: []
+  SceneName: Stage4
+  TargetVectorObjectName: Stage4_Near_Door
   FadeOut: 1
   scene_move_mode: 2
   MoveKey: 32
-  SceneName: Stage4
   SceneMoveToPosition: {x: 0, y: 0}
   collision_mode: 0
   PlayerPrefab: {fileID: 0}
-  GameOverMode: 0
   TargetCanvasGroup: {fileID: 186301188}
   FadeOutTime: 1
   SceneMoveTimeAfterFadeOut: 1

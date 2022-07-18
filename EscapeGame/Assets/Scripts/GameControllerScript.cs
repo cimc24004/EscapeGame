@@ -7,7 +7,7 @@ using Sirenix.OdinInspector;
 public class GameControllerScript : MonoBehaviour
 {
 
-
+    public static GameControllerScript game_controller_script;
     public GameObject BackGroundCamera;
 
     public bool PermitEvent = true;
@@ -35,11 +35,7 @@ public class GameControllerScript : MonoBehaviour
     StatusSave status_save;
 
     PlayerStatus player_status;
-    PlayerStatusGunMan player_status_gun_man;
-    PlayerGunManControllerScript player_controller_gun_man;
-    PlayerSwordManControllerScript player_controller_sowrd_man;
 
-    GroundCheckScript ground_check_script;
 
     public Image PlayerIconImage;
 
@@ -51,14 +47,20 @@ public class GameControllerScript : MonoBehaviour
     private PlayerInput player_input;
     public bool PlayerSkinChangeMode;
     public SimpleItemMenuScript simple_item_menu;
+    public GameObject position_decide;
+    public GameObject AttackedSoundObject;
+    public GameObject DeadSoundObject;
+    public GameObject GardSoundObject;
     //private 
     // Start is called before the first frame update
     private void Awake() {
         BackGroundCamera = GameObject.FindWithTag("BackgroundCamera");
+        game_controller_script = this;
     }
     void Start()
     {
         DontDestroyOnLoadObject = GameObject.FindWithTag("DontDestroyOnLoad");
+        position_decide = GameObject.FindWithTag("PositionDecideObject");
         status_save = this.gameObject.GetComponent<StatusSave>();
         Player = GameObject.FindWithTag("Player");
         player_input = this.gameObject.GetComponent<PlayerInput>();

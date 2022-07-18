@@ -88,15 +88,15 @@ public class StatusSave : SerializedMonoBehaviour
                 player_status.InitAttack = this.InitAttack;
                 
                 player_belongings.items_and_count_save = this.ItemsBelongingSave;
-                if(scene_manger_script.SceneBeforeHistroyName == "GameOver"){
-                    if(this.MyPosition != null){
-                        if(SceneName == scene.name){
-                            GameObject.FindWithTag("PositionDecideObject").transform.position = this.MyPosition;
-                            Player.transform.position = this.MyPosition;
-                        }
-                    }
+                //if(scene_manger_script.SceneBeforeHistroyName == "GameOver"){
+                //    if(this.MyPosition != null){
+                //        if(SceneName == scene.name){
+                //            GameObject.FindWithTag("PositionDecideObject").transform.position = this.MyPosition;
+                //            Player.transform.position = this.MyPosition;
+                //        }
+                //    }
 
-                }
+                //}
             }
         }
         if(SceneManager.GetActiveScene().name == "GameOver"){

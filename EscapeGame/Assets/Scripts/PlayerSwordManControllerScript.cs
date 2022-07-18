@@ -174,14 +174,11 @@ public class PlayerSwordManControllerScript : SerializedMonoBehaviour
 
         GameController = GameObject.FindWithTag("GameController");
         game_controller_script = GameController.GetComponent<GameControllerScript>();
-        AttackSoundObject = game_controller_script.AttackSoundObject;
-        GardSoundObject = game_controller_script.GardSoundObject;
         SoundChangeAttack = AttackSoundObject.GetComponent<SoundChnageAttack>();
         Myinitcolor = this.gameObject.GetComponent<SpriteRenderer>().color;
         player_move_script = this.gameObject.GetComponent<PlayerMoveScript>();
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
         attack_collider_get = this.gameObject.GetComponent<AttackColliderGetScript>();
-        big_attack_or_store_audio = game_controller_script.BigAttackOrStoreChangeAudioObject.GetComponent<BigAttackOrStoreChangeAudioPlay>();
         big_attack_or_store_audio_play_script = big_attack_or_store_audio.GetComponent<AudioPlayScript>();
         if(Camera.main != null){
             camera_shake_script = Camera.main.GetComponent<CameraShakeScript>();

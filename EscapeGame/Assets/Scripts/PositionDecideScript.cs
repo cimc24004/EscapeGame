@@ -5,7 +5,13 @@ using UnityEngine;
 public class PositionDecideScript : MonoBehaviour
 {
     // Start is called before the first frame update
+    public static PositionDecideScript position_decide;
     GameObject Player;
+
+    private void Awake()
+    {
+        position_decide = this;
+    }
     void Start()
     {
         Player = GameObject.FindWithTag("Player");

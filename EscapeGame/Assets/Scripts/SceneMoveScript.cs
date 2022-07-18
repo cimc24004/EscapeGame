@@ -10,6 +10,10 @@ using UnityEngine.EventSystems;
 using System;
 public class SceneMoveScript : SerializedMonoBehaviour
 {
+    [Header("Scene名")]
+    public string SceneName;
+    [Header("Scene移動した後どこに移動するか。 Objectを指定")]
+    public string TargetVectorObjectName;
     public bool FadeOut;
 
     public enum SceneMoveMode
@@ -24,20 +28,15 @@ public class SceneMoveScript : SerializedMonoBehaviour
     public SceneMoveMode scene_move_mode;
     public KeyCode MoveKey;
 
-    public string SceneName;
     public Vector2 SceneMoveToPosition;
 
     public bool collision_mode = false;
 
-    bool SceneMoveGo;
-
     public GameObject PlayerPrefab;
 
-    public bool GameOverMode;
 
     public CanvasGroup TargetCanvasGroup;
 
-    float fade_out_after_time;
 
     public float FadeOutTime;
 
@@ -48,20 +47,16 @@ public class SceneMoveScript : SerializedMonoBehaviour
 
     public UnityEvent EventsSameSceneMove;
 
-    GameControllerScript game_controller_script;
-    GameObject GameController;
+    private GameControllerScript game_controller_script;
+    private GameObject GameController;
     private bool PlayerStop = true;
 
-    StageControlScript stage_control;
-
+    private StageControlScript stage_control;
+    private SceneManagerScript scene_manager_script;
     // Start is called before the first frame update
     void Start()
     {
         SceneManager.sceneLoaded += SceneLoaded;
-        if (SceneManager.GetActiveScene().name == "GameOver")
-        {
-            GameOverMode = true;
-        }
         if(scene_move_mode == SceneMoveMode.Start)
         {
 
@@ -70,7 +65,24 @@ public class SceneMoveScript : SerializedMonoBehaviour
         collision_mode = false;
         GameController = GameObject.FindWithTag("GameController");
         if(GameController != null){
-            game_controller_script = GameObject.FindWithTag("GameController").GetComponent<GameControllerScript>();
+            game_controller_script = GameController.GetComponent<GameControllerScript>();
+            stage_control = GameController.GetComponent<StageControlScript>();
+            scene_manager_script = GameController.GetComponent<SceneManagerScript>();
+        }
+        if(SceneManager.GetActiveScene().name == "GameOver")
+        {
+            if(scene_manager_script.BeforeSavedPlaceName.SavePlaceName == null || scene_manager_script.BeforeSavedPlaceName.SceneName == null)
+            {
+                //もしセーブしてなかった場合
+                this.SceneName = "Stage1"; //最初のステージにする。
+            }
+            else
+            {
+                //ゲームオーバーになったら 前回セーブした場所に飛ばせるようにセットしておく。
+                this.SceneName = scene_manager_script.BeforeSavedPlaceName.SceneName;
+                this.TargetVectorObjectName = scene_manager_script.BeforeSavedPlaceName.SavePlaceName;
+            }
+
         }
         StartCoroutine(CountFlameWait(1, () => {
             collision_mode = false;
@@ -109,14 +121,7 @@ public class SceneMoveScript : SerializedMonoBehaviour
         }
 
         GameObject Player = GameObject.FindWithTag("Player");
-        // if (GameOverMode)
-        // {
-        //     Instantiate(PlayerPrefab);
-        // }
-
-        if(GameController != null){
-            stage_control = GameController.GetComponent<StageControlScript>();
-        }
+        scene_manager_script.TargetMoveVectorObjectName = this.TargetVectorObjectName;
         if(Player != null)
         {
             Animator player_anim = Player.GetComponent<Animator>();

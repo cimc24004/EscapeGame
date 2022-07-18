@@ -7,12 +7,10 @@ public class CharactorDetailSet : MonoBehaviour
     [SerializeField, Multiline(5)]
     public string CharactorDetail;
 
-    PlayerSelectScript player_select_script;
     GameControllerScript game_controller_script;
     // Start is called before the first frame update
     void Start()
     {
-        player_select_script = this.gameObject.GetComponent<PlayerSelectScript>();
         game_controller_script = GameObject.FindWithTag("GameController").GetComponent<GameControllerScript>();
     }
 

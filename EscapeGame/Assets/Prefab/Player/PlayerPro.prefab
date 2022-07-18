@@ -2787,7 +2787,6 @@ MonoBehaviour:
   AttackStartCanTime: 0
   GardObject: {fileID: 7196325503553188937}
   PlayerTeleporrtingObject: {fileID: 450879755996197346, guid: d0dadfbc53d824f43b9300adf38d390b, type: 3}
-  big_attack_or_store_audio_play_script: {fileID: 0}
   AttackKey: 106
   GardKey: 107
   SpecialAttackKey: 0
@@ -2824,6 +2823,7 @@ MonoBehaviour:
   ParryPermit: 1
   ParryMomentPermit: 1
   NowSlidePermitTime: 0
+  AttackSoundObject: {fileID: 8534437849675113091}
 --- !u!114 &4967718889681095787
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3251,6 +3251,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4407552915941247675}
   - component: {fileID: 878480941631173071}
+  - component: {fileID: 7767369818690068621}
   m_Layer: 7
   m_Name: AttackSound
   m_TagString: Untagged
@@ -3369,6 +3370,20 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &7767369818690068621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8534437849675113091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c966ff4ca828fd4ba21a1bc60236195, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AttackNone: {fileID: 8300000, guid: f3517e51e5b41c14f89b40c1a9de5280, type: 3}
+  AttackHit: {fileID: 8300000, guid: 5dc2133692ebd344fa4a4fb35effff31, type: 3}
 --- !u!1 &8977940716307560769
 GameObject:
   m_ObjectHideFlags: 0

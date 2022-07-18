@@ -56,13 +56,6 @@ public class BossStatusSimilarPlayer : MonoBehaviour
         GameController = GameObject.FindWithTag("GameController");
         game_controller_script = GameController.GetComponent<GameControllerScript>();
 
-        if(game_controller_script.player_now_skin == GameControllerScript.PlayerNowSkin.GunMan)
-        {
-            player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
-        }else if(game_controller_script.player_now_skin == GameControllerScript.PlayerNowSkin.SwordMan)
-        {
-            player_status = Player.GetComponent<PlayerStatus>();
-        }
         Debug.Log(AttackColiders);
         foreach(GameObject AttackColider in AttackColiders){
             Debug.Log("AttackColider --alllll");

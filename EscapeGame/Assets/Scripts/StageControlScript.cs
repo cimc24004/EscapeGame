@@ -17,7 +17,6 @@ public class StageControlScript : SerializedMonoBehaviour{
     //public List<Dictionary<string, bool>> AlreadyPassedStage = new List<Dictionary<string, bool>>();
     public Dictionary<string, List<string>> AlreadySpokeWithStageName = new Dictionary<string, List<string>>();
     public List<string> AlreadyKilledBossStageName = new List<string>();
-    public Dictionary<string, List<Vector2>> PlayerPositionWithStageName = new Dictionary<string, List<Vector2>>();
     // Start is called before the first frame update
     void Start()
     {
@@ -26,7 +25,7 @@ public class StageControlScript : SerializedMonoBehaviour{
         scene_manager = this.gameObject.GetComponent<SceneManagerScript>();
         scene_name = SceneManager.GetActiveScene().name;
         MainCamera = Camera.main.gameObject;
-        Player = GameObject.FindWithTag("Player");
+        //Player = GameObject.FindWithTag("Player");
 
         chase_camera_to_player = MainCamera.GetComponent<ChaseCameraToPlayer>();
         //if(!AlreadyOpendedGameObjectNameWithStageName.ContainsKey(scene_name)){
@@ -50,7 +49,7 @@ public class StageControlScript : SerializedMonoBehaviour{
         //追加系処理
         if (!AlreadySpokeWithStageName.ContainsKey(scene.name))
         {
-            AlreadySpokeWithStageName.Add(scene_name, new List<string>());
+            AlreadySpokeWithStageName.Add(scene.name, new List<string>());
         }
 
         //Stage刑の処理

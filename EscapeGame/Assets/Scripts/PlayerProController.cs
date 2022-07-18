@@ -38,7 +38,6 @@ public class PlayerProController : MonoBehaviour
     private BigAttackOrStoreChangeAudioPlay big_attack_or_store_audio;
     private EffectManager effect_manager;
     private SteminaValueSet stemina_value_set;
-    public AudioPlayScript big_attack_or_store_audio_play_script;
 
     private float attack_down_object_anim_time;
     private bool AttackDownOnce = false;
@@ -157,7 +156,7 @@ public class PlayerProController : MonoBehaviour
     private PlayerInput player_input;
     private InputAction attack_action;
     private InputAction gard_action;
-
+    public GameObject AttackSoundObject;
     private float GardAnimationEndTimeNow;
     // Start is called before the first frame update
 
@@ -176,7 +175,6 @@ public class PlayerProController : MonoBehaviour
         charactor_move_permit = this.gameObject.GetComponent<CharactorMovePermit>();
         animation_name_manager_player = this.gameObject.GetComponent<AnimationNameManagerPlayerPro>();
         stemina_value_set = this.gameObject.GetComponent<SteminaValueSet>();
-
         Debug.Log("PlayerTags: " + GameObject.FindGameObjectsWithTag("Player").Length);
         gard_parry_controller = this.gameObject.GetComponent<GardParryControllerScript>();
         do_climb_player = this.gameObject.GetComponent<DoClimbScript>();
@@ -198,11 +196,11 @@ public class PlayerProController : MonoBehaviour
 
         attack_collider_get = this.gameObject.GetComponent<AttackColliderGetScript>();
 
-        big_attack_or_store_audio_play_script = big_attack_or_store_audio.GetComponent<AudioPlayScript>();
         
         if(Camera.main != null){
             camera_shake_script = Camera.main.GetComponent<CameraShakeScript>();
         }
+        SoundChangeAttack = AttackSoundObject.GetComponent<SoundChnageAttack>();
         DefaultGravityScale = rigid.gravityScale;
         animator_spped_change_script = this.gameObject.GetComponent<AnimatorSpeedChange>();
         ground_check_script = Ground.GetComponent<GroundCheckScript>();
@@ -745,30 +743,11 @@ public class PlayerProController : MonoBehaviour
         chase_camera_to_player.PermitMove = true;
         TimeFromAttack = true;
         if(ground_check_script.Ground){
-            if (time_now_big_attack > StoreSpecialBigAttackTimePermit)
-            {
-                //ある程度貯めて解放した後
-                anim.SetTrigger(animation_name_manager_player.BigAnimationName);
-                big_attack_or_store_audio.PlayAudio(BigAttackOrStore.BigAttack, StoreCharge.None);
-                player_status.SteminaRangeSet(stemina_value_set.stemina_value["StoreAttack"]);
-                
-                ResetAttacks();
-            }
-            else
-            {
-                big_attack_or_store_audio.AudioReset();
-                if(AttackEnd && AttackPermit){
-                    //普通の攻撃をするだけ。
-                    Debug.Log("AttackName: " + AttackNamesOrder[AttackNowCount]);
-                    anim.SetTrigger(AttackNamesOrder[AttackNowCount]);
-                    player_status.SteminaRangeSet(stemina_value_set.stemina_value["NormalAttack"]);
-                }
-            }
-            if(time_now_big_attack > 1){
-                GameObject StoreAttack = Instantiate(StoreAttackCreatePrefab, StoreAttackCreatePosition.transform.position, Quaternion.identity);
-                WindPowerScript wind_power = StoreAttack.GetComponent<WindPowerScript>();
-                wind_power.SpeedAndVectorAttackSet(2, this.transform.localScale.x, player_status.Attack / 2);
-
+            if(AttackEnd && AttackPermit){
+                //普通の攻撃をするだけ。
+                Debug.Log("AttackName: " + AttackNamesOrder[AttackNowCount]);
+                anim.SetTrigger(AttackNamesOrder[AttackNowCount]);
+                player_status.SteminaRangeSet(stemina_value_set.stemina_value["NormalAttack"]);
             }
         }else if(!ground_check_script.Ground){
             //空中にいたら

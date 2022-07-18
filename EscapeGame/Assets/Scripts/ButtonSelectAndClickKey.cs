@@ -9,7 +9,6 @@ public class ButtonSelectAndClickKey : MonoBehaviour
 {
     public KeyCode ButtonClickKey;
     Button my_button;
-    PlayerSelectScript player_select_script;
     EventTrigger event_trigger;
     [SerializeField]
     public UnityEvent ClickEvent;

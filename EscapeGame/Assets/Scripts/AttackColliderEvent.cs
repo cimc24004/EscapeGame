@@ -86,13 +86,6 @@ public class AttackColliderEvent : MonoBehaviour
         if(ParentGameObject != null){
             attack_collider_get_script = ParentGameObject.GetComponent<AttackColliderGetScript>();
         }
-        if(game_controller_script.player_now_skin == GameControllerScript.PlayerNowSkin.SwordMan)
-        {
-            PlayerControllerScript = Player.GetComponent<PlayerSwordManControllerScript>();
-        }else if(game_controller_script.player_now_skin == GameControllerScript.PlayerNowSkin.GunMan)
-        {
-            PlayerGunManControllerScript = Player.GetComponent<PlayerGunManControllerScript>();
-        }
         if (AttackToOr.Boss == Attackto_or || AttackToOr.Enemy == Attackto_or)
         {
             if(mine_status == MineStatus.Player)

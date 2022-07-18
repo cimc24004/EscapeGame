@@ -95,7 +95,6 @@ public class PlayerGunManControllerScript : MonoBehaviour
         Attack2_collider_toggle = Attack2ColliderObject.GetComponent<Toggle>();
         GameController = GameObject.FindWithTag("GameController");
         game_controller_script = GameController.GetComponent<GameControllerScript>();
-        AttackSoundObject = game_controller_script.AttackSoundObject;
         SoundChangeAttack = AttackSoundObject.GetComponent<SoundChnageAttack>();
         Myinitcolor = this.gameObject.GetComponent<SpriteRenderer>().color;
         player_move_script = this.gameObject.GetComponent<PlayerGunManMoveScript>();

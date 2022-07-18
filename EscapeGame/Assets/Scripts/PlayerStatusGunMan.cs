@@ -64,8 +64,6 @@ public class PlayerStatusGunMan : MonoBehaviour
         ImageHPInto = game_controller_script.ImageHPInto;
         ImageSpecialInto = game_controller_script.ImageSpecialInto;
 
-        AttackedSoundObject = game_controller_script.AttackedSoundObject;
-        DeadSoundObject = game_controller_script.DeadSoundObject;
         InitAttack = Attack;
         player_move_script = this.gameObject.GetComponent<PlayerGunManMoveScript>();
 
@@ -91,15 +89,6 @@ public class PlayerStatusGunMan : MonoBehaviour
         ImageSpecialInto.fillAmount = SpecialAttackRange / 100.0f;
         ImageHPInto.DOFillAmount(HP / 100.0f, 0.1f).SetEase(Ease.Linear);
         ImageHPInto.DOFillAmount(SpecialAttackRange / 100.0f, 0.1f).SetEase(Ease.Linear);
-        if(AttackedSoundObject == null)
-        {
-            AttackedSoundObject = game_controller_script.AttackedSoundObject;
-        }
-        if(DeadSoundObject == null)
-        {
-            DeadSoundObject = game_controller_script.DeadSoundObject;
-        }
-
         if (HP > 0)
         {
             if (this.transform.position.y < DeadTransformPositionY)

@@ -2,14 +2,21 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-public class SceneManagerScript : MonoBehaviour
+using Sirenix.OdinInspector;
+public class SceneManagerScript : SerializedMonoBehaviour
 {
+    public class SavedPlace{
+        public string SceneName;
+        public string SavePlaceName;
+    }
     public List<string> SceneHistroyName = new List<string>();
     public string SceneBeforeHistroyName;
     public string SceneNowName;
-    MoveFloorScript move_floor;
-    GameObject Player;
-    GameObject DontDestroyOnLoad;
+    public string TargetMoveVectorObjectName; //どこの場所でテレポートするか
+    public SavedPlace BeforeSavedPlaceName; //どこでセーブをしたか
+    private GameObject Player;
+
+    private GameObject DontDestroyOnLoad;
     // Start is called before the first frame update
     void Start()
     {
@@ -32,7 +39,7 @@ public class SceneManagerScript : MonoBehaviour
     {
         SceneHistroyName.Add(scene.name);
         SceneNowName = scene.name;
-
+        
     }
 
     void SceneBefore(Scene scene)
