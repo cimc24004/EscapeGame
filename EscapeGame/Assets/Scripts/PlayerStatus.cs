@@ -141,13 +141,12 @@ public class PlayerStatus : SerializedMonoBehaviour
         ImageSpecialInto = game_controller_script.ImageSpecialInto;
         ImageSteminaInto = game_controller_script.ImageSteminaInto;
         SpecialAttackRange = 100;
-        
         // DeathEvent.AddListener(() => {
         //     anim.SetBool("Run", false);
 
         // });
-        
-        if(GardObject != null){
+
+        if (GardObject != null){
             gard_collider_script = GardObject.GetComponent<GardObjectColliderScript>();
         }
         foreach(GameObject collider_event in AttackColiders){
@@ -197,7 +196,7 @@ public class PlayerStatus : SerializedMonoBehaviour
             ImageSpecialInto.DOFillAmount(SpecialAttackRange / 100.0f, 0.1f).SetEase(Ease.Linear).SetLink(this.gameObject).SetUpdate(true);
         }
         if(ImageHPInto != null){
-            ImageHPInto.DOFillAmount(HP / MaxHP, 0.1f).SetEase(Ease.Linear).SetLink(this.gameObject).SetUpdate(true);
+            ImageHPInto.DOFillAmount(HP / MaxHP, 0.1f).SetEase(Ease.Linear).SetLink(ImageHPInto.gameObject).SetUpdate(true);
         }
         if(ImageSteminaInto != null){
             ImageSteminaInto.DOFillAmount(SteminaRange / MaxStemina, 0.1f).SetEase(Ease.Linear).SetLink(this.gameObject).SetUpdate(true);

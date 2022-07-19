@@ -36,8 +36,6 @@ public class EnemyStatus : SerializedMonoBehaviour
 
     public bool DeadAnimationExist;
 
-    public PlayerSwordManControllerScript PlayerControllerScript;
-    public PlayerGunManControllerScript PlayerGunManControllerScript;
     private ChaseToPlayer chase_to_player;
     public Vector2 KnockPower = new Vector2(0.9f, 0.9f);
 
@@ -107,8 +105,6 @@ public class EnemyStatus : SerializedMonoBehaviour
         anim = GetComponent<Animator>();
         rigid = GetComponent<Rigidbody2D>();
         MaxHP = HP;
-        PlayerControllerScript = Player.GetComponent<PlayerSwordManControllerScript>();
-        PlayerGunManControllerScript = Player.GetComponent<PlayerGunManControllerScript>();
 
         attack_collider_on = this.gameObject.GetComponent<EnemyAttackColliderOnScript>();
         chase_to_player = this.gameObject.GetComponent<ChaseToPlayer>();
@@ -156,14 +152,6 @@ public class EnemyStatus : SerializedMonoBehaviour
         if(Player == null)
         {
             Player = GameObject.FindWithTag("Player");
-        }
-        if (PlayerControllerScript == null && PlayerGunManControllerScript == null && player_status == null && player_status_gun_man == null)
-        {
-            PlayerControllerScript = Player.GetComponent<PlayerSwordManControllerScript>();
-            PlayerGunManControllerScript = Player.GetComponent<PlayerGunManControllerScript>();
-            player_status = Player.GetComponent<PlayerStatus>();
-            player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
-
         }
         if(Blinking){
             StartCoroutine(BlinkingChange(AttackedPermitTime));
