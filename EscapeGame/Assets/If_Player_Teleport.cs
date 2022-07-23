@@ -1,13 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+using UnityEngine.Events;
 public class If_Player_Teleport : MonoBehaviour
 {
     private GameObject PositionDecide;
     private GameObject GameController;
     private SceneManagerScript scene_manager_script;
     private GameObject Player;
+    [Header("このオブジェクトにテレポートした時のイベント")]
+    public UnityEvent EventHundleWhenTeleport;
     // Start is called before the first frame update
     void Start()
     {
@@ -23,6 +25,7 @@ public class If_Player_Teleport : MonoBehaviour
                 //scene_manager_script.TargetMoveVectorObjectName = null;
                 PositionDecide.transform.position = this.transform.position;
                 Player.transform.position = this.transform.position;
+                EventHundleWhenTeleport.Invoke();
             }
         }
 
