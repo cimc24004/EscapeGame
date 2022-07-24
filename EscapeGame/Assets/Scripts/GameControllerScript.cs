@@ -27,9 +27,7 @@ public class GameControllerScript : MonoBehaviour
 
     public bool Create;
 
-    public GameObject PlayerSwordMan;
-    public GameObject PlayerGunMan;
-
+    public GameObject SkillBookUI;
     GameObject DontDestroyOnLoadObject;
 
     StatusSave status_save;

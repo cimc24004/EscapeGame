@@ -1906,6 +1906,7 @@ GameObject:
   - component: {fileID: 6182013443719862593}
   - component: {fileID: 7506155663328007462}
   - component: {fileID: 6858447095278657361}
+  - component: {fileID: 1661165149023311217}
   m_Layer: 7
   m_Name: PlayerPro
   m_TagString: Player
@@ -2879,6 +2880,59 @@ MonoBehaviour:
   ground_check_script: {fileID: 399377900908620259}
   noFriction: {fileID: 6200000, guid: 5f1f443ba31f9ce46a01757321e927b6, type: 2}
   FullFriction: {fileID: 6200000, guid: 6ddc81fa96ad3d248ad54b4c92916a87, type: 2}
+--- !u!114 &1661165149023311217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7285716141923657756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 783a3ab3ea8e5f945a18f53672e9e310, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: Skills
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[System.Boolean,
+        mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 1|System.Collections.Generic.GenericEqualityComparer`1[[System.String,
+        mscorlib]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: FallAttack
+    - Name: $v
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
 --- !u!1 &8181556587668462152
 GameObject:
   m_ObjectHideFlags: 0

@@ -62,22 +62,20 @@ public class BookUI : SerializedMonoBehaviour
     [Button]
     public void PageChange()
     {
-        CurrentPage++;
-        if (TextsUIWithMessage.Count < CurrentPage)
+        if (TextsUIWithMessage.Count > CurrentPage + 1)
         {
-            return;
+            CurrentPage++;
+            if (CurrentPage == 0)
+            {
+                FirstPageEvent.Invoke();
+            }
+            else if (CurrentPage == TextsUIWithMessage.Count)
+            {
+                LastPageEvent.Invoke();
+            }
+            WriteToPage();
+            PageChangeEvent.Invoke();
         }
-
-        if(CurrentPage == 0)
-        {
-            FirstPageEvent.Invoke();
-        }
-        else if(CurrentPage == TextsUIWithMessage.Count)
-        {
-            LastPageEvent.Invoke();
-        }
-        WriteToPage();
-        PageChangeEvent.Invoke();
     }
     public void WriteToPage()
     {
