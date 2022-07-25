@@ -39815,6 +39815,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8033252492943532977, guid: 7623668db133d24438b34b9ae947de5e, type: 3}
+      propertyPath: SkillExplanation
+      value: "\u7A7A\u4E2D\u306B\u3044\u308B\u72B6\u614B\u3067 S + \u653B\u6483 \u3067
+        \u843D\u4E0B\u653B\u6483\u3092\u3059\u308B\u3002\n\u9B54\u6CD5\u3092\u304B\u3051\u5408\u308F\u305B\u305F\u3053\u306E\u30B9\u30AD\u30EB\u306F\u3001
+        \u5E83\u7BC4\u56F2\u306E\u6CE2\u52D5\u3092\u5F15\u304D\u8D77\u3053\u3057\u3001\u6575\u3092\u4E00\u6589\u306B\u6392\u9664\u3059\u308B\u3002"
+      objectReference: {fileID: 0}
     - target: {fileID: 8033252492943532978, guid: 7623668db133d24438b34b9ae947de5e, type: 3}
       propertyPath: m_Name
       value: SkillBook

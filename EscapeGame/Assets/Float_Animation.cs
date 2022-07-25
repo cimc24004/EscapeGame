@@ -10,7 +10,7 @@ public class Float_Animation : MonoBehaviour
     void Start()
     {
         DefaultPosition = this.transform.position;
-        this.transform.DOMoveY(DefaultPosition.y + MoveRange, 1).SetEase(Ease.Linear).SetLoops(-1, LoopType.Yoyo);
+        this.transform.DOMoveY(DefaultPosition.y + MoveRange, 1).SetEase(Ease.Linear).SetLoops(-1, LoopType.Yoyo).SetLink(this.gameObject);
     }
 
     // Update is called once per frame

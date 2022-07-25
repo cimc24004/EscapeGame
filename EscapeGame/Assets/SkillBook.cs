@@ -16,6 +16,7 @@ public class SkillBook : MonoBehaviour
     private PlayerInput player_input;
     private bool CollisionMode;
     public bool SkillGetOnce = false;
+    private PlayerSkillManager player_skill_manager;
     // Start is called before the first frame update
     void Start()
     {
@@ -24,6 +25,7 @@ public class SkillBook : MonoBehaviour
         game_controller_script = GameController.GetComponent<GameControllerScript>();
         skill_book_UI = game_controller_script.SkillBookUI.GetComponent<SkillBookUI>();
         player_input = GameController.GetComponent<PlayerInput>();
+        player_skill_manager = Player.GetComponent<PlayerSkillManager>();
     }
 
     // Update is called once per frame
@@ -31,11 +33,8 @@ public class SkillBook : MonoBehaviour
     {
         if (CollisionMode)
         {
-            Debug.Log("Atatteru");
             if (player_input.currentActionMap["DecideUIAction"].triggered)
             {
-                Debug.Log("Triggered");
-
                 SkillGet();
             }
         }
@@ -43,10 +42,14 @@ public class SkillBook : MonoBehaviour
     public void SkillGet()
     {
         skill_book_UI.gameObject.SetActive(true);
+        skill_book_UI.Init();
         skill_book_UI.Write(GiveSkillName, SkillExplanation);
         skill_book_UI.AnimName = this.PlayerAnimName;
+        skill_book_UI.skill_book = this;
+        player_skill_manager.SkillAdd(GiveSkillName, true, SkillExplanation);
         SkillGetOnce = true;
     }
+
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
