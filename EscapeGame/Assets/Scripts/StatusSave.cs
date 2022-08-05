@@ -75,7 +75,10 @@ public class StatusSave : SerializedMonoBehaviour
         this.MaxHP = player_status.MaxHP;
         this.ItemsBelongingSave = player_belongings.items_and_count_save;
         this.SceneName = SceneManager.GetActiveScene().name;
-        this.MyPosition = Player.transform.position;
+        if(Player != null)
+        {
+            this.MyPosition = Player.transform.position;
+        }
         this.AlreadyRest = true;
     }
 

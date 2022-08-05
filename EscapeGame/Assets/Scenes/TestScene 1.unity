@@ -4892,6 +4892,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BookUI
       objectReference: {fileID: 0}
+    - target: {fileID: 2639859053402393089, guid: 87e3047a40f5d4049823555c7099fb9c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2639859053402393093, guid: 87e3047a40f5d4049823555c7099fb9c, type: 3}
       propertyPath: m_Pivot.x
       value: 0

@@ -20,7 +20,7 @@ public class HeroKnight_2_Controller : MonoBehaviour
 
     private EnemyStatus enemy_status;
     private SoundsController sounds_controller;
-    private bool AttackEnd = true;
+    public bool AttackEnd = true;
     private float Attack1StartFromAttack2TimeNow;
     private bool Attack2Mode = false;
     private float AttackAnimationTimeNow;

@@ -158,6 +158,7 @@ public class PlayerProController : MonoBehaviour
     private InputAction gard_action;
     public GameObject AttackSoundObject;
     private float GardAnimationEndTimeNow;
+    private PlayerSkillManager player_skill_manager;
     // Start is called before the first frame update
 
     void Start()
@@ -167,7 +168,7 @@ public class PlayerProController : MonoBehaviour
         camera_expansion = Maincamera.GetComponent<CameraExpansion>();
         player_status = this.gameObject.GetComponent<PlayerStatus>();
         chase_camera_to_player = Maincamera.GetComponent<ChaseCameraToPlayer>();
-
+        player_skill_manager = this.gameObject.GetComponent<PlayerSkillManager>();
         Attack1ColliderObject = player_status.AttackColiders[0];
         Attack2ColliderObject = player_status.AttackColiders[1];
         Attack3ColliderObject = player_status.AttackColiders[2];
@@ -281,38 +282,36 @@ public class PlayerProController : MonoBehaviour
                 rigid.velocity = Vector2.zero;
                 player_move_script.enabled = false;
             }
-            //ブロックしてたら
-            //player_move_script.PermitMove = false;
-            //if (!BlockOnceEvent)
-            //{
-            //    rigid.velocity = Vector2.zero;
-            //    BlockOnceEvent = true;
-            //}
-
-
         }
         if (AttackEnd){
             if(!ground_check_script.Ground){
-                if(player_move_script.y < 0 && attack_action.WasPressedThisFrame() && !AttackDownNow){
-                    //地面に接していない　かつ 落下攻撃キーをおしたら
-                    if(!AttackDownStartOnce){
-                        anim.SetBool("AttackDownEnd", false);
-                        player_move_script.PermitXMove = false;
-                        player_move_script.PermitMove = false;
-                        do_climb_player.HeadCheckScript.gameObject.SetActive(false);
-                        anim.SetTrigger("AttackDownStart");
-                        rigid.velocity = new Vector2(0, -AttackDownSpeed);
-                        AttackDownStartOnce = true;
-                        AttackDownAudioSource.PlayOneShot(AttackDownSoundsController.audios["AttackDown"]);
-                        BlockPermit = false;
-                        AttackPermit = false;
+                if (player_move_script.y < 0 && attack_action.WasPressedThisFrame() && !AttackDownNow)
+                {
+                    if (player_skill_manager.SkillCheck("落下攻撃"))
+                    {
+                        //地面に接していない　かつ 落下攻撃キーをおしたら
+                        if (!AttackDownStartOnce)
+                        {
+                            anim.SetBool("AttackDownEnd", false);
+                            player_move_script.PermitXMove = false;
+                            player_move_script.PermitMove = false;
+                            do_climb_player.HeadCheckScript.gameObject.SetActive(false);
+                            anim.SetTrigger("AttackDownStart");
+                            rigid.velocity = new Vector2(0, -AttackDownSpeed);
+                            AttackDownStartOnce = true;
+                            AttackDownAudioSource.PlayOneShot(AttackDownSoundsController.audios["AttackDown"]);
+                            BlockPermit = false;
+                            AttackPermit = false;
+                        }
+                        AttackDownOnce = false;
+                        AttackDownNow = true;
+                        anim.SetBool("AttackDown", true);
                     }
-                    AttackDownOnce = false;
-                    AttackDownNow = true;
-                    anim.SetBool("AttackDown", true);
+
                 }
             }
         }
+
 
         if(AttackDownNow){
             AttackDownObjectColOnTimeNow += Time.deltaTime;
@@ -425,38 +424,6 @@ public class PlayerProController : MonoBehaviour
 
             GardAnimationEndTimeNow = 0;
         }
-        //if (player_status.BlockMode)
-        //{
-        //    GardObject.SetActive(true);
-        //    if (attack_action.WasPressedThisFrame() && !ParryOnce)
-        //    {
-        //        // パリィボタンを押したら
-        //        if (GardParryAnimationEnd && ParryPermit && ParryMomentPermit)
-        //        {
-        //            anim.SetTrigger(animation_name_manager_player.ParryName);
-        //            GardParryAnimationEnd = false;
-        //            ParryMomentPermit = false;
-        //            GardParryMode = true;
-        //        }
-        //    }
-        //}
-        //if (gard_action.WasPressedThisFrame())
-        //{
-        //    if (player_status.SteminaCheck(stemina_value_set.stemina_value["GardAttacked"])){
-        //        if(BlockPermit){
-        //            if(!BlockOnce){
-        //                anim.SetTrigger(animation_name_manager_player.BlockName);
-        //                BlockOnce = true;
-        //            }
-        //            GardOn();
-        //        }
-        //    }else{
-        //        GardUp();
-        //    }
-        //}else if (gard_action.WasReleasedThisFrame())
-        //{
-        //    GardUp();
-        //}
 
         player_status.GardParryAnimationMode = this.GardParryMode;
 

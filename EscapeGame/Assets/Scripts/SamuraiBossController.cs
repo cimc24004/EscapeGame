@@ -313,6 +313,8 @@ public class SamuraiBossController : SerializedMonoBehaviour
 
     public void CreateSlashAttack(){
         GameObject SlashObject = Instantiate(Slash, SlashPosition.transform.position, Quaternion.identity);
+        SlashAttackScript slash_attack_script = SlashObject.GetComponent<SlashAttackScript>();
+        slash_attack_script.Direction = this.transform.position.x - Player.transform.position.x > 0 ? -1 : 1;
         slash_attack_collider_event = SlashObject.GetComponent<AttackColliderEvent>();
         slash_attack_collider_event.Attack = samurai_boss_status.Attack * 2;
         slash_attack_collider_event.KnockPower = samurai_boss_status.KnockPower;

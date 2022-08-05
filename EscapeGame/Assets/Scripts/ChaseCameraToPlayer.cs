@@ -63,6 +63,22 @@ public class ChaseCameraToPlayer : SerializedMonoBehaviour
         }
 
     }
+    public void MaxCameraPositionChange(string ChangeVector)
+    {
+        string[] vector = ChangeVector.Split(" ");
+        float x = vector[0] == "same" ? this.MaxPosition.x : float.Parse(vector[0]);
+        float y = vector[1] == "same" ? this.MaxPosition.y : float.Parse(vector[1]);
+        Vector2 target_vector = new Vector2(x, y);
+        this.MaxPosition = target_vector;
+    }
+    public void MinCameraPositionChange(string ChangeVector)
+    {
+        string[] vector = ChangeVector.Split(" ");
 
+        float x = vector[0] == "same" ? this.MinPosition.x : float.Parse(vector[0]);
+        float y = vector[1] == "same" ? this.MinPosition.y : float.Parse(vector[1]);
 
+        Vector2 target_vector = new Vector2(x, y);
+        this.MinPosition = target_vector;
+    }
 }
