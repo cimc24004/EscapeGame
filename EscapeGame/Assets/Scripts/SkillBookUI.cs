@@ -14,7 +14,6 @@ public class SkillBookUI : MonoBehaviour
     // Start is called before the first frame update
     private void Awake()
     {
-        player_move_permit = GameObject.FindWithTag("Player").GetComponent<CharactorMovePermit>();
     }
     void Start()
     {
@@ -30,7 +29,7 @@ public class SkillBookUI : MonoBehaviour
     }
     public void Init()
     {
-        Debug.Log("PlayerMovePermit: " + player_move_permit);
+        player_move_permit = GameObject.FindWithTag("Player").GetComponent<CharactorMovePermit>();
         player_move_permit.StopGO();
     }
     public void Close()

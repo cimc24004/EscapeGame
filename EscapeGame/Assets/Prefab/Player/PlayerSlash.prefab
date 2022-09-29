@@ -105,6 +105,7 @@ MonoBehaviour:
   FadeOutTime: 1
   speed: 4
   Direction: 0
+  DestroyMode: 1
 --- !u!114 &3083108618979788949
 MonoBehaviour:
   m_ObjectHideFlags: 0

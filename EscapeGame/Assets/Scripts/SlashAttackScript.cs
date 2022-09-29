@@ -4,8 +4,13 @@ using UnityEngine;
 using DG.Tweening;
 public class SlashAttackScript : MonoBehaviour
 {
+    public enum MoveMode
+    {
+        Rigid,
+        Transform
+    }
     public float FadeOutTime;
-
+    public MoveMode move_mode;
     public float speed;
 
     Rigidbody2D rigid;
@@ -17,7 +22,8 @@ public class SlashAttackScript : MonoBehaviour
     public int Direction;
 
     Vector2 DefaultLocalScale;
-
+    [Header("このオブジェクトを削除させるか否か")]
+    public bool DestroyMode = true;
     // Start is called before the first frame update
     void Start()
     {
@@ -34,15 +40,23 @@ public class SlashAttackScript : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
-
-        rigid.velocity = new Vector2(Direction * speed, rigid.velocity.y);
-        if(sprite_renderer !=  null){
+        if(move_mode == MoveMode.Rigid)
+        {
+            rigid.velocity = new Vector2(Direction * speed, rigid.velocity.y);
+        }else if(move_mode == MoveMode.Transform)
+        {
+            this.transform.Translate(new Vector2(Direction * speed, 0));
+        }
+        if (sprite_renderer !=  null){
             sprite_renderer.DOFade(0, FadeOutTime).SetLink(this.gameObject).SetEase(Ease.Linear).OnComplete(() => {
                 //player_move.RollPermit = true;
                 sprite_renderer.DOKill();
-                Destroy(this.gameObject);
+                if (DestroyMode)
+                {
+                    Destroy(this.gameObject);
+                }
             });
         }
     }

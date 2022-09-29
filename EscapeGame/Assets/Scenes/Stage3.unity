@@ -26679,6 +26679,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2388364605134502869, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: after_fade_event.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2388364605134502869, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: after_fade_event.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2388364605134502869, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: after_fade_event.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2388364605134502869, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: after_fade_event.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 2406716736315273295, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
       propertyPath: serializationData.Prefab
       value: 
@@ -26703,6 +26719,10 @@ PrefabInstance:
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 5393147912083015333, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+    - target: {fileID: 5678506974072579410, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5976825482067947452, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -26771,7 +26791,15 @@ PrefabInstance:
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 8882502305680014206, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8319403159436924044, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+    - {fileID: 4158502810256495377, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+    - {fileID: 5043536623194754086, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+    - {fileID: 6723422818543314891, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+    - {fileID: 6602136521106480857, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+    - {fileID: 4531014788644722878, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+    - {fileID: 720350000854017887, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+    - {fileID: 5163007971951259015, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
 --- !u!1 &797212058 stripped
 GameObject:
