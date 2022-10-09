@@ -515,6 +515,7 @@ GameObject:
   - component: {fileID: 5956823688844900388}
   - component: {fileID: 3206745554622945809}
   - component: {fileID: 6780630587997636824}
+  - component: {fileID: 1225599793955861599}
   m_Layer: 3
   m_Name: FireKnight
   m_TagString: Boss
@@ -744,6 +745,8 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+  ComboNames: []
+  ComboNameNow: 
 --- !u!70 &5956823688844900388
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -884,6 +887,170 @@ MonoBehaviour:
   HitEffectName: HitEffect2
   TakeHitName: TakeHit
   GardParrryName: GardParry
+--- !u!114 &1225599793955861599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6422002765701602672}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9745f1dbd830ddf42b2024066cce15ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: ComboNameWithAnimName
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[System.Collections.Generic.List`1[[System.String,
+        mscorlib]], mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 1|System.Collections.Generic.GenericEqualityComparer`1[[System.String,
+        mscorlib]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 4
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: ComboNoFire
+    - Name: $v
+      Entry: 7
+      Data: 2|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 1
+      Data: Attack_1
+    - Name: 
+      Entry: 1
+      Data: Attack_2
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: ComboWithFire
+    - Name: $v
+      Entry: 7
+      Data: 3|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 3
+    - Name: 
+      Entry: 1
+      Data: Attack_1
+    - Name: 
+      Entry: 1
+      Data: Attack_2
+    - Name: 
+      Entry: 1
+      Data: Attack_3_Fire
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: ComboWithFireOUGI
+    - Name: $v
+      Entry: 7
+      Data: 4|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 4
+    - Name: 
+      Entry: 1
+      Data: Attack_1
+    - Name: 
+      Entry: 1
+      Data: Attack_2
+    - Name: 
+      Entry: 1
+      Data: Attack_3_Fire
+    - Name: 
+      Entry: 1
+      Data: Attack_4_Fire_OUGI
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: ComboNoFire2
+    - Name: $v
+      Entry: 7
+      Data: 5|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 4
+    - Name: 
+      Entry: 1
+      Data: Attack_2
+    - Name: 
+      Entry: 1
+      Data: Attack_2
+    - Name: 
+      Entry: 1
+      Data: Attack_1
+    - Name: 
+      Entry: 1
+      Data: Attack_2
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
 --- !u!1 &8457827315695337628
 GameObject:
   m_ObjectHideFlags: 0

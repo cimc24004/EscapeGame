@@ -2246,6 +2246,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1225599793955861599, guid: 796408b61c73077479930dfe472f51a4, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 1225599793955861599, guid: 796408b61c73077479930dfe472f51a4, type: 3}
     - target: {fileID: 1464185940206297592, guid: 796408b61c73077479930dfe472f51a4, type: 3}
       propertyPath: StartHideMe
       value: 1
@@ -2633,6 +2637,14 @@ PrefabInstance:
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 3113763307384785891, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+    - target: {fileID: 3395075498600723544, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -182.37012
+      objectReference: {fileID: 0}
+    - target: {fileID: 3395075498600723544, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -60.243896
+      objectReference: {fileID: 0}
     - target: {fileID: 4430876749837580490, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
       propertyPath: serializationData.Prefab
       value: 

@@ -623,7 +623,6 @@ public class PlayerProController : MonoBehaviour
         player_status.BlockMode = false;
         // BlockOnce = false;
         // player_move_script.JumpNow = false;
-        Debug.Log("GardUP-----------------------------------------------");
         player_status.BlockDefenseHere = false;
         AttackPermit = true;
         player_status.NextAttackedNone = false;
@@ -702,7 +701,6 @@ public class PlayerProController : MonoBehaviour
         tweener.Kill();
         rigid.gravityScale = 0;
         player_move_script.PermitXMove = false;
-        Debug.Log("rigid.gravityScale----------------------");
         effect_manager.EffectHide(EffectManager.EffectMode.Store);
         player_move_script.enabled = true;
         anim.SetBool(animation_name_manager_player.StoreName, false);
@@ -712,7 +710,6 @@ public class PlayerProController : MonoBehaviour
         if(ground_check_script.Ground){
             if(AttackEnd && AttackPermit){
                 //普通の攻撃をするだけ。
-                Debug.Log("AttackName: " + AttackNamesOrder[AttackNowCount]);
                 anim.SetTrigger(AttackNamesOrder[AttackNowCount]);
                 player_status.SteminaRangeSet(stemina_value_set.stemina_value["NormalAttack"]);
             }
@@ -728,7 +725,6 @@ public class PlayerProController : MonoBehaviour
     }
     public void AttackedEvent(){
         GardUp();
-        Debug.Log("AttackedEvent__?????");
         GardObject.SetActive(false);
     }
 
