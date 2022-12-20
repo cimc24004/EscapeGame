@@ -65,7 +65,7 @@ public class GardObjectColliderScript : MonoBehaviour
 
         if (collision.gameObject.tag == "AttackColliderObject")
         {
-            
+            Debug.Log("AttackColliderObjectにあたったGard");
             attack_colider_event = collision.gameObject.GetComponent<AttackColliderEvent>();
             TargetColliderObject = attack_colider_event.MyParent;
 
@@ -76,6 +76,7 @@ public class GardObjectColliderScript : MonoBehaviour
                 {
                     // player_status.BlockDefenseHere = true;
                 }
+                Debug.Log("BossかEnemyにあたった縦");
                 player_status.GardAttacked(player_status.transform.localScale.x * -1, attack_colider_event.Attack);
                 GardCollider = true;
             }

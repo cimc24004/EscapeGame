@@ -8,8 +8,8 @@ using DG.Tweening;
 using Sirenix.OdinInspector;
 public class BossStatus : SerializedMonoBehaviour
 {
-    Animator anim;
-    Rigidbody2D rigid;
+    private Animator anim;
+    private Rigidbody2D rigid;
     public float HP;
     public float Attack;
 
@@ -43,8 +43,6 @@ public class BossStatus : SerializedMonoBehaviour
 
     public float ChangeAttackedModeTime = 0.8f;
 
-    public bool Blinking;
-    Tweener tweener;
 
     HitEffectActiveScript hit_effect_active_script;
 
@@ -105,9 +103,13 @@ public class BossStatus : SerializedMonoBehaviour
     void Update()
     {
         if(HP <= 0){
-            Dead();
+            if (!Death)
+            {
+                Debug.Log("Death---------IKKAI");
+                anim.SetTrigger("Death");
+                this.gameObject.tag = "Untagged";
+            }
             UpdateHPDeathEvent.Invoke();
-            // boss_controller_event.BossDeathEventInvoke();
             Death = true;
         }
         if(Death){
@@ -115,10 +117,6 @@ public class BossStatus : SerializedMonoBehaviour
             if(audio_source != null && DeathClip != null){
                 audio_source.PlayOneShot(DeathClip);
             }
-        }
-        if(Blinking){
-            // StartCoroutine(BlinkingChange(AttackedPermitTime));
-            Blinking = false;
         }
 
         if(ParriedEventStart){
@@ -136,14 +134,7 @@ public class BossStatus : SerializedMonoBehaviour
         }
 
     }
-    public void Dead()
-    {
-        anim.SetTrigger(DeadAnimationName);
-
-
-        this.gameObject.tag = "Untagged";
-    }
-    public void Deaded(float destroy_time)
+    public void DestroyAfterDeaded(float destroy_time)
     {
         Debug.Log("----------DEADED-------------");
         anim.enabled = false;
@@ -167,7 +158,6 @@ public class BossStatus : SerializedMonoBehaviour
             HpImageInto.fillAmount = HP / MaxHP;
         }
 
-        Blinking = true;
 
         anim.SetTrigger(HurtAnimationName);
         StartCoroutine(AttackedModeChange(false, ChangeAttackedModeTime));
@@ -178,14 +168,6 @@ public class BossStatus : SerializedMonoBehaviour
     private IEnumerator AttackedModeChange(bool change, float time){
         yield return new WaitForSeconds(time);
         AttackedMode = change;
-    }
-
-    private IEnumerator BlinkingChange(float time){
-        tweener = this.gameObject.GetComponent<SpriteRenderer>().DOFade(0.5f, 0.07f).SetEase(Ease.Linear).SetLink(this.gameObject).SetLoops(-1, LoopType.Yoyo);
-        yield return new WaitForSeconds(time);
-        tweener.Kill();
-        tweener = this.gameObject.GetComponent<SpriteRenderer>().DOFade(1, 0f).SetEase(Ease.Linear).SetLink(this.gameObject);
-        Blinking = false;
     }
 
     private IEnumerator AttackedPermitModeChange(bool change, float time){

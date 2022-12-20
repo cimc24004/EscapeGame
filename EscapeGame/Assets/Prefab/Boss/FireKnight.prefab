@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4327007549488023719}
   m_Layer: 0
   m_Name: AttackCollider_4
-  m_TagString: Untagged
+  m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -134,11 +134,11 @@ MonoBehaviour:
   Attack: 0
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
-  EnemyObject: {fileID: 0}
-  attack_collider_get_script: {fileID: 0}
+  EnemyObject: {fileID: 6422002765701602672}
+  attack_collider_get_script: {fileID: 6656585061226959851}
   CollisionStayMode: 0
   AwakingMode: 0
-  MyParent: {fileID: 0}
+  MyParent: {fileID: 6422002765701602672}
 --- !u!1 &1838632609718648239
 GameObject:
   m_ObjectHideFlags: 0
@@ -153,7 +153,7 @@ GameObject:
   - component: {fileID: 2657778954045338749}
   m_Layer: 0
   m_Name: AttackCollider_3
-  m_TagString: Untagged
+  m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -273,11 +273,11 @@ MonoBehaviour:
   Attack: 0
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
-  EnemyObject: {fileID: 0}
-  attack_collider_get_script: {fileID: 0}
+  EnemyObject: {fileID: 6422002765701602672}
+  attack_collider_get_script: {fileID: 6656585061226959851}
   CollisionStayMode: 0
   AwakingMode: 0
-  MyParent: {fileID: 0}
+  MyParent: {fileID: 6422002765701602672}
 --- !u!1 &2011239448024349634
 GameObject:
   m_ObjectHideFlags: 0
@@ -373,7 +373,7 @@ GameObject:
   - component: {fileID: 9067242217234797992}
   m_Layer: 0
   m_Name: AttackCollider_1
-  m_TagString: Untagged
+  m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -493,11 +493,11 @@ MonoBehaviour:
   Attack: 0
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
-  EnemyObject: {fileID: 0}
-  attack_collider_get_script: {fileID: 0}
+  EnemyObject: {fileID: 6422002765701602672}
+  attack_collider_get_script: {fileID: 6656585061226959851}
   CollisionStayMode: 0
   AwakingMode: 0
-  MyParent: {fileID: 0}
+  MyParent: {fileID: 6422002765701602672}
 --- !u!1 &6422002765701602672
 GameObject:
   m_ObjectHideFlags: 0
@@ -516,6 +516,7 @@ GameObject:
   - component: {fileID: 3206745554622945809}
   - component: {fileID: 6780630587997636824}
   - component: {fileID: 1225599793955861599}
+  - component: {fileID: 6656585061226959851}
   m_Layer: 3
   m_Name: FireKnight
   m_TagString: Boss
@@ -651,6 +652,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 3
   MoveMode: 0
+  MomentMoveMode: 1
   ground_check_script: {fileID: 4068933861020435308}
 --- !u!114 &5303139328374092548
 MonoBehaviour:
@@ -747,6 +749,7 @@ MonoBehaviour:
       Data: 
   ComboNames: []
   ComboNameNow: 
+  NextAttackColliderHideMeasureMode: 0
 --- !u!70 &5956823688844900388
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -805,7 +808,6 @@ MonoBehaviour:
   AttackedPermitTime: 0.5
   AttackedPermitTimeInit: 0
   ChangeAttackedModeTime: 0.8
-  Blinking: 0
   Death: 0
   UpdateHPDeathEvent:
     m_PersistentCalls:
@@ -1051,6 +1053,19 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+--- !u!114 &6656585061226959851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6422002765701602672}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0857799b295467c4ea16be49ac6e2fd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AttackColliderMode: 0
 --- !u!1 &8457827315695337628
 GameObject:
   m_ObjectHideFlags: 0
@@ -1065,7 +1080,7 @@ GameObject:
   - component: {fileID: 1464185940206297592}
   m_Layer: 0
   m_Name: AttackCollider_2
-  m_TagString: Untagged
+  m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1185,11 +1200,11 @@ MonoBehaviour:
   Attack: 0
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
-  EnemyObject: {fileID: 0}
-  attack_collider_get_script: {fileID: 0}
+  EnemyObject: {fileID: 6422002765701602672}
+  attack_collider_get_script: {fileID: 6656585061226959851}
   CollisionStayMode: 0
   AwakingMode: 0
-  MyParent: {fileID: 0}
+  MyParent: {fileID: 6422002765701602672}
 --- !u!1001 &2836049811300516110
 PrefabInstance:
   m_ObjectHideFlags: 0

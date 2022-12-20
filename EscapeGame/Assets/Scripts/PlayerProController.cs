@@ -41,11 +41,6 @@ public class PlayerProController : MonoBehaviour
 
     private float attack_down_object_anim_time;
     private bool AttackDownOnce = false;
-    public KeyCode AttackKey;
-    public KeyCode GardKey;
-    public KeyCode SpecialAttackKey;
-    public KeyCode AttackDownKey;
-    public KeyCode GardParryKey;
     private SoundChnageAttack SoundChangeAttack;
 
 
@@ -395,10 +390,6 @@ public class PlayerProController : MonoBehaviour
             }
         }
 
-        if (Input.GetKeyDown(SpecialAttackKey) && !player_status.SpecialAttackMode && player_status.SpecialAttackPermit)
-        {
-            AwakingGoPlayer();
-        }
         if(player_status.Death){
             if(Time.timeScale == 0.5f){
                 Time.timeScale = 1;

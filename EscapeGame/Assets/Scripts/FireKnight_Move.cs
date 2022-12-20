@@ -7,6 +7,7 @@ public class FireKnight_Move : MonoBehaviour
     private Rigidbody2D rigid;
     public float speed;
     public bool MoveMode;
+    public bool MomentMoveMode = true;
     private int DirectionToPlayer;
     private GameObject Player;
     private Animator anim;
@@ -34,11 +35,14 @@ public class FireKnight_Move : MonoBehaviour
         }
         this.transform.localScale = new Vector2(DefaultLocalScale.x * DirectionToPlayer, DefaultLocalScale.y);
 
-        if (MoveMode)
+        if (MoveMode && MomentMoveMode)
         {
             rigid.velocity = new Vector2(DirectionToPlayer * speed, rigid.velocity.y);
+        }else if (!MomentMoveMode)
+        {
+            rigid.velocity = new Vector2(0 * speed, rigid.velocity.y);
         }
-        else
+        else if(!MoveMode)
         {
             rigid.velocity = new Vector2(0 * speed, rigid.velocity.y);
         }
