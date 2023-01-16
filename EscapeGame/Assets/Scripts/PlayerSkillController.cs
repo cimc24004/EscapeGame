@@ -13,6 +13,7 @@ public class PlayerSkillController : SerializedMonoBehaviour
     private GameObject game_controller;
     public SlashSkill slash_skill;
     private Animator anim;
+    private CharactorMovePermit player_move_permit;
     private void Start()
     {
         player_controller = this.gameObject.GetComponent<PlayerProController>();
@@ -20,7 +21,7 @@ public class PlayerSkillController : SerializedMonoBehaviour
         game_controller = GameObject.FindWithTag("GameController");
         player_input = game_controller.GetComponent<PlayerInput>();
         anim = this.gameObject.GetComponent<Animator>();
-
+        player_move_permit = this.gameObject.GetComponent<CharactorMovePermit>();
     }
 
     private void Update()
@@ -42,6 +43,7 @@ public class PlayerSkillController : SerializedMonoBehaviour
                 slash_skill.SlashChargeEffect.gameObject.SetActive(true);
                 if (!slash_skill.slash_charge_audio_play_once)
                 {
+                    player_move_permit.StopGO();
                     slash_skill.SlashChargeAudioSource.clip = slash_skill.SlashChargeClip;
                     slash_skill.SlashChargeAudioSource.Play();
                     slash_skill.slash_charge_audio_play_once = true;
@@ -76,10 +78,9 @@ public class PlayerSkillController : SerializedMonoBehaviour
                 slash_skill.SlashAttackingWhileTimeNow += Time.deltaTime;
                 if (!slash_skill.slash_attack_audio_play_once)
                 {
-                    Debug.Log("SlashSkillSlashAttackAudioPlayOnce----------------");
+                    anim.SetTrigger("Attack2");
                     slash_skill.slash_attack_audio_base.audio_clip = slash_skill.SlashAttackAfterChargeClip;
                     slash_skill.slash_attack_audio_base.DestroyTime = 2;
-
                     slash_skill.slash_attack_audio_base.Create();
                     slash_skill.slash_attack_audio_play_once = true;
                 }
@@ -94,6 +95,7 @@ public class PlayerSkillController : SerializedMonoBehaviour
                 }
                 if(slash_skill.SlashAttackingWhileTimeNow > 1)
                 {
+                    player_move_permit.MoveGO();
                     slash_skill.SlashAttackStartMode = false;
                 }
             }

@@ -130,7 +130,6 @@ MonoBehaviour:
   Attackto_or: 1
   mine_status: 1
   parent_tag: 
-  KnockPower: {x: 0, y: 0}
   Attack: 0
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
@@ -269,7 +268,6 @@ MonoBehaviour:
   Attackto_or: 1
   mine_status: 1
   parent_tag: 
-  KnockPower: {x: 0, y: 0}
   Attack: 0
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
@@ -489,7 +487,6 @@ MonoBehaviour:
   Attackto_or: 1
   mine_status: 1
   parent_tag: 
-  KnockPower: {x: 0, y: 0}
   Attack: 0
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
@@ -1223,8 +1220,7 @@ MonoBehaviour:
   Attackto_or: 1
   mine_status: 1
   parent_tag: 
-  KnockPower: {x: 0, y: 0}
-  Attack: 0.01
+  Attack: 0.5
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 6422002765701602672}
