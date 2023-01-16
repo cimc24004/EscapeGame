@@ -40,7 +40,6 @@ public class PlayerStatus : SerializedMonoBehaviour
     public bool BlockMode;
     public bool AttackedPermit = true;
 
-    public Vector2 KnockPower;
     Animator anim;
     Rigidbody2D rigid;
     public bool animation_mode = false;
@@ -62,7 +61,6 @@ public class PlayerStatus : SerializedMonoBehaviour
     public bool SpecialAttackPermit = true;
 
     public float InitAttack;
-    private Vector2 KnockPower_hi = Vector2.zero;
 
     public bool DeadEvent = true;
     public float Defense;
@@ -79,7 +77,6 @@ public class PlayerStatus : SerializedMonoBehaviour
     public GameObject DownAttackCollider;
     public Animator UseEffectAnim;
     private bool UseEffectAnimOnce;
-    public Vector2 DownAttackKnockPower;
     private HitEffectActiveScript hit_effect_active_script;
 
     public bool GardParryAnimationMode;
@@ -109,11 +106,6 @@ public class PlayerStatus : SerializedMonoBehaviour
     private float ItemUsedEffectMeasureTimeNow = 0;
     private bool ItemUsedEffectStart;
     private string ItemUsedEffectName = "";
-    [Button]
-    void AttackedGOGO(float Attacked, Vector2 te){
-        this.Attacked(Attacked, te);
-    }
-
     // Start is called before the first frame update
     void Start()
     {
@@ -152,11 +144,9 @@ public class PlayerStatus : SerializedMonoBehaviour
         foreach(GameObject collider_event in AttackColiders){
             AttackColliderEvent attack_collider_event_script = collider_event.GetComponent<AttackColliderEvent>();
             attack_collider_event_script.Attack = Attack;
-            attack_collider_event_script.KnockPower = KnockPower;
         }
         AttackColliderEvent DownAttackColliderEvent = DownAttackCollider.GetComponent<AttackColliderEvent>();
         DownAttackColliderEvent.Attack = DownAttack;
-        DownAttackColliderEvent.KnockPower = DownAttackKnockPower;
         MaxHP = HP;
 
 
@@ -216,7 +206,7 @@ public class PlayerStatus : SerializedMonoBehaviour
             if(this.transform.position.y < DeadTransformPositionY)
             {
                 charactor_move_permit.StopGO();
-                Attacked(HP, new Vector2(0,0));
+                Attacked(HP);
             }
         }
         stemina_increase_time_now += Time.deltaTime;
@@ -349,7 +339,7 @@ public class PlayerStatus : SerializedMonoBehaviour
         return false;
     }
 
-    public void Attacked(float down, Vector2 KnockPower)
+    public void Attacked(float down)
     {
         if(!AttackedPermit){
             return;
@@ -357,7 +347,7 @@ public class PlayerStatus : SerializedMonoBehaviour
         if(!NextAttackedNone){
 
             //anim.SetBool("IdleBlock", false);
-            StartCoroutine(TimeWaitAttacked(down, KnockPower));
+            StartCoroutine(TimeWaitAttacked(down));
         }
         
         if(NextAttackedNone){
@@ -380,7 +370,7 @@ public class PlayerStatus : SerializedMonoBehaviour
     }
     
 
-    public IEnumerator TimeWaitAttacked(float down, Vector2 KnockPower){
+    public IEnumerator TimeWaitAttacked(float down){
         yield return null;
         AttackedThrough = true;
         
@@ -410,7 +400,6 @@ public class PlayerStatus : SerializedMonoBehaviour
             }
 
             StartCoroutine(AnimationTimeChange());
-            rigid.AddForce(new Vector2(-1 * this.transform.localScale.x * KnockPower.x, KnockPower.y));
         }
         
         

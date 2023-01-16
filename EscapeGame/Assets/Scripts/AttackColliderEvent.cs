@@ -26,7 +26,6 @@ public class AttackColliderEvent : MonoBehaviour
     public MineStatus mine_status;
     public string parent_tag;
 
-    public Vector2 KnockPower;
 
     public float Attack;
 
@@ -35,11 +34,9 @@ public class AttackColliderEvent : MonoBehaviour
 
     BoxCollider2D boxCollider;
     PlayerSwordManControllerScript PlayerControllerScript;
-    PlayerGunManControllerScript PlayerGunManControllerScript;
 
     EnemyBossSimilarPlayerControllerScript EnemyBossSimilarPlayerControllerScript;
     PlayerStatus player_status;
-    PlayerStatusGunMan player_status_gun_man;
 
     EnemyStatus enemy_status;
 
@@ -92,7 +89,6 @@ public class AttackColliderEvent : MonoBehaviour
             {
                 // this.gameObject.SetActive(false);
                 player_status = Player.GetComponent<PlayerStatus>();
-                player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
             }
         }else if(AttackToOr.Player == Attackto_or)
         {
@@ -116,13 +112,11 @@ public class AttackColliderEvent : MonoBehaviour
         if(MyParent != null){
             ParentLocalScale = MyParent.transform.localScale;
         }
-        if (PlayerControllerScript == null && player_status == null && PlayerGunManControllerScript == null && player_status_gun_man == null)
+        if (PlayerControllerScript == null && player_status == null)
         {
             Player = GameObject.FindWithTag("Player");
             player_status = Player.GetComponent<PlayerStatus>();
-            player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
             PlayerControllerScript = Player.GetComponent<PlayerSwordManControllerScript>();
-            PlayerGunManControllerScript = Player.GetComponent<PlayerGunManControllerScript>();
 
         }
     }
@@ -149,7 +143,7 @@ public class AttackColliderEvent : MonoBehaviour
                         }
 
                         AttackedPermitTimeChange(0, ref enemy_status.AttackedPermitTime, enemy_status.AttackedPermitTimeInit);
-                        enemy_status.Attacked(Attack, KnockPower);
+                        enemy_status.Attacked(Attack);
                     }
                 }
                 if (collision.CompareTag("Boss"))
@@ -169,28 +163,23 @@ public class AttackColliderEvent : MonoBehaviour
                     // SimilarBossPlayerĚU
                     PlayerStatus player_status = collision.gameObject.GetComponent<PlayerStatus>();
                     
-                    PlayerStatusGunMan player_status_gun_man = collision.gameObject.GetComponent<PlayerStatusGunMan>();
                     if(player_status != null)
                     {
                         if (!player_status.BlockDefenseHere)
                         {
-                            player_status.Attacked(Attack, KnockPower);
+                            player_status.Attacked(Attack);
 
                         }
 
                         player_status.BlockDefenseHere = false;
 
-
-
-                    }else if(player_status_gun_man != null){                        
-                        player_status_gun_man.Attacked(Attack, KnockPower);
                     }
 
                 }else if(collision.CompareTag("Friend")){
                     OnHittingFunction.Invoke();
                     FriendStatus friend_status = collision.gameObject.GetComponent<FriendStatus>();
                     if(friend_status != null){
-                        friend_status.Attacked(Attack, KnockPower);
+                        friend_status.Attacked(Attack);
                     }
                 }
             }
@@ -204,22 +193,18 @@ public class AttackColliderEvent : MonoBehaviour
                         enemy_status = EnemyObject.GetComponent<EnemyStatus>();
                         //EnemyĚU
                         PlayerStatus player_status = collision.gameObject.GetComponent<PlayerStatus>();
-                        player_status_gun_man = collision.gameObject.GetComponent<PlayerStatusGunMan>();
                         if(player_status != null)
                         {
                             if (!player_status.BlockDefenseHere)
                             {
-                                player_status.Attacked(Attack, KnockPower);
+                                player_status.Attacked(Attack);
                             }
-                        }else if(player_status_gun_man != null)
-                        {
-                            player_status_gun_man.Attacked(Attack, KnockPower);
                         }
 
                     }else if(collision.CompareTag("Friend")){
                         FriendStatus friend_status = collision.gameObject.GetComponent<FriendStatus>();
                         if(friend_status != null){
-                            friend_status.Attacked(Attack, KnockPower);
+                            friend_status.Attacked(Attack);
                         }
                     }
                 }
@@ -235,11 +220,11 @@ public class AttackColliderEvent : MonoBehaviour
             EnemyStatus enemy_status = collision.gameObject.GetComponent<EnemyStatus>();
             if(player_status != null)
             {
-                player_status.Attacked(Attack, Vector2.zero);
+                player_status.Attacked(Attack);
             }
             if(enemy_status != null)
             {
-                enemy_status.Attacked(Attack, Vector2.zero);
+                enemy_status.Attacked(Attack);
             }
         }
         if (mine_status == MineStatus.Enemy)
@@ -259,23 +244,19 @@ public class AttackColliderEvent : MonoBehaviour
                     //EnemyĚU
                     Debug.Log("EnemyからみてPlayerをずっと攻撃していますー");
                     PlayerStatus player_status = collision.gameObject.GetComponent<PlayerStatus>();
-                    player_status_gun_man = collision.gameObject.GetComponent<PlayerStatusGunMan>();
                     if(player_status != null)
                     {
                         if (!player_status.BlockDefenseHere)
                         {
-                            player_status.Attacked(Attack, KnockPower);
+                            player_status.Attacked(Attack);
                         }
-                    }else if(player_status_gun_man != null)
-                    {
-                        player_status_gun_man.Attacked(Attack, KnockPower);
                     }
 
                 }else if(collision.CompareTag("Friend")){
                     OnHittingFunction.Invoke();
                     FriendStatus friend_status = collision.gameObject.GetComponent<FriendStatus>();
                     if(friend_status != null){
-                        friend_status.Attacked(Attack, KnockPower);
+                        friend_status.Attacked(Attack);
                     }
                 }
             }
@@ -296,7 +277,7 @@ public class AttackColliderEvent : MonoBehaviour
                     }
 
                     AttackedPermitTimeChange(0, ref enemy_status.AttackedPermitTime, enemy_status.AttackedPermitTimeInit);
-                    enemy_status.Attacked(Attack, KnockPower);
+                    enemy_status.Attacked(Attack);
                 }
             }
             if (collision.CompareTag("Boss"))
@@ -322,7 +303,7 @@ public class AttackColliderEvent : MonoBehaviour
                     Debug.Log("BossからみてPlayerをずっと攻撃していますー");
                     if (!player_status.BlockDefenseHere)
                     {
-                        player_status.Attacked(Attack, KnockPower);
+                        player_status.Attacked(Attack);
 
                     }
 
@@ -330,14 +311,12 @@ public class AttackColliderEvent : MonoBehaviour
 
 
 
-                }else if(player_status_gun_man != null){
-                    player_status_gun_man.Attacked(Attack, KnockPower);
                 }
             }else if(collision.CompareTag("Friend")){
                 OnHittingFunction.Invoke();
                 FriendStatus friend_status = collision.gameObject.GetComponent<FriendStatus>();
                 if(friend_status != null){
-                    friend_status.Attacked(Attack, KnockPower);
+                    friend_status.Attacked(Attack);
                 }
             }
         }

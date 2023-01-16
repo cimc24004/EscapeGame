@@ -12,11 +12,9 @@ public class BossStatusSimilarPlayer : MonoBehaviour
 
     public Image HpImageInto;
     PlayerSwordManControllerScript PlayerSwordManControllerScript;
-    PlayerGunManControllerScript PlayerGunManControllerScript;
     EnemyBossSimilarPlayerMoveScript enemy_boss_move;
     EnemyBossSimilarPlayerControllerScript enemy_boss_controller;
     PlayerStatus player_status;
-    PlayerStatusGunMan player_status_gun_man;
     AudioPlayScript audio_play_script;
     public GameObject GardSoundObject;
 
@@ -48,7 +46,6 @@ public class BossStatusSimilarPlayer : MonoBehaviour
         rigid = GetComponent<Rigidbody2D>();
         Player = GameObject.FindWithTag("Player");
         PlayerSwordManControllerScript = Player.GetComponent<PlayerSwordManControllerScript>();
-        PlayerGunManControllerScript = Player.GetComponent<PlayerGunManControllerScript>();
         
         enemy_boss_move = this.gameObject.GetComponent<EnemyBossSimilarPlayerMoveScript>();
         enemy_boss_controller = this.gameObject.GetComponent<EnemyBossSimilarPlayerControllerScript>();
@@ -61,7 +58,6 @@ public class BossStatusSimilarPlayer : MonoBehaviour
             Debug.Log("AttackColider --alllll");
             AttackColliderEvent attack_colider_event = AttackColider.GetComponent<AttackColliderEvent>();
             attack_colider_event.Attack = this.Attack;
-            attack_colider_event.KnockPower = this.KnockPower;
         }
     }
 
@@ -122,7 +118,6 @@ public class BossStatusSimilarPlayer : MonoBehaviour
         if(HpImageInto != null){
             HpImageInto.fillAmount = HP / 100.0f;
         }
-        rigid.AddForce(new Vector2(this.gameObject.transform.localScale.x * player_status.KnockPower.x, player_status.KnockPower.y));
         
     }
     void Dead()

@@ -64,7 +64,6 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
 
     GameObject Player;
     PlayerSwordManControllerScript player_controller;
-    PlayerGunManControllerScript player_gun_man_controller;
 
     AttackColliderGetScript attack_collider_get;
 
@@ -98,7 +97,6 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
         hit_effect_active_script = this.gameObject.GetComponent<HitEffectActiveScript>();
 
         player_controller = Player.GetComponent<PlayerSwordManControllerScript>();
-        player_gun_man_controller = Player.GetComponent<PlayerGunManControllerScript>();
         similar_boss_move_script = GetComponent<EnemyBossSimilarPlayerMoveScript>();
         attack_collider_get = this.gameObject.GetComponent<AttackColliderGetScript>();
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
@@ -158,17 +156,6 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
             if(player_controller != null)
             {
                 if (!player_controller.AttackEnd)
-                {
-                    //�߂����A�������������U�����Ă��Ă�����K�[�h����(Random��)
-                    int r = Random.Range(1, 10);
-                    if (r == 1)
-                    {
-                        BlockGo = true;
-                    }
-                }
-            }else if(player_gun_man_controller != null)
-            {
-                if (!player_gun_man_controller.AttackEnd)
                 {
                     //�߂����A�������������U�����Ă��Ă�����K�[�h����(Random��)
                     int r = Random.Range(1, 10);

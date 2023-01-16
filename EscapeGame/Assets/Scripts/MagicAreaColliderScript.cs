@@ -89,8 +89,7 @@ public class MagicAreaColliderScript : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D other) {
         if(other.gameObject.tag == "Player"){
-            Debug.Log("-----------------PLAYER");
-            player_status.Attacked(1f, Vector2.zero);
+            player_status.Attacked(1f);
             Collider = true;
         }
     }

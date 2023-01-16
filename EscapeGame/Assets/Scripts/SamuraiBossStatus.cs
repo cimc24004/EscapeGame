@@ -23,7 +23,6 @@ public class SamuraiBossStatus : MonoBehaviour
     {
         foreach(GameObject AttackCollider in AttackColliders){
             AttackColliderEvent attack_collider_event = AttackCollider.GetComponent<AttackColliderEvent>();
-            attack_collider_event.KnockPower = this.KnockPower;
             attack_collider_event.Attack = this.Attack;
         }
     }

@@ -22,7 +22,6 @@ public class FriendStatus : MonoBehaviour
         foreach(GameObject AttackCollider in AttackColliders){
             AttackColliderEvent attack_collider_event = AttackCollider.GetComponent<AttackColliderEvent>();
             attack_collider_event.Attack = Attack;
-            attack_collider_event.KnockPower = KnockPower;
         }
     }
 
@@ -34,7 +33,7 @@ public class FriendStatus : MonoBehaviour
         }
     }
 
-    public void Attacked(float Attacked, Vector2 KnockPower){
+    public void Attacked(float Attacked){
         //攻撃されたときの関数
         float Damage = Attacked - this.Defense;
 

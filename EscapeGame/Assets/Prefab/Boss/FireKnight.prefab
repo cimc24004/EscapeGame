@@ -809,9 +809,24 @@ MonoBehaviour:
   AttackedPermitTimeInit: 0
   ChangeAttackedModeTime: 0.8
   Death: 0
-  UpdateHPDeathEvent:
+  FinishedAnimAfterDeaded:
     m_PersistentCalls:
       m_Calls: []
+  UpdateHPDeathEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3173300912966877177}
+        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   ParriedStartEvent:
     m_PersistentCalls:
       m_Calls:
@@ -831,6 +846,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
         m_MethodName: set_enabled
         m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 5303139328374092548}
+        m_TargetAssemblyTypeName: FireKnight_Controller, Assembly-CSharp
+        m_MethodName: AttackReset
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1197,12 +1224,12 @@ MonoBehaviour:
   mine_status: 1
   parent_tag: 
   KnockPower: {x: 0, y: 0}
-  Attack: 0
+  Attack: 0.01
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
   EnemyObject: {fileID: 6422002765701602672}
   attack_collider_get_script: {fileID: 6656585061226959851}
-  CollisionStayMode: 0
+  CollisionStayMode: 1
   AwakingMode: 0
   MyParent: {fileID: 6422002765701602672}
 --- !u!1001 &2836049811300516110

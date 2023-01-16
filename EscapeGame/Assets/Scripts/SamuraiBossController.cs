@@ -317,7 +317,6 @@ public class SamuraiBossController : SerializedMonoBehaviour
         slash_attack_script.Direction = this.transform.position.x - Player.transform.position.x > 0 ? -1 : 1;
         slash_attack_collider_event = SlashObject.GetComponent<AttackColliderEvent>();
         slash_attack_collider_event.Attack = samurai_boss_status.Attack * 2;
-        slash_attack_collider_event.KnockPower = samurai_boss_status.KnockPower;
         slash_attack_collider_event.EnemyObject = this.gameObject;
         slash_attack_collider_event.MyParent = this.gameObject;
     }

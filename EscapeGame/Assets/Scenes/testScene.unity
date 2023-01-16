@@ -2304,6 +2304,11 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &1257905357 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6422002765701602672, guid: 796408b61c73077479930dfe472f51a4, type: 3}
+  m_PrefabInstance: {fileID: 1277031671}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1277031671
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2331,6 +2336,22 @@ PrefabInstance:
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 3206745554622945809, guid: 796408b61c73077479930dfe472f51a4, type: 3}
+    - target: {fileID: 3206745554622945809, guid: 796408b61c73077479930dfe472f51a4, type: 3}
+      propertyPath: UpdateHPDeathEvent.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3206745554622945809, guid: 796408b61c73077479930dfe472f51a4, type: 3}
+      propertyPath: UpdateHPDeathEvent.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1257905357}
+    - target: {fileID: 3206745554622945809, guid: 796408b61c73077479930dfe472f51a4, type: 3}
+      propertyPath: UpdateHPDeathEvent.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3206745554622945809, guid: 796408b61c73077479930dfe472f51a4, type: 3}
+      propertyPath: UpdateHPDeathEvent.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: UnityEngine.Behaviour, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 4327007549488023719, guid: 796408b61c73077479930dfe472f51a4, type: 3}
       propertyPath: StartHideMe
       value: 1
@@ -2503,7 +2524,7 @@ PrefabInstance:
     - target: {fileID: 4757582194228131004, guid: e27718620b4df364a93c03d04a48f4c1, type: 3}
       propertyPath: serializationData.Prefab
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 4757582194228131004, guid: e27718620b4df364a93c03d04a48f4c1, type: 3}
     - target: {fileID: 4757582194228131004, guid: e27718620b4df364a93c03d04a48f4c1, type: 3}
       propertyPath: serializationData.PrefabModifications.Array.size
       value: 2

@@ -31,12 +31,9 @@ public class LightingDownScript : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision) {
         Debug.Log("CollisionTargetObject: " + collision.gameObject.tag);
         PlayerStatus player_status = collision.gameObject.GetComponent<PlayerStatus>();
-        PlayerStatusGunMan player_status_gun_man = collision.gameObject.GetComponent<PlayerStatusGunMan>();
         if(collision.gameObject.tag == "Player"){
             if(player_status != null){
-                player_status.Attacked(Attack, KnockPower);
-            }else if(player_status_gun_man != null){
-                player_status_gun_man.Attacked(Attack, KnockPower);
+                player_status.Attacked(Attack);
             }
         }
     }

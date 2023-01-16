@@ -6,6 +6,7 @@ public class FireKnight_Controller : SerializedMonoBehaviour
 {
     private Animator anim;
     private Rigidbody2D rigid;
+    private BossStatus boss_status;
     private GameObject Player;
     public Dictionary<string, GameObject> AttackNameWithObjects = new Dictionary<string, GameObject>();
     public List<string> ComboNames;
@@ -28,6 +29,7 @@ public class FireKnight_Controller : SerializedMonoBehaviour
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
         fireknight_move = this.gameObject.GetComponent<FireKnight_Move>();
         Player = GameObject.FindWithTag("Player");
+        boss_status = this.gameObject.GetComponent<BossStatus>();
         combo_manager_script = this.gameObject.GetComponent<ComboManagerScript>();
         foreach (string AttackName in AttackNameWithObjects.Keys)
         {
@@ -49,6 +51,13 @@ public class FireKnight_Controller : SerializedMonoBehaviour
                 NextAttackColliderHideMeasureMode = false;
             }
         }
+        if (boss_status.Death)
+        {
+            Debug.Log("Death-----------------------");
+            AttackReset();
+            return;
+        }
+
         if (!AttackEnd)
         {
             AttackingTimeNow += Time.deltaTime;

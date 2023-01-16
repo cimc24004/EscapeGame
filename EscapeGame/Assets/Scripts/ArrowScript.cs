@@ -58,7 +58,6 @@ public class ArrowScript : MonoBehaviour
             attack_collider_event.EnemyObject = MyParent.gameObject;
         }
         attack_collider_event.Attack = Attack;
-        attack_collider_event.KnockPower = KnockPower;
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
         my_parent_enemy = MyParent.GetComponent<EnemyStatus>();
         

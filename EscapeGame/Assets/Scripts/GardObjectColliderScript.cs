@@ -50,18 +50,6 @@ public class GardObjectColliderScript : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.tag == "Bullet")
-        {
-            BulletScript bullet_script = collision.gameObject.GetComponent<BulletScript>();
-            if(player_status != null)
-            {
-                player_status.BlockDefenseHere = true;
-                player_status.GardAttacked(bullet_script.x, bullet_script.Attack);
-                Destroy(collision.gameObject);
-                GardCollider = true;
-                player_status.BlockDefenseHere = false;
-            }
-        }
 
         if (collision.gameObject.tag == "AttackColliderObject")
         {

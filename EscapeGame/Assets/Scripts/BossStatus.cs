@@ -47,7 +47,7 @@ public class BossStatus : SerializedMonoBehaviour
     HitEffectActiveScript hit_effect_active_script;
 
     public bool Death = false;
-
+    public UnityEvent FinishedAnimAfterDeaded;
     public UnityEvent UpdateHPDeathEvent;
 
     public UnityEvent ParriedStartEvent;
@@ -76,7 +76,10 @@ public class BossStatus : SerializedMonoBehaviour
     {
         foreach(GameObject AttackCollider in AttackColliders){
             AttackColliderEvent attack_collider_event = AttackCollider.GetComponent<AttackColliderEvent>();
-            attack_collider_event.KnockPower = this.KnockPower;
+            if (attack_collider_event.Attack != 0)
+            {
+                continue;
+            }
             attack_collider_event.Attack = this.Attack;
         }
         MaxHP = HP;
@@ -105,8 +108,7 @@ public class BossStatus : SerializedMonoBehaviour
         if(HP <= 0){
             if (!Death)
             {
-                Debug.Log("Death---------IKKAI");
-                anim.SetTrigger("Death");
+                anim.SetBool("Death", true);
                 this.gameObject.tag = "Untagged";
             }
             UpdateHPDeathEvent.Invoke();
@@ -136,9 +138,10 @@ public class BossStatus : SerializedMonoBehaviour
     }
     public void DestroyAfterDeaded(float destroy_time)
     {
-        Debug.Log("----------DEADED-------------");
+        //アニメーションから操作
         anim.enabled = false;
         this.enabled = false;
+        FinishedAnimAfterDeaded.Invoke();
         Destroy(this.gameObject, destroy_time);
     }
 

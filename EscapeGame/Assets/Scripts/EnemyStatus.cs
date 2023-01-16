@@ -11,7 +11,6 @@ public class EnemyStatus : SerializedMonoBehaviour
 {
     public class AttackParameterValue{
         public float Attack;
-        public Vector2 KnockPower;
     }
     public class AttackParameterKey{
         public string AttackAnimationName;
@@ -37,13 +36,10 @@ public class EnemyStatus : SerializedMonoBehaviour
     public bool DeadAnimationExist;
 
     private ChaseToPlayer chase_to_player;
-    public Vector2 KnockPower = new Vector2(0.9f, 0.9f);
 
-    public Vector2 KnockedPowerDefense;
 
     public GameObject[] AttackColliders;
     private PlayerStatus player_status;
-    private PlayerStatusGunMan player_status_gun_man;
 
     private EnemyAnimationChange enemy_animation_change;
 
@@ -110,7 +106,6 @@ public class EnemyStatus : SerializedMonoBehaviour
         chase_to_player = this.gameObject.GetComponent<ChaseToPlayer>();
 
         player_status = Player.GetComponent<PlayerStatus>();
-        player_status_gun_man = Player.GetComponent<PlayerStatusGunMan>();
 
         hit_effect_active_script = this.gameObject.GetComponent<HitEffectActiveScript>();
 
@@ -121,14 +116,12 @@ public class EnemyStatus : SerializedMonoBehaviour
         if(AttackParameterMode){
             foreach(KeyValuePair<AttackParameterKey, AttackParameterValue> attack_param in Attack_Parameter){
                 attack_param.Key.AttackColliderEvent.Attack = attack_param.Value.Attack;
-                attack_param.Key.AttackColliderEvent.KnockPower = attack_param.Value.KnockPower;
             }
         }
         else if(!AttackParameterMode){
             foreach(GameObject AttackColider in AttackColliders){
                 AttackColliderEvent attack_colider_event = AttackColider.GetComponent<AttackColliderEvent>();
                 attack_colider_event.Attack = this.Attack;
-                attack_colider_event.KnockPower = this.KnockPower;
             }
         }
 
@@ -207,7 +200,7 @@ public class EnemyStatus : SerializedMonoBehaviour
     }
 
 
-    public void Attacked(float Attacked, Vector2 KnockPower)
+    public void Attacked(float Attacked)
     {
         if(!AttackedPermit){
             return;
@@ -217,10 +210,8 @@ public class EnemyStatus : SerializedMonoBehaviour
         Blinking = true;
         HP -= Attacked;
         AttackedEvent.Invoke();
-        Vector2 KnockedPower = new Vector2(this.transform.localScale.x * -1 * KnockPower.x - (KnockPower.x * KnockedPowerDefense.x), KnockPower.y - (KnockPower.y * KnockedPowerDefense.y));
         hit_effect_active_script.ActiveOn();
         // 5 - (5 * 0.1f);
-        rigid.velocity = KnockedPower;
         AttackedPermit = false;
         StartCoroutine(AttackedPermitModeChange(true, AttackedPermitTime));
     }
