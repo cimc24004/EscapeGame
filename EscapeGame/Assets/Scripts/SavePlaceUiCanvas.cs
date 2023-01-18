@@ -16,7 +16,6 @@ public class SavePlaceUiCanvas : MonoBehaviour
     public SavePlace save_place;
     public Text ItemCountText;
     private GameControllerScript game_controller_script;
-    private SimpleItemMenuScript simple_item_menu;
     // Start is called before the first frame update
     void Start()
     {
@@ -26,7 +25,6 @@ public class SavePlaceUiCanvas : MonoBehaviour
         status_save = GameController.GetComponent<StatusSave>();
         player_move_permit = Player.GetComponent<CharactorMovePermit>();
         game_controller_script = GameController.GetComponent<GameControllerScript>();
-        simple_item_menu = game_controller_script.simple_item_menu;
     }
 
     // Update is called once per frame
@@ -45,7 +43,6 @@ public class SavePlaceUiCanvas : MonoBehaviour
     public void Init(SavePlace _save_place)
     {
         this.save_place = _save_place;
-        simple_item_menu.ItemCount = 3;
     }
     public void Active(bool _active)
     {

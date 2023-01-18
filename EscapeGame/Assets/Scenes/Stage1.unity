@@ -174,7 +174,6 @@ MonoBehaviour:
   Attackto_or: 1
   mine_status: 2
   parent_tag: 
-  KnockPower: {x: 0, y: 0}
   Attack: 100
   StartHideMe: 0
   ExplosionObject: {fileID: 0}
@@ -1841,7 +1840,6 @@ MonoBehaviour:
   Attackto_or: 1
   mine_status: 2
   parent_tag: 
-  KnockPower: {x: 0, y: 0}
   Attack: 100
   StartHideMe: 0
   ExplosionObject: {fileID: 0}
@@ -2625,7 +2623,6 @@ MonoBehaviour:
   Attackto_or: 1
   mine_status: 2
   parent_tag: 
-  KnockPower: {x: 0, y: 0}
   Attack: 100
   StartHideMe: 0
   ExplosionObject: {fileID: 0}
@@ -3294,7 +3291,6 @@ MonoBehaviour:
   Attackto_or: 1
   mine_status: 2
   parent_tag: 
-  KnockPower: {x: 0, y: 0}
   Attack: 100
   StartHideMe: 0
   ExplosionObject: {fileID: 0}
@@ -9980,7 +9976,6 @@ MonoBehaviour:
   Attackto_or: 1
   mine_status: 2
   parent_tag: 
-  KnockPower: {x: 0, y: 0}
   Attack: 100
   StartHideMe: 0
   ExplosionObject: {fileID: 0}
@@ -10178,7 +10173,6 @@ MonoBehaviour:
   Attackto_or: 1
   mine_status: 2
   parent_tag: 
-  KnockPower: {x: 0, y: 0}
   Attack: 100
   StartHideMe: 0
   ExplosionObject: {fileID: 0}
@@ -10954,6 +10948,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3578056635653663104, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 3578056635653663104, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
     - target: {fileID: 5121396565130412107, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
       propertyPath: serializationData.Prefab
       value: 
@@ -10962,10 +10960,26 @@ PrefabInstance:
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 5393147912083015333, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+    - target: {fileID: 5736137559639375315, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6737866361653633753, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 6737866361653633753, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+    - target: {fileID: 6982016493207153322, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 6982016493207153322, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+    - target: {fileID: 7758455631877611788, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7758455631877611788, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+    - target: {fileID: 9090985746594026360, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 9090985746594026360, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
 --- !u!1001 &1432524218
@@ -51148,7 +51162,6 @@ MonoBehaviour:
   Attackto_or: 1
   mine_status: 2
   parent_tag: 
-  KnockPower: {x: 0, y: 0}
   Attack: 100
   StartHideMe: 0
   ExplosionObject: {fileID: 0}
@@ -52080,7 +52093,6 @@ MonoBehaviour:
   Attackto_or: 1
   mine_status: 2
   parent_tag: 
-  KnockPower: {x: 0, y: 0}
   Attack: 100
   StartHideMe: 0
   ExplosionObject: {fileID: 0}

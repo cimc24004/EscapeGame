@@ -44,7 +44,6 @@ public class GameControllerScript : MonoBehaviour
     private InputAction input_action;
     private PlayerInput player_input;
     public bool PlayerSkinChangeMode;
-    public SimpleItemMenuScript simple_item_menu;
     public GameObject position_decide;
     public GameObject AttackedSoundObject;
     public GameObject DeadSoundObject;
@@ -70,16 +69,7 @@ public class GameControllerScript : MonoBehaviour
     {
         if (player_input.currentActionMap["SimpleItemUse_1"].triggered)
         {
-
-            Dictionary<string, float> item = new Dictionary<string, float>() {
-                {
-                    "HP", player_status.HP + 50
-                }
-            };
-            if(player_status.HP < 100)
-            {
-                simple_item_menu.ItemUse_1(item);
-            }
+            
         }
     }
 }

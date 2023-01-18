@@ -43,8 +43,6 @@ public class ChestOpenScript : SerializedMonoBehaviour
         player_input = GameController.GetComponent<PlayerInput>();
         DecideUIAction = player_input.currentActionMap["DecideUIAction"];
         foreach (KeyValuePair<string, int> item_key_count in item_key_and_count){
-            Debug.Log(item_database_controlller.ItemSearchByQuery(item_key_count.Key));
-            chest_belongings.ItemAdd(item_database_controlller.ItemSearchByQuery(item_key_count.Key), item_key_count.Value);
         }
         if(chest_belongings.items_and_count_save.First().Value == 0){
             scenario_event.ReplaceScenarioOne("#{ItemName}", chest_belongings.items_and_count_save.First().Key.ItemName, 0);

@@ -1575,6 +1575,14 @@ PrefabInstance:
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 1080094875986207778, guid: e1eac13b2e409bc468ca20edcba598ba, type: 3}
+    - target: {fileID: 3841465257802436521, guid: e1eac13b2e409bc468ca20edcba598ba, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 1.76
+      objectReference: {fileID: 0}
+    - target: {fileID: 3841465257802436521, guid: e1eac13b2e409bc468ca20edcba598ba, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.89
+      objectReference: {fileID: 0}
     - target: {fileID: 5573699583196845037, guid: e1eac13b2e409bc468ca20edcba598ba, type: 3}
       propertyPath: serializationData.Prefab
       value: 
