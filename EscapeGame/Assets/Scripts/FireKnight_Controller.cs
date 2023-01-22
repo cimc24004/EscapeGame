@@ -46,14 +46,17 @@ public class FireKnight_Controller : SerializedMonoBehaviour
             NextAttackColliderHideTimeNow += Time.deltaTime;
             if (NextAttackColliderHideTimeNow > AnimatorPlus.GetAnimationClipLength(anim, AttackNameFromComboLists))
             {
-                AttackCollidersHide();
+                
                 NextAttackColliderHideTimeNow = 0;
                 NextAttackColliderHideMeasureMode = false;
+            }
+            if(NextAttackColliderHideTimeNow > AnimatorPlus.GetAnimationClipLength(anim, AttackNameFromComboLists) - 0.5f)
+            {
+                AttackCollidersHide();
             }
         }
         if (boss_status.Death)
         {
-            Debug.Log("Death-----------------------");
             AttackReset();
             return;
         }

@@ -1105,6 +1105,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aba8a6574fab90446bf7cf2086802931, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: simple_item_status
+      Entry: 7
+      Data: 0|SimpleItemMenu+SimpleItemStatus, Assembly-CSharp
+    - Name: item_list
+      Entry: 6
+      Data: 
+    - Name: item_count
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
 --- !u!1 &1906696918486159030
 GameObject:
   m_ObjectHideFlags: 0
@@ -1456,10 +1477,10 @@ RectTransform:
   m_Father: {fileID: 429494638303917918}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 25, y: -40}
-  m_SizeDelta: {x: 50, y: 80}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3833304245365831161
 CanvasRenderer:

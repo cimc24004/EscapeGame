@@ -435,4 +435,5 @@ public class PlayerStatus : SerializedMonoBehaviour
         yield return new WaitForSeconds(Time);
         SceneManager.LoadScene("GameOver");
     }
+
 }

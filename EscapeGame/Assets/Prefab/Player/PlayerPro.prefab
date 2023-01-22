@@ -434,7 +434,6 @@ MonoBehaviour:
   Attackto_or: 0
   mine_status: 0
   parent_tag: 
-  KnockPower: {x: 0, y: 0}
   Attack: 0
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
@@ -1317,7 +1316,6 @@ MonoBehaviour:
   Attackto_or: 0
   mine_status: 0
   parent_tag: 
-  KnockPower: {x: 0, y: 0}
   Attack: 0
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
@@ -1536,7 +1534,6 @@ MonoBehaviour:
   Attackto_or: 0
   mine_status: 0
   parent_tag: 
-  KnockPower: {x: 0, y: 0}
   Attack: 0
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
@@ -1728,7 +1725,6 @@ MonoBehaviour:
   Attackto_or: 0
   mine_status: 0
   parent_tag: 
-  KnockPower: {x: 0, y: 0}
   Attack: 0
   StartHideMe: 1
   ExplosionObject: {fileID: 0}
@@ -2127,6 +2123,7 @@ GameObject:
   - component: {fileID: 6858447095278657361}
   - component: {fileID: 1661165149023311217}
   - component: {fileID: 8399881607029575456}
+  - component: {fileID: 7209620840292002762}
   m_Layer: 7
   m_Name: PlayerPro
   m_TagString: Player
@@ -2402,7 +2399,6 @@ MonoBehaviour:
   Death: 0
   BlockMode: 0
   AttackedPermit: 1
-  KnockPower: {x: 0, y: 0}
   animation_mode: 0
   Attacked_mode: 1
   AttackedThrough: 1
@@ -2424,7 +2420,6 @@ MonoBehaviour:
   - {fileID: 8977940716307560769}
   DownAttackCollider: {fileID: 4463856083772269614}
   UseEffectAnim: {fileID: 8916751396321641999}
-  DownAttackKnockPower: {x: 6, y: 6}
   GardParryAnimationMode: 0
   GardSource: {fileID: 1260467190694036517}
   GardObject: {fileID: 7196325503553188937}
@@ -2483,9 +2478,7 @@ MonoBehaviour:
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
-    ReferencedUnityObjects:
-    - {fileID: 11400000, guid: 73d52a97945ccc047ad1d571985286d4, type: 2}
-    - {fileID: 11400000, guid: 6b3e2f167b3ab464baa6badeca1b9704, type: 2}
+    ReferencedUnityObjects: []
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -2504,31 +2497,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 12
-      Data: 2
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 10
       Data: 0
-    - Name: $v
-      Entry: 3
-      Data: 1
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 10
-      Data: 1
-    - Name: $v
-      Entry: 3
-      Data: 3
-    - Name: 
-      Entry: 8
-      Data: 
     - Name: 
       Entry: 13
       Data: 
@@ -2684,11 +2653,6 @@ MonoBehaviour:
   AttackStartCanTime: 0
   GardObject: {fileID: 7196325503553188937}
   PlayerTeleporrtingObject: {fileID: 450879755996197346, guid: d0dadfbc53d824f43b9300adf38d390b, type: 3}
-  AttackKey: 106
-  GardKey: 107
-  SpecialAttackKey: 0
-  AttackDownKey: 115
-  GardParryKey: 106
   Attack1ColliderObject: {fileID: 1437668723934077623}
   Attack2ColliderObject: {fileID: 4722622954934969846}
   Attack3ColliderObject: {fileID: 6524595250873909873}
@@ -3230,6 +3194,18 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+--- !u!114 &7209620840292002762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7285716141923657756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4136e7c5ce33e334f8e7b4132b75dfff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8181556587668462152
 GameObject:
   m_ObjectHideFlags: 0
@@ -3461,7 +3437,6 @@ MonoBehaviour:
   Attackto_or: 0
   mine_status: 0
   parent_tag: 
-  KnockPower: {x: 0, y: 0}
   Attack: 0
   StartHideMe: 1
   ExplosionObject: {fileID: 0}

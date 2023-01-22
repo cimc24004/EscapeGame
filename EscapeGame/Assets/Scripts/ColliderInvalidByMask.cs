@@ -12,7 +12,6 @@ public class ColliderInvalidByMask : MonoBehaviour
     {
         my_collider = this.gameObject.GetComponent<Collider2D>();
         List<GameObject> target_objects = GameObjectPlus.FindGameObjectsWithLayerMask(InvalidTargetMask);
-        Debug.Log(target_objects);
         if(target_objects != null && target_objects.Count != 0){
             foreach(GameObject target_object in target_objects){
                 Collider2D target_collider = target_object.GetComponent<Collider2D>();

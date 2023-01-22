@@ -32,6 +32,7 @@ TagManager:
   - ScenarioController
   - Climb
   - Turn
+  - ItemObject
   layers:
   - Default
   - TransparentFX
