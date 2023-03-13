@@ -11,20 +11,20 @@ public class SavePlaceUiCanvas : MonoBehaviour
     private GameObject Player;
     private CharactorMovePermit player_move_permit;
     private PlayerInput player_input;
-    private StatusSave status_save;
     private bool AlreadySavedUIDisplayMode = false;
     public SavePlace save_place;
     public Text ItemCountText;
     private GameControllerScript game_controller_script;
+    private SceneManagerScript scene_manager_script;
     // Start is called before the first frame update
     void Start()
     {
         GameController = GameObject.FindWithTag("GameController");
         Player = GameObject.FindWithTag("Player");
         player_input = GameController.GetComponent<PlayerInput>();
-        status_save = GameController.GetComponent<StatusSave>();
         player_move_permit = Player.GetComponent<CharactorMovePermit>();
         game_controller_script = GameController.GetComponent<GameControllerScript>();
+        scene_manager_script = GameController.GetComponent<SceneManagerScript>();
     }
 
     // Update is called once per frame
@@ -43,6 +43,11 @@ public class SavePlaceUiCanvas : MonoBehaviour
     public void Init(SavePlace _save_place)
     {
         this.save_place = _save_place;
+        player_move_permit.StopGO();
+    }
+    public void End()
+    {
+        player_move_permit.MoveGO();
     }
     public void Active(bool _active)
     {
@@ -54,8 +59,9 @@ public class SavePlaceUiCanvas : MonoBehaviour
     }
     public void Save()
     {
+        scene_manager_script.BeforeSavedPlaceName.SceneName = scene_manager_script.SceneNowName;
+        scene_manager_script.BeforeSavedPlaceName.SavePlaceName = save_place.gameObject.name;
         AlreadySavedUIDisplayMode = true;
         AlreadySavedUI.SetActive(true);
-        status_save.Save();
     }
 }

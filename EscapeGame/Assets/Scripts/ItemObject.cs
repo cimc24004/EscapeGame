@@ -14,7 +14,6 @@ public class ItemObject : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        sprite_renderer = this.gameObject.GetComponent<SpriteRenderer>();
         GameController = GameObject.FindWithTag("GameController");
         item_database_controller = GameObject.FindWithTag("ItemController").GetComponent<ItemDatabaseController>();
         player_input = GameController.GetComponent<PlayerInput>();
@@ -39,6 +38,7 @@ public class ItemObject : MonoBehaviour
     [Button("‰æ‘œ‚Æ‚©ƒZƒbƒg")]
     private void Set()
     {
+        sprite_renderer = this.gameObject.GetComponent<SpriteRenderer>();
         this.gameObject.name = $"ItemObject: {item_list.ItemName}({(int)Random.Range(0, 9999999)})";
         sprite_renderer.sprite = item_list.ItemIcon;
     }

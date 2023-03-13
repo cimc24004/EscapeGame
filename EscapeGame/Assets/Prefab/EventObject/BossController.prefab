@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 1443484013293089117}
   - component: {fileID: 1563482649948745620}
   - component: {fileID: 4994164296857463497}
-  - component: {fileID: 1610319376496315904}
   - component: {fileID: 1006069037508374663}
   m_Layer: 0
   m_Name: BossController
@@ -30,6 +29,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.2408768, y: 0.097396865, z: -0.027922543}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -72,26 +72,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   BossUI: {fileID: 0}
---- !u!114 &1610319376496315904
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1443484013293089114}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c9db41ff95090ca4387d136b682eb70c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  MainCamera: {fileID: 0}
-  EventCamera: {fileID: 0}
   Boss: {fileID: 0}
-  BackGroundChangeColor32:
-    serializedVersion: 2
-    rgba: 0
-  Permit: 1
-  BossDeath: 0
 --- !u!114 &1006069037508374663
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -106,5 +87,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fade: 0
   FadeSpeed: 0
+  FadeWaitTime: 0
   canvas_group: {fileID: 0}
   StartFade: 0
+  FadeInEndEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  FadeOutEndEvent:
+    m_PersistentCalls:
+      m_Calls: []

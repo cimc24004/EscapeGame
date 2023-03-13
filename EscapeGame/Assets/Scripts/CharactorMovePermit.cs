@@ -8,18 +8,15 @@ public class CharactorMovePermit : MonoBehaviour
 
     public UnityEvent Move;
     
-    CharactorAutoMove charactor_auto_move;
     AnimationNameManagerPlayerPro animation_name_manager;
+    private Animator anim;
 
-    Animator anim;
-
-    Rigidbody2D rigid;
+    private Rigidbody2D rigid;
 
     public bool move_mode = true;
     // Start is called before the first frame update
     void Start()
     {
-        charactor_auto_move = this.gameObject.GetComponent<CharactorAutoMove>();
         anim = this.gameObject.GetComponent<Animator>();
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
         animation_name_manager = this.gameObject.GetComponent<AnimationNameManagerPlayerPro>();
@@ -52,6 +49,7 @@ public class CharactorMovePermit : MonoBehaviour
     }
 
     public void StopGO(){
+        anim.SetBool("Grounded", true);
         Stop.Invoke();
     }
 

@@ -153,6 +153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f231c4fb786f3946a6b90b886c48677, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_SendPointerHoverToParent: 1
   m_HorizontalAxis: Horizontal
   m_VerticalAxis: Vertical
   m_SubmitButton: Submit
@@ -496,14 +497,14 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes: []
+  SceneName: Stage1
+  TargetVectorObjectName: 
   FadeOut: 1
   scene_move_mode: 3
   MoveKey: 0
-  SceneName: Stage1
   SceneMoveToPosition: {x: 0, y: 0}
   collision_mode: 0
   PlayerPrefab: {fileID: 0}
-  GameOverMode: 0
   TargetCanvasGroup: {fileID: 1983556533}
   FadeOutTime: 1
   SceneMoveTimeAfterFadeOut: 0.3

@@ -87,36 +87,45 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "SimpleItemUse_1",
-                    "type": "Button",
-                    "id": "4013cd3b-6c75-41a5-acf2-dff3d7f2ea89",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "SimpleItemUse_2",
-                    "type": "Button",
-                    "id": "21af09c7-817d-4b92-90cb-a8184de95c4a",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "SimpleItemUse_3",
-                    "type": "Button",
-                    "id": "79be0a8d-643b-4767-a337-1be6e05c389b",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
                     "name": "DecideUIAction",
                     "type": "Button",
                     "id": "14a9a117-7e9b-4529-b885-b5e9d09ecfb7",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ItemMenuOpen",
+                    "type": "Button",
+                    "id": "f63e2ae5-0463-4ba8-89f0-e5f4cf77391c",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ItemUse_1",
+                    "type": "Button",
+                    "id": "f69332c4-fc01-4a11-9c1b-07a44f6a7793",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ItemUse_2",
+                    "type": "Button",
+                    "id": "0fe10198-697e-492a-a68b-23eddbd17db3",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ItemUse_3",
+                    "type": "Button",
+                    "id": "48c6e44e-9678-4ded-9c23-f69de88783a0",
                     "expectedControlType": "Button",
                     "processors": "",
                     "interactions": "",
@@ -478,72 +487,6 @@
                 },
                 {
                     "name": "",
-                    "id": "4d05b522-dedd-4c59-9221-e00ac5b01a2b",
-                    "path": "<Keyboard>/1",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "SimpleItemUse_1",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "ab5099b5-ff46-4418-91b0-d59d6632d7a7",
-                    "path": "<Gamepad>/dpad/left",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Gamepad",
-                    "action": "SimpleItemUse_1",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "94f4b88c-e6cf-4086-96db-ce0dddcfbbaf",
-                    "path": "<Keyboard>/2",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "SimpleItemUse_2",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "4d6cffa9-a6d8-4277-9c93-d1fd3d764578",
-                    "path": "<Gamepad>/dpad/down",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Gamepad",
-                    "action": "SimpleItemUse_2",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "a94cebd9-2516-43ef-a4eb-dfa6625670fa",
-                    "path": "<Keyboard>/3",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "SimpleItemUse_3",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "3b1100dc-514c-4830-bdcc-4b425d23c329",
-                    "path": "<Gamepad>/dpad/right",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Gamepad",
-                    "action": "SimpleItemUse_3",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "70b7dc4e-ba4e-4acb-82b2-0bca410eb306",
                     "path": "<Gamepad>/buttonEast",
                     "interactions": "",
@@ -561,6 +504,61 @@
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "DecideUIAction",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "59c3c2e4-759d-45a3-b168-6b3c5449cc17",
+                    "path": "<Keyboard>/tab",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "ItemMenuOpen",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0a39dad7-84a3-40ec-bcfb-e3980a844f7b",
+                    "path": "<Gamepad>/select",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "ItemMenuOpen",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1f5d57a5-8ebb-4b4a-876f-33dc541017a7",
+                    "path": "<Keyboard>/1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "ItemUse_1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "555fa182-76e2-4faa-b6d0-f020067b7e7f",
+                    "path": "<Keyboard>/2",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "ItemUse_2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5c620512-d232-4183-9719-82f6cbc52c95",
+                    "path": "<Keyboard>/3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "ItemUse_3",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

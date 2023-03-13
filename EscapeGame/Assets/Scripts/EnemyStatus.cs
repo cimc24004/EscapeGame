@@ -16,6 +16,7 @@ public class EnemyStatus : SerializedMonoBehaviour
         public string AttackAnimationName;
         public AttackColliderEvent AttackColliderEvent;
     }
+    public bool EnemyKilledCountMode; 
     public bool Damage = false;
     private Animator anim;
     private Rigidbody2D rigid;
@@ -84,13 +85,10 @@ public class EnemyStatus : SerializedMonoBehaviour
 
     EnemyAttackColliderOnScript attack_collider_on;
 
-    Tweener tweener;
-
-    bool Blinking;
-
     public bool ArrowMan;
 
     private bool once_event_parried;
+    private StageControlScript stage_control_script;
     public bool GroundedAnimationOn;
     [ShowIf("GroundedAnimationOn")]
     public GroundCheckScript ground_check_script;
@@ -104,14 +102,17 @@ public class EnemyStatus : SerializedMonoBehaviour
 
         attack_collider_on = this.gameObject.GetComponent<EnemyAttackColliderOnScript>();
         chase_to_player = this.gameObject.GetComponent<ChaseToPlayer>();
-
+        stage_control_script = GameObject.FindWithTag("GameController").GetComponent<StageControlScript>();
         player_status = Player.GetComponent<PlayerStatus>();
 
         hit_effect_active_script = this.gameObject.GetComponent<HitEffectActiveScript>();
 
         enemy_animation_change = this.gameObject.GetComponent<EnemyAnimationChange>();
         AttackedPermitTimeInit = AttackedPermitTime;
-
+        if (stage_control_script.AlreadyKilledEnemyName.Contains(this.gameObject.name))
+        {
+            Destroy(this.gameObject);
+        }
 
         if(AttackParameterMode){
             foreach(KeyValuePair<AttackParameterKey, AttackParameterValue> attack_param in Attack_Parameter){
@@ -146,10 +147,7 @@ public class EnemyStatus : SerializedMonoBehaviour
         {
             Player = GameObject.FindWithTag("Player");
         }
-        if(Blinking){
-            StartCoroutine(BlinkingChange(AttackedPermitTime));
-            Blinking = false;
-        }
+
         if (GroundedAnimationOn)
         {
             anim.SetBool("Grounded", ground_check_script.Ground);
@@ -199,7 +197,7 @@ public class EnemyStatus : SerializedMonoBehaviour
         }
     }
 
-
+    
     public void Attacked(float Attacked)
     {
         if(!AttackedPermit){
@@ -207,7 +205,6 @@ public class EnemyStatus : SerializedMonoBehaviour
         }
         anim.SetTrigger(DamageAnimationName);
         Damage = true;
-        Blinking = true;
         HP -= Attacked;
         AttackedEvent.Invoke();
         hit_effect_active_script.ActiveOn();
@@ -218,7 +215,9 @@ public class EnemyStatus : SerializedMonoBehaviour
 
     public void Deaded(float destroy_time)
     {
-        Debug.Log("----------DEADED-------------");
+        if (EnemyKilledCountMode) {
+            stage_control_script.AlreadyKilledEnemyName.Add(this.gameObject.name);
+        }
         anim.enabled = false;
         this.enabled = false;
         Destroy(this.gameObject, destroy_time);
@@ -233,13 +232,6 @@ public class EnemyStatus : SerializedMonoBehaviour
         return null;
     }
 
-    private IEnumerator BlinkingChange(float time){
-        tweener = this.gameObject.GetComponent<SpriteRenderer>().DOFade(0.5f, 0.07f).SetLink(this.gameObject).SetEase(Ease.Linear).SetLoops(-1, LoopType.Yoyo);
-        yield return new WaitForSeconds(time);
-        tweener.Kill();
-        tweener = this.gameObject.GetComponent<SpriteRenderer>().DOFade(1, 0f).SetLink(this.gameObject).SetEase(Ease.Linear);
-        Blinking = false;
-    }
 
     IEnumerator MoveTrue(){
         yield return new WaitForSeconds(0.5f);

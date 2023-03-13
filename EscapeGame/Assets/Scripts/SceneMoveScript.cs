@@ -41,8 +41,6 @@ public class SceneMoveScript : SerializedMonoBehaviour
     public float FadeOutTime;
 
     public float SceneMoveTimeAfterFadeOut;
-
-    private bool once;
     private bool KeyCollisionOnce;
 
     public UnityEvent EventsSameSceneMove;
@@ -69,16 +67,19 @@ public class SceneMoveScript : SerializedMonoBehaviour
             stage_control = GameController.GetComponent<StageControlScript>();
             scene_manager_script = GameController.GetComponent<SceneManagerScript>();
         }
-        if(SceneManager.GetActiveScene().name == "GameOver")
+        if(SceneManager.GetActiveScene().name == "GameOver" && SceneName == "GameOver")
         {
-            if(scene_manager_script.BeforeSavedPlaceName.SavePlaceName == null || scene_manager_script.BeforeSavedPlaceName.SceneName == null)
+            Debug.Log("name == Over GameOver");
+            if(scene_manager_script.BeforeSavedPlaceName.SavePlaceName == null && scene_manager_script.BeforeSavedPlaceName.SceneName == null)
             {
+                Debug.Log("Stage11111111111111111111111");
                 //もしセーブしてなかった場合
                 this.SceneName = "Stage1"; //最初のステージにする。
             }
             else
             {
                 //ゲームオーバーになったら 前回セーブした場所に飛ばせるようにセットしておく。
+                Debug.Log("afafafasfafafasSCENEMLOVEVEEEVEVEVE");
                 this.SceneName = scene_manager_script.BeforeSavedPlaceName.SceneName;
                 this.TargetVectorObjectName = scene_manager_script.BeforeSavedPlaceName.SavePlaceName;
             }
@@ -121,8 +122,11 @@ public class SceneMoveScript : SerializedMonoBehaviour
         }
 
         GameObject Player = GameObject.FindWithTag("Player");
-        scene_manager_script.TargetMoveVectorObjectName = this.TargetVectorObjectName;
-        if(Player != null)
+        if(scene_manager_script != null)
+        {
+            scene_manager_script.TargetMoveVectorObjectName = this.TargetVectorObjectName;
+        }
+        if (Player != null)
         {
             Animator player_anim = Player.GetComponent<Animator>();
             GameObject GroundCheck = Player.transform.Find("GroundCheck").gameObject;
@@ -133,26 +137,14 @@ public class SceneMoveScript : SerializedMonoBehaviour
                 EventsSameSceneMove.Invoke();
             }
         }
-        if(stage_control != null){
-
-        }
         
         if(!FadeOut){
-            SceneManager.LoadScene(SceneName);
-            // StartCoroutine(LoadSceneAsync(SceneName));
-        }else{
+            StartCoroutine(WaitSceneMove(0));
+        }
+        else
+        {
             TargetCanvasGroup.DOFade(endValue: 1, duration: FadeOutTime).SetEase(Ease.Linear).SetLink(this.gameObject).OnComplete(() => {
-                // if(Time.timeScale == 0){
-                //     Time.timeScale = 1;
-                // }
-                OpeningController opening_controller = this.gameObject.GetComponent<OpeningController>();
-                if(opening_controller != null && !once){
-                    opening_controller.FadeOutSound();
-                    opening_controller.LightingCreateMode = false;
-                    once = true;
-                }
                 StartCoroutine(WaitSceneMove(SceneMoveTimeAfterFadeOut));
-                // TargetCanvasGroup.DOKill();
             });
         }
     }

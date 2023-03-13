@@ -47,7 +47,10 @@ MonoBehaviour:
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
-    ReferencedUnityObjects: []
+    ReferencedUnityObjects:
+    - {fileID: 8600423785740706384}
+    - {fileID: 2233055415006887984}
+    - {fileID: 2163936352694048801}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -55,8 +58,8 @@ MonoBehaviour:
     SerializationNodes:
     - Name: item_lists
       Entry: 7
-      Data: 0|Unity.Cloud.Collaborate.Common.SerializableDictionary`2[[ItemList,
-        Assembly-CSharp],[System.Int32, mscorlib]], Unity.CollabProxy.Editor
+      Data: 0|System.Collections.Generic.Dictionary`2[[ItemList, Assembly-CSharp],[ItemDatabaseController+ItemPrefabObjectUIWithCurrentCount,
+        Assembly-CSharp]], mscorlib
     - Name: comparer
       Entry: 7
       Data: 1|System.Collections.Generic.ObjectEqualityComparer`1[[ItemList, Assembly-CSharp]],
@@ -73,6 +76,71 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: Simpleitems
+      Entry: 7
+      Data: 2|System.Collections.Generic.List`1[[ItemDatabaseController+ItemListWithImage,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 3
+    - Name: 
+      Entry: 7
+      Data: 3|ItemDatabaseController+ItemListWithImage, Assembly-CSharp
+    - Name: item_list
+      Entry: 6
+      Data: 
+    - Name: image
+      Entry: 10
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 4|ItemDatabaseController+ItemListWithImage, Assembly-CSharp
+    - Name: item_list
+      Entry: 6
+      Data: 
+    - Name: image
+      Entry: 10
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 5|ItemDatabaseController+ItemListWithImage, Assembly-CSharp
+    - Name: item_list
+      Entry: 6
+      Data: 
+    - Name: image
+      Entry: 10
+      Data: 2
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: SimpleItemsUIPositions
+      Entry: 7
+      Data: 6|System.Collections.Generic.List`1[[ItemDatabaseController+SimpleItemsUIPositionInformations,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+  items: {fileID: 6667462046010498587}
+  ItemUIPrefab: {fileID: 2887004918758471279, guid: d45c40f74f264ee40bb8a1325de9849f, type: 3}
+  ItemMenu: {fileID: 5907894529724310313}
 --- !u!1 &2134561565054039818
 GameObject:
   m_ObjectHideFlags: 0
@@ -209,6 +277,10 @@ PrefabInstance:
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 1710236020005209116, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
+    - target: {fileID: 2261513791556690602, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3089280617566817391, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
       propertyPath: serializationData.Prefab
       value: 
@@ -221,6 +293,10 @@ PrefabInstance:
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 5114169527263250230, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
+    - target: {fileID: 5142045574234769781, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 1227
+      objectReference: {fileID: 0}
     - target: {fileID: 5426953907095542945, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
       propertyPath: m_LocalScale.x
       value: 2.5751822
@@ -309,7 +385,8 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3707463976855136566, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
 --- !u!4 &1020980479083653602 stripped
 Transform:
@@ -334,3 +411,46 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   DefaultPosition: {x: 0, y: 0, z: 0}
+--- !u!114 &2163936352694048801 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7591161587928987287, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
+  m_PrefabInstance: {fileID: 8601560395435142838}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2233055415006887984 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7612079024688688774, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
+  m_PrefabInstance: {fileID: 8601560395435142838}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1 &5907894529724310313 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2784332184692592031, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
+  m_PrefabInstance: {fileID: 8601560395435142838}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &6667462046010498587 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3159685243521216685, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
+  m_PrefabInstance: {fileID: 8601560395435142838}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8600423785740706384 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1185578227846374, guid: 36003035fe6483d4fbd82b0e596ad585, type: 3}
+  m_PrefabInstance: {fileID: 8601560395435142838}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

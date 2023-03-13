@@ -67,9 +67,6 @@ public class GameControllerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (player_input.currentActionMap["SimpleItemUse_1"].triggered)
-        {
-            
-        }
+
     }
 }

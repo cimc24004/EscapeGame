@@ -15,9 +15,6 @@ public class ChaseToBossEventCamera : MonoBehaviour
     {
         Player = GameObject.FindWithTag("Player");
         BossController = GameObject.FindWithTag("BossController");
-        if(TargetBoss == null){
-            TargetBoss = BossController.GetComponent<BossControllerScript>().Boss;
-        }
 
     }
 

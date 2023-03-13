@@ -77,7 +77,6 @@ MonoBehaviour:
   Attackto_or: 1
   mine_status: 3
   parent_tag: 
-  KnockPower: {x: 0, y: 0}
   Attack: 0
   StartHideMe: 0
   ExplosionObject: {fileID: 0}
@@ -191,7 +190,7 @@ GameObject:
   - component: {fileID: 1853118955400556952}
   - component: {fileID: 3763250323249388106}
   - component: {fileID: 7315705363418705748}
-  m_Layer: 13
+  m_Layer: 3
   m_Name: LargeSwordEnemyMan
   m_TagString: Boss
   m_Icon: {fileID: 0}
@@ -348,8 +347,10 @@ MonoBehaviour:
   AttackedPermitTime: 0.5
   AttackedPermitTimeInit: 0
   ChangeAttackedModeTime: 0.8
-  Blinking: 0
   Death: 0
+  FinishedAnimAfterDeaded:
+    m_PersistentCalls:
+      m_Calls: []
   UpdateHPDeathEvent:
     m_PersistentCalls:
       m_Calls:
@@ -1087,7 +1088,6 @@ MonoBehaviour:
   Attackto_or: 1
   mine_status: 3
   parent_tag: 
-  KnockPower: {x: 0, y: 0}
   Attack: 0
   StartHideMe: 0
   ExplosionObject: {fileID: 0}
@@ -1173,7 +1173,6 @@ MonoBehaviour:
   Attackto_or: 1
   mine_status: 3
   parent_tag: 
-  KnockPower: {x: 0, y: 0}
   Attack: 0
   StartHideMe: 0
   ExplosionObject: {fileID: 0}

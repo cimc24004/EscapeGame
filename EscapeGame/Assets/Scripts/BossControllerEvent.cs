@@ -18,16 +18,13 @@ public class BossControllerEvent : MonoBehaviour
     public UnityEvent AfterBossDeathEvent;
     public CanvasGroup BossUI;
     private bool after_boss_once_event;
-    private GameObject Boss;
+    public GameObject Boss;
     private BossStatus boss_status;
-    private BossControllerScript boss_controller_script;
     private GameObject GameController;
     private StageControlScript stage_control;
     // Start is called before the first frame update
     void Start()
     {
-        boss_controller_script = this.gameObject.GetComponent<BossControllerScript>();
-        this.Boss = boss_controller_script.Boss;
         GameController = GameObject.FindWithTag("GameController");
         stage_control = GameController.GetComponent<StageControlScript>();
         boss_status = Boss.GetComponent<BossStatus>();

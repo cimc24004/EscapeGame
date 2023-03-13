@@ -113,9 +113,7 @@ public class StatusSave : SerializedMonoBehaviour
             game_controller_script.SteminaBars.SetActive(false);
         }
     }
-    public void Save(){
 
-    }
     void ActiveSceneChange(Scene scene, Scene scene_2){
     //     Debug.Log("Scene_2: " + scene_2.name);
     //     Debug.Log("Scene: " + scene.name);
