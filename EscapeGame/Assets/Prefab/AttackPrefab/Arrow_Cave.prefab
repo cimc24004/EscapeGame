@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6660956007519923368}
-  - component: {fileID: 6660956007519923369}
   - component: {fileID: 6660956007519923374}
   m_Layer: 16
   m_Name: AttackCollider
@@ -28,37 +27,11 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.866, y: 0.006, z: 0}
   m_LocalScale: {x: -0.60057074, y: 0.60057074, z: 0}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6660956007918652509}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6660956007519923369
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6660956007519923371}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61bdd154cdd00694e9d543606067f801, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnHittingFunction:
-    m_PersistentCalls:
-      m_Calls: []
-  Attackto_or: 1
-  mine_status: 1
-  parent_tag: 
-  KnockPower: {x: 0, y: 0}
-  Attack: 0
-  StartHideMe: 0
-  ExplosionObject: {fileID: 0}
-  EnemyObject: {fileID: 0}
-  attack_collider_get_script: {fileID: 0}
-  CollisionStayMode: 0
-  AwakingMode: 0
-  MyParent: {fileID: 0}
 --- !u!61 &6660956007519923374
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -115,6 +88,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6660956007519923368}
   m_Father: {fileID: 0}
@@ -131,6 +105,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -184,8 +159,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MyParent: {fileID: 6660956007918652511}
-  attack_collider_event: {fileID: 6660956007519923369}
-  my_parent_enemy: {fileID: 0}
   DurationThrow: 3
 --- !u!50 &6660956007918652579
 Rigidbody2D:

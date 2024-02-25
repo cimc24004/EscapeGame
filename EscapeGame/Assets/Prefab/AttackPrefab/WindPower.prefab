@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5332592895214682390}
-  - component: {fileID: 8848028161552072732}
   - component: {fileID: 7066054149202899773}
   m_Layer: 16
   m_Name: AttackCollider
@@ -33,37 +32,6 @@ Transform:
   m_Father: {fileID: 746051360614827086}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8848028161552072732
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 86310370914861277}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61bdd154cdd00694e9d543606067f801, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnHittingFunction:
-    m_PersistentCalls:
-      m_Calls: []
-  Attackto_or: 0
-  mine_status: 0
-  ColliderOffSet: {x: 0, y: 0}
-  ColliderSize: {x: 0, y: 0}
-  ParentLocalScale: {x: 0, y: 0, z: 0}
-  ParentQuicklyMode: 0
-  parent_tag: 
-  KnockPower: {x: 0, y: 0}
-  Attack: 0
-  StartHideMe: 0
-  ExplosionObject: {fileID: 0}
-  EnemyObject: {fileID: 0}
-  attack_collider_get_script: {fileID: 0}
-  CollisionStayMode: 1
-  AwakingMode: 0
-  MyParent: {fileID: 746051360614827081}
 --- !u!61 &7066054149202899773
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -145,7 +113,6 @@ MonoBehaviour:
   unity_event:
     m_PersistentCalls:
       m_Calls: []
-  attack_collider: {fileID: 8848028161552072732}
 --- !u!249 &746051360614827085
 AreaEffector2D:
   serializedVersion: 2

@@ -74,14 +74,7 @@ public class BossStatus : SerializedMonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        foreach(GameObject AttackCollider in AttackColliders){
-            AttackColliderEvent attack_collider_event = AttackCollider.GetComponent<AttackColliderEvent>();
-            if (attack_collider_event.Attack != 0)
-            {
-                continue;
-            }
-            attack_collider_event.Attack = this.Attack;
-        }
+
         MaxHP = HP;
         audio_source = this.gameObject.GetComponent<AudioSource>();
         AttackedPermitTimeInit = AttackedPermitTime;

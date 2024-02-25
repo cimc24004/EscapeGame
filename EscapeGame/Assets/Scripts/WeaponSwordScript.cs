@@ -14,7 +14,6 @@ public class WeaponSwordScript : MonoBehaviour
 
     public MoveToTargetWeapon move_to_target_weapon;
 
-    AttackColliderEvent AttackCollider;
 
     public AudioSource audioSource;
 
@@ -36,11 +35,6 @@ public class WeaponSwordScript : MonoBehaviour
     {
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
         GameObject Weapon = Instantiate(Weapons[Random.Range(0, Weapons.Count)],  this.transform.position, Quaternion.Euler(0, 0, 90), this.transform);
-        AttackCollider = Weapon.GetComponent<AttackColliderEvent>();
-        AttackCollider.MyParent = this.gameObject;
-        AttackCollider.EnemyObject = this.gameObject;
-        AttackCollider.Attackto_or = AttackColliderEvent.AttackToOr.Player;
-        AttackCollider.mine_status = AttackColliderEvent.MineStatus.Enemy;
         sounds_controller = this.gameObject.GetComponent<SoundsController>();
         camera_shake_script = Camera.main.gameObject.GetComponent<CameraShakeScript>();
 

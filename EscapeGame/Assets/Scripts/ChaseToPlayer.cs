@@ -24,7 +24,6 @@ public class ChaseToPlayer : MonoBehaviour
     GroundCheckScript ground_check_script;
 
     EnemyAnimationChange enemy_animation_change;
-    EnemyAttackColliderOnScript enemy_attack_colider_on_script;
 
     public bool Fly;
 
@@ -55,7 +54,6 @@ public class ChaseToPlayer : MonoBehaviour
 
         enemy_animation_change = this.gameObject.GetComponent<EnemyAnimationChange>();
         InitSpeed = speed;
-        enemy_attack_colider_on_script = this.gameObject.GetComponent<EnemyAttackColliderOnScript>();
 
     }
     // Update is called once per frame
@@ -91,13 +89,7 @@ public class ChaseToPlayer : MonoBehaviour
             //
         }
         rigid.WakeUp();
-        if(enemy_attack_colider_on_script != null){
-            if(enemy_attack_colider_on_script.OnColliderRange >= Mathf.Abs(this.transform.position.x - Player.transform.position.x)){
-                enemy_attack_colider_on_script.AttackOn = true;
-                // return;
-            }else{
-            }
-        }
+
         if(Mathf.Abs(this.transform.position.x - Player.transform.position.x) <= MoveRange && Mathf.Abs(this.transform.position.x - Player.transform.position.x) >= StopRange && WalkMode)
         {
             PermitAnimationMove = true;

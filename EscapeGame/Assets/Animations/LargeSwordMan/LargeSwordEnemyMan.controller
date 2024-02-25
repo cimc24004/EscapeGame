@@ -478,12 +478,12 @@ AnimatorStateMachine:
     m_Position: {x: -110, y: -190, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions:
+  - {fileID: 2711441422811065203}
   - {fileID: -8261720656111482865}
   - {fileID: -6678373013686493712}
   - {fileID: -3687703563513532429}
   - {fileID: -4423132157786833970}
   - {fileID: -1633228070165837506}
-  - {fileID: 2711441422811065203}
   - {fileID: 7669382703996663511}
   m_EntryTransitions: []
   m_StateMachineTransitions: {}

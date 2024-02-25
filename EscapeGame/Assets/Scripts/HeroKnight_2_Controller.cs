@@ -14,11 +14,9 @@ public class HeroKnight_2_Controller : MonoBehaviour
     private GameObject Player;
     private Rigidbody2D rigid;
     private Animator anim;
-    private AttackColliderGetScript attack_get_script;
     private GroundCheckScript ground_check_script;
     private HeroKnight_2_Move heroknight_2_move;
 
-    private EnemyStatus enemy_status;
     private SoundsController sounds_controller;
     public bool AttackEnd = true;
     private float Attack1StartFromAttack2TimeNow;
@@ -32,9 +30,7 @@ public class HeroKnight_2_Controller : MonoBehaviour
         anim = this.gameObject.GetComponent<Animator>();
         heroknight_2_move = this.gameObject.GetComponent<HeroKnight_2_Move>();
         ground_check_script = heroknight_2_move.ground_check_script;
-        enemy_status = this.gameObject.GetComponent<EnemyStatus>();
         sounds_controller = this.gameObject.GetComponent<SoundsController>();
-        attack_get_script = this.gameObject.GetComponent<AttackColliderGetScript>();
     }
 
     // Update is called once per frame
@@ -95,31 +91,19 @@ public class HeroKnight_2_Controller : MonoBehaviour
     }
 
     public void AttacksMiddle(){
-        EnemyStatus.AttackParameterKey attack_param_key = enemy_status.AttackParameterKeyFindByName(AttackAnimationName);
 
-        AttackColliderEvent attack_col = attack_param_key.AttackColliderEvent;
 
-        attack_col.gameObject.SetActive(true);
-        if(attack_get_script.AttackColliderMode){
-            AttackSoundSource.PlayOneShot(sounds_controller.audios["AttackHit"]);
-        }else{
-            AttackSoundSource.PlayOneShot(sounds_controller.audios["AttackNone"]);
-        }
-        attack_get_script.AttackColliderMode = false;
     }
     public void AttacksEnd(){
-        GameObjectPlus.AllSetActive(enemy_status.AttackColliders, false);
         
         AttackEnd = true;
         Attack2Mode = false;
     }
     public void AttacksReset(){
-        GameObjectPlus.AllSetActive(enemy_status.AttackColliders, false);
         // AttackEnd = true;
         Attack2Mode = false;
     }
     public void AllSetAttackColActiveOff(){
-        GameObjectPlus.AllSetActive(enemy_status.AttackColliders, false);
     }
     public void Attack1Start(){
         AttackAnimationName = "Attack1";

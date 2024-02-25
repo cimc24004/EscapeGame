@@ -58,7 +58,6 @@ public class SkeletonKingBoss_2_Controller : MonoBehaviour
     public AudioSource MagicSoundSource;
 
     SoundsController sounds_controller;
-    AttackColliderGetScript attack_collider_get;
 
     SkeletonKingBossMagicController skeleton_king_boss_magic;
 
@@ -90,15 +89,12 @@ public class SkeletonKingBoss_2_Controller : MonoBehaviour
         Player = GameObject.FindWithTag("Player");
         attack_sound_source = AttackSoundObject.GetComponent<AudioSource>();
         sounds_controller = this.gameObject.GetComponent<SoundsController>();
-        attack_collider_get = this.gameObject.GetComponent<AttackColliderGetScript>();
         MagicGo1TimeNow = StartOnceMagicSwordTime;
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
-        Debug.Log(attack_collider_get);
-        Debug.Log("AttackColliderGetOfAttackColliderMode" + attack_collider_get.AttackColliderMode);
         rigid.WakeUp();
 
         if(Attack2Teleport){
@@ -271,11 +267,6 @@ public class SkeletonKingBoss_2_Controller : MonoBehaviour
 
     IEnumerator SoundPlay(){
         yield return null;
-        if(attack_collider_get.AttackColliderMode){
-            attack_sound_source.PlayOneShot(sounds_controller.audios["AttackHit"]);
-        }else{
-            attack_sound_source.PlayOneShot(sounds_controller.audios["AttackNone"]);
-        }
     }
 
     public void ResetAttacks()

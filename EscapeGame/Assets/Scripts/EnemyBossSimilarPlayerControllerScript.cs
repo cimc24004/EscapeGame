@@ -65,7 +65,6 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
     GameObject Player;
     PlayerSwordManControllerScript player_controller;
 
-    AttackColliderGetScript attack_collider_get;
 
     EnemyBossSimilarPlayerMoveScript similar_boss_move_script;
 
@@ -98,7 +97,6 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
 
         player_controller = Player.GetComponent<PlayerSwordManControllerScript>();
         similar_boss_move_script = GetComponent<EnemyBossSimilarPlayerMoveScript>();
-        attack_collider_get = this.gameObject.GetComponent<AttackColliderGetScript>();
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
         GardObject.SetActive(false);
     }
@@ -260,17 +258,7 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
     public void AttacksMiddle()
     {
         Debug.Log("-------------------------------------------");
-        if (attack_collider_get.AttackColliderMode)
-        {
-            //���������ꍇ
             SoundChangeAttack.AudioPlay(AttackMode.AttackHit);
-            attack_collider_get.AttackColliderMode = false;
-        }
-        else if (!attack_collider_get.AttackColliderMode)
-        {
-            //��U��̏ꍇ
-            SoundChangeAttack.AudioPlay(AttackMode.AttackNone);
-        }
 
     }
 

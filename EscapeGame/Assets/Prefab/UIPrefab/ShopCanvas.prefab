@@ -52,7 +52,6 @@ GameObject:
   - component: {fileID: 8467340608000074891}
   - component: {fileID: 1741555377226936823}
   - component: {fileID: 5878171877418241803}
-  - component: {fileID: 5631260303792848790}
   m_Layer: 5
   m_Name: Items
   m_TagString: Untagged
@@ -208,21 +207,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_HorizontalFit: 0
   m_VerticalFit: 1
---- !u!114 &5631260303792848790
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 453906889425989177}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3c2b290960ea3b842afe96076e7d9071, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ItemBuyUI: {fileID: 6080607931345054569}
-  ScrollBar: {fileID: 2049245989726858871}
-  ShopCanvas: {fileID: 7187383629346788588}
 --- !u!1 &2049245989726858871
 GameObject:
   m_ObjectHideFlags: 0
@@ -562,6 +546,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -814,10 +799,5 @@ PrefabInstance:
 --- !u!224 &1759943571853016964 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1764800919525365030, guid: 7b935f4cf2930e04fb9046c4a2f26407, type: 3}
-  m_PrefabInstance: {fileID: 4862369562913442}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &6080607931345054569 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6085470299764998603, guid: 7b935f4cf2930e04fb9046c4a2f26407, type: 3}
   m_PrefabInstance: {fileID: 4862369562913442}
   m_PrefabAsset: {fileID: 0}

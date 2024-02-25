@@ -21,10 +21,7 @@ public class SamuraiBossStatus : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        foreach(GameObject AttackCollider in AttackColliders){
-            AttackColliderEvent attack_collider_event = AttackCollider.GetComponent<AttackColliderEvent>();
-            attack_collider_event.Attack = this.Attack;
-        }
+
     }
 
     // Update is called once per frame

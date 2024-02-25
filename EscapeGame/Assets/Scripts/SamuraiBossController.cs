@@ -26,10 +26,6 @@ public class SamuraiBossController : SerializedMonoBehaviour
 
     int AttackNumber = 1;
 
-    public AttackColliderEvent attack_collider_event;
-    public AttackColliderEvent attack_collider_event_2;
-
-    AttackColliderEvent slash_attack_collider_event;
 
     Toggle attack_toggle;
     Toggle attack_toggle_2;
@@ -61,9 +57,7 @@ public class SamuraiBossController : SerializedMonoBehaviour
 
     Rigidbody2D rigid;
     SoundsController sounds_controller;
-    EnemyAttackColliderOnScript enemy_attack_collider_on;
 
-    public AttackColliderSound collider_sound;
 
     public GameObject SlashStore;
 
@@ -105,10 +99,7 @@ public class SamuraiBossController : SerializedMonoBehaviour
         sounds_controller = this.gameObject.GetComponent<SoundsController>();
         samurai_boss_move = this.gameObject.GetComponent<SamuraiBossMoveScript>();
         anim = this.gameObject.GetComponent<Animator>();
-        attack_toggle = attack_collider_event.GetComponent<Toggle>();
-        attack_toggle_2 = attack_collider_event_2.GetComponent<Toggle>();
         Player = GameObject.FindWithTag("Player");
-        collider_sound_source = collider_sound.GetComponent<AudioSource>();
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
         SlashStoreToggle = SlashStore.GetComponent<Toggle>();
         SlashStoreAudioSource = SlashStore.GetComponent<AudioSource>();
@@ -279,11 +270,7 @@ public class SamuraiBossController : SerializedMonoBehaviour
     }
 
     public void AttacksMiddle(){
-        if(collider_sound.ColliderMode){
-            collider_sound_source.PlayOneShot(sounds_controller.audios["AttackHit"]);
-        }else{
-            collider_sound_source.PlayOneShot(sounds_controller.audios["AttackNone"]);
-        }
+
     }
     public void TeleportAnimationFalse(){
         TeleportGO = false;
@@ -315,10 +302,6 @@ public class SamuraiBossController : SerializedMonoBehaviour
         GameObject SlashObject = Instantiate(Slash, SlashPosition.transform.position, Quaternion.identity);
         SlashAttackScript slash_attack_script = SlashObject.GetComponent<SlashAttackScript>();
         slash_attack_script.Direction = this.transform.position.x - Player.transform.position.x > 0 ? -1 : 1;
-        slash_attack_collider_event = SlashObject.GetComponent<AttackColliderEvent>();
-        slash_attack_collider_event.Attack = samurai_boss_status.Attack * 2;
-        slash_attack_collider_event.EnemyObject = this.gameObject;
-        slash_attack_collider_event.MyParent = this.gameObject;
     }
     public void TeleporingSpriteCreate()
     {

@@ -11,7 +11,6 @@ public class HitEffectActiveScript : MonoBehaviour
     public GameObject GardParryEffectObject;
 
     BossStatus boss_status;
-    EnemyStatus enemy_status;
 
 
     bool AttackedPermit;
@@ -40,7 +39,6 @@ public class HitEffectActiveScript : MonoBehaviour
             GardParryEffectAnimator = GardParryEffectObject.GetComponent<Animator>();
         }
         boss_status = this.gameObject.GetComponent<BossStatus>();
-        enemy_status = this.gameObject.GetComponent<EnemyStatus>();
 
     }
 
@@ -54,10 +52,8 @@ public class HitEffectActiveScript : MonoBehaviour
         if(!HitEffectObject.activeSelf && HitEffectObject != null){
             if(boss_status != null){
                 AttackedPermit = boss_status.AttackedPermit;
-            }else if(enemy_status != null){
-                AttackedPermit = enemy_status.AttackedPermit;
             }
-            if(boss_status != null || enemy_status != null){
+            if(boss_status != null ){
                 if(AttackedPermit){
                     HitEffectObject.SetActive(true);
                     HitEffectAnimator.Play(HitEffectName, 0, 0);

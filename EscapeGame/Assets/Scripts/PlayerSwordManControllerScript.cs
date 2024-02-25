@@ -107,7 +107,6 @@ public class PlayerSwordManControllerScript : SerializedMonoBehaviour
 
     GroundCheckScript ground_check_script;
 
-    AttackColliderGetScript attack_collider_get;
 
     GardParryControllerScript gard_parry_controller;
 
@@ -178,7 +177,6 @@ public class PlayerSwordManControllerScript : SerializedMonoBehaviour
         Myinitcolor = this.gameObject.GetComponent<SpriteRenderer>().color;
         player_move_script = this.gameObject.GetComponent<PlayerMoveScript>();
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
-        attack_collider_get = this.gameObject.GetComponent<AttackColliderGetScript>();
         big_attack_or_store_audio_play_script = big_attack_or_store_audio.GetComponent<AudioPlayScript>();
         if(Camera.main != null){
             camera_shake_script = Camera.main.GetComponent<CameraShakeScript>();
@@ -192,11 +190,6 @@ public class PlayerSwordManControllerScript : SerializedMonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
-        foreach(GameObject attack_coli in player_status.AttackColiders){
-            AttackColliderEvent attack_coli_event = attack_coli.GetComponent<AttackColliderEvent>();
-            attack_coli_event.AwakingMode = AwakingNow;
-        }
 
         if (player_move_script.RollMode)
         {
@@ -432,18 +425,6 @@ public class PlayerSwordManControllerScript : SerializedMonoBehaviour
 
     public void AttacksMiddle()
     {
-        if (attack_collider_get.AttackColliderMode)
-        {
-            //当たった場合
-            SoundChangeAttack.AudioPlay(AttackMode.AttackHit);
-            attack_collider_get.AttackColliderMode = false;
-
-        }else if (!attack_collider_get.AttackColliderMode)
-        {
-            //空振りの場合
-            SoundChangeAttack.AudioPlay(AttackMode.AttackNone);
-        }
-
 
     }
     public void AttacksEnd()

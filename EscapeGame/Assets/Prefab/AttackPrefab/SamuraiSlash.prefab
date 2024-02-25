@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 3083108618979788950}
   - component: {fileID: 3083108618979788951}
   - component: {fileID: 3083108618979788948}
-  - component: {fileID: 3083108618979788949}
   - component: {fileID: 3083108618979788946}
   - component: {fileID: 3083108618979788947}
   - component: {fileID: 5503769981514020762}
@@ -103,36 +102,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   FadeOutTime: 1
+  move_mode: 0
   speed: 4
   Direction: 0
   DestroyMode: 1
---- !u!114 &3083108618979788949
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3083108618979788953}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61bdd154cdd00694e9d543606067f801, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnHittingFunction:
-    m_PersistentCalls:
-      m_Calls: []
-  Attackto_or: 1
-  mine_status: 1
-  parent_tag: 
-  KnockPower: {x: 0, y: 0}
-  Attack: 0
-  StartHideMe: 0
-  ExplosionObject: {fileID: 0}
-  EnemyObject: {fileID: 0}
-  attack_collider_get_script: {fileID: 0}
-  CollisionStayMode: 0
-  AwakingMode: 0
-  MyParent: {fileID: 0}
 --- !u!61 &3083108618979788946
 BoxCollider2D:
   m_ObjectHideFlags: 0

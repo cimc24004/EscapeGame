@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 889025470}
   - component: {fileID: 889025469}
-  - component: {fileID: -4411490372637141959}
   - component: {fileID: -2237147555417917856}
   - component: {fileID: 2696943081641081835}
   - component: {fileID: 7434385174936857694}
@@ -89,49 +88,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 2
   m_SpriteSortPoint: 0
---- !u!114 &-4411490372637141959
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 889025468}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61bdd154cdd00694e9d543606067f801, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnHittingFunction:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  Attackto_or: 0
-  mine_status: 0
-  ColliderOffSet: {x: 0, y: 0}
-  ColliderSize: {x: 0, y: 0}
-  ParentLocalScale: {x: 0, y: 0, z: 0}
-  ParentQuicklyMode: 0
-  parent_tag: 
-  KnockPower: {x: 0, y: 0}
-  Attack: 5
-  StartHideMe: 0
-  ExplosionObject: {fileID: 0}
-  EnemyObject: {fileID: 0}
-  attack_collider_get_script: {fileID: 0}
-  CollisionStayMode: 0
-  AwakingMode: 0
-  MyParent: {fileID: 0}
 --- !u!60 &-2237147555417917856
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -187,6 +143,7 @@ MonoBehaviour:
   after_fade_event:
     m_PersistentCalls:
       m_Calls: []
+  target_fade: 0
 --- !u!114 &7434385174936857694
 MonoBehaviour:
   m_ObjectHideFlags: 0

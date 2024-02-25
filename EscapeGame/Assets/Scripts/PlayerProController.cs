@@ -15,7 +15,6 @@ public class PlayerProController : MonoBehaviour
     private bool AttackUp1 = false;
     private bool AttackUp2 = false;
     private bool Attack3End = false;
-    private bool OnWindPower;
     private bool GardOnOnce = false;
     public float AttackDownSpeed = 3f;
     private int AttackNowCount;
@@ -45,12 +44,7 @@ public class PlayerProController : MonoBehaviour
 
 
     [Header("攻撃コライダー一覧")]
-    public GameObject Attack1ColliderObject;
-    public GameObject Attack2ColliderObject;
-    public GameObject Attack3ColliderObject;
-    public GameObject AttackDownColliderObject;
-    public GameObject AttackUpColliderObject;
-    public GameObject AttackUp2ColliderObject;
+
 
     public float ShakingCameraPowerByAttacking;
 
@@ -69,7 +63,7 @@ public class PlayerProController : MonoBehaviour
     public Color32 SpecialAttackMyColor;
     public GameObject StoreAttackCreatePosition;
     public GameObject StoreAttackCreatePrefab;
-
+    private AttackToTarget attack_to_target;
     private PlayerProMove player_move_script;
     
     [Header("時間を測るよう")]
@@ -86,7 +80,6 @@ public class PlayerProController : MonoBehaviour
 
     private GroundCheckScript ground_check_script;
 
-    private AttackColliderGetScript attack_collider_get;
 
     private GardParryControllerScript gard_parry_controller;
 
@@ -164,33 +157,26 @@ public class PlayerProController : MonoBehaviour
         player_status = this.gameObject.GetComponent<PlayerStatus>();
         chase_camera_to_player = Maincamera.GetComponent<ChaseCameraToPlayer>();
         player_skill_manager = this.gameObject.GetComponent<PlayerSkillManager>();
-        Attack1ColliderObject = player_status.AttackColiders[0];
-        Attack2ColliderObject = player_status.AttackColiders[1];
-        Attack3ColliderObject = player_status.AttackColiders[2];
-        AttackDownObjectAnim = AttackDownColliderObject.GetComponent<Animator>();
         charactor_move_permit = this.gameObject.GetComponent<CharactorMovePermit>();
         animation_name_manager_player = this.gameObject.GetComponent<AnimationNameManagerPlayerPro>();
         stemina_value_set = this.gameObject.GetComponent<SteminaValueSet>();
         Debug.Log("PlayerTags: " + GameObject.FindGameObjectsWithTag("Player").Length);
         gard_parry_controller = this.gameObject.GetComponent<GardParryControllerScript>();
         do_climb_player = this.gameObject.GetComponent<DoClimbScript>();
-        attack_down_object_anim_time = AnimatorPlus.GetAnimationClipLength(AttackDownObjectAnim, "AttackDownWave") + 0.1f;
 
         NowSlidePermitTime = NextSlideTimePermit;
 
         GameController = GameObject.FindWithTag("GameController");
-        
+        attack_to_target = this.gameObject.GetComponent<AttackToTarget>();
         game_controller_script = GameController.GetComponent<GameControllerScript>();
         
 
-        AttackDownSoundsController = AttackDownColliderObject.GetComponent<SoundsController>();
 
 
         Myinitcolor = this.gameObject.GetComponent<SpriteRenderer>().color;
         player_move_script = this.gameObject.GetComponent<PlayerProMove>();
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
 
-        attack_collider_get = this.gameObject.GetComponent<AttackColliderGetScript>();
 
         
         if(Camera.main != null){
@@ -209,10 +195,7 @@ public class PlayerProController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        foreach(GameObject attack_coli in player_status.AttackColiders){
-            AttackColliderEvent attack_coli_event = attack_coli.GetComponent<AttackColliderEvent>();
-            attack_coli_event.AwakingMode = AwakingNow;
-        }
+
 
         if (player_move_script.RollMode)
         {
@@ -312,7 +295,7 @@ public class PlayerProController : MonoBehaviour
             AttackDownObjectColOnTimeNow += Time.deltaTime;
             if(attack_down_object_anim_time < AttackDownObjectColOnTimeNow){
                 //アニメーション終了時
-                AttackDownColliderObject.SetActive(false);
+                //AttackDownColliderObject.SetActive(false);
             }
             AttackDownEndAfterOnceMode = false;
         }else{
@@ -355,8 +338,6 @@ public class PlayerProController : MonoBehaviour
                 AttackDownEndAfterWaitTimeNow = 0;
                 if(!OnceAttackMagicAreaEffect){
                     effect_manager.EffectCreateWithPrefab(EffectManager.EffectMode.Dush);
-                    AttackDownAudioSource.PlayOneShot(AttackDownSoundsController.audios["AttackDownEnd"]);
-                    AttackDownColliderObject.SetActive(true);
                     OnceAttackMagicAreaEffect = true;
                 }
             }
@@ -400,7 +381,6 @@ public class PlayerProController : MonoBehaviour
             GardAnimationEndTimeNow += Time.deltaTime;
             if(GardAnimationEndTimeNow > AnimatorPlus.GetAnimationClipLength(anim, animation_name_manager_player.ParryName))
             {
-                Debug.Log("GardParryAnimationEnd");
                 AttackPermit = true;
                 GardObject.SetActive(false);
                 GardParryAnimationEnd = true;
@@ -428,16 +408,6 @@ public class PlayerProController : MonoBehaviour
         }else{
             AttackPermitMoveNow = 0;
         }
-
-        //if(!player_status.BlockMode && GardObject != null){
-        //    GardObject.SetActive(false);
-        //    BlockOnce = false;
-        //}
-        //else if(player_status.BlockMode)
-        //{
-        //    GardObject.SetActive(true);
-        //}
-
     }
 
     private void FixedUpdate() {
@@ -475,12 +445,6 @@ public class PlayerProController : MonoBehaviour
         Attack3 = false;
         AttackEnd = true;
         player_move_script.PermitMove = true;
-        Attack1ColliderObject.SetActive(false);
-        Attack2ColliderObject.SetActive(false);
-        Attack3ColliderObject.SetActive(false);
-        AttackDownColliderObject.SetActive(false);
-        AttackUp2ColliderObject.SetActive(false);
-        AttackUpColliderObject.SetActive(false);
         AttackNowCount = 0;
         AttackNowOnFlyCount = 0;
     }
@@ -503,33 +467,13 @@ public class PlayerProController : MonoBehaviour
 
     public void AttacksMiddle()
     {
-        if (attack_collider_get.AttackColliderMode)
-        {
-            //当たった場合
-            SoundChangeAttack.AudioPlay(AttackMode.AttackHit);
-            attack_collider_get.AttackColliderMode = false;
-
-        }else if (!attack_collider_get.AttackColliderMode)
-        {
-            //空振りの場合
-            SoundChangeAttack.AudioPlay(AttackMode.AttackNone);
-        }
-
-
+        attack_to_target.Attack(AttackToTarget.Target.Enemy, player_status.Attack);
     }
     public void AttacksEnd()
     {
         AttackEnd = true;
         AttackMovePermit = true;
 
-        // Attack1_collider_toggle.isOn = false;
-        // Attack2_collider_toggle.isOn = false;
-        // Attack3_collider_toggle.isOn = false;
-        Attack1ColliderObject.SetActive(false);
-        Attack2ColliderObject.SetActive(false);
-        Attack3ColliderObject.SetActive(false);
-        AttackUp2ColliderObject.SetActive(false);
-        AttackUpColliderObject.SetActive(false);
 
         AttackNowCount += 1;
         if(AttackNowCount >= AttackNamesOrder.Count){
@@ -540,7 +484,6 @@ public class PlayerProController : MonoBehaviour
         if(AttackNowOnFlyCount >= AttackNamesOrderOnFly.Count){
             AttackNowOnFlyCount = 0;
         }
-        //Attack1ColliderObject.transform.parent.gameObject.SetActive(false);
     }
 
 
@@ -548,36 +491,26 @@ public class PlayerProController : MonoBehaviour
     {
         Attack1 = true;
         Attack3End = false;
-        // Attack1_collider_toggle.isOn = true;
-        Attack1ColliderObject.SetActive(true);
     }
     public void Attack2PlayStart()
     {
 
 
         Attack2 = true;
-        // Attack2_collider_toggle.isOn = true;
-        Attack2ColliderObject.SetActive(true);
 
     }
     public void Attack3PlayStart()
     {
-        // Attack3_collider_toggle.isOn = true;
         Attack3 = true;
-        Attack3ColliderObject.SetActive(true);
     }
     public void AttackUpPlayStart()
     {
-        // .SetActive(true);
-        AttackUpColliderObject.SetActive(true);
     }
 
     public void AttackUp2PlayStart()
     {
-        AttackUp2ColliderObject.SetActive(true);
     }
     public void AttackDownEnd(){
-        AttackDownColliderObject.SetActive(false);
     }
 
     //こうげきなどスマホに合わせるため関数としてまとめておく
@@ -640,13 +573,6 @@ public class PlayerProController : MonoBehaviour
     }
 
 
-
-    public bool ReturnAttackActiveSelfProblem(){
-        if(Attack1ColliderObject.activeSelf || Attack2ColliderObject.activeSelf || Attack3ColliderObject.activeSelf){
-            return true;
-        }
-        return false;
-    }
     private IEnumerator OnBlockStartCoroutine(){
         yield return new WaitForSeconds(AnimatorPlus.GetAnimationClipLength(anim, "Block"));
         BlockStart_Mode = false;
@@ -727,18 +653,4 @@ public class PlayerProController : MonoBehaviour
         }
     }
 
-    private void OnTriggerStay2D(Collider2D collision)
-    {
-        if(collision.gameObject.tag == "WindPower")
-        {
-            OnWindPower = true;
-        }
-    }
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if(collision.gameObject.tag == "WindPower")
-        {
-            OnWindPower = false;
-        }
-    }
 }

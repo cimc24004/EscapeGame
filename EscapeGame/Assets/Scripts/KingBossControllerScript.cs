@@ -43,7 +43,6 @@ public class KingBossControllerScript : MonoBehaviour
 
     KingBossMagicScript king_boss_magic;
 
-    AttackColliderGetScript attack_collider_get;
     bool once = false;
 
     bool once_2 = false;
@@ -105,7 +104,6 @@ public class KingBossControllerScript : MonoBehaviour
         boss_status = this.gameObject.GetComponent<BossStatus>();
         StartCoroutine(SummonStart(StartSummonTime));
         
-        attack_collider_get = this.gameObject.GetComponent<AttackColliderGetScript>();
     }
 
     // Update is called once per frame
@@ -256,12 +254,6 @@ public class KingBossControllerScript : MonoBehaviour
     }
 
     public void AttacksMiddle(){
-        if(attack_collider_get.AttackColliderMode){
-            sound_change_attack_script.AudioPlay(AttackMode.AttackHit);
-            attack_collider_get.AttackColliderMode = false;
-        }else{
-            sound_change_attack_script.AudioPlay(AttackMode.AttackNone);
-        }
     }
 
     public void AttacksEnd(){

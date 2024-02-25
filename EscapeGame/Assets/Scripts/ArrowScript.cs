@@ -12,8 +12,6 @@ public class ArrowScript : MonoBehaviour
 
     public GameObject MyParent;
 
-    public AttackColliderEvent attack_collider_event;
-    public EnemyStatus my_parent_enemy;
     Quaternion LastRotation;
 
     public int DurationThrow;
@@ -29,12 +27,6 @@ public class ArrowScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(my_parent_enemy != null){
-            if(my_parent_enemy.ParriedEventStart){
-                //親がパリィされてたら
-                Destroy(this.gameObject);
-            }
-        }
 
     }
 
@@ -53,13 +45,6 @@ public class ArrowScript : MonoBehaviour
     }
 
     public void SpeedSetAndGO(float speed, float Attack, Vector2 KnockPower){
-        attack_collider_event.MyParent = this.MyParent.gameObject;
-        if(attack_collider_event.mine_status == AttackColliderEvent.MineStatus.Enemy){
-            attack_collider_event.EnemyObject = MyParent.gameObject;
-        }
-        attack_collider_event.Attack = Attack;
-        rigid = this.gameObject.GetComponent<Rigidbody2D>();
-        my_parent_enemy = MyParent.GetComponent<EnemyStatus>();
         
         rigid.velocity = new Vector2(speed * DurationThrow, 0);
 
@@ -68,9 +53,6 @@ public class ArrowScript : MonoBehaviour
         rigid.velocity = Vector2.zero;
         // rigid.isKinematic = true;
         HasHit = true;
-        if(attack_collider_event != null){
-            Destroy(attack_collider_event.gameObject);
-        }
         Destroy(this.gameObject, 1f);
     }
 

@@ -5,7 +5,6 @@ using UnityEngine.SceneManagement;
 
 public class GardObjectColliderScript : MonoBehaviour
 {
-    AttackColliderEvent attack_colider_event;
     PlayerSwordManControllerScript player_controller_script;
     PlayerStatus player_status;
     GameObject Parent;
@@ -33,9 +32,6 @@ public class GardObjectColliderScript : MonoBehaviour
         if(player_status == null){
             player_status = GameObject.FindWithTag("Player").GetComponent<PlayerStatus>();
         }
-        if(attack_colider_event == null){
-            GardCollider = false;
-        }
         if(GardCollider){
         }
         
@@ -54,29 +50,7 @@ public class GardObjectColliderScript : MonoBehaviour
         if (collision.gameObject.tag == "AttackColliderObject")
         {
             Debug.Log("AttackColliderObjectにあたったGard");
-            attack_colider_event = collision.gameObject.GetComponent<AttackColliderEvent>();
-            TargetColliderObject = attack_colider_event.MyParent;
 
-            if(attack_colider_event.parent_tag == "Boss" || attack_colider_event.parent_tag == "Enemy")
-            {
-                //敵類の攻撃だった場合
-                if (player_status != null)
-                {
-                    // player_status.BlockDefenseHere = true;
-                }
-                Debug.Log("BossかEnemyにあたった縦");
-                player_status.GardAttacked(player_status.transform.localScale.x * -1, attack_colider_event.Attack);
-                GardCollider = true;
-            }
-            if (attack_colider_event.parent_tag == "Player")
-            {
-                //プレイヤーからの攻撃だった場合
-                GardCollider = true;
-                // BossStatusSimilarPlayer boss_status_similar_player = Boss.GetComponent<BossStatusSimilarPlayer>();
-                // if(boss_status_similar_player != null){
-                //     boss_status_similar_player.GardAttacked(attack_colider_event.KnockPower);
-                // }
-            }
         }
     }
     private void OnTriggerExit2D(Collider2D collision)

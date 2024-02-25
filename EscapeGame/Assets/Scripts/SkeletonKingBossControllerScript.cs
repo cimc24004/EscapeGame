@@ -77,7 +77,6 @@ public class SkeletonKingBossControllerScript : MonoBehaviour
     public AudioSource MagicSoundSource;
 
     SoundsController sounds_controller;
-    AttackColliderGetScript attack_collider_get;
 
     SkeletonKingBossMagicController skeleton_king_boss_magic;
     // Start is called before the first frame update
@@ -92,7 +91,6 @@ public class SkeletonKingBossControllerScript : MonoBehaviour
         Player = GameObject.FindWithTag("Player");
         attack_sound_source = AttackSoundObject.GetComponent<AudioSource>();
         sounds_controller = this.gameObject.GetComponent<SoundsController>();
-        attack_collider_get = this.gameObject.GetComponent<AttackColliderGetScript>();
 
         EffectMagicAreaMineBottomToggle = EffectMagicAreaMineBottom.GetComponent<Toggle>();
     }
@@ -100,7 +98,6 @@ public class SkeletonKingBossControllerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Debug.Log("AttackColliderGetOfAttackColliderMode" + attack_collider_get.AttackColliderMode);
         rigid.WakeUp();
         // if(attack_collider_1.isOn || attack_collider_2.isOn){
         //     time_Reset += Time.deltaTime;
@@ -307,11 +304,6 @@ public class SkeletonKingBossControllerScript : MonoBehaviour
 
     IEnumerator SoundPlay(){
         yield return null;
-        if(attack_collider_get.AttackColliderMode){
-            attack_sound_source.PlayOneShot(sounds_controller.audios["AttackHit"]);
-        }else{
-            attack_sound_source.PlayOneShot(sounds_controller.audios["AttackNone"]);
-        }
     }
 
     public void ResetAttacks()

@@ -30,6 +30,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -23.57, y: 7.29, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1173190806670643124}
   - {fileID: 1173190808079034130}
@@ -259,6 +260,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.853, y: 0.449, z: -8.247571}
   m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1173190806441196763}
   m_RootOrder: 0
@@ -292,6 +294,7 @@ Transform:
   m_LocalRotation: {x: 0, y: -0.6427876, z: 0, w: 0.7660445}
   m_LocalPosition: {x: 0.48, y: 0.51, z: -0.49}
   m_LocalScale: {x: 0.4, y: 0.4, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1173190806441196763}
   m_RootOrder: 3
@@ -393,6 +396,7 @@ MonoBehaviour:
   after_fade_event:
     m_PersistentCalls:
       m_Calls: []
+  target_fade: 0
 --- !u!1 &1173190807957246579
 GameObject:
   m_ObjectHideFlags: 0
@@ -405,7 +409,6 @@ GameObject:
   - component: {fileID: 1173190807957246577}
   - component: {fileID: 1173190807957246582}
   - component: {fileID: 1173190807957246580}
-  - component: {fileID: 1173190807957246581}
   - component: {fileID: 5338523025524270478}
   - component: {fileID: 7790109827490477596}
   m_Layer: 3
@@ -425,6 +428,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: 1.835, y: 0.44, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1173190806441196763}
   m_RootOrder: 2
@@ -531,19 +535,6 @@ MonoBehaviour:
   audioSource: {fileID: 8524923741107922776}
   ShakeRange: 8
   LiftSwordObject: {fileID: 4457019629796637139, guid: 433b7e11e7ee6e243a35823153dc3fba, type: 3}
---- !u!114 &1173190807957246581
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1173190807957246579}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0857799b295467c4ea16be49ac6e2fd6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  AttackColliderMode: 0
 --- !u!82 &5338523025524270478
 AudioSource:
   m_ObjectHideFlags: 0
@@ -720,6 +711,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 1.1403, y: 0.5156, z: -6.438209}
   m_LocalScale: {x: 8.907263, y: 4.163918, z: 1.7169235}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1173190806441196763}
   m_RootOrder: 1
@@ -802,6 +794,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 1.8350029, y: 0.44000673, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1173190806441196763}
   m_RootOrder: 4

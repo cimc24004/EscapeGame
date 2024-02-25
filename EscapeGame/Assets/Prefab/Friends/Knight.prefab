@@ -27,6 +27,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -0.757, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8117571780092703041}
   m_RootOrder: 0
@@ -64,13 +65,9 @@ GameObject:
   - component: {fileID: 8117571780092703041}
   - component: {fileID: 1131059716654962602}
   - component: {fileID: 1131059716654962600}
-  - component: {fileID: 1131059716654962601}
-  - component: {fileID: 1131059716654962606}
   - component: {fileID: 1131059716654962607}
   - component: {fileID: 1131059716654962604}
-  - component: {fileID: 7071872717911495650}
   - component: {fileID: 3504691521695185758}
-  - component: {fileID: 1648871901631877662}
   m_Layer: 7
   m_Name: Knight
   m_TagString: Friend
@@ -88,6 +85,7 @@ RectTransform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1131059715853241049}
   - {fileID: 4528571888206877423}
@@ -139,7 +137,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -2068061795
-  m_SortingLayer: 2
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_Sprite: {fileID: 4723107735738678597, guid: 4e7c6849c9016994b815d4bc380cd1aa, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -168,40 +166,6 @@ CapsuleCollider2D:
   m_Offset: {x: 0.10937619, y: 0}
   m_Size: {x: 0.6249976, y: 1.46875}
   m_Direction: 0
---- !u!114 &1131059716654962601
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1131059716654962597}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1f43671e80cee084a9130519a671e524, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Attack1: 0
-  Attack2: 0
-  Attack3: 0
-  RandomAttack: 0
-  AttackNow: 0
---- !u!114 &1131059716654962606
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1131059716654962597}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d8d4883b7cd5504c81d93b9541f057d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ChaseToObject: {fileID: 0}
-  MoveMode: 1
-  Walk: 1
-  speed: 3
-  StopDistance: 1
 --- !u!50 &1131059716654962607
 Rigidbody2D:
   serializedVersion: 4
@@ -225,7 +189,7 @@ Rigidbody2D:
   m_Constraints: 4
 --- !u!95 &1131059716654962604
 Animator:
-  serializedVersion: 3
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -238,28 +202,12 @@ Animator:
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
---- !u!114 &7071872717911495650
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1131059716654962597}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 184ab8c3ac56b4945b84dd0e6264e1a2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  AttackColliders:
-  - {fileID: 8494393360110747184}
-  HP: 100
-  Attack: 2
-  Defense: 0
-  KnockPower: {x: 0, y: 0}
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &3504691521695185758
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -319,7 +267,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 43154763226440967}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: AttackColliderEvent, Assembly-CSharp
         m_MethodName: OneColliderChange
         m_Mode: 1
@@ -332,19 +280,6 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_IsOn: 0
---- !u!114 &1648871901631877662
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1131059716654962597}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0857799b295467c4ea16be49ac6e2fd6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  AttackColliderMode: 0
 --- !u!1 &1827406909338468249
 GameObject:
   m_ObjectHideFlags: 0
@@ -354,7 +289,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2031949374947541046}
-  - component: {fileID: 3118686096443195901}
   - component: {fileID: 7249281315724153247}
   m_Layer: 0
   m_Name: EnemySensor
@@ -373,23 +307,11 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.938, y: 0.074, z: -0.14528897}
   m_LocalScale: {x: 1, y: 1.325, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8117571780092703041}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3118686096443195901
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1827406909338468249}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64977f23fa43f1a4e93fd7f4480ee098, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Friend: {fileID: 1131059716654962597}
 --- !u!61 &7249281315724153247
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -425,7 +347,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4528571888206877423}
-  - component: {fileID: 43154763226440967}
   - component: {fileID: 1947648446218343218}
   m_Layer: 16
   m_Name: AttackCollider
@@ -444,35 +365,11 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.84, y: 0.022, z: -0.14528897}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8117571780092703041}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &43154763226440967
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8494393360110747184}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61bdd154cdd00694e9d543606067f801, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Attackto_or: 0
-  mine_status: 0
-  ColliderOffSet: {x: 0, y: 0}
-  ColliderSize: {x: 0, y: 0}
-  parent_tag: 
-  KnockPower: {x: 0, y: 0}
-  Attack: 0
-  StartHideMe: 1
-  ExplosionObject: {fileID: 0}
-  EnemyObject: {fileID: 0}
-  attack_collider_get_script: {fileID: 0}
-  CollisionStayMode: 0
-  MyParent: {fileID: 1131059716654962597}
 --- !u!61 &1947648446218343218
 BoxCollider2D:
   m_ObjectHideFlags: 0

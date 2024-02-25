@@ -49,10 +49,12 @@ MonoBehaviour:
   usually_ground: 0
   MoveFloorMode: 0
   FloatFloorMode: 0
+  MoveFloor: {fileID: 0}
   parent_null_or: 0
   PermitParentMode: 1
   DefaultParentGame: {fileID: 3217848891670583592}
   UsingPhysics: 0
+  IsOnWall: 0
 --- !u!68 &1855756164374649930
 EdgeCollider2D:
   m_ObjectHideFlags: 0
@@ -170,7 +172,6 @@ GameObject:
   - component: {fileID: 2719042531818621538}
   - component: {fileID: 7709727181163444412}
   - component: {fileID: 444420877810762736}
-  - component: {fileID: 5115147971871576675}
   m_Layer: 3
   m_Name: GilOgaBoss
   m_TagString: Boss
@@ -255,7 +256,7 @@ SpriteRenderer:
   m_SpriteSortPoint: 0
 --- !u!95 &3196752905379665331
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -272,7 +273,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &1521794828382471101
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -425,19 +427,6 @@ MonoBehaviour:
   HitEffectName: HitEffect2
   TakeHitName: TakeHit
   GardParrryName: GardParry
---- !u!114 &5115147971871576675
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3217848891670583592}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0857799b295467c4ea16be49ac6e2fd6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  AttackColliderMode: 0
 --- !u!1 &3769867874952181700
 GameObject:
   m_ObjectHideFlags: 0
@@ -1113,7 +1102,6 @@ GameObject:
   m_Component:
   - component: {fileID: 9115822778957606746}
   - component: {fileID: 4828103610553814133}
-  - component: {fileID: 5848102163959098179}
   - component: {fileID: 6665969535183894357}
   m_Layer: 0
   m_Name: Attack3ColliderObject
@@ -1168,37 +1156,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.72491753, y: 1.5142848}
   m_EdgeRadius: 0
---- !u!114 &5848102163959098179
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7469744036966559831}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61bdd154cdd00694e9d543606067f801, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnHittingFunction:
-    m_PersistentCalls:
-      m_Calls: []
-  Attackto_or: 1
-  mine_status: 2
-  ColliderOffSet: {x: 0, y: 0}
-  ColliderSize: {x: 0, y: 0}
-  ParentLocalScale: {x: 0, y: 0, z: 0}
-  ParentQuicklyMode: 0
-  parent_tag: 
-  KnockPower: {x: 0, y: 0}
-  Attack: 0
-  StartHideMe: 0
-  ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
-  EnemyObject: {fileID: 0}
-  attack_collider_get_script: {fileID: 0}
-  CollisionStayMode: 0
-  AwakingMode: 0
-  MyParent: {fileID: 3217848891670583592}
 --- !u!114 &6665969535183894357
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1258,7 +1215,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 5848102163959098179}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: AttackColliderEvent, Assembly-CSharp
         m_MethodName: ColliderChange
         m_Mode: 0
@@ -1329,6 +1286,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -1529,7 +1487,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8200254159465872600}
   - component: {fileID: 456137485528951748}
-  - component: {fileID: 2599394712120456060}
   - component: {fileID: 2990365826629854189}
   m_Layer: 0
   m_Name: Attack1ColliderObject
@@ -1584,37 +1541,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.1010253, y: 1.3669498}
   m_EdgeRadius: 0
---- !u!114 &2599394712120456060
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8678770560336198855}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61bdd154cdd00694e9d543606067f801, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnHittingFunction:
-    m_PersistentCalls:
-      m_Calls: []
-  Attackto_or: 1
-  mine_status: 2
-  ColliderOffSet: {x: 0, y: 0}
-  ColliderSize: {x: 0, y: 0}
-  ParentLocalScale: {x: 0, y: 0, z: 0}
-  ParentQuicklyMode: 0
-  parent_tag: 
-  KnockPower: {x: 0, y: 0}
-  Attack: 0
-  StartHideMe: 0
-  ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
-  EnemyObject: {fileID: 0}
-  attack_collider_get_script: {fileID: 0}
-  CollisionStayMode: 0
-  AwakingMode: 0
-  MyParent: {fileID: 3217848891670583592}
 --- !u!114 &2990365826629854189
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1674,7 +1600,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 2599394712120456060}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: AttackColliderEvent, Assembly-CSharp
         m_MethodName: ColliderChange
         m_Mode: 0
@@ -1731,7 +1657,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5694110693798645802}
   - component: {fileID: 1667721702691405768}
-  - component: {fileID: 9173914399928627367}
   - component: {fileID: 6542038818837183911}
   m_Layer: 0
   m_Name: Attack2ColliderObject
@@ -1786,37 +1711,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.1690738, y: 0.8987}
   m_EdgeRadius: 0
---- !u!114 &9173914399928627367
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8857163157830413673}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61bdd154cdd00694e9d543606067f801, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnHittingFunction:
-    m_PersistentCalls:
-      m_Calls: []
-  Attackto_or: 1
-  mine_status: 2
-  ColliderOffSet: {x: 0, y: 0}
-  ColliderSize: {x: 0, y: 0}
-  ParentLocalScale: {x: 0, y: 0, z: 0}
-  ParentQuicklyMode: 0
-  parent_tag: 
-  KnockPower: {x: 0, y: 0}
-  Attack: 0
-  StartHideMe: 0
-  ExplosionObject: {fileID: 6880941780918602222, guid: 51f56755df581164b824cbc910f5fd40, type: 3}
-  EnemyObject: {fileID: 0}
-  attack_collider_get_script: {fileID: 0}
-  CollisionStayMode: 0
-  AwakingMode: 0
-  MyParent: {fileID: 3217848891670583592}
 --- !u!114 &6542038818837183911
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1876,7 +1770,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 9173914399928627367}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: AttackColliderEvent, Assembly-CSharp
         m_MethodName: ColliderChange
         m_Mode: 0

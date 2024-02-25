@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3509751834221746260}
-  - component: {fileID: 3509751834221746261}
   - component: {fileID: 3509751834221746258}
   - component: {fileID: 3509751834221746259}
   m_Layer: 16
@@ -29,6 +28,7 @@ RectTransform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3509751835783978370}
   m_RootOrder: 0
@@ -38,31 +38,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0.471, y: -0.122}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &3509751834221746261
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3509751834221746263}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61bdd154cdd00694e9d543606067f801, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Attackto_or: 1
-  mine_status: 1
-  ColliderOffSet: {x: 0, y: 0}
-  ColliderSize: {x: 0, y: 0}
-  parent_tag: 
-  KnockPower: {x: 0, y: 0}
-  Attack: 0
-  StartHideMe: 1
-  ExplosionObject: {fileID: 0}
-  EnemyObject: {fileID: 3509751835783978373}
-  attack_collider_get_script: {fileID: 0}
-  CollisionStayMode: 0
-  MyParent: {fileID: 3509751835783978373}
 --- !u!61 &3509751834221746258
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -177,6 +152,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.242, y: -0.737, z: 0}
   m_LocalScale: {x: 0.6625, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3509751835783978370}
   m_RootOrder: 1
@@ -197,9 +173,12 @@ MonoBehaviour:
   usually_ground: 0
   MoveFloorMode: 0
   FloatFloorMode: 0
+  MoveFloor: {fileID: 0}
   parent_null_or: 0
   PermitParentMode: 1
   DefaultParentGame: {fileID: 0}
+  UsingPhysics: 0
+  IsOnWall: 0
 --- !u!68 &3509751835101789927
 EdgeCollider2D:
   m_ObjectHideFlags: 0
@@ -232,9 +211,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3509751835783978370}
   - component: {fileID: 3509751835783978382}
-  - component: {fileID: 3509751835783978369}
-  - component: {fileID: 3509751835783978368}
-  - component: {fileID: 3509751835783978371}
   - component: {fileID: 3509751835783978383}
   - component: {fileID: 3509751835783978380}
   - component: {fileID: 3509751835783978381}
@@ -256,6 +232,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -21.05, y: 6.92, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3509751834221746260}
   - {fileID: 3509751835101789926}
@@ -315,68 +292,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &3509751835783978369
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3509751835783978373}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cdbf1899d05e6364aa7993c30b1cde67, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Damage: 0
-  HP: 100
-  Attack: 1
-  Defense: 0
-  Dead: 0
-  DeadAnimationExist: 0
-  PlayerControllerScript: {fileID: 0}
-  PlayerGunManControllerScript: {fileID: 0}
-  KnockPower: {x: 1, y: 0}
-  AttackColliders:
-  - {fileID: 3509751834221746263}
---- !u!114 &3509751835783978368
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3509751835783978373}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 869f69fb80caf1349b66db624ef764fb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects: []
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes: []
-  OnColliderRange: 1
-  AttackOn: 0
-  AttackSoundObject: {fileID: 0}
-  RandomAttackMode: 0
-  AttackAnimationParametersName: []
---- !u!114 &3509751835783978371
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3509751835783978373}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0857799b295467c4ea16be49ac6e2fd6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  AttackColliderMode: 0
 --- !u!70 &3509751835783978383
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -395,7 +310,7 @@ CapsuleCollider2D:
   m_Direction: 0
 --- !u!95 &3509751835783978380
 Animator:
-  serializedVersion: 3
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -408,10 +323,12 @@ Animator:
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!50 &3509751835783978381
 Rigidbody2D:
   serializedVersion: 4
@@ -452,9 +369,10 @@ MonoBehaviour:
   GroundMode: 0
   PermitAnimationMove: 1
   Fly: 0
-  StopExist: 0
   MoveRange: 5
   StopRange: 0.3
+  WalkAnimationName: Walk
+  MovePermit: 1
 --- !u!1001 &2331239554682238432
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -510,7 +428,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: AttackColliderSound
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
 --- !u!4 &332127817688906796 stripped
 Transform:

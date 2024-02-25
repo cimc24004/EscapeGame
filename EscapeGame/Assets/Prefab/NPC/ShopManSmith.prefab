@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 6316822130023880338}
   - component: {fileID: 4695078866041162434}
   - component: {fileID: 3594277019689222116}
-  - component: {fileID: 7266707802163824859}
   - component: {fileID: 3200516107782146429}
   - component: {fileID: 366718699164528086}
   - component: {fileID: 5377725529242119869}
@@ -32,13 +31,14 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &4695078866041162434
 Animator:
-  serializedVersion: 3
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -51,10 +51,12 @@ Animator:
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!212 &3594277019689222116
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -66,6 +68,7 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -106,97 +109,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &7266707802163824859
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7819452508088838187}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d02f036acf1114345bf7a466b02dc461, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects: []
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes:
-    - Name: shop_settings
-      Entry: 7
-      Data: 0|ShopSettings, Assembly-CSharp
-    - Name: ShopEvent
-      Entry: 7
-      Data: 1|UnityEngine.Events.UnityEvent, UnityEngine.CoreModule
-    - Name: m_PersistentCalls
-      Entry: 7
-      Data: 2|UnityEngine.Events.PersistentCallGroup, UnityEngine.CoreModule
-    - Name: m_Calls
-      Entry: 7
-      Data: 3|System.Collections.Generic.List`1[[UnityEngine.Events.PersistentCall,
-        UnityEngine.CoreModule]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-  items_list_shop:
-  - {fileID: 11400000, guid: 6b3e2f167b3ab464baa6badeca1b9704, type: 2}
-  - {fileID: 11400000, guid: 1ce2034ec3b733c419ebfaed637115ea, type: 2}
-  - {fileID: 11400000, guid: 73d52a97945ccc047ad1d571985286d4, type: 2}
-  ItemDetailPrefab: {fileID: 5253913061247683375, guid: 4532acef00e5c2345bf27ee17ce25303, type: 3}
-  Items: {fileID: 0}
-  ShopCanvas: {fileID: 0}
-  scroll_bar: {fileID: 0}
-  CloseEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 3200516107782146429}
-        m_TargetAssemblyTypeName: ScenarioEvent, Assembly-CSharp
-        m_MethodName: ScenarioReset
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 7266707802163824859}
-        m_TargetAssemblyTypeName: ShopEvent, Assembly-CSharp
-        m_MethodName: ShopUIClose
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  OpenEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  exit_key_code: 27
 --- !u!114 &3200516107782146429
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -245,10 +157,13 @@ MonoBehaviour:
               m_BoolArgument: 0
             m_CallState: 2
       ChooseMode: 0
+      OnceEvent: 0
+      OnceHideScenarioUI: 0
       ChooseKey: 0
       HideScenarioUI: 1
       HideCharaNameUI: 0
     ChooseScenarioMode: 0
+  OnceThrough: 0
   ScenarioImage: {fileID: 0}
   ScenarioText: {fileID: 0}
   CharaText: {fileID: 0}
@@ -262,6 +177,7 @@ MonoBehaviour:
   ScenarioGOKey: 32
   AlreadyScenario: 0
   audio_clip: {fileID: 8300000, guid: 3995bdbea3e391f459afb546287df36d, type: 3}
+  audioSource: {fileID: 0}
 --- !u!82 &366718699164528086
 AudioSource:
   m_ObjectHideFlags: 0

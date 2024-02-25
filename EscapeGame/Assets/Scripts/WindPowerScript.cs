@@ -22,7 +22,6 @@ public class WindPowerScript : MonoBehaviour
     private float target_mass;
     private float target_gravity_scale;
 
-    public AttackColliderEvent attack_collider;
     private void Start()
     {
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
@@ -65,7 +64,6 @@ public class WindPowerScript : MonoBehaviour
             area_effector.forceAngle = Vector * area_effector.forceAngle;
             area_effector.forceMagnitude = Vector * area_effector.forceMagnitude;
         }
-        attack_collider.Attack = AttackPower;
     }
 
     IEnumerator DestroyMineWaitTime()

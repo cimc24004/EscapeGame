@@ -46,7 +46,6 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
 
     GameObject Player;
 
-    AttackColliderEvent attack_collider_event_AttackDown;
 
     int AttackDownGoRandom;
 
@@ -62,7 +61,6 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
 
     AudioPlayScript audio_play_script_attack_sound;
 
-    AttackColliderGetScript attack_collider_get_script;
 
     SoundChnageAttack sound_change_attack;
 
@@ -77,15 +75,12 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
         ground_check_script = GroundCheck.GetComponent<GroundCheckScript>();
         Player = GameObject.FindWithTag("Player");
-        attack_collider_event_AttackDown = AttackDownObject.GetComponent<AttackColliderEvent>();
         knight_1_enemy_move = this.gameObject.GetComponent<Kngiht_1_EnemyMoveScript>();
         sound_change_attack = this.gameObject.GetComponent<SoundChnageAttack>();
 
-        attack_collider_event_AttackDown.Attack = AttackDownPower;
         attack_sound_source = AttackSoundObject.GetComponent<AudioSource>();
         audio_play_script_attack_sound = AttackSoundObject.GetComponent<AudioPlayScript>();
         sounds_controller = this.gameObject.GetComponent<SoundsController>();
-        attack_collider_get_script = this.gameObject.GetComponent<AttackColliderGetScript>();
     }
 
     // Update is called once per frame
@@ -217,12 +212,7 @@ public class Knight_1_Enemy_Controller : MonoBehaviour
 
     public void AttacksStart(){
         AttackNow = true;
-        if(attack_collider_get_script.AttackColliderMode){
-            audio_play_script_attack_sound.AudioChangeAndPlay(sound_change_attack.AttackHit, 0);
-            attack_collider_get_script.AttackColliderMode = false;
-        }else{
-            audio_play_script_attack_sound.AudioChangeAndPlay(sound_change_attack.AttackNone, 0);
-        }
+
     }
 
 

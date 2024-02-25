@@ -54,11 +54,7 @@ public class BossStatusSimilarPlayer : MonoBehaviour
         game_controller_script = GameController.GetComponent<GameControllerScript>();
 
         Debug.Log(AttackColiders);
-        foreach(GameObject AttackColider in AttackColiders){
-            Debug.Log("AttackColider --alllll");
-            AttackColliderEvent attack_colider_event = AttackColider.GetComponent<AttackColliderEvent>();
-            attack_colider_event.Attack = this.Attack;
-        }
+
     }
 
     private void Update()

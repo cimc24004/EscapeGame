@@ -141,12 +141,7 @@ public class PlayerStatus : SerializedMonoBehaviour
         if (GardObject != null){
             gard_collider_script = GardObject.GetComponent<GardObjectColliderScript>();
         }
-        foreach(GameObject collider_event in AttackColiders){
-            AttackColliderEvent attack_collider_event_script = collider_event.GetComponent<AttackColliderEvent>();
-            attack_collider_event_script.Attack = Attack;
-        }
-        AttackColliderEvent DownAttackColliderEvent = DownAttackCollider.GetComponent<AttackColliderEvent>();
-        DownAttackColliderEvent.Attack = DownAttack;
+
         MaxHP = HP;
 
 
@@ -360,12 +355,9 @@ public class PlayerStatus : SerializedMonoBehaviour
         GameObject TargetObject = gard_collider_script.TargetColliderObject;
         TargetObject.GetComponent<SpriteRenderer>().color = Color.red;
         BossStatus boss_status = TargetObject.GetComponent<BossStatus>();
-        EnemyStatus enemy_status = TargetObject.GetComponent<EnemyStatus>();
         Animator target_anim = TargetObject.GetComponent<Animator>();
         if(boss_status != null){
             boss_status.ParriedStartEvent.Invoke();
-        }else if(enemy_status != null){
-            enemy_status.ParriedStartEvent.Invoke();
         }
     }
     

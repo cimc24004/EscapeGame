@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 4549360637583469899}
   - component: {fileID: 2005183872021515338}
   - component: {fileID: 4196612344016177736}
-  - component: {fileID: 4327007549488023719}
   m_Layer: 0
   m_Name: AttackCollider_4
   m_TagString: AttackColliderObject
@@ -112,32 +111,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.8181925, y: 1.3478837}
   m_EdgeRadius: 0
---- !u!114 &4327007549488023719
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 697103097729425754}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61bdd154cdd00694e9d543606067f801, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnHittingFunction:
-    m_PersistentCalls:
-      m_Calls: []
-  Attackto_or: 1
-  mine_status: 1
-  parent_tag: 
-  Attack: 0
-  StartHideMe: 1
-  ExplosionObject: {fileID: 0}
-  EnemyObject: {fileID: 6422002765701602672}
-  attack_collider_get_script: {fileID: 6656585061226959851}
-  CollisionStayMode: 0
-  AwakingMode: 0
-  MyParent: {fileID: 6422002765701602672}
 --- !u!1 &1838632609718648239
 GameObject:
   m_ObjectHideFlags: 0
@@ -149,7 +122,6 @@ GameObject:
   - component: {fileID: 4949662851215803634}
   - component: {fileID: 4360062989105535946}
   - component: {fileID: 6802244902894514009}
-  - component: {fileID: 2657778954045338749}
   m_Layer: 0
   m_Name: AttackCollider_3
   m_TagString: AttackColliderObject
@@ -250,32 +222,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.8181925, y: 1.3478837}
   m_EdgeRadius: 0
---- !u!114 &2657778954045338749
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1838632609718648239}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61bdd154cdd00694e9d543606067f801, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnHittingFunction:
-    m_PersistentCalls:
-      m_Calls: []
-  Attackto_or: 1
-  mine_status: 1
-  parent_tag: 
-  Attack: 0
-  StartHideMe: 1
-  ExplosionObject: {fileID: 0}
-  EnemyObject: {fileID: 6422002765701602672}
-  attack_collider_get_script: {fileID: 6656585061226959851}
-  CollisionStayMode: 0
-  AwakingMode: 0
-  MyParent: {fileID: 6422002765701602672}
 --- !u!1 &2011239448024349634
 GameObject:
   m_ObjectHideFlags: 0
@@ -368,7 +314,6 @@ GameObject:
   - component: {fileID: 6061451566545838473}
   - component: {fileID: 5542761169424022491}
   - component: {fileID: 1825122167392713821}
-  - component: {fileID: 9067242217234797992}
   m_Layer: 0
   m_Name: AttackCollider_1
   m_TagString: AttackColliderObject
@@ -469,32 +414,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.8181925, y: 1.3478837}
   m_EdgeRadius: 0
---- !u!114 &9067242217234797992
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3799335245389187268}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61bdd154cdd00694e9d543606067f801, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnHittingFunction:
-    m_PersistentCalls:
-      m_Calls: []
-  Attackto_or: 1
-  mine_status: 1
-  parent_tag: 
-  Attack: 0
-  StartHideMe: 1
-  ExplosionObject: {fileID: 0}
-  EnemyObject: {fileID: 6422002765701602672}
-  attack_collider_get_script: {fileID: 6656585061226959851}
-  CollisionStayMode: 0
-  AwakingMode: 0
-  MyParent: {fileID: 6422002765701602672}
 --- !u!1 &5596139746749096977
 GameObject:
   m_ObjectHideFlags: 0
@@ -554,6 +473,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -628,7 +548,6 @@ GameObject:
   - component: {fileID: 3206745554622945809}
   - component: {fileID: 6780630587997636824}
   - component: {fileID: 1225599793955861599}
-  - component: {fileID: 6656585061226959851}
   - component: {fileID: 1061173509768643636}
   m_Layer: 3
   m_Name: FireKnight
@@ -713,7 +632,7 @@ SpriteRenderer:
   m_SpriteSortPoint: 0
 --- !u!95 &6422002765701602675
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -730,7 +649,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!50 &6422002765701602684
 Rigidbody2D:
   serializedVersion: 4
@@ -1194,19 +1114,6 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
---- !u!114 &6656585061226959851
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6422002765701602672}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0857799b295467c4ea16be49ac6e2fd6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  AttackColliderMode: 0
 --- !u!114 &1061173509768643636
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1285,7 +1192,6 @@ GameObject:
   - component: {fileID: 4849324329375266129}
   - component: {fileID: 1292486809083412070}
   - component: {fileID: 950315759609734959}
-  - component: {fileID: 1464185940206297592}
   m_Layer: 0
   m_Name: AttackCollider_2
   m_TagString: AttackColliderObject
@@ -1386,32 +1292,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.8181925, y: 1.3478837}
   m_EdgeRadius: 0
---- !u!114 &1464185940206297592
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8457827315695337628}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61bdd154cdd00694e9d543606067f801, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnHittingFunction:
-    m_PersistentCalls:
-      m_Calls: []
-  Attackto_or: 1
-  mine_status: 1
-  parent_tag: 
-  Attack: 0.5
-  StartHideMe: 1
-  ExplosionObject: {fileID: 0}
-  EnemyObject: {fileID: 6422002765701602672}
-  attack_collider_get_script: {fileID: 6656585061226959851}
-  CollisionStayMode: 1
-  AwakingMode: 0
-  MyParent: {fileID: 6422002765701602672}
 --- !u!1001 &706693584923050310
 PrefabInstance:
   m_ObjectHideFlags: 0
