@@ -53,7 +53,7 @@ public class AttackToTarget : MonoBehaviour
             {
                 target_object = attack_collider_check.Targets[0];
                 PlayerStatus Player = target_object.GetComponent<PlayerStatus>();
-                Player.Attacked(attack);
+                Player.Attacked(attack, this.gameObject);
             }
         }
         

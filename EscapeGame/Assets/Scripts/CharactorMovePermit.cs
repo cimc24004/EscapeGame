@@ -12,7 +12,9 @@ public class CharactorMovePermit : MonoBehaviour
     private Animator anim;
 
     private Rigidbody2D rigid;
-
+    private bool stop_mode_once = false;
+    private bool move_mode_once = false;
+    public bool stop_mode = false;
     public bool move_mode = true;
     // Start is called before the first frame update
     void Start()
@@ -45,7 +47,23 @@ public class CharactorMovePermit : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        if (!stop_mode)
+        {
+            if (!stop_mode_once)
+            {
+                MoveGO();
+                stop_mode_once = true;
+                move_mode_once = false;
+            }
+        }
+        else
+        {
+            if (!move_mode_once) {
+                StopGO();
+                move_mode_once = true;
+                stop_mode_once = false;
+            }
+        }
     }
 
     public void StopGO(){

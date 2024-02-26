@@ -332,8 +332,7 @@ MonoBehaviour:
     SerializationNodes: []
   HP: 500
   Attack: 4
-  KnockPower: {x: 0, y: 0}
-  KnockPowerDefense: {x: 0.5, y: 0.5}
+  Defense: 0
   AttackColliders:
   - {fileID: 8345306428560335210}
   - {fileID: 8163797807057285316}
@@ -610,7 +609,6 @@ GameObject:
   - component: {fileID: 2732720045376872575}
   - component: {fileID: 7103942756769904814}
   - component: {fileID: 5243452604615162339}
-  - component: {fileID: 3952585269596231393}
   m_Layer: 6
   m_Name: GardObject
   m_TagString: GardObject
@@ -724,20 +722,6 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_IsOn: 0
---- !u!114 &3952585269596231393
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6153069497846160837}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f09e31ed84e525c43911726d8afbb917, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  GardCollider: 0
-  TargetColliderObject: {fileID: 0}
 --- !u!1 &7556092944581586159
 GameObject:
   m_ObjectHideFlags: 0

@@ -37,7 +37,6 @@ public class PlayerStatus : SerializedMonoBehaviour
     public UnityEvent AttackedEvent;
 
     public bool Death;
-    public bool BlockMode;
     public bool AttackedPermit = true;
 
     Animator anim;
@@ -66,8 +65,7 @@ public class PlayerStatus : SerializedMonoBehaviour
     public float Defense;
     public bool BlockDefenseHere;
     public float DeadTransformPositionY;
-    public bool Bullet;
-
+    public float ParryEffectTimeWait = 1;
     public float Speed;
 
 
@@ -87,10 +85,7 @@ public class PlayerStatus : SerializedMonoBehaviour
     public bool Permit = true;
     [HideInInspector]
     public bool RollPermit = true;
-    [HideInInspector]
-    public bool GardAttackedMode = false;
     private float ProgressTime;
-    private GardObjectColliderScript gard_collider_script;
     private StageControllerScript stage_controller_script;
     private bool time_scale_mode = false;
     public float AttackedWaitTime = 0f;
@@ -105,6 +100,8 @@ public class PlayerStatus : SerializedMonoBehaviour
     private float ItemUsedEffectMeasureTimeNow = 0;
     private bool ItemUsedEffectStart;
     private string ItemUsedEffectName = "";
+    private bool GardAttackedMode = false;
+    private GardParryControllerScript gard_parry_controller;
     // Start is called before the first frame update
     void Start()
     {
@@ -112,7 +109,7 @@ public class PlayerStatus : SerializedMonoBehaviour
         anim = GetComponent<Animator>();
         DoClimbScript = this.gameObject.GetComponent<DoClimbScript>();
         WaitAnimationTimeHurt = AnimatorPlus.GetAnimationClipLength(anim, "Hurt");
-
+        gard_parry_controller = this.gameObject.GetComponent<GardParryControllerScript>();
         player_controller_script = this.gameObject.GetComponent<PlayerProController>();
         charactor_move_permit = this.gameObject.GetComponent<CharactorMovePermit>();
         GameController = GameObject.FindWithTag("GameController");
@@ -137,9 +134,6 @@ public class PlayerStatus : SerializedMonoBehaviour
 
         // });
 
-        if (GardObject != null){
-            gard_collider_script = GardObject.GetComponent<GardObjectColliderScript>();
-        }
 
         MaxHP = HP;
 
@@ -150,13 +144,7 @@ public class PlayerStatus : SerializedMonoBehaviour
     void Update()
     {
 
-        //if (Camera.main.gameObject.activeSelf)
-        //{
-        //    if (Camera.main == null){
-
-        //        camera_shake_script = Camera.main.GetComponent<CameraShakeScript>();
-        //    }
-        //}
+        
         if(player_controller_script == null){
             player_controller_script = this.gameObject.GetComponent<PlayerProController>();
         }
@@ -169,11 +157,7 @@ public class PlayerStatus : SerializedMonoBehaviour
         }else{
             time_scale_now = 0;
         }
-        if(GardObject != null){
-            if(!GardObject.activeSelf && gard_collider_script != null){
-                gard_collider_script.TargetColliderObject = null;
-            }
-        }
+
         float timeNow = Time.deltaTime;
         // ImageHPInto.fillAmount = HP / 100.0f;
         if(ImageSpecialInto != null){
@@ -259,9 +243,6 @@ public class PlayerStatus : SerializedMonoBehaviour
     {
 
     }
-    public void GardAttacked()
-    {
-    }
 
     public bool StatusSet(Dictionary<string, float> status){
         foreach(KeyValuePair<string, float> stat in status){
@@ -303,11 +284,17 @@ public class PlayerStatus : SerializedMonoBehaviour
         return false;
     }
 
-    public void Attacked(float down)
+    public void Attacked(float down, GameObject attack_man = null)
     {
-        if(!AttackedPermit && GardAttackedMode){
+        if (!gard_parry_controller.ParryAnimationEnd)
+        {
+            gard_parry_controller.GardAttacked(attack_man);
+        }
+        if (!AttackedPermit || !gard_parry_controller.ParryAnimationEnd)
+        {
             return;
         }
+
         if(!NextAttackedNone){
 
             //anim.SetBool("IdleBlock", false);
@@ -334,7 +321,6 @@ public class PlayerStatus : SerializedMonoBehaviour
             yield break;
         }
         hit_effect_active_script.ActiveOn();
-        BlockMode = false;
         player_controller_script.BlockPermit = false;
         HP -= (down);
         my_move_permit.StopGO();

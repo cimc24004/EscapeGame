@@ -219,7 +219,7 @@ public class PlayerProMove : MonoBehaviour
         if(player_status.SteminaCheck(stemina_value_set.stemina_value["Jump"]) && PermitMove){
             if(JumpPushKey){
                 // Debug.Log("---Update: " + JumpOnce);
-                if (IsGrounded && !player_status.BlockMode && !JumpOnce && JumpPermitForever && JumpPermitMoment){
+                if (IsGrounded && !JumpOnce && JumpPermitForever && JumpPermitMoment){
                     if(player_pro_controller.AttackEnd){
                         anim.SetTrigger(anim_name_pro.JumpAnimationName);
                     }

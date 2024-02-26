@@ -15,7 +15,6 @@ public class PlayerProController : MonoBehaviour
     private bool AttackUp1 = false;
     private bool AttackUp2 = false;
     private bool Attack3End = false;
-    private bool GardOnOnce = false;
     public float AttackDownSpeed = 3f;
     private int AttackNowCount;
     private int AttackNowOnFlyCount;
@@ -29,7 +28,6 @@ public class PlayerProController : MonoBehaviour
     private Animator anim;
     public float AttackStartCanTime;
 
-    public GameObject GardObject;
     public GameObject PlayerTeleporrtingObject;
     private GameObject GameController;
 
@@ -130,12 +128,9 @@ public class PlayerProController : MonoBehaviour
     private bool attack_down_animation_end_once = false;
     private Tweener tweener;
     private SoundsController AttackDownSoundsController;
-    private float GardAttackedModeToFalseTimeNow = 0f;
     private PlayerInput player_input;
     private InputAction attack_action;
-    private InputAction gard_action;
     public GameObject AttackSoundObject;
-    private float GardAnimationEndTimeNow;
     private PlayerSkillManager player_skill_manager;
     // Start is called before the first frame update
 
@@ -178,7 +173,6 @@ public class PlayerProController : MonoBehaviour
         effect_manager = this.gameObject.GetComponent<EffectManager>();
         player_input = GameController.GetComponent<PlayerInput>();
         attack_action = player_input.currentActionMap["Attack"];
-        gard_action = player_input.currentActionMap["Gard"];
     }
 
     // Update is called once per frame
@@ -220,10 +214,7 @@ public class PlayerProController : MonoBehaviour
 
 
 
-        if (player_input.currentActionMap["Parry"].triggered)
-        {
 
-        }
         if (AttackEnd){
             if(!ground_check_script.Ground){
                 if (player_move_script.y < 0 && attack_action.WasPressedThisFrame() && !AttackDownNow)
@@ -355,10 +346,6 @@ public class PlayerProController : MonoBehaviour
     }
 
     private void FixedUpdate() {
-        if(player_status.BlockMode && !player_move_script.ground_check_script.Ground && !player_status.GardAttackedMode){
-            rigid.velocity = new Vector2(rigid.velocity.x, -5);
-        }
-
         if(do_climb_player.HoldWallNow){
             player_status.SteminaRangeSet(stemina_value_set.stemina_value["HoldClimb"]);
             if(!player_status.SteminaCheck(stemina_value_set.stemina_value["HoldClimb"])){
@@ -368,13 +355,7 @@ public class PlayerProController : MonoBehaviour
             }else{
             }
         }
-        if(player_status.GardAttackedMode){
-            GardAttackedModeToFalseTimeNow += Time.deltaTime;
-            if(GardAttackedModeToFalseTimeNow > 1.5f){
-                player_status.GardAttackedMode = false;
-                GardAttackedModeToFalseTimeNow = 0;
-            }
-        }
+
     }
 
 
