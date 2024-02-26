@@ -12,10 +12,8 @@ public class BossStatus : SerializedMonoBehaviour
     private Rigidbody2D rigid;
     public float HP;
     public float Attack;
+    public float Defense = 0;
 
-    public Vector2 KnockPower;
-
-    public Vector2 KnockPowerDefense = new Vector2(0.5f, 0.5f);
 
     public GameObject[] AttackColliders;
     public Image HpImageInto;
@@ -146,7 +144,7 @@ public class BossStatus : SerializedMonoBehaviour
         hit_effect_active_script.ActiveOn();
         AttackedMode = true;
 
-        float Damage = Attacked;
+        float Damage = Attacked - Defense;
         HP -= Damage;
 
 

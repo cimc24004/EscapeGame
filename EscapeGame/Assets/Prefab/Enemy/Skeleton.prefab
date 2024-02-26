@@ -1,96 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &2078658932496125336
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3841465257802436521}
-  - component: {fileID: 8401708779962606814}
-  - component: {fileID: 74632337433268945}
-  m_Layer: 16
-  m_Name: AttackColider
-  m_TagString: AttackColliderObject
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &3841465257802436521
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2078658932496125336}
-  m_LocalRotation: {x: -0, y: -0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: -3, y: 3, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6855479853376921435}
-  m_RootOrder: 1
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 2.531, y: 0.36}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &8401708779962606814
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2078658932496125336}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61bdd154cdd00694e9d543606067f801, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  OnHittingFunction:
-    m_PersistentCalls:
-      m_Calls: []
-  Attackto_or: 1
-  mine_status: 1
-  parent_tag: 
-  KnockPower: {x: 0, y: 0}
-  Attack: 0
-  StartHideMe: 0
-  ExplosionObject: {fileID: 0}
-  EnemyObject: {fileID: 8014789978156598218}
-  attack_collider_get_script: {fileID: -5525569241215057374}
-  CollisionStayMode: 0
-  AwakingMode: 0
-  MyParent: {fileID: 8014789978156598218}
---- !u!61 &74632337433268945
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2078658932496125336}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0.7221304, y: -0.099751376}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.23696041, y: 0.15996732}
-  m_EdgeRadius: 0
 --- !u!1 &2786462024195042079
 GameObject:
   m_ObjectHideFlags: 0
@@ -168,6 +77,81 @@ EdgeCollider2D:
   m_AdjacentEndPoint: {x: 0, y: 0}
   m_UseAdjacentStartPoint: 0
   m_UseAdjacentEndPoint: 0
+--- !u!1 &4314450439057974177
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 802971178434801218}
+  - component: {fileID: 8407878540761752803}
+  - component: {fileID: 5107617466787973158}
+  m_Layer: 16
+  m_Name: AttackColliderCheck
+  m_TagString: AttackColliderObject
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &802971178434801218
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4314450439057974177}
+  m_LocalRotation: {x: -0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.088, y: 0.123796485, z: 0}
+  m_LocalScale: {x: -0.26013666, y: 0.26013666, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6855479853376921435}
+  m_RootOrder: 4
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &8407878540761752803
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4314450439057974177}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -0.65141916, y: -0.41730633}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 3.500835, y: 2.4865305}
+  m_EdgeRadius: 0
+--- !u!114 &5107617466787973158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4314450439057974177}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1d125902049ee84b96f6137a714caf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Collider: 0
+  Targets: []
+  TargetObjectsTagName:
+  - Player
 --- !u!1 &8014789978156598218
 GameObject:
   m_ObjectHideFlags: 0
@@ -179,14 +163,15 @@ GameObject:
   - component: {fileID: 6855479853376921435}
   - component: {fileID: 8014789978156598216}
   - component: {fileID: 8014789978156598219}
-  - component: {fileID: 1080094875986207778}
-  - component: {fileID: 8064869181328768983}
   - component: {fileID: 8416917506259924426}
   - component: {fileID: 6362892969229755582}
   - component: {fileID: 3942392141631994027}
-  - component: {fileID: -5525569241215057374}
   - component: {fileID: 7137684288485928174}
   - component: {fileID: 7723718593247472017}
+  - component: {fileID: 2070760633800931304}
+  - component: {fileID: -797178546862035736}
+  - component: {fileID: -2531030657938418242}
+  - component: {fileID: 300477331262807116}
   m_Layer: 3
   m_Name: Skeleton
   m_TagString: Enemy
@@ -207,10 +192,10 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7615233124690195016}
-  - {fileID: 3841465257802436521}
   - {fileID: 2871348757460797275}
   - {fileID: 4221310443015999383}
   - {fileID: 1259677744102309240}
+  - {fileID: 802971178434801218}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -273,7 +258,7 @@ SpriteRenderer:
   m_SpriteSortPoint: 0
 --- !u!95 &8014789978156598219
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -290,190 +275,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
---- !u!114 &1080094875986207778
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8014789978156598218}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cdbf1899d05e6364aa7993c30b1cde67, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects: []
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes:
-    - Name: Attack_Parameter
-      Entry: 7
-      Data: 0|System.Collections.Generic.Dictionary`2[[EnemyStatus+AttackParameterKey,
-        Assembly-CSharp],[EnemyStatus+AttackParameterValue, Assembly-CSharp]], mscorlib
-    - Name: comparer
-      Entry: 7
-      Data: 1|System.Collections.Generic.ObjectEqualityComparer`1[[EnemyStatus+AttackParameterKey,
-        Assembly-CSharp]], mscorlib
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-  Damage: 0
-  HP: 100
-  MaxHP: 0
-  Attack: 2
-  AttackParameterMode: 0
-  Dead: 0
-  DeadAnimationExist: 1
-  PlayerControllerScript: {fileID: 0}
-  PlayerGunManControllerScript: {fileID: 0}
-  KnockPower: {x: 0, y: 0}
-  KnockedPowerDefense: {x: 0, y: 0}
-  AttackColliders:
-  - {fileID: 2078658932496125336}
-  AttackedPermit: 1
-  AttackedPermitTime: 0
-  AttackedPermitTimeInit: 0
-  DamageAnimationName: Hurt
-  DeathAnimationName: Death
-  DeathAfterTime: 0
-  DeadEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  UpdateHPDeathEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7723718593247472017}
-        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 8064869181328768983}
-        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  ParriedStartEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 8064869181328768983}
-        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 7723718593247472017}
-        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  ParriedEndEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7723718593247472017}
-        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 8064869181328768983}
-        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-  AttackedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  ParriedPermitTime: 4
-  ParriedPermitTimeNow: 0
-  ParriedEventStart: 0
-  ParriedAnimationString: Idle
-  ArrowMan: 0
-  GroundedAnimationOn: 0
-  ground_check_script: {fileID: 0}
---- !u!114 &8064869181328768983
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8014789978156598218}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 869f69fb80caf1349b66db624ef764fb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects: []
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes: []
-  OnColliderRange: 3
-  WaitNextAttackTime: 0
-  AttackOn: 0
-  AttackSoundObject: {fileID: 7829956473393957969}
-  AttackAnimationParametersName:
-  - Attack
-  - Attack2
-  AttackEnd: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!50 &8416917506259924426
 Rigidbody2D:
   serializedVersion: 4
@@ -529,19 +332,6 @@ MonoBehaviour:
   HitEffectName: HitEffect2
   TakeHitName: TakeHit
   GardParrryName: GardParry
---- !u!114 &-5525569241215057374
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8014789978156598218}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0857799b295467c4ea16be49ac6e2fd6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  AttackColliderMode: 0
 --- !u!114 &7137684288485928174
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -643,6 +433,72 @@ MonoBehaviour:
   EnemyToPlayerAbs: 0
   EnemyToPlayerX: 0
   EnemyToPlayerDistance: 0
+--- !u!114 &2070760633800931304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8014789978156598218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4830b261bf6725b418d70bce296504b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Defense: 0
+  Death: 0
+  HP: 100
+  AttackPower: 1
+  DestroyWaitAfterDeath: 0
+--- !u!114 &-797178546862035736
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8014789978156598218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a9ade74128f4f04da218837edb93718, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AttackAnimationNames:
+  - Attack
+  - Attack2
+  NextAttackTimeWait: 1
+  AttackEnd: 1
+--- !u!114 &-2531030657938418242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8014789978156598218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e04e9377d047e604aa634959d0995897, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attack_collider_check: {fileID: 5107617466787973158}
+--- !u!114 &300477331262807116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8014789978156598218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad1e62673534c054fbf6b6084e476e07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Stop:
+    m_PersistentCalls:
+      m_Calls: []
+  Move:
+    m_PersistentCalls:
+      m_Calls: []
+  move_mode: 1
 --- !u!1001 &2185605915509409371
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -652,7 +508,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2648625086071032268, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
       propertyPath: m_RootOrder
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2648625086071032268, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
       propertyPath: m_LocalScale.x
@@ -733,11 +589,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2648625086071032268, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
   m_PrefabInstance: {fileID: 2185605915509409371}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &7829956473393957969 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8285852476977220106, guid: 01018db3fab056d4b8b1400abc5451b6, type: 3}
-  m_PrefabInstance: {fileID: 2185605915509409371}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3556298028339884254
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -751,7 +602,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2315347243595468198, guid: d8b176d65b02d3f4193876b64b770f0f, type: 3}
       propertyPath: m_RootOrder
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2315347243595468198, guid: d8b176d65b02d3f4193876b64b770f0f, type: 3}
       propertyPath: m_LocalScale.x
@@ -846,7 +697,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4657219990857876319, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
       propertyPath: m_RootOrder
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4657219990857876319, guid: 4dd66491eca6584499380a5bf0f578b5, type: 3}
       propertyPath: m_LocalScale.x

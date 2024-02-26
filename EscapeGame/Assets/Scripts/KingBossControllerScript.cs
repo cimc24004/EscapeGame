@@ -136,7 +136,6 @@ public class KingBossControllerScript : MonoBehaviour
             if(AwaikingWhileTimeNow < AwaikingWhileTime){
                 AwaikingWhileTimeNow += Time.deltaTime;
                 bool block = false;
-                PlayerSwordManControllerScript player_sword_man_controller = Player.GetComponent<PlayerSwordManControllerScript>();
                 if(!block){
                     Player.GetComponent<Rigidbody2D>().AddForce(new Vector2((player_me_x_one * -1 * 20), 10));
                 }

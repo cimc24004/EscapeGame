@@ -16,6 +16,10 @@ GameObject:
   - component: {fileID: 2897453442869249682}
   - component: {fileID: 2897453442869249679}
   - component: {fileID: 2897453442869249678}
+  - component: {fileID: 6390067952396835899}
+  - component: {fileID: -2186834832140046165}
+  - component: {fileID: -4962546463727728116}
+  - component: {fileID: -6431741509582781669}
   m_Layer: 3
   m_Name: EnemySamurai_2
   m_TagString: Enemy
@@ -271,6 +275,72 @@ MonoBehaviour:
   HitEffectName: HitEffect2
   TakeHitName: TakeHit
   GardParrryName: GardParry
+--- !u!114 &6390067952396835899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2897453442869249690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4830b261bf6725b418d70bce296504b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Defense: 0
+  Death: 0
+  HP: 100
+  AttackPower: 1
+  DestroyWaitAfterDeath: 0
+--- !u!114 &-2186834832140046165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2897453442869249690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a9ade74128f4f04da218837edb93718, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AttackAnimationNames:
+  - Attack1
+  - Attack2
+  NextAttackTimeWait: 1
+  AttackEnd: 1
+--- !u!114 &-4962546463727728116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2897453442869249690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e04e9377d047e604aa634959d0995897, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attack_collider_check: {fileID: 4567332881777432058}
+--- !u!114 &-6431741509582781669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2897453442869249690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad1e62673534c054fbf6b6084e476e07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Stop:
+    m_PersistentCalls:
+      m_Calls: []
+  Move:
+    m_PersistentCalls:
+      m_Calls: []
+  move_mode: 1
 --- !u!1 &2897453442905503758
 GameObject:
   m_ObjectHideFlags: 0
@@ -513,8 +583,9 @@ GameObject:
   m_Component:
   - component: {fileID: 2897453444619618660}
   - component: {fileID: 2897453444619618663}
+  - component: {fileID: 4567332881777432058}
   m_Layer: 16
-  m_Name: AttackCollider
+  m_Name: AttackColliderCheck
   m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -561,6 +632,22 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 4.575302, y: 4.107337}
   m_EdgeRadius: 0
+--- !u!114 &4567332881777432058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2897453444619618661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1d125902049ee84b96f6137a714caf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Collider: 0
+  Targets: []
+  TargetObjectsTagName:
+  - Player
 --- !u!1001 &2897453443191334880
 PrefabInstance:
   m_ObjectHideFlags: 0

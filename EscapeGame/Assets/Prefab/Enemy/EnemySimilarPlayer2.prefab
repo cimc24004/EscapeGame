@@ -95,6 +95,9 @@ GameObject:
   - component: {fileID: 994997342498782702}
   - component: {fileID: 912626216534426161}
   - component: {fileID: 3041504121793407493}
+  - component: {fileID: -6964949379065798595}
+  - component: {fileID: 5536888595144185180}
+  - component: {fileID: -7362994807378144361}
   m_Layer: 3
   m_Name: EnemySimilarPlayer2
   m_TagString: Boss
@@ -349,8 +352,7 @@ MonoBehaviour:
     SerializationNodes: []
   HP: 100
   Attack: 2
-  KnockPower: {x: 0, y: 0}
-  KnockPowerDefense: {x: 0.5, y: 0.5}
+  Defense: 0
   AttackColliders:
   - {fileID: 8163797807057285316}
   - {fileID: 8345306428560335210}
@@ -411,18 +413,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   ParriedStartEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -452,6 +442,50 @@ MonoBehaviour:
   HitEffectName: HitEffect2
   TakeHitName: TakeHit
   GardParrryName: GardParry
+--- !u!114 &-6964949379065798595
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2812863728033416325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a9ade74128f4f04da218837edb93718, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &5536888595144185180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2812863728033416325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e04e9377d047e604aa634959d0995897, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attack_collider_check: {fileID: 0}
+--- !u!114 &-7362994807378144361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2812863728033416325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad1e62673534c054fbf6b6084e476e07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Stop:
+    m_PersistentCalls:
+      m_Calls: []
+  Move:
+    m_PersistentCalls:
+      m_Calls: []
+  move_mode: 1
 --- !u!1 &6153069497846160837
 GameObject:
   m_ObjectHideFlags: 0

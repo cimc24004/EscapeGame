@@ -5,7 +5,6 @@ using UnityEngine.SceneManagement;
 
 public class GardObjectColliderScript : MonoBehaviour
 {
-    PlayerSwordManControllerScript player_controller_script;
     PlayerStatus player_status;
     GameObject Parent;
     public bool GardCollider;
@@ -17,63 +16,26 @@ public class GardObjectColliderScript : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        player_controller_script = GameObject.FindWithTag("Player").GetComponent<PlayerSwordManControllerScript>();
         player_status = GameObject.FindWithTag("Player").GetComponent<PlayerStatus>();
         Parent = this.transform.parent.gameObject;
-        SceneManager.sceneLoaded += SceneLoaded;
         this.gameObject.SetActive(false);
-        Boss = GameObject.FindWithTag("Boss");;
         hit_effect_active_script = Parent.gameObject.GetComponent<HitEffectActiveScript>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(player_status == null){
-            player_status = GameObject.FindWithTag("Player").GetComponent<PlayerStatus>();
-        }
-        if(GardCollider){
-        }
-        
-    }
 
-    void SceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        if (GameObject.FindWithTag("BossController") != null)
-        {
-        }
     }
-
     private void OnTriggerEnter2D(Collider2D collision)
     {
-
-        if (collision.gameObject.tag == "AttackColliderObject")
+        if(collision.gameObject.name == "AttackColliderCheck" || collision.gameObject.tag == "AttackCollider")
         {
-            Debug.Log("AttackColliderObjectにあたったGard");
-
+            AttackColliderCheck attack_collider_check = collision.gameObject.GetComponent<AttackColliderCheck>();
+            if (attack_collider_check.Collider)
+            {
+                player_status.GardAttacked();
+            }
         }
     }
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.gameObject.tag == "Enemy")
-        {
-            GardCollider = false;
-        }
-        if(collision.gameObject.tag == "Boss")
-        {
-            GardCollider = false;
-        }
-        if (collision.gameObject.tag == "AttackColliderObject")
-        {
-            // TargetColliderObject = null;
-            GardCollider = false;
-
-        }
-        if (collision.gameObject.tag == "Bullet")
-        {
-            GardCollider = false;
-        }
-    }
-
-
 }

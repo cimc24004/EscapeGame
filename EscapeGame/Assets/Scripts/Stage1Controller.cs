@@ -11,7 +11,6 @@ public class Stage1Controller : MonoBehaviour
     GameObject Player;
 
     PlayerStatus player_status;
-    PlayerSwordManControllerScript player_controller;
     Animator player_anim;
     StageControllerScript stage_controller;
     // Start is called before the first frame update
@@ -20,7 +19,6 @@ public class Stage1Controller : MonoBehaviour
         Player = GameObject.FindWithTag("Player");
         player_anim = Player.GetComponent<Animator>();
         player_status = Player.GetComponent<PlayerStatus>();
-        player_controller = Player.GetComponent<PlayerSwordManControllerScript>();
         game_controller = GameObject.FindWithTag("GameController").GetComponent<GameControllerScript>();
         stage_controller = this.gameObject.GetComponent<StageControllerScript>();
         StartCoroutine(WakeUpPlayer(PlayerWakeUpTime));

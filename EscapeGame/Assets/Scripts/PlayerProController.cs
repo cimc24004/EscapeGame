@@ -50,8 +50,6 @@ public class PlayerProController : MonoBehaviour
 
     private PlayerStatus player_status;
     private float AttackDownEndAfterWaitTimeNow;
-    public float GardParryAfterWaitTime = 1;
-    private float GardParryAfterWaitTimeNow;
     public bool BlockPermit = true;
     public bool AttackPermit = true;
     public bool PermitAll = true;
@@ -81,7 +79,6 @@ public class PlayerProController : MonoBehaviour
     private GroundCheckScript ground_check_script;
 
 
-    private GardParryControllerScript gard_parry_controller;
 
     private AnimatorSpeedChange animator_spped_change_script;
 
@@ -104,14 +101,11 @@ public class PlayerProController : MonoBehaviour
 
     private float DefaultGravityScale;
     
-    public bool GardParryMode = false;
 
-    public bool GardParryAnimationEnd = true;
 
     public float NextSlideTimePermit = 1;
 
 
-    private bool ParryOnce = false;
 
     public GameObject Ground;
 
@@ -121,10 +115,6 @@ public class PlayerProController : MonoBehaviour
     [HideInInspector]
     public bool AttackDownNow;
 
-    [HideInInspector]
-    public bool ParryPermit = true;
-    [HideInInspector]
-    public bool ParryMomentPermit = true;
     private bool AttackMovePermit;
 
 
@@ -161,7 +151,6 @@ public class PlayerProController : MonoBehaviour
         animation_name_manager_player = this.gameObject.GetComponent<AnimationNameManagerPlayerPro>();
         stemina_value_set = this.gameObject.GetComponent<SteminaValueSet>();
         Debug.Log("PlayerTags: " + GameObject.FindGameObjectsWithTag("Player").Length);
-        gard_parry_controller = this.gameObject.GetComponent<GardParryControllerScript>();
         do_climb_player = this.gameObject.GetComponent<DoClimbScript>();
 
         NowSlidePermitTime = NextSlideTimePermit;
@@ -230,36 +219,10 @@ public class PlayerProController : MonoBehaviour
         }
 
 
-        if(!player_status.BlockMode){
-           if (attack_action.WasPressedThisFrame() && gard_action.WasPressedThisFrame())
-            {
-                return;
-            }
-        }
-        if (!ParryMomentPermit)
-        {
-            GardParryAfterWaitTimeNow += Time.deltaTime;
-            if (GardParryAfterWaitTime < GardParryAfterWaitTimeNow)
-            {
-                ParryMomentPermit = true;
-                GardParryAfterWaitTimeNow = 0;
-            }
-        }
+
         if (player_input.currentActionMap["Parry"].triggered)
         {
-            Debug.Log("Parry");
 
-            if (GardParryAnimationEnd && ParryPermit && ParryMomentPermit)
-            {
-                ResetAttacks();
-                GardObject.SetActive(true);
-                anim.SetTrigger(animation_name_manager_player.ParryName);
-                AttackPermit = false;
-                GardParryAnimationEnd = false;
-                GardParryMode = true;
-                rigid.velocity = Vector2.zero;
-                player_move_script.enabled = false;
-            }
         }
         if (AttackEnd){
             if(!ground_check_script.Ground){
@@ -376,27 +339,8 @@ public class PlayerProController : MonoBehaviour
                 Time.timeScale = 1;
             }
         }
-        if (!GardParryAnimationEnd)
-        {
-            GardAnimationEndTimeNow += Time.deltaTime;
-            if(GardAnimationEndTimeNow > AnimatorPlus.GetAnimationClipLength(anim, animation_name_manager_player.ParryName))
-            {
-                AttackPermit = true;
-                GardObject.SetActive(false);
-                GardParryAnimationEnd = true;
-                player_move_script.enabled = true;
-                ParryMomentPermit = false;
-                GardAnimationEndTimeNow = 0;
-            }
-        }
-        else
-        {
-            GardParryMode = true;
 
-            GardAnimationEndTimeNow = 0;
-        }
 
-        player_status.GardParryAnimationMode = this.GardParryMode;
 
         if(AttackMovePermit){
             AttackPermitMoveNow += Time.deltaTime;
@@ -432,12 +376,8 @@ public class PlayerProController : MonoBehaviour
             }
         }
     }
-    public void GardParryStart(){
-        Debug.Log("GardParryStart---");
-    }
-    public void GardParryPermitEndAnimation(){
-        GardParryMode = false;
-    }
+
+
     public void ResetAttacks()
     {
         Attack1 = false;
@@ -525,43 +465,6 @@ public class PlayerProController : MonoBehaviour
         player_status.SpecialAttackPermit = false;
     }
 
-    public void GardOn()
-    {
-        if(BlockPermit){
-            player_status.BlockMode = true;
-            AttackPermit = false;
-            // player_move_script.JumpNow = false;
-            if(!GardOnOnce){
-                // rigid.velocity = Vector2.zero;
-                ResetAttacks();
-                GardOnOnce = true;
-            }
-            anim.SetBool(animation_name_manager_player.IdleBlockName, true);
-            StoreReset();
- 
-        }
-    }
-
-    public void GardUp()
-    {
-        player_status.BlockMode = false;
-        // BlockOnce = false;
-        // player_move_script.JumpNow = false;
-        player_status.BlockDefenseHere = false;
-        AttackPermit = true;
-        player_status.NextAttackedNone = false;
-        player_move_script.JumpOnce = false;
-        anim.SetBool(animation_name_manager_player.IdleBlockName, false);
-        StoreReset();
-        GardOnOnce = false;
-        ResetAttacks();
-        // BlockPermit = false;
-        // MakeT<bool> PermitGard = new MakeT<bool>();
-        // PermitGard.ChangeValueByTime(true, PermitGardTime, (value) => {
-        //     BlockPermit = value;
-        // });
-        once = false;
-    }
 
     public void StoreReset()
     {
@@ -639,10 +542,6 @@ public class PlayerProController : MonoBehaviour
             }
         }
         StoreReset();
-    }
-    public void AttackedEvent(){
-        GardUp();
-        GardObject.SetActive(false);
     }
 
     public void AttackShakingCamera(float magnitude){

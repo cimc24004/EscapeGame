@@ -79,7 +79,6 @@ public class PlayerStatus : SerializedMonoBehaviour
     private bool UseEffectAnimOnce;
     private HitEffectActiveScript hit_effect_active_script;
 
-    public bool GardParryAnimationMode;
 
     public AudioSource GardSource;
 
@@ -260,38 +259,8 @@ public class PlayerStatus : SerializedMonoBehaviour
     {
 
     }
-    public void GardAttacked(float Vector, float Power)
+    public void GardAttacked()
     {
-        if (Death)
-        {
-            return;
-        }
-        GardAttackedMode = true;
-        StartCoroutine(camera_shake_script.Shake(0.1f, 0.3f));
-        
-        if(!GardParryAnimationMode){
-            SteminaRangeSet(stemina_value_set.stemina_value["GardAttacked"] - Power);
-        }
-        if(GardParryAnimationMode && !player_controller_script.GardParryAnimationEnd){
-            //パリィしたら、
-            Debug.Log("パリィー--------------------------してる？");
-            SteminaRangeSet(stemina_value_set.stemina_value["GardParry"]);
-            hit_effect_active_script.GardParryOn();
-            GardSource.Play();
-
-            if(Time.timeScale == 1){
-                time_scale_mode = true;
-                GardParryTargetControl();
-                Time.timeScale = 0f;
-            }
-        }else if(!GardParryAnimationMode && !player_controller_script.GardParryAnimationEnd){
-        }
-        
-        hit_effect_active_script.ActiveGardOn();
-        audio_play_script = GardSoundObject.GetComponent<AudioPlayScript>();
-        
-        audio_play_script.AudioPlay(0.5f);
-        NextAttackedNone = true;
     }
 
     public bool StatusSet(Dictionary<string, float> status){
@@ -336,7 +305,7 @@ public class PlayerStatus : SerializedMonoBehaviour
 
     public void Attacked(float down)
     {
-        if(!AttackedPermit){
+        if(!AttackedPermit && GardAttackedMode){
             return;
         }
         if(!NextAttackedNone){
@@ -351,16 +320,7 @@ public class PlayerStatus : SerializedMonoBehaviour
     }
 
 
-    private void GardParryTargetControl(){
-        GameObject TargetObject = gard_collider_script.TargetColliderObject;
-        TargetObject.GetComponent<SpriteRenderer>().color = Color.red;
-        BossStatus boss_status = TargetObject.GetComponent<BossStatus>();
-        Animator target_anim = TargetObject.GetComponent<Animator>();
-        if(boss_status != null){
-            boss_status.ParriedStartEvent.Invoke();
-        }
-    }
-    
+
 
     public IEnumerator TimeWaitAttacked(float down){
         yield return null;
@@ -376,7 +336,6 @@ public class PlayerStatus : SerializedMonoBehaviour
         hit_effect_active_script.ActiveOn();
         BlockMode = false;
         player_controller_script.BlockPermit = false;
-        player_controller_script.GardUp();
         HP -= (down);
         my_move_permit.StopGO();
         Attacked_mode = true;

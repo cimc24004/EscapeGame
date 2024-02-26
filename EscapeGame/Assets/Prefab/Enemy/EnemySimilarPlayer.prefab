@@ -95,6 +95,8 @@ GameObject:
   - component: {fileID: 7098531204999108395}
   - component: {fileID: -1710450970476105066}
   - component: {fileID: 8927616561482681478}
+  - component: {fileID: -8108614784984206624}
+  - component: {fileID: 1763810292798439380}
   m_Layer: 3
   m_Name: EnemySimilarPlayer
   m_TagString: Boss
@@ -354,8 +356,7 @@ MonoBehaviour:
     SerializationNodes: []
   HP: 100
   Attack: 1
-  KnockPower: {x: 0, y: 0}
-  KnockPowerDefense: {x: 0, y: 0}
+  Defense: 0
   AttackColliders:
   - {fileID: 8345306428560335210}
   - {fileID: 8163797807057285316}
@@ -457,6 +458,38 @@ MonoBehaviour:
   HitEffectName: HitEffect2
   TakeHitName: TakeHit
   GardParrryName: GardParry
+--- !u!114 &-8108614784984206624
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2812863728033416325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e04e9377d047e604aa634959d0995897, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attack_collider_check: {fileID: 0}
+--- !u!114 &1763810292798439380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2812863728033416325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad1e62673534c054fbf6b6084e476e07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Stop:
+    m_PersistentCalls:
+      m_Calls: []
+  Move:
+    m_PersistentCalls:
+      m_Calls: []
+  move_mode: 1
 --- !u!1 &6153069497846160837
 GameObject:
   m_ObjectHideFlags: 0

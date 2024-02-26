@@ -11,7 +11,6 @@ public class BossStatusSimilarPlayer : MonoBehaviour
     public float HP;
 
     public Image HpImageInto;
-    PlayerSwordManControllerScript PlayerSwordManControllerScript;
     EnemyBossSimilarPlayerMoveScript enemy_boss_move;
     EnemyBossSimilarPlayerControllerScript enemy_boss_controller;
     PlayerStatus player_status;
@@ -45,7 +44,6 @@ public class BossStatusSimilarPlayer : MonoBehaviour
         anim = GetComponent<Animator>();
         rigid = GetComponent<Rigidbody2D>();
         Player = GameObject.FindWithTag("Player");
-        PlayerSwordManControllerScript = Player.GetComponent<PlayerSwordManControllerScript>();
         
         enemy_boss_move = this.gameObject.GetComponent<EnemyBossSimilarPlayerMoveScript>();
         enemy_boss_controller = this.gameObject.GetComponent<EnemyBossSimilarPlayerControllerScript>();

@@ -11,7 +11,6 @@ public class ChaseCameraToPlayer : SerializedMonoBehaviour
 
     private bool once = false;
 
-    PlayerSwordManControllerScript player_controller_script;
 
     public Vector2 MaxPosition;
     public Vector2 MinPosition;
