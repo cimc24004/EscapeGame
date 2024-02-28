@@ -233,10 +233,7 @@ public class PlayerStatus : SerializedMonoBehaviour
                 ItemUsedEffectStart = false;
             }
         }
-        // if (player_controller_script.Dead || player_move_script.RollMode)
-        // {
-        //     return;
-        // }
+
     }
 
     void FixedUpdate()

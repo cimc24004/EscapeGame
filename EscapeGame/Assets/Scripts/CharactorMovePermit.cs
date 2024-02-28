@@ -67,7 +67,7 @@ public class CharactorMovePermit : MonoBehaviour
     }
 
     public void StopGO(){
-        anim.SetBool("Grounded", true);
+        //anim.SetBool("Grounded", true);
         Stop.Invoke();
     }
 

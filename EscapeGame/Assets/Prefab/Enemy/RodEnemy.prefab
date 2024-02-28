@@ -447,6 +447,10 @@ MonoBehaviour:
   HP: 100
   AttackPower: 1
   DestroyWaitAfterDeath: 0
+  AttackedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  HitEffect: {fileID: 3706328408797668003}
 --- !u!114 &-416530036527573290
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -495,6 +499,7 @@ MonoBehaviour:
   Move:
     m_PersistentCalls:
       m_Calls: []
+  stop_mode: 0
   move_mode: 1
 --- !u!1 &1391121903516217578
 GameObject:
@@ -733,7 +738,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2315347243595468199, guid: d8b176d65b02d3f4193876b64b770f0f, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5000054759528695189, guid: d8b176d65b02d3f4193876b64b770f0f, type: 3}
       propertyPath: m_LocalPosition.x

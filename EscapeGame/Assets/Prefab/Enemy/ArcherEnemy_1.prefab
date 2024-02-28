@@ -127,8 +127,6 @@ GameObject:
   - component: {fileID: 3236713502565242415}
   - component: {fileID: -4318538892263322179}
   - component: {fileID: -8592573961754523327}
-  - component: {fileID: 2212685484348079918}
-  - component: {fileID: 2972017681037062064}
   - component: {fileID: 2737123849492612120}
   m_Layer: 3
   m_Name: ArcherEnemy_1
@@ -514,32 +512,12 @@ MonoBehaviour:
   Defense: 0
   Death: 0
   HP: 100
+  AttackPower: 1
   DestroyWaitAfterDeath: 0
---- !u!114 &2212685484348079918
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4955836017440501298}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a9ade74128f4f04da218837edb93718, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &2972017681037062064
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4955836017440501298}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e04e9377d047e604aa634959d0995897, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  attack_collider_check: {fileID: 0}
+  AttackedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  HitEffect: {fileID: 0}
 --- !u!114 &2737123849492612120
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -558,6 +536,7 @@ MonoBehaviour:
   Move:
     m_PersistentCalls:
       m_Calls: []
+  stop_mode: 0
   move_mode: 1
 --- !u!1001 &6060868695257870754
 PrefabInstance:

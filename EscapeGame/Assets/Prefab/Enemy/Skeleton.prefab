@@ -430,7 +430,7 @@ MonoBehaviour:
   MoveStartRange: 5
   Fly: 0
   RandomMoveMode: 0
-  ground_check_script: {fileID: 0}
+  ground_check_script: {fileID: 4209087277129360837}
   EnemyToPlayerAbs: 0
   EnemyToPlayerX: 0
   EnemyToPlayerDistance: 0
@@ -454,6 +454,7 @@ MonoBehaviour:
   AttackedEvent:
     m_PersistentCalls:
       m_Calls: []
+  HitEffect: {fileID: 1259677744102309241}
 --- !u!114 &-797178546862035736
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -720,6 +721,18 @@ PrefabInstance:
     - target: {fileID: 2315347243595468199, guid: d8b176d65b02d3f4193876b64b770f0f, type: 3}
       propertyPath: m_Name
       value: HitEffect2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000054759528695191, guid: d8b176d65b02d3f4193876b64b770f0f, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000054759528695191, guid: d8b176d65b02d3f4193876b64b770f0f, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5000054759528695191, guid: d8b176d65b02d3f4193876b64b770f0f, type: 3}
+      propertyPath: m_Color.r
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d8b176d65b02d3f4193876b64b770f0f, type: 3}

@@ -13,12 +13,17 @@ public class EnemyStatus : MonoBehaviour
     public float DestroyWaitAfterDeath = 1;
     public UnityEvent AttackedEvent;
     private EnemyAttackController enemy_attack_controller;
+    public GameObject HitEffect;
+    public string HurtAnimation = "Hurt";
+    private bool DeathOnce;
+    private EnemyMove enemy_move;
     // Start is called before the first frame update
     void Start()
     {
         anim = this.gameObject.GetComponent<Animator>();
         charactor_move_permit = this.gameObject.GetComponent<CharactorMovePermit>();
         enemy_attack_controller = this.gameObject.GetComponent<EnemyAttackController>();
+        enemy_move = this.gameObject.GetComponent<EnemyMove>();
     }
 
     // Update is called once per frame
@@ -26,16 +31,30 @@ public class EnemyStatus : MonoBehaviour
     {
         if (Death)
         {
-            charactor_move_permit.StopGO();
+            if (!DeathOnce)
+            {
+                charactor_move_permit.StopGO();
+                anim.SetBool(enemy_move.MoveAnimationName, false);
+                Debug.Log("DeathONCENONAKA!");
+                anim.SetTrigger("Death");
+                DeathOnce = true;
+            }
+
         }
     }
     public void Attacked(float attacked)
     {
+        if (Death)
+        {
+            return;
+        }
+        Debug.Log("Attacked!");
+        HitEffect.SetActive(true);
         AttackedEvent.Invoke();
         enemy_attack_controller.AttacksReset();
         float Damage = attacked - Defense;
         HP -= Damage;
-        anim.SetTrigger("Hurt");
+        anim.SetTrigger(HurtAnimation);
         if(HP <= 0)
         {
             Death = true;
@@ -43,6 +62,7 @@ public class EnemyStatus : MonoBehaviour
     }
     public void Deaded()
     {
+        Debug.Log("DeadedEvent");
         Destroy(this.gameObject, DestroyWaitAfterDeath);
     }
 }

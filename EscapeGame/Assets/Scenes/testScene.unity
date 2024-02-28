@@ -506,9 +506,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3088754500409239350, guid: d682a6a05f4ddd149b7c2cfffde23231, type: 3}
       propertyPath: serializationData.PrefabModifications.Array.data[0]
-      value: '"path":"MaxPositionChangeValue","value":{"$id":0,"$type":"Unity.Cloud.Collaborate.Common.SerializableDictionary`2[[System.String,
-        mscorlib],[UnityEngine.Vector2, UnityEngine.CoreModule]], Unity.CollabProxy.Editor","comparer":{"$id":1,"$type":"System.Collections.Generic.GenericEqualityComparer`1[[System.String,
-        mscorlib]], mscorlib"},"$rlength":0,"$rcontent":[]}'
+      value: '"path":"MaxPositionChangeValue","value":null'
       objectReference: {fileID: 0}
     - target: {fileID: 3088754500409239350, guid: d682a6a05f4ddd149b7c2cfffde23231, type: 3}
       propertyPath: serializationData.PrefabModifications.Array.data[1]
@@ -530,11 +528,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4725253031378934422, guid: d682a6a05f4ddd149b7c2cfffde23231, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -29.55
+      value: -9.049999
       objectReference: {fileID: 0}
     - target: {fileID: 4725253031378934422, guid: d682a6a05f4ddd149b7c2cfffde23231, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 7.43
+      value: 8.43
       objectReference: {fileID: 0}
     - target: {fileID: 4725253031378934422, guid: d682a6a05f4ddd149b7c2cfffde23231, type: 3}
       propertyPath: m_LocalPosition.z

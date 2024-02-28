@@ -412,6 +412,10 @@ MonoBehaviour:
   HP: 100
   AttackPower: 1
   DestroyWaitAfterDeath: 0
+  AttackedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  HitEffect: {fileID: 4519749110006567120}
 --- !u!114 &6223671031202912665
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -461,6 +465,7 @@ MonoBehaviour:
   Move:
     m_PersistentCalls:
       m_Calls: []
+  stop_mode: 0
   move_mode: 1
 --- !u!1 &5941271985912142566
 GameObject:

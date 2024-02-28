@@ -15,12 +15,19 @@ public class GardParryControllerScript : MonoBehaviour
     private CharactorMovePermit charactor_move_permit;
     private bool ParryEffectNow;
     private GameObject AttackMan;
+    private float TimeScaleActionTimeNowAfterParry;
+    public GameObject gard_effect;
+    public GameObject parry_effect;
+    public AudioSource GardSound;
+    public AudioSource ParrySound;
+    private CameraShakeScript camera_shake_script;
     // Start is called before the first frame update
     void Start()
     {
         hit_effect_active = this.gameObject.GetComponent<HitEffectActiveScript>();
         GameController = GameObject.FindWithTag("GameController");
         player_status = this.gameObject.GetComponent<PlayerStatus>();
+        camera_shake_script = Camera.main.gameObject.GetComponent<CameraShakeScript>();
         player_input = GameController.GetComponent<PlayerInput>();
         charactor_move_permit = this.gameObject.GetComponent<CharactorMovePermit>();
         anim = this.gameObject.GetComponent<Animator>();
@@ -49,9 +56,14 @@ public class GardParryControllerScript : MonoBehaviour
         {
             //パリィを敵に実行中。
             ParryEffectTimeWaitNow += Time.deltaTime;
+            TimeScaleActionTimeNowAfterParry += Time.deltaTime;
+            Time.timeScale = 0.5f;
+            if (TimeScaleActionTimeNowAfterParry > 0.6f)
+            {
+                Time.timeScale = 1;
+            }
             CharactorMovePermit charactor_move_permit = AttackMan.GetComponent<CharactorMovePermit>();
             charactor_move_permit.stop_mode = true;
-            Debug.Log("ParryEffectNow=TRUE");
             if (player_status.ParryEffectTimeWait < ParryEffectTimeWaitNow)
             {
                 charactor_move_permit.stop_mode = false;
@@ -61,12 +73,19 @@ public class GardParryControllerScript : MonoBehaviour
     }
     public void GardAttacked(GameObject attack_man)
     {
-        Debug.Log("GardAttacked");
         if (this.ParryMode)
         {
-            Debug.Log("GardAttacked && ParryMode=TRUE");
+            parry_effect.SetActive(true);
+            StartCoroutine(camera_shake_script.Shake(0.1f, 0.7f));
+            ParrySound.Play();
             AttackMan = attack_man;
             ParryEffectNow = true;
+        }
+        else
+        {
+            StartCoroutine(camera_shake_script.Shake(0.05f, 0.5f));
+            GardSound.Play();
+            gard_effect.SetActive(true);
         }
     }
     public void ParryAnimationEndAction()
@@ -89,6 +108,6 @@ public class GardParryControllerScript : MonoBehaviour
         ParryEffectNow = false;
         ParryEffectTimeWaitNow = 0;
         ParryAnimationEnd = true;
-
+        TimeScaleActionTimeNowAfterParry = 0;
     }
 }

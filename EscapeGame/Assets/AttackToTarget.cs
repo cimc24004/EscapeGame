@@ -32,7 +32,7 @@ public class AttackToTarget : MonoBehaviour
         {
             if (_target == Target.Enemy)
             {
-                foreach(GameObject target in attack_collider_check.Targets)
+                foreach (GameObject target in attack_collider_check.Targets)
                 {
                     target_object = target;
                     if (target_object.gameObject.tag == "Enemy")

@@ -9,6 +9,7 @@ public class PlayerProController : MonoBehaviour
     [SerializeField]
     public List<string> AttackNamesOrder = new List<string>();
     public List<string> AttackNamesOrderOnFly = new List<string>();
+    public AttackColliderCheck attack_collider_check;
     private bool Attack1 = false;
     private bool Attack2 = false;
     private bool Attack3 = false;
@@ -388,6 +389,14 @@ public class PlayerProController : MonoBehaviour
 
     public void AttacksMiddle()
     {
+        if (!attack_collider_check.Collider)
+        {
+            SoundChangeAttack.AudioPlay(AttackMode.AttackNone);
+        }
+        else
+        {
+            SoundChangeAttack.AudioPlay(AttackMode.AttackHit);
+        }
         attack_to_target.Attack(AttackToTarget.Target.Enemy, player_status.Attack);
     }
     public void AttacksEnd()
@@ -424,15 +433,6 @@ public class PlayerProController : MonoBehaviour
     {
         Attack3 = true;
     }
-    public void AttackUpPlayStart()
-    {
-    }
-
-    public void AttackUp2PlayStart()
-    {
-    }
-    public void AttackDownEnd(){
-    }
 
     //こうげきなどスマホに合わせるため関数としてまとめておく
 
@@ -468,18 +468,12 @@ public class PlayerProController : MonoBehaviour
         if(!AttackPermit){
             return;
         }
-        // if(!player_move_script.JumpNow){
-        //     rigid.gravityScale = GravityScaleAttackStore;
-        // }else{
-        //     rigid.gravityScale = DefaultGravityScale;
-        // }
 
-        //time_now_big_attackは話したときに何秒貯めていたか
-        //time_now_big_attack += Time.deltaTime;
         if(!once_attack){
-            // player_move_script.PermitMove = false;
+
             once_attack = true;
         }
+        
         player_move_script.enabled = false;
         anim.SetBool(animation_name_manager_player.MoveAnimationKeyName, false);
         if(ground_check_script.Ground){

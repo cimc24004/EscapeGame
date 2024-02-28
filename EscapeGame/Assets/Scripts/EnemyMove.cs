@@ -90,10 +90,6 @@ public class EnemyMove : SerializedMonoBehaviour
     {
         if(MoveGO){
             if(!Fly){
-                Debug.Log("-----------------------------------------------------------------------");
-                Debug.Log("EnemyToPlayerDirection: " + EnemyToPlayerDirection);
-                Debug.Log("speed: " + speed);
-                Debug.Log("-----------------------------------------------------------------------");
                 rigid.velocity = new Vector2(EnemyToPlayerDirection * speed, rigid.velocity.y);
                     //もしランダムにうごくなら　
             }else if (Fly)

@@ -299,7 +299,7 @@ MonoBehaviour:
   LookAtPlayer: 1
   TurnDirection: 0
   speed: 2
-  MoveAnimationName: 
+  MoveAnimationName: Walk
   StopRange: 1
   MoveStartRange: 5
   Fly: 0
@@ -366,6 +366,11 @@ MonoBehaviour:
   HP: 100
   AttackPower: 1
   DestroyWaitAfterDeath: 0
+  AttackedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  HitEffect: {fileID: 4092854841104613795}
+  HurtAnimation: Hurt
 --- !u!114 &1283728149530843483
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -380,7 +385,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AttackAnimationNames:
   - Attack
-  - Attaci2
+  - Attack2
   NextAttackTimeWait: 1
   AttackEnd: 1
 --- !u!114 &-1234276649440756604
@@ -414,6 +419,7 @@ MonoBehaviour:
   Move:
     m_PersistentCalls:
       m_Calls: []
+  stop_mode: 0
   move_mode: 1
 --- !u!1 &6675771403079270204
 GameObject:

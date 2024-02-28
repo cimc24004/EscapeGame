@@ -734,6 +734,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  stop_mode: 0
   move_mode: 1
 --- !u!114 &-5144161946504264556
 MonoBehaviour:
@@ -752,6 +753,10 @@ MonoBehaviour:
   HP: 100
   AttackPower: 1
   DestroyWaitAfterDeath: 1
+  AttackedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  HitEffect: {fileID: 353268919522026600}
 --- !u!114 &-5848700546394192240
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -800,6 +805,7 @@ MonoBehaviour:
   Move:
     m_PersistentCalls:
       m_Calls: []
+  stop_mode: 0
   move_mode: 1
 --- !u!1 &5685317898491203678
 GameObject:

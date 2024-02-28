@@ -12,6 +12,7 @@ public class EnemyAttackController : MonoBehaviour
     public bool AttackEnd = true;
     private int NowIndexOfAnimations = 0;
     private float NextAttackTimeWaitNow = 0;
+    
     // Start is called before the first frame update
     void Start()
     {
