@@ -318,7 +318,6 @@ public class PlayerStatus : SerializedMonoBehaviour
             yield break;
         }
         hit_effect_active_script.ActiveOn();
-        player_controller_script.BlockPermit = false;
         HP -= (down);
         my_move_permit.StopGO();
         Attacked_mode = true;
@@ -339,7 +338,6 @@ public class PlayerStatus : SerializedMonoBehaviour
         
         AttackedEvent.Invoke();
         yield return null;
-        player_controller_script.BlockPermit = true;
     }
 
     public bool SteminaCheck(float stemina){

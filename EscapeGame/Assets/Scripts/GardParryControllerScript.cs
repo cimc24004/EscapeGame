@@ -21,6 +21,7 @@ public class GardParryControllerScript : MonoBehaviour
     public AudioSource GardSound;
     public AudioSource ParrySound;
     private CameraShakeScript camera_shake_script;
+    private SteminaValueSet stemina_value_set;
     // Start is called before the first frame update
     void Start()
     {
@@ -31,6 +32,7 @@ public class GardParryControllerScript : MonoBehaviour
         player_input = GameController.GetComponent<PlayerInput>();
         charactor_move_permit = this.gameObject.GetComponent<CharactorMovePermit>();
         anim = this.gameObject.GetComponent<Animator>();
+        stemina_value_set = this.gameObject.GetComponent<SteminaValueSet>();
     }
 
 
@@ -39,7 +41,7 @@ public class GardParryControllerScript : MonoBehaviour
     {
         if (player_input.currentActionMap["Parry"].triggered)
         {
-            if (ParryAnimationEnd)
+            if (ParryAnimationEnd && player_status.SteminaCheck(stemina_value_set.stemina_value["GardAttacked"]))
             {
                 anim.SetTrigger("Parry");
             }
@@ -52,7 +54,7 @@ public class GardParryControllerScript : MonoBehaviour
         {
             charactor_move_permit.stop_mode = false;
         }
-        if (ParryEffectNow)
+        if (ParryEffectNow && AttackMan != null)
         {
             //パリィを敵に実行中。
             ParryEffectTimeWaitNow += Time.deltaTime;
@@ -63,6 +65,8 @@ public class GardParryControllerScript : MonoBehaviour
                 Time.timeScale = 1;
             }
             CharactorMovePermit charactor_move_permit = AttackMan.GetComponent<CharactorMovePermit>();
+            Debug.Log(AttackMan);
+            Debug.Log(charactor_move_permit);
             charactor_move_permit.stop_mode = true;
             if (player_status.ParryEffectTimeWait < ParryEffectTimeWaitNow)
             {
@@ -75,6 +79,7 @@ public class GardParryControllerScript : MonoBehaviour
     {
         if (this.ParryMode)
         {
+            player_status.SteminaRangeSet(stemina_value_set.stemina_value["GardParry"]);
             parry_effect.SetActive(true);
             StartCoroutine(camera_shake_script.Shake(0.1f, 0.7f));
             ParrySound.Play();
@@ -83,6 +88,7 @@ public class GardParryControllerScript : MonoBehaviour
         }
         else
         {
+            player_status.SteminaRangeSet(stemina_value_set.stemina_value["GardAttacked"]);
             StartCoroutine(camera_shake_script.Shake(0.05f, 0.5f));
             GardSound.Play();
             gard_effect.SetActive(true);

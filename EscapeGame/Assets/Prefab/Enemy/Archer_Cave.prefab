@@ -42,7 +42,6 @@ GameObject:
   - component: {fileID: 7864929420591758205}
   - component: {fileID: 7864929420591758207}
   - component: {fileID: 7864929420591758204}
-  - component: {fileID: 7864929420591758201}
   - component: {fileID: 7864929420591758202}
   - component: {fileID: 7864929420591758181}
   - component: {fileID: 6155310639176051176}
@@ -149,38 +148,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &7864929420591758201
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7864929420591758194}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c671eee5231cbf64ebb561e958570d06, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects: []
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes: []
-  LongAttackObject: {fileID: 6660956007918652511, guid: d33a69e662f035e4db911e13cbbe835a, type: 3}
-  LongAttackFunction:
-    m_PersistentCalls:
-      m_Calls: []
-  LongAttackCreatePositionObject: {fileID: 7864929419689227015}
-  LongAttackGo: 0
-  LongAttackSpeed: 30
-  KnockPower: {x: 0, y: 0}
-  LongAttack: 1.5
-  SoundAttckExists: 0
-  SoundName: 
 --- !u!50 &7864929420591758202
 Rigidbody2D:
   serializedVersion: 4
@@ -311,6 +278,7 @@ MonoBehaviour:
   EnemyToPlayerAbs: 0
   EnemyToPlayerX: 0
   EnemyToPlayerDistance: 0
+  EnemyToPlayerDirection: 0
 --- !u!114 &-1812820233546033125
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -331,7 +299,8 @@ MonoBehaviour:
   AttackedEvent:
     m_PersistentCalls:
       m_Calls: []
-  HitEffect: {fileID: 0}
+  HitEffect: {fileID: 5630080519916472129}
+  HurtAnimation: Hurt
 --- !u!114 &-5186046092078086239
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -344,7 +313,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a9ade74128f4f04da218837edb93718, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  LongAttackMode: 1
   AttackAnimationNames: []
+  LongAttackAnimationName: Attack
+  LongAttackSpeed: 40
+  LongAttackRange: 15
+  LongAttackObjectPrefab: {fileID: 6660956007918652511, guid: d33a69e662f035e4db911e13cbbe835a, type: 3}
   NextAttackTimeWait: 1
   AttackEnd: 1
 --- !u!114 &5212268306178223316

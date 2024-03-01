@@ -336,7 +336,6 @@ public class PlayerProMove : MonoBehaviour
         this.gameObject.layer = LayerMask.NameToLayer("Roll");
         player_pro_controller.StoreReset();
         player_pro_controller.StorePermit = false;
-        player_pro_controller.BlockPermit = false;
 
         player_status.NextAttackedNone = false;
         player_status.BlockDefenseHere = false;
@@ -358,7 +357,6 @@ public class PlayerProMove : MonoBehaviour
         rigid.velocity = new Vector2(0, rigid.velocity.y);
         anim.SetBool(anim_name_pro.RollAnimationName, false);
         player_pro_controller.ResetAttacks();
-        player_pro_controller.BlockPermit = true;
         player_pro_controller.StoreReset();
     }
 

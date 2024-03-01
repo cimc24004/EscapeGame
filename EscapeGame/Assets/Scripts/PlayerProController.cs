@@ -25,7 +25,6 @@ public class PlayerProController : MonoBehaviour
     public float AttackDownEndWhileTime;
     public AudioSource AttackDownAudioSource; 
 
-    private bool block_up;
     private Animator anim;
     public float AttackStartCanTime;
 
@@ -49,7 +48,6 @@ public class PlayerProController : MonoBehaviour
 
     private PlayerStatus player_status;
     private float AttackDownEndAfterWaitTimeNow;
-    public bool BlockPermit = true;
     public bool AttackPermit = true;
     public bool PermitAll = true;
     public bool StorePermit = true;
@@ -92,10 +90,8 @@ public class PlayerProController : MonoBehaviour
 
     private bool AwakingNow;
 
-    private bool BlockOnce = false;
     private float AttackDownObjectColOnTimeNow = 0;
     private bool AttackDownStartOnce = false;
-    public bool BlockStart_Mode;
 
 
     private float DefaultGravityScale;
@@ -150,7 +146,7 @@ public class PlayerProController : MonoBehaviour
         do_climb_player = this.gameObject.GetComponent<DoClimbScript>();
 
         NowSlidePermitTime = NextSlideTimePermit;
-
+        AttackDownSoundsController = this.gameObject.GetComponent<SoundsController>();
         GameController = GameObject.FindWithTag("GameController");
         attack_to_target = this.gameObject.GetComponent<AttackToTarget>();
         game_controller_script = GameController.GetComponent<GameControllerScript>();
@@ -233,7 +229,6 @@ public class PlayerProController : MonoBehaviour
                             rigid.velocity = new Vector2(0, -AttackDownSpeed);
                             AttackDownStartOnce = true;
                             AttackDownAudioSource.PlayOneShot(AttackDownSoundsController.audios["AttackDown"]);
-                            BlockPermit = false;
                             AttackPermit = false;
                         }
                         AttackDownOnce = false;
@@ -260,7 +255,6 @@ public class PlayerProController : MonoBehaviour
                     attack_down_animation_end_once = false;
                     player_move_script.PermitMove = true;
                     player_move_script.PermitXMove = true;
-                    BlockPermit = true;
                     AttackPermit = true;
                     AttackDownEndAfterOnceMode = true;
                 }
@@ -389,15 +383,37 @@ public class PlayerProController : MonoBehaviour
 
     public void AttacksMiddle()
     {
-        if (!attack_collider_check.Collider)
-        {
-            SoundChangeAttack.AudioPlay(AttackMode.AttackNone);
-        }
-        else
-        {
-            SoundChangeAttack.AudioPlay(AttackMode.AttackHit);
-        }
-        attack_to_target.Attack(AttackToTarget.Target.Enemy, player_status.Attack);
+            if (!attack_collider_check.Collider)
+            {
+                SoundChangeAttack.AudioPlay(AttackMode.AttackNone);
+            }
+            else
+            {
+                GameObject target_one = attack_to_target.attack_collider_check.Targets[0];
+                if(target_one.tag == "Enemy")
+                {
+                    if (!target_one.GetComponent<EnemyStatus>().Death)
+                    {
+                        SoundChangeAttack.AudioPlay(AttackMode.AttackHit);
+                    }
+                    else
+                    {
+                        SoundChangeAttack.AudioPlay(AttackMode.AttackNone);
+                    }
+                }else if(target_one.tag == "Boss")
+                {
+                    if (!target_one.GetComponent<BossStatus>().Death)
+                    {
+                        SoundChangeAttack.AudioPlay(AttackMode.AttackHit);
+                    }
+                    else
+                    {
+                        SoundChangeAttack.AudioPlay(AttackMode.AttackNone);
+                    }
+                }
+
+            }
+            attack_to_target.Attack(AttackToTarget.Target.Enemy, player_status.Attack);
     }
     public void AttacksEnd()
     {
@@ -456,12 +472,6 @@ public class PlayerProController : MonoBehaviour
         //rigid.velocity = Vector2.zero;
     }
 
-
-    private IEnumerator OnBlockStartCoroutine(){
-        yield return new WaitForSeconds(AnimatorPlus.GetAnimationClipLength(anim, "Block"));
-        BlockStart_Mode = false;
-        
-    }
 
     public void AttackKeyWhileGoAndBigAttackStore()
     {

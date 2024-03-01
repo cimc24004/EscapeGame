@@ -85,3 +85,9 @@ TagManager:
   - name: Char2
     uniqueID: 2226905501
     locked: 0
+  - name: YellowBars
+    uniqueID: 3900332117
+    locked: 0
+  - name: HPBars
+    uniqueID: 3800242717
+    locked: 0

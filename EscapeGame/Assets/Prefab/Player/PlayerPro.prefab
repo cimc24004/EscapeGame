@@ -1682,6 +1682,7 @@ GameObject:
   - component: {fileID: 7209620840292002762}
   - component: {fileID: 5503120446895566689}
   - component: {fileID: 210294573304237686}
+  - component: {fileID: 1783414187420311917}
   m_Layer: 7
   m_Name: PlayerPro
   m_TagString: Player
@@ -2479,7 +2480,7 @@ MonoBehaviour:
       Data: GardParry
     - Name: $v
       Entry: 4
-      Data: -40
+      Data: -80
     - Name: 
       Entry: 8
       Data: 
@@ -2763,6 +2764,60 @@ MonoBehaviour:
   parry_effect: {fileID: 974933103832401235}
   GardSound: {fileID: 3615658863422644053}
   ParrySound: {fileID: 1260467190694036517}
+--- !u!114 &1783414187420311917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7285716141923657756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97bba0b172535d34cb800bd67bee2068, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects:
+    - {fileID: 8300000, guid: f71a53ed5f2ff94408d332cd0e12ac75, type: 3}
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: audios
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[UnityEngine.AudioClip,
+        UnityEngine.AudioModule]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 1|System.Collections.Generic.GenericEqualityComparer`1[[System.String,
+        mscorlib]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: AttackDown
+    - Name: $v
+      Entry: 10
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
 --- !u!1 &8055549387165108266
 GameObject:
   m_ObjectHideFlags: 0

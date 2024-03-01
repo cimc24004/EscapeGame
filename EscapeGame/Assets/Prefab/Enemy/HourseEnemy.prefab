@@ -123,6 +123,7 @@ GameObject:
   - component: {fileID: 4941154272592519665}
   - component: {fileID: 3785379345754131253}
   - component: {fileID: -2424396904575374223}
+  - component: {fileID: 4623419184465258053}
   m_Layer: 0
   m_Name: HourseEnemy
   m_TagString: Untagged
@@ -281,7 +282,13 @@ MonoBehaviour:
   Defense: 0
   Death: 0
   HP: 100
+  AttackPower: 1
   DestroyWaitAfterDeath: 0
+  AttackedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  HitEffect: {fileID: 0}
+  HurtAnimation: Hurt
 --- !u!114 &4941154272592519665
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -294,6 +301,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a9ade74128f4f04da218837edb93718, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  AttackAnimationNames: []
+  NextAttackTimeWait: 1
+  AttackEnd: 1
 --- !u!114 &3785379345754131253
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -321,8 +331,91 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Stop:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4941154272592519665}
+        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 4623419184465258053}
+        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   Move:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4941154272592519665}
+        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 4623419184465258053}
+        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  stop_mode: 0
   move_mode: 1
+--- !u!114 &4623419184465258053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4613058523541933306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bd5767a97ffea54aaf14ddc26009e67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  ChaseToPlayer: 1
+  LookAtPlayer: 1
+  TurnDirection: 0
+  speed: 2
+  MoveAnimationName: Walk
+  StopRange: 2
+  MoveStartRange: 5
+  Fly: 0
+  RandomMoveMode: 0
+  ground_check_script: {fileID: 0}
+  EnemyToPlayerAbs: 0
+  EnemyToPlayerX: 0
+  EnemyToPlayerDistance: 0

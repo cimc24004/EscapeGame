@@ -120,7 +120,6 @@ GameObject:
   - component: {fileID: 4955836017440501299}
   - component: {fileID: 4955836017440501301}
   - component: {fileID: 4955836017440501303}
-  - component: {fileID: 3397708359910641421}
   - component: {fileID: 8921978012117358652}
   - component: {fileID: 7084277719694120180}
   - component: {fileID: 1862880476984118670}
@@ -128,6 +127,7 @@ GameObject:
   - component: {fileID: -4318538892263322179}
   - component: {fileID: -8592573961754523327}
   - component: {fileID: 2737123849492612120}
+  - component: {fileID: 4886478753366747262}
   m_Layer: 3
   m_Name: ArcherEnemy_1
   m_TagString: Enemy
@@ -242,38 +242,6 @@ CapsuleCollider2D:
   m_Offset: {x: -0.01253891, y: 0.0015398264}
   m_Size: {x: 0.47185516, y: 1.1353765}
   m_Direction: 0
---- !u!114 &3397708359910641421
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4955836017440501298}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c671eee5231cbf64ebb561e958570d06, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects: []
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes: []
-  LongAttackObject: {fileID: 553448012274402305, guid: 0402c4236b14f0547ae53e90f4fde418, type: 3}
-  LongAttackFunction:
-    m_PersistentCalls:
-      m_Calls: []
-  LongAttackCreatePositionObject: {fileID: 2699843252126136856}
-  LongAttackGo: 0
-  LongAttackSpeed: 20
-  KnockPower: {x: 0, y: 0}
-  LongAttack: 3
-  SoundAttckExists: 1
-  SoundName: ArrowRelease
 --- !u!50 &8921978012117358652
 Rigidbody2D:
   serializedVersion: 4
@@ -443,6 +411,7 @@ MonoBehaviour:
   EnemyToPlayerAbs: 0
   EnemyToPlayerX: 0
   EnemyToPlayerDistance: 0
+  EnemyToPlayerDirection: 0
 --- !u!114 &-4318538892263322179
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -517,7 +486,8 @@ MonoBehaviour:
   AttackedEvent:
     m_PersistentCalls:
       m_Calls: []
-  HitEffect: {fileID: 0}
+  HitEffect: {fileID: 8375925624762629125}
+  HurtAnimation: Damage
 --- !u!114 &2737123849492612120
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -538,6 +508,26 @@ MonoBehaviour:
       m_Calls: []
   stop_mode: 0
   move_mode: 1
+--- !u!114 &4886478753366747262
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4955836017440501298}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a9ade74128f4f04da218837edb93718, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  LongAttackMode: 1
+  AttackAnimationNames: []
+  LongAttackAnimationName: Attack
+  LongAttackSpeed: 40
+  LongAttackRange: 15
+  LongAttackObjectPrefab: {fileID: 553448012274402305, guid: 0402c4236b14f0547ae53e90f4fde418, type: 3}
+  NextAttackTimeWait: 1
+  AttackEnd: 1
 --- !u!1001 &6060868695257870754
 PrefabInstance:
   m_ObjectHideFlags: 0

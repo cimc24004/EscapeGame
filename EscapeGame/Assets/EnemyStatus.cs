@@ -15,6 +15,8 @@ public class EnemyStatus : MonoBehaviour
     private EnemyAttackController enemy_attack_controller;
     public GameObject HitEffect;
     public string HurtAnimation = "Hurt";
+    public GameObject HpBarsOnSprite;
+    private HpBarsOnSprite hp_bars_on_sprite_script;
     private bool DeathOnce;
     private EnemyMove enemy_move;
     // Start is called before the first frame update
@@ -23,6 +25,7 @@ public class EnemyStatus : MonoBehaviour
         anim = this.gameObject.GetComponent<Animator>();
         charactor_move_permit = this.gameObject.GetComponent<CharactorMovePermit>();
         enemy_attack_controller = this.gameObject.GetComponent<EnemyAttackController>();
+        hp_bars_on_sprite_script = HpBarsOnSprite.GetComponent<HpBarsOnSprite>();
         enemy_move = this.gameObject.GetComponent<EnemyMove>();
     }
 
@@ -48,12 +51,12 @@ public class EnemyStatus : MonoBehaviour
         {
             return;
         }
-        Debug.Log("Attacked!");
         HitEffect.SetActive(true);
         AttackedEvent.Invoke();
         enemy_attack_controller.AttacksReset();
         float Damage = attacked - Defense;
         HP -= Damage;
+        hp_bars_on_sprite_script.HPSet(HP);
         anim.SetTrigger(HurtAnimation);
         if(HP <= 0)
         {

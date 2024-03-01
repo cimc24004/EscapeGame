@@ -29,7 +29,7 @@ public class EnemyMove : SerializedMonoBehaviour
     private bool MoveGO;
     private bool RandomMoveGO;
     private bool move_go_once;
-    private int EnemyToPlayerDirection;
+    public int EnemyToPlayerDirection;
     private int DirectionRandomX = 1;
     private Vector2 MyDefaultLocalScale;
     // Start is called before the first frame update

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Sirenix.OdinInspector;
 
 public class AttackToTarget : MonoBehaviour
 {
@@ -24,6 +25,7 @@ public class AttackToTarget : MonoBehaviour
         {
             target_object = null;
         }
+
     }
     public void Attack(Target _target, float attack)
     {
@@ -58,4 +60,5 @@ public class AttackToTarget : MonoBehaviour
         }
         
     }
+
 }

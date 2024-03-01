@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &6660956007519923371
+--- !u!1 &413591820110988806
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,44 +8,63 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 6660956007519923368}
-  - component: {fileID: 6660956007519923374}
+  - component: {fileID: 875529064553725391}
+  - component: {fileID: 5543860640126404940}
+  - component: {fileID: 1411874077510075142}
   m_Layer: 16
-  m_Name: AttackCollider
+  m_Name: GameObjectAttackCollider
   m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &6660956007519923368
+--- !u!4 &875529064553725391
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6660956007519923371}
+  m_GameObject: {fileID: 413591820110988806}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.866, y: 0.006, z: 0}
-  m_LocalScale: {x: -0.60057074, y: 0.60057074, z: 0}
+  m_LocalPosition: {x: 0.24, y: 0.007, z: 0}
+  m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6660956007918652509}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &6660956007519923374
+--- !u!114 &5543860640126404940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413591820110988806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c46c76a49461924594f430f349bed9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Collider: 0
+  Attack: 0
+  TargetTagNames:
+  - Player
+  CollideredGameObjects: []
+  ColliderAttackOnce: 1
+--- !u!61 &1411874077510075142
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6660956007519923371}
+  m_GameObject: {fileID: 413591820110988806}
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.18279007, y: -0.019761093}
+  m_Offset: {x: 0.3334484, y: 0.034546047}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -56,7 +75,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.63441986, y: 0.30836153}
+  m_Size: {x: 0.23080063, y: 0.5236169}
   m_EdgeRadius: 0
 --- !u!1 &6660956007918652511
 GameObject:
@@ -90,7 +109,7 @@ Transform:
   m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6660956007519923368}
+  - {fileID: 875529064553725391}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -158,7 +177,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 758d480efa13b5d40ab2cd852edf1815, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MyParent: {fileID: 6660956007918652511}
   DurationThrow: 3
 --- !u!50 &6660956007918652579
 Rigidbody2D:
@@ -194,7 +212,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.20964795, y: 0.008921199}
+  m_Offset: {x: -0.14965487, y: 0.008921199}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -205,5 +223,5 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1.5454327, y: 0.18760337}
+  m_Size: {x: 1.6654189, y: 0.18760337}
   m_EdgeRadius: 0

@@ -26,7 +26,6 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
     public bool AttackGoMode;
     public bool Hurt;
     public bool Dead;
-    float NowTime;
 
 
     public GameObject AttackSoundObject;
@@ -35,22 +34,10 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
     public AudioSource GardSound;
     public GameObject GardObject;
 
-    public GameObject Attack1ColliderObject;
-    public GameObject Attack2ColliderObject;
-    public GameObject Attack3ColliderObject;
-
-    private Toggle Attack1_collider_toggle;
-    private Toggle Attack2_collider_toggle;
-    private Toggle Attack3_collider_toggle;
     private Toggle GardObject_toggle;
-
-    private BoxCollider2D Attack1Collider;
-    private BoxCollider2D Attack2Collider;
-    private BoxCollider2D Attack3Collider;
+    private AttackToTarget attack_to_target;
 
     Animator anim;
-    public Color32 Myinitcolor;
-    public Color32 SpecialAttackMyColor;
     public bool AttackPermit = false;
     float time_2;
     float time_3;
@@ -60,7 +47,7 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
     public bool BlockPermit = true;
     public bool BlockGo = false;
     public float StopRange = 1.5f;
-
+    public AttackColliderCheck attack_collider_check;
 
     GameObject Player;
 
@@ -73,24 +60,19 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
 
     bool gard_once = false;
     CameraShakeScript camera_shake_script;
+    private PlayerStatus player_status;
     // Start is called before the first frame update
     void Start()
     {
-        Attack1_collider_toggle = Attack1ColliderObject.GetComponent<Toggle>();
-        Attack2_collider_toggle = Attack2ColliderObject.GetComponent<Toggle>();
-        Attack3_collider_toggle = Attack3ColliderObject.GetComponent<Toggle>();
         SoundChangeAttack = AttackSoundObject.GetComponent<SoundChnageAttack>();
         GardObject_toggle = GardObject.GetComponent<Toggle>();
         GardObject_toggle.isOn = false;
         anim = GetComponent<Animator>();
-        Attack1_collider_toggle.isOn = false;
-        Attack2_collider_toggle.isOn = false;
-        Attack3_collider_toggle.isOn = false;
         boss_status = this.gameObject.GetComponent<BossStatus>();
         Player = GameObject.FindWithTag("Player");
-        
+        player_status = Player.GetComponent<PlayerStatus>();
         camera_shake_script = Camera.main.GetComponent<CameraShakeScript>();
-
+        attack_to_target = this.gameObject.GetComponent<AttackToTarget>();
         hit_effect_active_script = this.gameObject.GetComponent<HitEffectActiveScript>();
 
         similar_boss_move_script = GetComponent<EnemyBossSimilarPlayerMoveScript>();
@@ -105,13 +87,7 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        if(Attack1ColliderObject.gameObject.activeSelf || Attack2ColliderObject.activeSelf || Attack3ColliderObject.activeSelf){
-            time_3 += Time.deltaTime;
-            if(time_3 > 2){
-                ResetAttacks();
-                time_3 = 0;
-            }
-        }
+
         if(Player == null)
         {
             Player = GameObject.FindWithTag("Player");
@@ -199,16 +175,10 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
         Attack2 = false;
         Attack3 = false;
         AttackEnd = true;
-        Attack1_collider_toggle.isOn = false;
-        Attack2_collider_toggle.isOn = false;
-        Attack3_collider_toggle.isOn = false;
     }
     public void AttacksEnd()
     {
         AttackEnd = true;
-        Attack1_collider_toggle.isOn = false;
-        Attack2_collider_toggle.isOn = false;
-        Attack3_collider_toggle.isOn = false;
         //Attack1ColliderObject.transform.parent.gameObject.SetActive(false);
     }
 
@@ -216,22 +186,17 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
     {
         Attack1 = true;
         Attack3End = false;
-        Attack1_collider_toggle.isOn = true;
     }
     public void Attack2PlayStart()
     {
         Attack2 = true;
-        Attack2_collider_toggle.isOn = true;
     }
     public void Attack3PlayStart()
     {
-        Attack3_collider_toggle.isOn = true;
         Attack3 = false;
         Attack1 = false;
         Attack2 = false;
         Attack3End = true;
-        NowTime = 0;
-
     }
 
     public void AttacksPlayStart()
@@ -242,8 +207,15 @@ public class EnemyBossSimilarPlayerControllerScript : MonoBehaviour
     }
     public void AttacksMiddle()
     {
-        Debug.Log("-------------------------------------------");
+        if (attack_collider_check.Collider)
+        {
+            attack_to_target.Attack(AttackToTarget.Target.Player, boss_status.Attack);
             SoundChangeAttack.AudioPlay(AttackMode.AttackHit);
+        }else if (!attack_collider_check.Collider)
+        {
+            SoundChangeAttack.AudioPlay(AttackMode.AttackNone);
+
+        }
 
     }
 
