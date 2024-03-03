@@ -36388,12 +36388,20 @@ PrefabInstance:
       objectReference: {fileID: 3113763307384785891, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
     - target: {fileID: 3380928074014292392, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4430876749837580490, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 4430876749837580490, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+    - target: {fileID: 6982016493207153322, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: BookEventMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6982016493207153322, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7f32b95e4ea012449a510443a23ffa41, type: 3}
 --- !u!1 &767364371
@@ -37793,11 +37801,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7285716141923657758, guid: effcbe74282d11e4eb5a8d02dbb04158, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8.728524
+      value: 137
       objectReference: {fileID: 0}
     - target: {fileID: 7285716141923657758, guid: effcbe74282d11e4eb5a8d02dbb04158, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.9978237
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 7285716141923657758, guid: effcbe74282d11e4eb5a8d02dbb04158, type: 3}
       propertyPath: m_LocalPosition.z

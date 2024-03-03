@@ -3,13 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Sirenix.OdinInspector;
-using UnityEngine.UI;
-
+using TMPro;
 public class ChangeTextByChangingControls : SerializedMonoBehaviour
 {
     private PlayerInput player_input;
     public Dictionary<string, string> change_by_controls_texts = new Dictionary<string, string>();
-    public Text target_text;
+    public TextMeshPro target_text;
     // Start is called before the first frame update
     void Start()
     {

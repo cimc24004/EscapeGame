@@ -435,6 +435,7 @@ MonoBehaviour:
   EnemyToPlayerAbs: 0
   EnemyToPlayerX: 0
   EnemyToPlayerDistance: 0
+  MoveGO: 0
   EnemyToPlayerDirection: 0
 --- !u!114 &2070760633800931304
 MonoBehaviour:
@@ -459,6 +460,7 @@ MonoBehaviour:
   HitEffect: {fileID: 1259677744102309241}
   HurtAnimation: Hurt
   HpBarsOnSprite: {fileID: 426587947536997290}
+  hp_bars_on_sprite_script: {fileID: 0}
 --- !u!114 &-797178546862035736
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -772,7 +774,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9068789888837690666, guid: 6f76decf306c9f34faecc5f855bbed72, type: 3}
       propertyPath: m_LocalScale.x
-      value: -0.04
+      value: -0.030949198
+      objectReference: {fileID: 0}
+    - target: {fileID: 9068789888837690666, guid: 6f76decf306c9f34faecc5f855bbed72, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.046423797
+      objectReference: {fileID: 0}
+    - target: {fileID: 9068789888837690666, guid: 6f76decf306c9f34faecc5f855bbed72, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.12266715
       objectReference: {fileID: 0}
     - target: {fileID: 9068789888837690666, guid: 6f76decf306c9f34faecc5f855bbed72, type: 3}
       propertyPath: m_LocalPosition.x

@@ -14,6 +14,7 @@ public class SkillBookUI : MonoBehaviour
     public string AnimName;
     public bool AnimPlayMode;
     private Tween skill_ui_dotween;
+    private GameObject GameController;
     // Start is called before the first frame update
     private void Awake()
     {
@@ -31,9 +32,12 @@ public class SkillBookUI : MonoBehaviour
             PlayerExplanationAnim.Play(AnimName);
         }
     }
-    public void Init()
+    public void Init(GameObject GameController)
     {
-        skill_ui_dotween = canvas_group.DOFade(1, 1).SetEase(Ease.Linear).SetLink(this.gameObject);
+        this.GameController = GameController;
+        Debug.Log("‚±‚±‚Í’Ê‚é‚©");
+        skill_ui_dotween = canvas_group.DOFade(1, 1).SetEase(Ease.Linear).SetLink(GameController);
+        Debug.Log("‚±‚±‚Í’Ê‚é‚©2");
         player_move_permit = GameObject.FindWithTag("Player").GetComponent<CharactorMovePermit>();
         player_move_permit.StopGO();
     }

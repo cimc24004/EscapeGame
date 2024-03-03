@@ -16,7 +16,8 @@ public class EnemyStatus : MonoBehaviour
     public GameObject HitEffect;
     public string HurtAnimation = "Hurt";
     public GameObject HpBarsOnSprite;
-    private HpBarsOnSprite hp_bars_on_sprite_script;
+    [HideInInspector]
+    public HpBarsOnSprite hp_bars_on_sprite_script;
     private bool DeathOnce;
     private EnemyMove enemy_move;
     // Start is called before the first frame update
@@ -44,6 +45,14 @@ public class EnemyStatus : MonoBehaviour
             }
 
         }
+        if(enemy_move.MoveStartRange > enemy_move.EnemyToPlayerDistance)
+        {
+            HpBarsOnSprite.SetActive(true);
+        }
+        else
+        {
+            HpBarsOnSprite.SetActive(false);
+        }
     }
     public void Attacked(float attacked)
     {
@@ -65,7 +74,6 @@ public class EnemyStatus : MonoBehaviour
     }
     public void Deaded()
     {
-        Debug.Log("DeadedEvent");
         Destroy(this.gameObject, DestroyWaitAfterDeath);
     }
 }

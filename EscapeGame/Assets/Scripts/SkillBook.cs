@@ -44,7 +44,7 @@ public class SkillBook : MonoBehaviour
     }
     public void SkillGet()
     {
-        skill_book_UI.Init();
+        skill_book_UI.Init(GameController);
         skill_book_UI.Write(GiveSkillName, SkillExplanation);
         skill_book_UI.AnimName = this.PlayerAnimName;
         skill_book_UI.skill_book = this;

@@ -12,6 +12,7 @@ public class SavePlace : MonoBehaviour
     private bool SaveMode = false;
     public bool LeaveFromSaveMode = false;
     public SavePlaceUiCanvas save_place_ui_canvas;
+    public GameObject KeyAnimation;
     private AudioSource audio_source;
     private bool TriggerMode = false;
     private PlayerInput player_input;

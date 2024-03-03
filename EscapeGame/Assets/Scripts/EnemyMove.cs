@@ -26,7 +26,7 @@ public class EnemyMove : SerializedMonoBehaviour
     public float EnemyToPlayerX;
     public float EnemyToPlayerDistance;
     private float RandomMoveTimeNow;
-    private bool MoveGO;
+    public bool MoveGO;
     private bool RandomMoveGO;
     private bool move_go_once;
     public int EnemyToPlayerDirection;
@@ -64,6 +64,7 @@ public class EnemyMove : SerializedMonoBehaviour
         if(RandomMoveGO){
             this.transform.localScale = new Vector2(DirectionRandomX * MyDefaultLocalScale.x, MyDefaultLocalScale.y);
         }
+
         if(ChaseToPlayer){
             if(EnemyToPlayerAbs < MoveStartRange){
                 RandomMoveGO = false;
