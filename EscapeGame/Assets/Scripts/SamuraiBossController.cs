@@ -25,11 +25,6 @@ public class SamuraiBossController : SerializedMonoBehaviour
     Animator anim;
 
     int AttackNumber = 1;
-
-
-    Toggle attack_toggle;
-    Toggle attack_toggle_2;
-
     float EnemyFromPlayerDistance;
 
     float AttackStoreTimeNow;
@@ -57,7 +52,7 @@ public class SamuraiBossController : SerializedMonoBehaviour
 
     Rigidbody2D rigid;
     SoundsController sounds_controller;
-
+    private AttackToTarget attack_to_target;
 
     public GameObject SlashStore;
 
@@ -65,7 +60,7 @@ public class SamuraiBossController : SerializedMonoBehaviour
 
     AudioSource collider_sound_source;
 
-    BossStatus samurai_boss_status;
+    private BossStatus samurai_boss_status;
 
     AudioSource SlashStoreAudioSource;
 
@@ -78,7 +73,7 @@ public class SamuraiBossController : SerializedMonoBehaviour
     public float TeleportingWhileTime;
 
     public GameObject TeleportPrefabObject;
-
+    public AttackColliderCheck attack_collider_check;
     float TeleporingSpriteCreateTimeNow;
     float TeleportingWhileTimeNow;
     public bool Summon;
@@ -104,6 +99,7 @@ public class SamuraiBossController : SerializedMonoBehaviour
         SlashStoreToggle = SlashStore.GetComponent<Toggle>();
         SlashStoreAudioSource = SlashStore.GetComponent<AudioSource>();
         samurai_boss_status = this.gameObject.GetComponent<BossStatus>();
+        attack_to_target = this.gameObject.GetComponent<AttackToTarget>();
         // enemy_attack_collider_on = this.gameObject.GetComponent<EnemyAttackColliderOnScript>();
     }
 
@@ -118,19 +114,15 @@ public class SamuraiBossController : SerializedMonoBehaviour
         EnemyFromPlayerDistance = this.transform.position.x - Player.transform.position.x;
         if(AttackColliderRange >= Mathf.Abs(EnemyFromPlayerDistance)){
             samurai_boss_move.MoveMode = false;
-            Debug.Log("------------------Range--------------");
             Attack = true;
-            Debug.Log("Attack: " + Attack);
-            Debug.Log("AttackEnd: " + AttackEnd);
             // enemy_attack_collider_on.AttackOn = true;
         }else{
-            Debug.Log("-------------Range Out----------");
             Attack = false;
             samurai_boss_move.MoveMode = true;
             ResetAttacks();
             // enemy_attack_collider_on.AttackOn = false;
         }
-        if (SummonPermit)
+        if (SummonPermit && !samurai_boss_status.AttackedMode)
         {
             SummonWaitTimeNow += Time.deltaTime;
             if (SummonWaitTimeNow > SummonWaitTime)
@@ -152,7 +144,8 @@ public class SamuraiBossController : SerializedMonoBehaviour
         // if(samurai_boss_status.AttackedMode){
         //     ResetAttacks();
         // }
-        if(SlashAttack && !samurai_boss_status.Death){
+        if(SlashAttack && !samurai_boss_status.Death)
+        {
             samurai_boss_move.MoveMode = false;
             SlashStoreToggle.isOn = true;
             ResetAttacks();
@@ -235,32 +228,36 @@ public class SamuraiBossController : SerializedMonoBehaviour
             if(AttackEnd && !SlashAttack){
                 if(!Attack1 && !Attack2){
                     anim.SetTrigger("Attack1");
-                }else if(Attack2 == false && Attack1 == true){
+                    samurai_boss_status.AttackNowAnimationName = "Attack1";
+                }
+                else if(Attack2 == false && Attack1 == true){
                     anim.SetTrigger("Attack2");
+                    samurai_boss_status.AttackNowAnimationName = "Attack2";
                 }
             }
             // Attack = false;
         }else{
             // ResetAttacks();
         }
+        if (!AttackEnd)
+        {
+            if (samurai_boss_status.AttackAmountChangeByAttackAnimationNameMode)
+            {
+                samurai_boss_status.Attack = samurai_boss_status.AttackAnimationNameAndAttackAmount[samurai_boss_status.AttackNowAnimationName];
+            }
+        }
     }
 
     public void AttackStart(){
-        attack_toggle.isOn = false;
-        attack_toggle_2.isOn = false;
         AttackEnd = false;
     }
 
     public void Attack1Start(){
-        attack_toggle.isOn = true;
-        attack_toggle_2.isOn = false;
         Attack1 = true;
         Attack2 = false;
     }
 
     public void Attack2Start(){
-        attack_toggle.isOn = false;
-        attack_toggle_2.isOn = true;
         Attack2 = true;
         Attack1 = false;
     }
@@ -270,7 +267,15 @@ public class SamuraiBossController : SerializedMonoBehaviour
     }
 
     public void AttacksMiddle(){
+        if (attack_collider_check.Collider)
+        {
+            //‰¹ŠÖŒW
+            attack_to_target.Attack(AttackToTarget.Target.Player, samurai_boss_status.Attack);
+        }
+        else
+        {
 
+        }
     }
     public void TeleportAnimationFalse(){
         TeleportGO = false;
@@ -290,16 +295,16 @@ public class SamuraiBossController : SerializedMonoBehaviour
 
     public void ResetAttacks()
     {
-        Debug.Log("ResetAttacks---------------------");
         Attack1 = false;
         Attack2 = false;
         AttackEnd = true;
-        attack_toggle.isOn = false;
-        attack_toggle_2.isOn = false;
     }
 
     public void CreateSlashAttack(){
-        GameObject SlashObject = Instantiate(Slash, SlashPosition.transform.position, Quaternion.identity);
+        GameObject SlashObject = Instantiate(samurai_boss_status.long_attack_object_status["Slash"].LongAttackObject, SlashPosition.transform.position, Quaternion.identity);
+        AttackObject attack_object = SlashObject.GetComponent<AttackObject>();
+        attack_object.Attack = samurai_boss_status.long_attack_object_status["Slash"].AttackPower;
+        attack_object.ParentEnemyOrBossGameObject = this.gameObject;
         SlashAttackScript slash_attack_script = SlashObject.GetComponent<SlashAttackScript>();
         slash_attack_script.Direction = this.transform.position.x - Player.transform.position.x > 0 ? -1 : 1;
     }

@@ -12,7 +12,6 @@ public class AnimationNameManagerPlayerPro : SerializedMonoBehaviour
     public string Attack2Name;
     public string Attack3Name;
     public string JumpAnimationName;
-    public string StoreName;
     public string ClimbUpName;
     public string BlockName;
     public string IdleBlockName;

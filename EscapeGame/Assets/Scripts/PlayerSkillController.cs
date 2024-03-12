@@ -11,9 +11,36 @@ public class PlayerSkillController : SerializedMonoBehaviour
     private PlayerProMove player_pro_move;
     private PlayerInput player_input;
     private GameObject game_controller;
-    public SlashSkill slash_skill;
     private Animator anim;
     private CharactorMovePermit player_move_permit;
+    private PlayerSkillManager player_skill_manager;
+    private GroundCheckScript ground_check_script;
+    private InputAction attack_action;
+    private DoClimbScript do_climb_player;
+    private Rigidbody2D rigid;
+
+
+    private float AttackDownEndAfterWaitTimeNow;
+    private bool AttackDownEndAfterOnceMode = false;
+    private bool attack_down_animation_end_once = false;
+    private SoundsController AttackDownSoundsController;
+    private bool AttackDownStartOnce = false;
+    private bool AttackDownOnce = false;
+    private float attack_down_object_anim_time;
+    private float AttackDownObjectColOnTimeNow = 0;
+    private CameraShakeScript camera_shake_script;
+    private bool attack_end_once = false;
+    private float AdmitMovementPlayerFromAttackDownEndTimeNow;
+    private bool OnceAttackMagicAreaEffect;
+    private EffectManager effect_manager;
+
+    [Header("落下攻撃設定")]
+    [HideInInspector]
+    public bool AttackDownNow;
+    public AudioSource AttackDownAudioSource;
+    public float AttackDownEndWhileTime;
+    public float AttackDownSpeed = 3f;
+    public GameObject AttackDownWave;
     private void Start()
     {
         player_controller = this.gameObject.GetComponent<PlayerProController>();
@@ -21,97 +48,114 @@ public class PlayerSkillController : SerializedMonoBehaviour
         game_controller = GameObject.FindWithTag("GameController");
         player_input = game_controller.GetComponent<PlayerInput>();
         anim = this.gameObject.GetComponent<Animator>();
+        do_climb_player = this.gameObject.GetComponent<DoClimbScript>();
+        player_skill_manager = this.gameObject.GetComponent<PlayerSkillManager>();
         player_move_permit = this.gameObject.GetComponent<CharactorMovePermit>();
+        ground_check_script = player_controller.Ground.GetComponent<GroundCheckScript>();
+        attack_action = player_input.currentActionMap["Attack"];
+        AttackDownSoundsController = this.gameObject.GetComponent<SoundsController>();
+        camera_shake_script = Camera.main.GetComponent<CameraShakeScript>();
+        effect_manager = this.gameObject.GetComponent<EffectManager>();
+        rigid = this.gameObject.GetComponent<Rigidbody2D>();
     }
 
     private void Update()
     {
-        if (player_input.currentActionMap["Attack"].WasPressedThisFrame())
-        {
-            slash_skill.slash_pressed = true;
-        }
-        if (player_input.currentActionMap["Attack"].WasReleasedThisFrame())
-        {
-            slash_skill.slash_pressed = false;
-        }
-        if (slash_skill.slash_pressed)
-        {
-            slash_skill.slash_charge_start_measure_time_now += Time.deltaTime;
-            if(slash_skill.slash_charge_start_measure_time_now > slash_skill.SlashChargeStartTime)
-            {
-                //ためるモーションに入る。
-                slash_skill.SlashChargeEffect.gameObject.SetActive(true);
-                if (!slash_skill.slash_charge_audio_play_once)
-                {
-                    player_move_permit.StopGO();
-                    slash_skill.SlashChargeAudioSource.clip = slash_skill.SlashChargeClip;
-                    slash_skill.SlashChargeAudioSource.Play();
-                    slash_skill.slash_charge_audio_play_once = true;
-                }
-                slash_skill.SlashChargeMode = true;
-            }
 
-            if (slash_skill.SlashChargeMode)
+
+        if (player_controller.AttackEnd)
+        {
+            if (!ground_check_script.Ground)
             {
-                anim.SetBool("SlashCharge", true);
-                //slash_skill.slash_audio_play_once = false;
-                slash_skill.slash_attack_start_measure_time_now += Time.deltaTime;
-                if (slash_skill.slash_attack_start_measure_time_now > slash_skill.SlashAttackStartTime)
+                if (player_pro_move.y < 0 && attack_action.WasPressedThisFrame() && !AttackDownNow)
                 {
-                    //if (!slash_skill.slash_audio_play_once)
+                    //if (player_skill_manager.SkillCheck("落下攻撃"))
                     //{
-                    //    slash_skill.SlashChargeAudioSource.Play();
-                    //    slash_skill.slash_audio_play_once = true;
+                        //地面に接していない　かつ 落下攻撃キーをおしたら
+                        if (!AttackDownStartOnce)
+                        {
+                            anim.SetBool("AttackDownEnd", false);
+                            player_pro_move.PermitXMove = false;
+                            player_pro_move.PermitMove = false;
+                            do_climb_player.HeadCheckScript.gameObject.SetActive(false);
+                            anim.SetTrigger("AttackDownStart");
+                            rigid.velocity = new Vector2(0, -AttackDownSpeed);
+                            AttackDownStartOnce = true;
+                            AttackDownAudioSource.PlayOneShot(AttackDownSoundsController.audios["AttackDown"]);
+                            player_controller.AttackPermit = false;
+                        }
+                        AttackDownOnce = false;
+                        AttackDownNow = true;
+                        anim.SetBool("AttackDown", true);
                     //}
-                    //ためてから２秒たったらスラッシュ攻撃を開始できるようにする あとはマウスをはなすだけ！！
-                    slash_skill.SlashAttackStartMode = true;
-                    slash_skill.SlashChargeMode = false;
+
                 }
             }
+        }
+
+
+        if (AttackDownNow)
+        {
+            AttackDownObjectColOnTimeNow += Time.deltaTime;
+            if (attack_down_object_anim_time < AttackDownObjectColOnTimeNow)
+            {
+                //アニメーション終了時
+                //AttackDownColliderObject.SetActive(false);
+            }
+            AttackDownEndAfterOnceMode = false;
         }
         else
         {
-            if (slash_skill.SlashAttackStartMode)
+            AttackDownEndAfterWaitTimeNow += Time.deltaTime;
+            if (AttackDownEndAfterWaitTimeNow > AnimatorPlus.GetAnimationClipLength(anim, "AttackDownEnd"))
             {
-                //スラッシュ攻撃の実行(キーを話したら)
-                slash_skill.SlashAttackInstantiateTimeNow += Time.deltaTime;
-                slash_skill.SlashAttackingWhileTimeNow += Time.deltaTime;
-                if (!slash_skill.slash_attack_audio_play_once)
+                if (!AttackDownEndAfterOnceMode)
                 {
-                    anim.SetTrigger("Attack2");
-                    slash_skill.slash_attack_audio_base.audio_clip = slash_skill.SlashAttackAfterChargeClip;
-                    slash_skill.slash_attack_audio_base.DestroyTime = 2;
-                    slash_skill.slash_attack_audio_base.Create();
-                    slash_skill.slash_attack_audio_play_once = true;
+                    attack_down_animation_end_once = false;
+                    player_pro_move.PermitMove = true;
+                    player_pro_move.PermitXMove = true;
+                    player_controller.AttackPermit = true;
+                    AttackDownEndAfterOnceMode = true;
                 }
-                if (slash_skill.SlashAttackInstantiateTimeNow > 0.1f)
-                {
-                    GameObject slash = Instantiate(slash_skill.SlashAttackObject, this.transform.position, Quaternion.identity);
-                    SlashAttackScript slash_attack_script = slash.GetComponent<SlashAttackScript>();
-                    slash_attack_script.Direction = player_pro_move.DirectionX;
-                    slash.transform.rotation = Quaternion.Euler(75.85f, 0, 0);
 
-                    slash_skill.SlashAttackInstantiateTimeNow = 0;
-                }
-                if(slash_skill.SlashAttackingWhileTimeNow > 1)
-                {
-                    player_move_permit.MoveGO();
-                    slash_skill.SlashAttackStartMode = false;
-                }
+            }
+        }
+        if (ground_check_script.Ground && AttackDownNow)
+        {
+            //落下攻撃中でかつ地面に接したら 
+            anim.SetBool("AttackDown", false);
+            if (!AttackDownOnce)
+            {
+                StartCoroutine(camera_shake_script.Shake(0.3f, 2));
+                AttackDownWave.SetActive(true);
+                do_climb_player.HeadCheckScript.gameObject.SetActive(true);
+                AttackDownOnce = true;
+            }
+            rigid.velocity = Vector2.zero;
+            AdmitMovementPlayerFromAttackDownEndTimeNow += Time.deltaTime;
+            if (AdmitMovementPlayerFromAttackDownEndTimeNow >= AttackDownEndWhileTime)
+            {
+                //落下攻撃して着地して数秒間経ったら落下攻撃やめるアニメーション再生。
+                anim.SetBool("AttackDownEnd", true);
+                AdmitMovementPlayerFromAttackDownEndTimeNow = 0;
+                AttackDownObjectColOnTimeNow = 0;
+
+                OnceAttackMagicAreaEffect = false;
+                AttackDownNow = false;
+                // ResetAttacks();
+
             }
             else
             {
-                slash_skill.slash_attack_audio_play_once = false;
-                slash_skill.slash_charge_audio_play_once = false;
-                slash_skill.SlashAttackingWhileTimeNow = 0;
-                slash_skill.SlashAttackInstantiateTimeNow = 0;
-                slash_skill.slash_charge_start_measure_time_now = 0;
-                slash_skill.slash_attack_start_measure_time_now = 0;
-                slash_skill.SlashChargeMode = false;
+                player_pro_move.PermitMove = false;
+                AttackDownEndAfterWaitTimeNow = 0;
+                if (!OnceAttackMagicAreaEffect)
+                {
+                    effect_manager.EffectCreateWithPrefab(EffectManager.EffectMode.Dush);
+                    OnceAttackMagicAreaEffect = true;
+                }
             }
-            slash_skill.SlashChargeEffect.gameObject.SetActive(false);
-            anim.SetBool("SlashCharge", false);
-
+            AttackDownStartOnce = false;
         }
     }
 

@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class AttackObject : MonoBehaviour
 {
+    public bool CanBeParried = false;
     public bool Collider = false;
     public float Attack;
     public List<string> TargetTagNames;
@@ -12,7 +13,9 @@ public class AttackObject : MonoBehaviour
     private bool ColliderAttackOncePrivate = false;
     private PlayerStatus player_status;
     private EnemyStatus enemy_status;
+    public GameObject ParentEnemyOrBossGameObject;
     private BossStatus boss_status;
+    private GameObject my_object = null;
     // Start is called before the first frame update
     void Start()
     {
@@ -24,12 +27,15 @@ public class AttackObject : MonoBehaviour
     {
         if (Collider)
         {
-            Debug.Log(CollideredGameObjects);
             if (!ColliderAttackOnce)
             {
                 if (CollideredGameObjects[0].gameObject.tag == "Player")
                 {
-                    player_status.Attacked(Attack);
+                    if (CanBeParried)
+                    {
+                        my_object = ParentEnemyOrBossGameObject;
+                    }
+                    player_status.Attacked(Attack, my_object);
                 }
                 else
                 {
@@ -54,7 +60,11 @@ public class AttackObject : MonoBehaviour
                 {
                     if (CollideredGameObjects[0].gameObject.tag == "Player")
                     {
-                        player_status.Attacked(Attack);
+                        if (CanBeParried)
+                        {
+                            my_object = ParentEnemyOrBossGameObject;
+                        }
+                        player_status.Attacked(Attack, my_object);
                     }
                     else
                     {

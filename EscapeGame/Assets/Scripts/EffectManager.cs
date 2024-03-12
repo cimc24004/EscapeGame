@@ -5,7 +5,6 @@ using DG.Tweening;
 public class EffectManager : MonoBehaviour
 {
     public enum EffectMode{
-        Store,
         Dush
     }
     public GameObject StoreEffect;
@@ -26,14 +25,10 @@ public class EffectManager : MonoBehaviour
     }
 
     public void EffectShow(EffectMode effect_mode){
-        if(EffectMode.Store == effect_mode){
-            StoreEffect.SetActive(true);
-        }
+
     }
     public void EffectHide(EffectMode effect_mode){
-        if(EffectMode.Store == effect_mode){
-            StoreEffect.SetActive(false);
-        }
+
     }
     public void EffectCreateWithPrefab(EffectMode effect_mode){
         if(effect_mode == EffectMode.Dush){

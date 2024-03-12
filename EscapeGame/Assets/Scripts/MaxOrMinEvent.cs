@@ -26,7 +26,6 @@ public class MaxOrMinEvent : SerializedMonoBehaviour
     [ShowIfGroup("KeyAction")]
     public bool KeyActionOnce;
 
-    public bool IntoEventMode = true;
     public UnityEvent KeyActionEvent;
     // [HideInInspector]
     public bool key_action_once;
@@ -49,7 +48,7 @@ public class MaxOrMinEvent : SerializedMonoBehaviour
 
     void Update()
     {
-        MineToPlayer = Player.gameObject.transform.position - this.transform.position;
+        MineToPlayer = this.transform.position - Player.transform.position;
         if(ColliderMode && KeyAction && game_controller_script.PermitEvent){
             if(player_input.currentActionMap["DecideUIAction"].triggered)
             {
@@ -69,41 +68,23 @@ public class MaxOrMinEvent : SerializedMonoBehaviour
     }
 
 
-    private void OnTriggerEnter2D(Collider2D collision){
-        if(collision.gameObject.tag == "Player" && IntoEventMode){
-            // ExitEvent.Invoke();
-            if((MineToPlayer.x > 0)){
-                //Rightから入る
-                LeftIntoEvent.Invoke();
-                Debug.Log("Rightから入ってきたよおおおおおおお");
-            }else if((MineToPlayer.x < 0)){
-                //Leftから入る
-                RightIntoEvent.Invoke();
-                Debug.Log("Leftから入ってきたよおおおおおおお");
-            }
-            ColliderMode = true;
-            key_action_once = false;
-        }
-
-    }
-
     private void OnTriggerExit2D(Collider2D other)
     {
-        if(other.gameObject.tag == "Player" && !IntoEventMode){
+        if(other.gameObject.tag == "Player"){
             // ExitEvent.Invoke();
-            if((MineToPlayer.x > 0)){
+            if((MineToPlayer.x <= 0)){
                 //Rightから入る
                 LeftIntoEvent.Invoke();
-                Debug.Log("Rightから入ってきたよおおおおおおお");
-            }else if((MineToPlayer.x < 0)){
+                Debug.Log("Leftから入ってきたよおおおおおおお");
+            }else if((MineToPlayer.x > 0)){
                 //Leftから入る
                 RightIntoEvent.Invoke();
-                Debug.Log("Leftから入ってきたよおおおおおおお");
+                Debug.Log("Rightから入ってきたよおおおおおおお");
             }
             ColliderMode = false;
             key_action_once = false;
         }
-        if(other.gameObject.tag == "Player" && IntoEventMode){
+        if(other.gameObject.tag == "Player"){
             ExitEvent.Invoke();
             ColliderMode = false;
         }

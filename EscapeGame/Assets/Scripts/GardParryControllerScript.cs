@@ -22,6 +22,8 @@ public class GardParryControllerScript : MonoBehaviour
     public AudioSource ParrySound;
     private CameraShakeScript camera_shake_script;
     private SteminaValueSet stemina_value_set;
+    private bool StopOnce;
+    private bool MoveOnce;
     // Start is called before the first frame update
     void Start()
     {
@@ -48,11 +50,21 @@ public class GardParryControllerScript : MonoBehaviour
         }
         if (!ParryAnimationEnd)
         {
-            charactor_move_permit.stop_mode = true;
+            if (!StopOnce)
+            {
+                charactor_move_permit.StopGO();
+                StopOnce = true;
+            }
+            MoveOnce = false;
         }
         else
         {
-            charactor_move_permit.stop_mode = false;
+            if (!MoveOnce)
+            {
+                charactor_move_permit.MoveGO();
+                MoveOnce = true;
+            }
+            StopOnce = false;
         }
         if (ParryEffectNow && AttackMan != null)
         {
@@ -67,16 +79,17 @@ public class GardParryControllerScript : MonoBehaviour
             CharactorMovePermit charactor_move_permit = AttackMan.GetComponent<CharactorMovePermit>();
             Debug.Log(AttackMan);
             Debug.Log(charactor_move_permit);
-            charactor_move_permit.stop_mode = true;
+            charactor_move_permit.StopGO();
             if (player_status.ParryEffectTimeWait < ParryEffectTimeWaitNow)
             {
-                charactor_move_permit.stop_mode = false;
+                charactor_move_permit.MoveGO();
                 ParryReset();
             }
         }
     }
     public void GardAttacked(GameObject attack_man)
     {
+        Debug.Log("GardAttacked----------- + " + attack_man);
         if (this.ParryMode)
         {
             player_status.SteminaRangeSet(stemina_value_set.stemina_value["GardParry"]);

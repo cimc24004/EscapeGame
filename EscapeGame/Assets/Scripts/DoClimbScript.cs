@@ -83,6 +83,7 @@ public class DoClimbScript : MonoBehaviour
             // rigid.velocity = Vector2.down;
             player_pro_controller.PermitAll = true;
             player_pro_controller.AttackEnd = true;
+            Debug.Log("ClimbLeaveMode-----");
             player_pro_move.enabled = true;
             rigid.isKinematic = false;
             HoldWallNow = false;
@@ -140,6 +141,7 @@ public class DoClimbScript : MonoBehaviour
                     ClimbUpOnce = false;
                     rigid.isKinematic = false;
                     anim.SetBool("ClimbHoldMode", false);
+                    Debug.Log("ClimbUpTimeForAnim-----");
                     player_pro_move.enabled = true;
                     player_pro_controller.PermitAll = true;
                     ClimbUpStartTimeMeasureMode = false;

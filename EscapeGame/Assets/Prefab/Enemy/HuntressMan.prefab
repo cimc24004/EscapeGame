@@ -205,7 +205,6 @@ GameObject:
   - component: {fileID: -5144161946504264556}
   - component: {fileID: -5848700546394192240}
   - component: {fileID: -5645703588515275752}
-  - component: {fileID: 5262656552497332826}
   m_Layer: 3
   m_Name: HuntressMan
   m_TagString: Enemy
@@ -337,6 +336,7 @@ MonoBehaviour:
   MoveStartRange: 20
   Fly: 0
   RandomMoveMode: 0
+  GroundedAnimationOn: 1
   ground_check_script: {fileID: 2650038771377967113}
   EnemyToPlayerAbs: 0
   EnemyToPlayerX: 0
@@ -605,31 +605,7 @@ MonoBehaviour:
   Stop:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 2650038771662800491}
-        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
         m_MethodName: set_enabled
         m_Mode: 6
@@ -656,31 +632,7 @@ MonoBehaviour:
   Move:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
       - m_Target: {fileID: 2650038771662800491}
-        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
         m_MethodName: set_enabled
         m_Mode: 6
@@ -765,26 +717,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attack_collider_check: {fileID: 156921775410199329}
---- !u!114 &5262656552497332826
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2650038771662800401}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ad1e62673534c054fbf6b6084e476e07, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Stop:
-    m_PersistentCalls:
-      m_Calls: []
-  Move:
-    m_PersistentCalls:
-      m_Calls: []
-  stop_mode: 0
-  move_mode: 1
 --- !u!1 &5685317898491203678
 GameObject:
   m_ObjectHideFlags: 0

@@ -21,7 +21,6 @@ public class SamuraiBossMoveScript : SerializedMonoBehaviour
 
     public float JumpFlap;
 
-    float initSpeed;
 
     public bool WalkNow = false;
 
@@ -63,10 +62,7 @@ public class SamuraiBossMoveScript : SerializedMonoBehaviour
             WalkNow = false;
             Jump = false;
         }
-        // if(!ground_check.Ground){
-        //     samurai_boss_controller.ResetAttacks();
-        //     samurai_boss_controller.AttackPermit = true;
-        // }
+
         anim.SetBool("Walk", WalkNow);
         anim.SetBool("Grounded", ground_check.Ground);
     }

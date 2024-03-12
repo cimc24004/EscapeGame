@@ -15,6 +15,7 @@ public class EnemyMove : SerializedMonoBehaviour
     public float MoveStartRange = 5;
     public bool Fly = false;
     public bool RandomMoveMode;
+    public bool GroundedAnimationOn;
     [ShowIf("GroundedAnimationOn")]
     public GroundCheckScript ground_check_script;
     [HideInInspector]
@@ -48,12 +49,15 @@ public class EnemyMove : SerializedMonoBehaviour
         EnemyToPlayerX = this.gameObject.transform.position.x - Player.transform.position.x;
         EnemyToPlayerDistance = Vector2.Distance(this.gameObject.transform.position, Player.transform.position);
         EnemyToPlayerAbs = Mathf.Abs(EnemyToPlayerX);
-        if(EnemyToPlayerX > 0){
+        if (EnemyToPlayerX > 0){
             EnemyToPlayerDirection = -1;
         }else if(EnemyToPlayerX < 0){
             EnemyToPlayerDirection = 1;
         }
-
+        if (GroundedAnimationOn)
+        {
+            anim.SetBool("Grounded",ground_check_script.Ground);
+        }
         if(LookAtPlayer){
             if(!TurnDirection){
                 this.transform.localScale = new Vector2(MyDefaultLocalScale.x * EnemyToPlayerDirection, MyDefaultLocalScale.y);

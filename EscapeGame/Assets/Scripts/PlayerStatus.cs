@@ -8,8 +8,14 @@ using UnityEngine.Events;
 using Sirenix.OdinInspector;
 public class PlayerStatus : SerializedMonoBehaviour
 {
-    public Image ImageHPInto;
+    [HideInInspector]
+    public Image ImageHPIntoRed;
+    [HideInInspector]
+    public Image ImageHPIntoYellow;
+
+    [HideInInspector]
     public Image ImageSpecialInto;
+    [HideInInspector]
     public Image ImageSteminaInto;
     public float HP;
     public float MaxHP;
@@ -47,7 +53,7 @@ public class PlayerStatus : SerializedMonoBehaviour
     public bool AttackedThrough;
 
     private PlayerProController player_controller_script;
-
+    private PlayerSkillController player_skill_controller;
     private CameraShakeScript camera_shake_script;
     private GameControllerScript game_controller_script;
     private GameObject GardSoundObject;
@@ -120,12 +126,14 @@ public class PlayerStatus : SerializedMonoBehaviour
         my_move_permit = this.gameObject.GetComponent<CharactorMovePermit>();
         stemina_value_set = this.gameObject.GetComponent<SteminaValueSet>();
         stage_controller_script = GameObject.FindWithTag("StageController").GetComponent<StageControllerScript>();
-        if(Camera.main != null){
+        player_skill_controller = this.gameObject.GetComponent<PlayerSkillController>();
+        if (Camera.main != null){
             camera_shake_script = Camera.main.GetComponent<CameraShakeScript>();
         }
         InitAttack = Attack;
         hit_effect_active_script = this.gameObject.GetComponent<HitEffectActiveScript>();
-        ImageHPInto = game_controller_script.ImageHPInto;
+        ImageHPIntoRed = game_controller_script.ImageHPIntoRed;
+        ImageHPIntoYellow = game_controller_script.ImageHPIntoYellow;
         ImageSpecialInto = game_controller_script.ImageSpecialInto;
         ImageSteminaInto = game_controller_script.ImageSteminaInto;
         SpecialAttackRange = 100;
@@ -163,10 +171,8 @@ public class PlayerStatus : SerializedMonoBehaviour
         if(ImageSpecialInto != null){
             ImageSpecialInto.DOFillAmount(SpecialAttackRange / 100.0f, 0.1f).SetEase(Ease.Linear).SetLink(this.gameObject).SetUpdate(true);
         }
-        if(ImageHPInto != null){
-            ImageHPInto.DOFillAmount(HP / MaxHP, 0.1f).SetEase(Ease.Linear).SetLink(ImageHPInto.gameObject).SetUpdate(true);
-        }
-        if(ImageSteminaInto != null){
+
+        if (ImageSteminaInto != null){
             ImageSteminaInto.DOFillAmount(SteminaRange / MaxStemina, 0.1f).SetEase(Ease.Linear).SetLink(this.gameObject).SetUpdate(true);
         }
         if(Attacked_mode){
@@ -291,10 +297,10 @@ public class PlayerStatus : SerializedMonoBehaviour
         {
             return;
         }
+        ImageHPIntoYellow.DOFillAmount(HP / MaxHP, 1f).SetEase(Ease.Linear).SetLink(ImageHPIntoYellow.gameObject).SetUpdate(true);
+        ImageHPIntoRed.DOFillAmount(HP / MaxHP, 0.1f).SetEase(Ease.Linear).SetLink(ImageHPIntoRed.gameObject).SetUpdate(true);
+        if (!NextAttackedNone){
 
-        if(!NextAttackedNone){
-
-            //anim.SetBool("IdleBlock", false);
             StartCoroutine(TimeWaitAttacked(down));
         }
         
@@ -310,7 +316,8 @@ public class PlayerStatus : SerializedMonoBehaviour
         yield return null;
         AttackedThrough = true;
         
-        if(NextAttackedNone){
+        if(NextAttackedNone || !gard_parry_controller.ParryAnimationEnd)
+        {
             yield break;
         }
         if (Death)
@@ -324,7 +331,7 @@ public class PlayerStatus : SerializedMonoBehaviour
         if (!animation_mode)
         {
             audio_play_script = AttackedSoundObject.GetComponent<AudioPlayScript>();
-            if(!player_controller_script.AttackDownNow){
+            if(!player_skill_controller.AttackDownNow){
                 animation_mode = true;
                 if (!DoClimbScript.WallOn && !DoClimbScript.IsHitOnWall && !DoClimbScript.ClimbUpMode)
                 {

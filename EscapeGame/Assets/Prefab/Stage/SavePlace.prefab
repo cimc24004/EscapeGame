@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1462530562946700103}
   - component: {fileID: 2759784170502518248}
   - component: {fileID: 3035481300888167874}
-  - component: {fileID: 58303368183580572}
+  - component: {fileID: 2853316667206961080}
   m_Layer: 0
   m_Name: SavePlace
   m_TagString: Untagged
@@ -245,7 +245,7 @@ MonoBehaviour:
   EventHundleWhenTeleport:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &58303368183580572
+--- !u!114 &2853316667206961080
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -254,74 +254,41 @@ MonoBehaviour:
   m_GameObject: {fileID: 1462530562946700107}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e155c06a7d13d6640a4a5835720eb7e5, type: 3}
+  m_Script: {fileID: 11500000, guid: 4136e7c5ce33e334f8e7b4132b75dfff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects: []
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes: []
-  MineToPlayer: {x: 0, y: 0, z: 0}
-  RightIntoEvent:
+  collider_events:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1462530562946700107}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
+      - m_Target: {fileID: 3002665519295846581}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  collider_exit_events:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3002665519295846581}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  LeftIntoEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1462530562946700107}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  ExitEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1462530562946700107}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  OnceMode: 0
-  KeyAction: 0
-  ColliderMode: 0
-  KeyActionCode: 0
-  KeyActionOnce: 0
-  IntoEventMode: 1
-  KeyActionEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  key_action_once: 0
+  target_tags: []
+  collider: 0
 --- !u!1001 &2625931100629099334
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -415,7 +382,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 998306039832296435, guid: 6ec8a973603cae243b7cb741b21d76f2, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2476681072435622159, guid: 6ec8a973603cae243b7cb741b21d76f2, type: 3}
       propertyPath: m_LocalScale.x

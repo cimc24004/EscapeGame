@@ -95,7 +95,7 @@ public class StatusSave : SerializedMonoBehaviour
             //Player.SetActive(false);
                 // Debug.Log("OnSceneLoaded Player is : " + Player);
             player_status.HP = this.HP;
-            game_controller_script.ImageHPInto.fillAmount = this.HP / this.MaxHP;
+            game_controller_script.ImageHPIntoRed.fillAmount = this.HP / this.MaxHP;
             player_status.SpecialAttackRange = this.SpecialAttackRange;
             player_status.SpecialAttackDecreaseTime = this.SpecialAttackDecreaseTime;
             player_status.SpecialAttackDecreaseTimeForDecreaseGeji = this.SpecialAttackDecreaseTimeForDecreaseGeji;

@@ -18,7 +18,8 @@ public class GameControllerScript : MonoBehaviour
     public GameObject HPbars, SpecialBars, SteminaBars;
     
 
-    public Image ImageHPInto;
+    public Image ImageHPIntoRed;
+    public Image ImageHPIntoYellow;
     public Image ImageSpecialInto;
     public Image ImageSteminaInto;
     public Text CharactorDetailText;

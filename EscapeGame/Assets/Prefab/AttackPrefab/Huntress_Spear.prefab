@@ -10,9 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 7394269024003688865}
   - component: {fileID: 7394269024003688864}
-  m_Layer: 0
-  m_Name: box
-  m_TagString: Untagged
+  - component: {fileID: 7140785592008338698}
+  m_Layer: 16
+  m_Name: AttackObject
+  m_TagString: AttackColliderObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -25,7 +26,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7394269024003688894}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 1.461, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -42,10 +43,10 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.107234955, y: -0.020106196}
+  m_Offset: {x: -0.69088364, y: -0.028029084}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -56,8 +57,26 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1.4423294, y: 0.075119734}
+  m_Size: {x: 0.27503204, y: 0.68253636}
   m_EdgeRadius: 0
+--- !u!114 &7140785592008338698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7394269024003688894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c46c76a49461924594f430f349bed9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Collider: 0
+  Attack: 0
+  TargetTagNames:
+  - Player
+  CollideredGameObjects: []
+  ColliderAttackOnce: 1
 --- !u!1 &7394269024817013777
 GameObject:
   m_ObjectHideFlags: 0
@@ -68,9 +87,9 @@ GameObject:
   m_Component:
   - component: {fileID: 7394269024817013779}
   - component: {fileID: 7394269024817013776}
-  - component: {fileID: 7394269024817013781}
   - component: {fileID: 7394269024817013780}
   - component: {fileID: 7394269024817013783}
+  - component: {fileID: 1665786837338772290}
   m_Layer: 16
   m_Name: Huntress_Spear
   m_TagString: AttackColliderObject
@@ -146,32 +165,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!61 &7394269024817013781
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7394269024817013777}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0.78064346, y: -0.015650272}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2.5, y: 0.8333333}
-    newSize: {x: 2.5, y: 0.8333333}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.30524445, y: 0.21776152}
-  m_EdgeRadius: 0
 --- !u!50 &7394269024817013780
 Rigidbody2D:
   serializedVersion: 4
@@ -205,5 +198,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 758d480efa13b5d40ab2cd852edf1815, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MyParent: {fileID: 7394269024817013777}
   DurationThrow: 3
+--- !u!61 &1665786837338772290
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7394269024817013777}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -0.1025238, y: -0.024410129}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 2.5, y: 0.8333333}
+    newSize: {x: 2.5, y: 0.8333333}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 1.455246, y: 0.06848073}
+  m_EdgeRadius: 0

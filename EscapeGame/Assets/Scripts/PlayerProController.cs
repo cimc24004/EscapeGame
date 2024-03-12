@@ -16,14 +16,11 @@ public class PlayerProController : MonoBehaviour
     private bool AttackUp1 = false;
     private bool AttackUp2 = false;
     private bool Attack3End = false;
-    public float AttackDownSpeed = 3f;
     private int AttackNowCount;
     private int AttackNowOnFlyCount;
     private float TimeFromAttackLeftNow;
     private bool TimeFromAttack;
     public bool AttackEnd = true;
-    public float AttackDownEndWhileTime;
-    public AudioSource AttackDownAudioSource; 
 
     private Animator anim;
     public float AttackStartCanTime;
@@ -32,12 +29,8 @@ public class PlayerProController : MonoBehaviour
     private GameObject GameController;
 
     private GameControllerScript game_controller_script;
-    private BigAttackOrStoreChangeAudioPlay big_attack_or_store_audio;
-    private EffectManager effect_manager;
     private SteminaValueSet stemina_value_set;
 
-    private float attack_down_object_anim_time;
-    private bool AttackDownOnce = false;
     private SoundChnageAttack SoundChangeAttack;
 
 
@@ -47,29 +40,18 @@ public class PlayerProController : MonoBehaviour
     public float ShakingCameraPowerByAttacking;
 
     private PlayerStatus player_status;
-    private float AttackDownEndAfterWaitTimeNow;
     public bool AttackPermit = true;
     public bool PermitAll = true;
-    public bool StorePermit = true;
     private bool once = false;
     private bool once_audio_play_bigAttack;
     private Animator AttackDownObjectAnim;
     public Color32 Myinitcolor;
     public Color32 SpecialAttackMyColor;
-    public GameObject StoreAttackCreatePosition;
-    public GameObject StoreAttackCreatePrefab;
     private AttackToTarget attack_to_target;
     private PlayerProMove player_move_script;
     
-    [Header("時間を測るよう")]
-    public float time_now_big_attack = 0;
-    private float time_attack_now = 0;
 
     [Header("時間を指定")]
-    public float StoreSpecialBigAttackTimePermit;
-
-    private bool OnceAttackMagicAreaEffect;
-    private float time_store_now_go;
 
     private Rigidbody2D rigid;
 
@@ -90,8 +72,6 @@ public class PlayerProController : MonoBehaviour
 
     private bool AwakingNow;
 
-    private float AttackDownObjectColOnTimeNow = 0;
-    private bool AttackDownStartOnce = false;
 
 
     private float DefaultGravityScale;
@@ -104,11 +84,9 @@ public class PlayerProController : MonoBehaviour
 
     public GameObject Ground;
 
-    private bool attack_end_once = false;
-    private float AdmitMovementPlayerFromAttackDownEndTimeNow;
+
     float AttackPermitMoveNow;
-    [HideInInspector]
-    public bool AttackDownNow;
+
 
     private bool AttackMovePermit;
 
@@ -117,18 +95,15 @@ public class PlayerProController : MonoBehaviour
     [HideInInspector]
     public float NowSlidePermitTime = 0;
 
-    private bool BlockOnceEvent = false;
-    private bool AttackDownEndAfterOnceMode = false;
     private GameObject Maincamera;
     private CameraExpansion camera_expansion;
     private bool once_attack;
-    private bool attack_down_animation_end_once = false;
     private Tweener tweener;
-    private SoundsController AttackDownSoundsController;
     private PlayerInput player_input;
     private InputAction attack_action;
     public GameObject AttackSoundObject;
     private PlayerSkillManager player_skill_manager;
+    private PlayerSkillController player_skill_controller;
     // Start is called before the first frame update
 
     void Start()
@@ -144,9 +119,8 @@ public class PlayerProController : MonoBehaviour
         stemina_value_set = this.gameObject.GetComponent<SteminaValueSet>();
         Debug.Log("PlayerTags: " + GameObject.FindGameObjectsWithTag("Player").Length);
         do_climb_player = this.gameObject.GetComponent<DoClimbScript>();
-
+        player_skill_controller = this.gameObject.GetComponent<PlayerSkillController>();
         NowSlidePermitTime = NextSlideTimePermit;
-        AttackDownSoundsController = this.gameObject.GetComponent<SoundsController>();
         GameController = GameObject.FindWithTag("GameController");
         attack_to_target = this.gameObject.GetComponent<AttackToTarget>();
         game_controller_script = GameController.GetComponent<GameControllerScript>();
@@ -160,14 +134,11 @@ public class PlayerProController : MonoBehaviour
 
 
         
-        if(Camera.main != null){
-            camera_shake_script = Camera.main.GetComponent<CameraShakeScript>();
-        }
+        camera_shake_script = Camera.main.GetComponent<CameraShakeScript>();
         SoundChangeAttack = AttackSoundObject.GetComponent<SoundChnageAttack>();
         DefaultGravityScale = rigid.gravityScale;
         animator_spped_change_script = this.gameObject.GetComponent<AnimatorSpeedChange>();
         ground_check_script = Ground.GetComponent<GroundCheckScript>();
-        effect_manager = this.gameObject.GetComponent<EffectManager>();
         player_input = GameController.GetComponent<PlayerInput>();
         attack_action = player_input.currentActionMap["Attack"];
     }
@@ -211,88 +182,6 @@ public class PlayerProController : MonoBehaviour
 
 
 
-
-        if (AttackEnd){
-            if(!ground_check_script.Ground){
-                if (player_move_script.y < 0 && attack_action.WasPressedThisFrame() && !AttackDownNow)
-                {
-                    if (player_skill_manager.SkillCheck("落下攻撃"))
-                    {
-                        //地面に接していない　かつ 落下攻撃キーをおしたら
-                        if (!AttackDownStartOnce)
-                        {
-                            anim.SetBool("AttackDownEnd", false);
-                            player_move_script.PermitXMove = false;
-                            player_move_script.PermitMove = false;
-                            do_climb_player.HeadCheckScript.gameObject.SetActive(false);
-                            anim.SetTrigger("AttackDownStart");
-                            rigid.velocity = new Vector2(0, -AttackDownSpeed);
-                            AttackDownStartOnce = true;
-                            AttackDownAudioSource.PlayOneShot(AttackDownSoundsController.audios["AttackDown"]);
-                            AttackPermit = false;
-                        }
-                        AttackDownOnce = false;
-                        AttackDownNow = true;
-                        anim.SetBool("AttackDown", true);
-                    }
-
-                }
-            }
-        }
-
-
-        if(AttackDownNow){
-            AttackDownObjectColOnTimeNow += Time.deltaTime;
-            if(attack_down_object_anim_time < AttackDownObjectColOnTimeNow){
-                //アニメーション終了時
-                //AttackDownColliderObject.SetActive(false);
-            }
-            AttackDownEndAfterOnceMode = false;
-        }else{
-            AttackDownEndAfterWaitTimeNow += Time.deltaTime;
-            if(AttackDownEndAfterWaitTimeNow > AnimatorPlus.GetAnimationClipLength(anim, "AttackDownEnd")){
-                if(!AttackDownEndAfterOnceMode){
-                    attack_down_animation_end_once = false;
-                    player_move_script.PermitMove = true;
-                    player_move_script.PermitXMove = true;
-                    AttackPermit = true;
-                    AttackDownEndAfterOnceMode = true;
-                }
-
-            }
-        }
-        if(ground_check_script.Ground && AttackDownNow){
-            //落下攻撃中でかつ地面に接したら 
-            anim.SetBool("AttackDown", false);
-            if(!AttackDownOnce){
-                StartCoroutine(camera_shake_script.Shake(0.3f, 2));
-                AttackDownOnce = true;
-                do_climb_player.HeadCheckScript.gameObject.SetActive(true);
-            }
-            rigid.velocity = Vector2.zero;
-
-            AdmitMovementPlayerFromAttackDownEndTimeNow += Time.deltaTime;
-            if(AdmitMovementPlayerFromAttackDownEndTimeNow >= AttackDownEndWhileTime){
-                //数秒間まったら復活。
-                anim.SetBool("AttackDownEnd", true);
-                AdmitMovementPlayerFromAttackDownEndTimeNow = 0;
-                AttackDownObjectColOnTimeNow = 0;
-
-                OnceAttackMagicAreaEffect = false;
-                AttackDownNow = false;
-                // ResetAttacks();
-
-            }else{
-                player_move_script.PermitMove = false;
-                AttackDownEndAfterWaitTimeNow = 0;
-                if(!OnceAttackMagicAreaEffect){
-                    effect_manager.EffectCreateWithPrefab(EffectManager.EffectMode.Dush);
-                    OnceAttackMagicAreaEffect = true;
-                }
-            }
-            AttackDownStartOnce = false;
-        }
-
         if(TimeFromAttack){
             TimeFromAttackLeftNow += Time.deltaTime;
             rigid.velocity = Vector2.zero;
@@ -305,17 +194,18 @@ public class PlayerProController : MonoBehaviour
         }
 
 
-        if (AttackEnd && !AttackDownNow){
+        if (AttackEnd && !player_skill_controller.AttackDownNow)
+        {
             if (attack_action.WasPressedThisFrame())
             {
                 if(player_status.SteminaCheck(stemina_value_set.stemina_value["NormalAttack"])){
-                    AttackKeyWhileGoAndBigAttackStore();
+                    AttackKeyEvent();
                 }
             }
             else if(attack_action.WasReleasedThisFrame())
             {
                 if(player_status.SteminaCheck(stemina_value_set.stemina_value["NormalAttack"])){
-                    AttackUpAndBIgAttackStore();
+                    AttackUpEvent();
                 }
             }
         }
@@ -390,7 +280,8 @@ public class PlayerProController : MonoBehaviour
             else
             {
                 GameObject target_one = attack_to_target.attack_collider_check.Targets[0];
-                if(target_one.tag == "Enemy")
+                Debug.Log(target_one);
+                if (target_one.tag == "Enemy")
                 {
                     if (!target_one.GetComponent<EnemyStatus>().Death)
                     {
@@ -400,7 +291,8 @@ public class PlayerProController : MonoBehaviour
                     {
                         SoundChangeAttack.AudioPlay(AttackMode.AttackNone);
                     }
-                }else if(target_one.tag == "Boss")
+                }
+                else if (target_one.tag == "Boss")
                 {
                     if (!target_one.GetComponent<BossStatus>().Death)
                     {
@@ -411,6 +303,7 @@ public class PlayerProController : MonoBehaviour
                         SoundChangeAttack.AudioPlay(AttackMode.AttackNone);
                     }
                 }
+
 
             }
             attack_to_target.Attack(AttackToTarget.Target.Enemy, player_status.Attack);
@@ -450,30 +343,8 @@ public class PlayerProController : MonoBehaviour
         Attack3 = true;
     }
 
-    //こうげきなどスマホに合わせるため関数としてまとめておく
 
-    public void AwakingGoPlayer()
-    {
-        //覚醒モード
-        this.gameObject.GetComponent<SpriteRenderer>().material.SetColor("_Color", SpecialAttackMyColor);
-        PlayerStatusUp();
-        game_controller_script.ImageSpecialInto.GetComponent<FillColorChange>().ColorChangeReset();
-        player_status.SpecialAttackMode = true;
-        player_status.SpecialAttackPermit = false;
-    }
-
-
-    public void StoreReset()
-    {
-        time_now_big_attack = 0;
-        time_store_now_go = 0;
-        time_attack_now = 0;
-        once_audio_play_bigAttack = false;
-        //rigid.velocity = Vector2.zero;
-    }
-
-
-    public void AttackKeyWhileGoAndBigAttackStore()
+    public void AttackKeyEvent()
     {
         if(!AttackPermit){
             return;
@@ -488,27 +359,18 @@ public class PlayerProController : MonoBehaviour
         anim.SetBool(animation_name_manager_player.MoveAnimationKeyName, false);
         if(ground_check_script.Ground){
             rigid.velocity = new Vector2(0, rigid.velocity.y);
-            if(time_now_big_attack > 0.1f)
-            {
-                effect_manager.EffectShow(EffectManager.EffectMode.Store);
-                //貯めてるときは動かない。
-                anim.SetBool(animation_name_manager_player.StoreName, true);
-
-            }
         }else{
             rigid.velocity = new Vector2(0, 0);
         }
 
     }
-    public void AttackUpAndBIgAttackStore()
+    public void AttackUpEvent()
     {
         once_attack = false;
         tweener.Kill();
         rigid.gravityScale = 0;
         player_move_script.PermitXMove = false;
-        effect_manager.EffectHide(EffectManager.EffectMode.Store);
         player_move_script.enabled = true;
-        anim.SetBool(animation_name_manager_player.StoreName, false);
 
         chase_camera_to_player.PermitMove = true;
         TimeFromAttack = true;
@@ -526,7 +388,6 @@ public class PlayerProController : MonoBehaviour
                 player_status.SteminaRangeSet(stemina_value_set.stemina_value["NormalAttack"]);
             }
         }
-        StoreReset();
     }
 
     public void AttackShakingCamera(float magnitude){

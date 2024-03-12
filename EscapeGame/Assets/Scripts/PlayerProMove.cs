@@ -153,7 +153,7 @@ public class PlayerProMove : MonoBehaviour
             speed = SpeedInit;
         }
 
-        if (player_status.SteminaCheck(stemina_value_set.stemina_value["Slide"]) && PermitMove){
+        if (player_status.SteminaCheck(stemina_value_set.stemina_value["Slide"]) && PermitMove && ground_check_script.Ground){
             if(slide_action.triggered && x != 0 && !RollMode && player_status.RollPermit && RollPermitMoment && RollPermitForever){
                 //↓を押してたらかつ横移動していたら Slide回避する。
                 RollEvent();
@@ -224,16 +224,13 @@ public class PlayerProMove : MonoBehaviour
                         anim.SetTrigger(anim_name_pro.JumpAnimationName);
                     }
                     JumpMode = true;
-                    player_pro_controller.StoreReset();
                     JumpRun = true;
                     JumpOnce = true;
                     JumpNow = true;
                     JumpTwice = false;
                 }else if(!IsGrounded && JumpOnce && !JumpTwice && JumpPermitMoment && JumpPermitForever){
                     JumpRun = true;
-
                     JumpOnce = false;
-                    player_pro_controller.StoreReset();
                     JumpTwice = true;
                 }
             }
@@ -334,14 +331,10 @@ public class PlayerProMove : MonoBehaviour
     public void RollEvent(){
         // this.gameObject.tag = Layer
         this.gameObject.layer = LayerMask.NameToLayer("Roll");
-        player_pro_controller.StoreReset();
-        player_pro_controller.StorePermit = false;
 
         player_status.NextAttackedNone = false;
         player_status.BlockDefenseHere = false;
         player_pro_controller.ResetAttacks();
-
-        anim.SetBool(anim_name_pro.StoreName, false);
         RollMode = true;
         RollPermitMoment = false;
         player_status.AttackedPermit = false;
@@ -357,7 +350,6 @@ public class PlayerProMove : MonoBehaviour
         rigid.velocity = new Vector2(0, rigid.velocity.y);
         anim.SetBool(anim_name_pro.RollAnimationName, false);
         player_pro_controller.ResetAttacks();
-        player_pro_controller.StoreReset();
     }
 
     void CreateJumpEffect(){

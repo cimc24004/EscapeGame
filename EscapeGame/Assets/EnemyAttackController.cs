@@ -40,28 +40,31 @@ public class EnemyAttackController : MonoBehaviour
     void Update()
     {
         DistanceToPlayer = enemy_move.EnemyToPlayerDistance;
-        if (!LongAttackMode)
+        if (!enemy_status.Death)
         {
-            if (AttackEnd && attack_to_target.attack_collider_check.Collider)
+            if (!LongAttackMode)
             {
+                if (AttackEnd && attack_to_target.attack_collider_check.Collider)
+                {
+                    NextAttackTimeWaitNow += Time.deltaTime;
+                    if (NextAttackTimeWaitNow > NextAttackTimeWait)
+                    {
+                        anim.SetTrigger(AttackAnimationNames[NowIndexOfAnimations]);
+                        NextAttackTimeWaitNow = 0;
+                    }
+                }
+            }
+            else if (LongAttackMode && DistanceToPlayer < LongAttackRange)
+            {
+                //’·‹——£UŒ‚‚Ìê‡
                 NextAttackTimeWaitNow += Time.deltaTime;
                 if (NextAttackTimeWaitNow > NextAttackTimeWait)
                 {
-                    anim.SetTrigger(AttackAnimationNames[NowIndexOfAnimations]);
+                    anim.SetTrigger(LongAttackAnimationName);
                     NextAttackTimeWaitNow = 0;
                 }
             }
-        }else if (LongAttackMode && DistanceToPlayer < LongAttackRange)
-        {
-            //’·‹——£UŒ‚‚Ìê‡
-            NextAttackTimeWaitNow += Time.deltaTime;
-            if (NextAttackTimeWaitNow > NextAttackTimeWait)
-            {
-                anim.SetTrigger(LongAttackAnimationName);
-                NextAttackTimeWaitNow = 0;
-            }
         }
-
 
     }
     public void LongAttackMiddle()

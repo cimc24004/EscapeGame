@@ -6,7 +6,10 @@ using System;
 public class ColliderEvent : MonoBehaviour
 {
     public UnityEvent collider_events;
+    public UnityEvent collider_exit_events;
+    private bool collider_once = false;
     public List<string> target_tags;
+    public bool collider;
     // Start is called before the first frame update
     void Start()
     {
@@ -15,20 +18,32 @@ public class ColliderEvent : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
-    }
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (target_tags.Contains(collision.gameObject.tag))
+        if (collider)
         {
-            collider_events.Invoke();
+            if (!collider_once)
+            {
+                collider_events.Invoke();
+                collider_once = true;
+            }
+        }
+        else
+        {
+            collider_once = false;
+        }
+    }
+    private void OnTriggerStay2D(Collider2D collision)
+    {
+        if (collision.gameObject.tag == "Player")
+        {
+            collider = true;
         }
     }
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if (target_tags.Contains(collision.gameObject.tag))
+        if (collision.gameObject.tag == "Player")
         {
-            collider_events.Invoke();
+            collider = false;
+            collider_exit_events.Invoke();
         }
     }
 }

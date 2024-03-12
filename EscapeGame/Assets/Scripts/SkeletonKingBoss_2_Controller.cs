@@ -4,11 +4,9 @@ using UnityEngine;
 using UnityEngine.UI;
 public class SkeletonKingBoss_2_Controller : MonoBehaviour
 {
-    public GameObject AttackCollider1Object, AttackCollider2Object;
 
     public GameObject AttackSoundObject;
     AudioSource attack_sound_source;
-    Toggle attack_collider_1, attack_collider_2;
 
     public bool AttackGo;
 
@@ -18,12 +16,10 @@ public class SkeletonKingBoss_2_Controller : MonoBehaviour
 
     public float AttackRange;
 
-
+    private BossStatus boss_status;
     Animator anim;
 
     Rigidbody2D rigid;
-
-    GameObject Player;
 
     SkeletonKingBossMoveScript skeleton_king_boss_move;
 
@@ -75,21 +71,18 @@ public class SkeletonKingBoss_2_Controller : MonoBehaviour
     
     public int MagicSwordCreateCount;
 
-    float StartOnceMagicSwordTimeNow;
-
+    public AttackColliderCheck attack_collider_check; 
     // Start is called before the first frame update
     void Start()
     {
-        attack_collider_1 = AttackCollider1Object.GetComponent<Toggle>();
-        attack_collider_2 = AttackCollider2Object.GetComponent<Toggle>();
         anim = this.gameObject.GetComponent<Animator>();
         rigid = this.gameObject.GetComponent<Rigidbody2D>();
         skeleton_king_boss_move = this.gameObject.GetComponent<SkeletonKingBossMoveScript>();
         skeleton_king_boss_magic = this.gameObject.GetComponent<SkeletonKingBossMagicController>();
-        Player = GameObject.FindWithTag("Player");
         attack_sound_source = AttackSoundObject.GetComponent<AudioSource>();
         sounds_controller = this.gameObject.GetComponent<SoundsController>();
         MagicGo1TimeNow = StartOnceMagicSwordTime;
+        boss_status = this.gameObject.GetComponent<BossStatus>();
     }
 
     // Update is called once per frame
@@ -128,9 +121,8 @@ public class SkeletonKingBoss_2_Controller : MonoBehaviour
             skeleton_king_boss_move.DirectionChangePermit = true;
         }
         MagicGo1TimeNow += Time.deltaTime;
-
-        StartOnceMagicSwordTimeNow += Time.deltaTime;
-        if(Magic_go_1_time < MagicGo1TimeNow){
+        boss_status.AttackEnd = this.AttackEnd;
+        if (Magic_go_1_time < MagicGo1TimeNow){
             MagicGO = true;
             MagicGo1TimeNow = 0;
 
@@ -181,34 +173,31 @@ public class SkeletonKingBoss_2_Controller : MonoBehaviour
     public void AttackGOEvent(){
         if(!Attack_1 && !Attack_2){
             anim.SetTrigger("Attack1");
+            boss_status.AttackNowAnimationName = "Attack1";
         }else if(Attack_1 && !Attack_2){
             anim.SetTrigger("Attack2");
-        }else{
+            boss_status.AttackNowAnimationName = "Attack2";
+        }
+        else
+        {
             ResetAttacks();
         }
     }
 
     public void AttackStart(){
-        attack_collider_1.isOn = false;
-        attack_collider_2.isOn = false;
         AttackEnd = false;
-        
-        Debug.Log("AttacksStartssssss---------------------");
     }
     public void Attack2Event(){
         MakeT<bool> TargetValue = new MakeT<bool>();
         
         Attack2Teleport = true;
         StartCoroutine(TargetValue.ChangeValueByTime(false, 0.5f, (value => {
-            Debug.Log("------------------------");
             Attack2Teleport = value;
         })));
         // coroutine.Move
         attack_sound_source.PlayOneShot(sounds_controller.audios["Attack2"]);
     }
     public void Attack1Start(){
-        attack_collider_1.isOn = true;
-        attack_collider_2.isOn = false;
         Attack_1 = true;
         Attack_2 = false;
         
@@ -216,8 +205,6 @@ public class SkeletonKingBoss_2_Controller : MonoBehaviour
     }
 
     public void Attack2Start(){
-        attack_collider_1.isOn = false;
-        attack_collider_2.isOn = true;
         Attack_2 = true;
         Attack_1 = false;
         AttackPermit = false;
@@ -228,10 +215,6 @@ public class SkeletonKingBoss_2_Controller : MonoBehaviour
         }));
     }
 
-    public void AttackHideIson(){
-        attack_collider_1.isOn = false;
-        attack_collider_2.isOn = false;
-    }
 
     public void MagicReset(){
         MagicGO = false;
@@ -258,16 +241,24 @@ public class SkeletonKingBoss_2_Controller : MonoBehaviour
     private IEnumerator ResetAttackEnd(float time){
         yield return new WaitForSeconds(time);
         AttackEnd = true;
-        AttackHideIson();
     }
 
     public void AttacksMiddle(){
-        StartCoroutine(SoundPlay());
+        if (boss_status.AttackPermit)
+        {
+            if (attack_collider_check.Collider)
+            {
+                PlayerStatus player_status = attack_collider_check.Targets[0].gameObject.GetComponent<PlayerStatus>();
+                player_status.Attacked(boss_status.Attack);
+            }
+            else
+            {
+
+            }
+        }
+
     }
 
-    IEnumerator SoundPlay(){
-        yield return null;
-    }
 
     public void ResetAttacks()
     {
@@ -275,8 +266,6 @@ public class SkeletonKingBoss_2_Controller : MonoBehaviour
         Attack_1 = false;
         Attack_2 = false;
         AttackEnd = true;
-        attack_collider_1.isOn = false;
-        attack_collider_2.isOn = false;
         attack2_once = false;
     }
 }

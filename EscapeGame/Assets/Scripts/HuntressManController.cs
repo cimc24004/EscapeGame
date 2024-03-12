@@ -43,6 +43,7 @@ public class HuntressManController : MonoBehaviour
         {
             anim.SetTrigger("Jump");
             rigid.gravityScale = 0;
+            Debug.Log("JumpBack!!!!!!!!!!");
             enemy_move.enabled = false;
             tween = rigid.DOJump(new Vector2(this.transform.position.x - TargetJumpToPositionX * PlayerToMine, DefaultPosition.y), JumpPower, 0, 1).SetEase(Ease.Linear).SetLink(this.gameObject).OnComplete(() =>
             {
@@ -54,16 +55,9 @@ public class HuntressManController : MonoBehaviour
         }
     }
 
-    private void OnCollisionStay2D(Collision2D collision)
-    {
-        tween.Kill();
-        if (JumpNow)
-        {
-            JumpReset();
-        }
-    }
     private void JumpReset()
     {
+        Debug.Log("JumpReset");
         enemy_move.enabled = true;
         rigid.gravityScale = DefaultGravityScale;
         anim.SetTrigger("LongAttack");
